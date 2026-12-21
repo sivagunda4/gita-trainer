@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Śrīmad Bhagavad Gītā — Sloka Assembly Trainer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Telugu', 'sans-serif'],
+            teluguSerif: ['Noto Serif Telugu', 'Noto Sans Telugu', 'serif'],
+          },
+          colors: {
+            ivory: { 50: '#fdfbf7', 100: '#f7f1e5', 200: '#ede3d0', 300: '#dfd0b5' },
+            saffron: { 50: '#fff8ec', 100: '#ffedd0', 500: '#d97706', 600: '#c25914', 700: '#9e440d' },
+            maroon: { 700: '#6e1d2a', 800: '#55141f', 900: '#3d0e16' },
+            indigoDeep: { 800: '#27294b', 900: '#1c1d38' },
+            forest: { 50: '#f1f7f3', 100: '#dceedf', 700: '#1f5c3e', 800: '#174730' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans Telugu', sans-serif; background-color: #fdfbf7; color: #1c1d38; }
+    .telugu-serif { font-family: 'Noto Serif Telugu', 'Noto Sans Telugu', serif; }
+  </style>
+</head>
+<body class="min-h-screen bg-ivory-50 text-indigoDeep-900 antialiased">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <header class="mb-8 text-center sm:text-left">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide bg-saffron-100 text-maroon-800 border border-saffron-500/30 mb-3">
+        శ్రీమద్భగవద్గీతా • Śrīmad Bhagavad Gītā
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-maroon-900">
+        Sloka Assembly Trainer
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-indigoDeep-800/80 max-w-2xl">
+        Practice chanting and memorizing Bhagavad Gītā verses word by word in <strong>తెలుగు</strong> or <strong>English (IAST)</strong> with synchronized teacher recordings and 1–20× repeat controls.
+      </p>
+    </header>
+
+    <main>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Chapter 5 (Active) -->
+        <a href="./ch05/" class="group block rounded-2xl p-5 bg-white border-2 border-saffron-500/40 shadow-sm hover:shadow-md hover:border-saffron-600 transition">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-saffron-700">Chapter 5</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-forest-100 text-forest-800 border border-forest-700/25">Available</span>
+          </div>
+          <h2 class="text-lg font-bold text-maroon-900 group-hover:text-saffron-700 transition">
+            Karma-Sannyāsa-Yōgaḥ
+          </h2>
+          <p class="telugu-serif text-sm text-maroon-800/80 mt-0.5">
+            కర్మసన్న్యాసయోగః
+          </p>
+          <div class="mt-4 pt-3 border-t border-ivory-200 flex items-center justify-between text-xs text-indigoDeep-800/75">
+            <span>Opening + 29 Ślokas + Colophon</span>
+            <span class="font-semibold text-saffron-700 group-hover:translate-x-0.5 transition-transform">Open →</span>
+          </div>
+        </a>
+
+        <!-- Placeholder cards for upcoming chapters -->
+        <div class="rounded-2xl p-5 bg-ivory-100/70 border border-ivory-300/80 opacity-75">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-maroon-800/60">Chapter 6</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-ivory-200 text-indigoDeep-800/70">Coming soon</span>
+          </div>
+          <h2 class="text-base font-semibold text-indigoDeep-900/75">Dhyāna-Yōgaḥ</h2>
+          <p class="telugu-serif text-xs text-indigoDeep-800/60 mt-0.5">ధ్యానయోగః</p>
+        </div>
+
+        <div class="rounded-2xl p-5 bg-ivory-100/70 border border-ivory-300/80 opacity-75">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-maroon-800/60">Chapters 1–4, 7–18</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-ivory-200 text-indigoDeep-800/70">Planned</span>
+          </div>
+          <h2 class="text-base font-semibold text-indigoDeep-900/75">More Chapters</h2>
+          <p class="text-xs text-indigoDeep-800/65 mt-1">New chapter folders (<code class="font-mono text-[11px]">ch06/</code>, <code class="font-mono text-[11px]">ch07/</code>, etc.) drop right into this same site.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="mt-10 pt-5 border-t border-ivory-200 text-center text-xs text-maroon-800/65">
+      Built for multi-chapter study • Open any available chapter above to begin.
+    </footer>
+  </div>
+</body>
+</html>
