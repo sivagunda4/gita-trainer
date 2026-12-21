@@ -322,48 +322,87 @@
           </div>
         </div>
 
-        <!-- Dedicated Repeat Controls for ¼, ½, and Whole Śloka (Learning Mode) -->
-        <div class="flex flex-wrap items-center gap-3 p-3 rounded-2xl bg-saffron-50/80 border border-saffron-500/25">
-          <span class="text-xs font-bold uppercase tracking-wide text-maroon-900">Repeat (1–20×):</span>
+        <!-- Unified Sync Play + Individual Repeat Controls (1–20× per Quarter, Half, or Full) -->
+        <div class="rounded-2xl p-3.5 sm:p-4 bg-gradient-to-r from-saffron-50 to-ivory-100 border border-saffron-500/30 space-y-3">
+          <!-- Row 1: 4 Quarters (Q1–Q4) each with independent Play & Repeat -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-maroon-800/75 w-full sm:w-16 shrink-0">Quarters</span>
 
-          <div class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-xl border border-ivory-300 shadow-sm">
-            <span class="text-xs font-bold text-saffron-700">¼</span>
-            <button id="repQDecBtn" type="button" aria-label="Decrease quarter repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
-            <input id="repQInput" type="number" min="1" max="20" value="3" aria-label="Quarter śloka repeat count" class="w-10 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
-            <button id="repQIncBtn" type="button" aria-label="Increase quarter repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">+</button>
-            <span class="text-[11px] font-semibold text-indigoDeep-800/70">×</span>
+            <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-saffron-500/30 shadow-sm">
+              <button id="learnPlayQ1Btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-50 hover:bg-saffron-100 text-maroon-900 transition">▶ Q1</button>
+              <button id="repQ1DecBtn" type="button" aria-label="Decrease Q1 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
+              <input id="repQ1Input" type="number" min="1" max="20" value="3" aria-label="Q1 repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
+              <button id="repQ1IncBtn" type="button" aria-label="Increase Q1 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">+</button>
+              <span class="text-[11px] font-semibold text-indigoDeep-800/65 pr-1">×</span>
+            </div>
+
+            <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-saffron-500/30 shadow-sm">
+              <button id="learnPlayQ2Btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-50 hover:bg-saffron-100 text-maroon-900 transition">▶ Q2</button>
+              <button id="repQ2DecBtn" type="button" aria-label="Decrease Q2 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
+              <input id="repQ2Input" type="number" min="1" max="20" value="3" aria-label="Q2 repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
+              <button id="repQ2IncBtn" type="button" aria-label="Increase Q2 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">+</button>
+              <span class="text-[11px] font-semibold text-indigoDeep-800/65 pr-1">×</span>
+            </div>
+
+            <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-saffron-500/30 shadow-sm">
+              <button id="learnPlayQ3Btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-50 hover:bg-saffron-100 text-maroon-900 transition">▶ Q3</button>
+              <button id="repQ3DecBtn" type="button" aria-label="Decrease Q3 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
+              <input id="repQ3Input" type="number" min="1" max="20" value="3" aria-label="Q3 repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
+              <button id="repQ3IncBtn" type="button" aria-label="Increase Q3 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">+</button>
+              <span class="text-[11px] font-semibold text-indigoDeep-800/65 pr-1">×</span>
+            </div>
+
+            <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-saffron-500/30 shadow-sm">
+              <button id="learnPlayQ4Btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-50 hover:bg-saffron-100 text-maroon-900 transition">▶ Q4</button>
+              <button id="repQ4DecBtn" type="button" aria-label="Decrease Q4 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
+              <input id="repQ4Input" type="number" min="1" max="20" value="3" aria-label="Q4 repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
+              <button id="repQ4IncBtn" type="button" aria-label="Increase Q4 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">+</button>
+              <span class="text-[11px] font-semibold text-indigoDeep-800/65 pr-1">×</span>
+            </div>
           </div>
 
-          <div class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-xl border border-ivory-300 shadow-sm">
-            <span class="text-xs font-bold text-saffron-700">½</span>
-            <button id="repHDecBtn" type="button" aria-label="Decrease half repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
-            <input id="repHInput" type="number" min="1" max="20" value="2" aria-label="Half śloka repeat count" class="w-10 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
-            <button id="repHIncBtn" type="button" aria-label="Increase half repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">+</button>
-            <span class="text-[11px] font-semibold text-indigoDeep-800/70">×</span>
+          <!-- Row 2: 2 Halves (½ Line 1, ½ Line 2) each with independent Play & Repeat -->
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-saffron-500/15">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-maroon-800/75 w-full sm:w-16 shrink-0">Halves</span>
+
+            <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-saffron-500/35 shadow-sm">
+              <button id="learnPlayH1Btn" type="button" class="px-3 py-1 rounded-lg text-xs font-bold bg-saffron-100 hover:bg-saffron-200 text-maroon-900 transition">▶ ½ Line 1</button>
+              <button id="repH1DecBtn" type="button" aria-label="Decrease Line 1 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
+              <input id="repH1Input" type="number" min="1" max="20" value="2" aria-label="Line 1 repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
+              <button id="repH1IncBtn" type="button" aria-label="Increase Line 1 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">+</button>
+              <span class="text-[11px] font-semibold text-indigoDeep-800/65 pr-1">×</span>
+            </div>
+
+            <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-saffron-500/35 shadow-sm">
+              <button id="learnPlayH2Btn" type="button" class="px-3 py-1 rounded-lg text-xs font-bold bg-saffron-100 hover:bg-saffron-200 text-maroon-900 transition">▶ ½ Line 2</button>
+              <button id="repH2DecBtn" type="button" aria-label="Decrease Line 2 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
+              <input id="repH2Input" type="number" min="1" max="20" value="2" aria-label="Line 2 repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
+              <button id="repH2IncBtn" type="button" aria-label="Increase Line 2 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">+</button>
+              <span class="text-[11px] font-semibold text-indigoDeep-800/65 pr-1">×</span>
+            </div>
           </div>
 
-          <div class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-xl border border-ivory-300 shadow-sm">
-            <span class="text-xs font-bold text-maroon-800">Full</span>
-            <button id="repFDecBtn" type="button" aria-label="Decrease full repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
-            <input id="repFInput" type="number" min="1" max="20" value="1" aria-label="Full śloka repeat count" class="w-10 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
-            <button id="repFIncBtn" type="button" aria-label="Increase full repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">+</button>
-            <span class="text-[11px] font-semibold text-indigoDeep-800/70">×</span>
-          </div>
-        </div>
+          <!-- Row 3: Full Śloka Play + Repeat, Speed, Stop, and Live Status Pill -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-saffron-500/15">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-maroon-800/75 w-full sm:w-16 shrink-0">Full</span>
 
-        <!-- 1/4, 1/2, Full Quick Practice Bar -->
-        <div class="flex flex-wrap items-center gap-2 p-3 rounded-2xl bg-ivory-100/90 border border-ivory-300">
-          <span class="text-xs font-bold uppercase tracking-wide text-maroon-800/80 mr-1">Sync Play:</span>
-          <button id="learnPlayQ1Btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-saffron-100 text-maroon-900 border border-saffron-500/35 shadow-sm transition">▶ ¼ Q1</button>
-          <button id="learnPlayQ2Btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-saffron-100 text-maroon-900 border border-saffron-500/35 shadow-sm transition">▶ ¼ Q2</button>
-          <button id="learnPlayQ3Btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-saffron-100 text-maroon-900 border border-saffron-500/35 shadow-sm transition">▶ ¼ Q3</button>
-          <button id="learnPlayQ4Btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-saffron-100 text-maroon-900 border border-saffron-500/35 shadow-sm transition">▶ ¼ Q4</button>
-          <span class="mx-1 text-ivory-300 hidden sm:inline">|</span>
-          <button id="learnPlayH1Btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-saffron-100 hover:bg-saffron-200 text-maroon-900 border border-saffron-500/40 shadow-sm transition">▶ ½ Line 1</button>
-          <button id="learnPlayH2Btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-saffron-100 hover:bg-saffron-200 text-maroon-900 border border-saffron-500/40 shadow-sm transition">▶ ½ Line 2</button>
-          <button id="learnPlayFullBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-saffron-600 hover:bg-saffron-700 text-white shadow-sm transition">▶ Full Śloka</button>
-          <button id="learnStopBtn" type="button" disabled class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition disabled:bg-ivory-200 disabled:text-indigoDeep-800/45 disabled:cursor-not-allowed disabled:shadow-none">■ Stop</button>
-          <span id="learnStatusPill" class="hidden ml-auto text-xs font-bold px-2.5 py-1 rounded-full bg-saffron-100 text-maroon-900 border border-saffron-500/35"></span>
+            <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-saffron-600/40 shadow-sm">
+              <button id="learnPlayFullBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-saffron-600 hover:bg-saffron-700 text-white transition">▶ Full Śloka</button>
+              <button id="repFDecBtn" type="button" aria-label="Decrease full repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
+              <input id="repFInput" type="number" min="1" max="20" value="1" aria-label="Full śloka repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
+              <button id="repFIncBtn" type="button" aria-label="Increase full repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">+</button>
+              <span class="text-[11px] font-semibold text-indigoDeep-800/65 pr-1">×</span>
+            </div>
+
+            <button id="learnStopBtn" type="button" disabled class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition disabled:bg-ivory-200 disabled:text-indigoDeep-800/45 disabled:cursor-not-allowed disabled:shadow-none">■ Stop</button>
+
+            <div class="inline-flex items-center gap-2 ml-auto flex-wrap">
+              <label for="learnRateSlider" class="text-xs font-semibold text-indigoDeep-800">Speed: <span id="learnRateLabel">1.00x</span></label>
+              <input id="learnRateSlider" type="range" min="0.6" max="1.2" step="0.05" value="1.00" class="w-24 accent-saffron-600" />
+            </div>
+
+            <span id="learnStatusPill" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-saffron-100 text-maroon-900 border border-saffron-500/35"></span>
+          </div>
         </div>
 
         <!-- Synced 1 Whole Śloka Display -->
@@ -2001,15 +2040,29 @@
       matchHighlightMpToggle: document.getElementById('matchHighlightMpToggle'),
       autoPlayToggleWrapper: document.getElementById('autoPlayToggleWrapper'),
       assemblerRepeatControls: document.getElementById('assemblerRepeatControls'),
-      repQDecBtn: document.getElementById('repQDecBtn'),
-      repQInput: document.getElementById('repQInput'),
-      repQIncBtn: document.getElementById('repQIncBtn'),
-      repHDecBtn: document.getElementById('repHDecBtn'),
-      repHInput: document.getElementById('repHInput'),
-      repHIncBtn: document.getElementById('repHIncBtn'),
+      repQ1DecBtn: document.getElementById('repQ1DecBtn'),
+      repQ1Input: document.getElementById('repQ1Input'),
+      repQ1IncBtn: document.getElementById('repQ1IncBtn'),
+      repQ2DecBtn: document.getElementById('repQ2DecBtn'),
+      repQ2Input: document.getElementById('repQ2Input'),
+      repQ2IncBtn: document.getElementById('repQ2IncBtn'),
+      repQ3DecBtn: document.getElementById('repQ3DecBtn'),
+      repQ3Input: document.getElementById('repQ3Input'),
+      repQ3IncBtn: document.getElementById('repQ3IncBtn'),
+      repQ4DecBtn: document.getElementById('repQ4DecBtn'),
+      repQ4Input: document.getElementById('repQ4Input'),
+      repQ4IncBtn: document.getElementById('repQ4IncBtn'),
+      repH1DecBtn: document.getElementById('repH1DecBtn'),
+      repH1Input: document.getElementById('repH1Input'),
+      repH1IncBtn: document.getElementById('repH1IncBtn'),
+      repH2DecBtn: document.getElementById('repH2DecBtn'),
+      repH2Input: document.getElementById('repH2Input'),
+      repH2IncBtn: document.getElementById('repH2IncBtn'),
       repFDecBtn: document.getElementById('repFDecBtn'),
       repFInput: document.getElementById('repFInput'),
       repFIncBtn: document.getElementById('repFIncBtn'),
+      learnRateSlider: document.getElementById('learnRateSlider'),
+      learnRateLabel: document.getElementById('learnRateLabel'),
       learnMahapranaTitle: document.getElementById('learnMahapranaTitle'),
       learnMahapranaCountPill: document.getElementById('learnMahapranaCountPill'),
       highlightMahapranaToggle: document.getElementById('highlightMahapranaToggle'),
@@ -3082,8 +3135,12 @@
       if (Number.isNaN(n)) return 1;
       return Math.max(1, Math.min(20, n));
     }
-    function getQuarterRepeat() { return clampRepeat(el.repQInput ? el.repQInput.value : 3); }
-    function getHalfRepeat() { return clampRepeat(el.repHInput ? el.repHInput.value : 2); }
+    function getQRepeat(qIdx) {
+      const inputs = [el.repQ1Input, el.repQ2Input, el.repQ3Input, el.repQ4Input];
+      return clampRepeat(inputs[qIdx] ? inputs[qIdx].value : 3);
+    }
+    function getH1Repeat() { return clampRepeat(el.repH1Input ? el.repH1Input.value : 2); }
+    function getH2Repeat() { return clampRepeat(el.repH2Input ? el.repH2Input.value : 2); }
     function getFullRepeat() { return clampRepeat(el.repFInput ? el.repFInput.value : 1); }
 
     function playLearningQuarter(qIdx) {
@@ -3091,7 +3148,7 @@
       const pTimings = getItemPadaTimings(item);
       if (!pTimings || !pTimings[qIdx]) return;
       const [s, e] = pTimings[qIdx];
-      playTeacherSegment(s, e, `${item.label} Q${qIdx + 1}`, getQuarterRepeat());
+      playTeacherSegment(s, e, `${item.label} Q${qIdx + 1}`, getQRepeat(qIdx));
     }
 
     // ── FILL-IN-THE-BLANK MATCH BY NUMBER MODE ──
@@ -3321,7 +3378,7 @@
       el.mahapranaHeaderBadge.classList.toggle('hidden', m === 'match');
       // Hide single-item audio bar when in Match-by-Number mode (each card has its own Listen button!)
       const audioSection = document.querySelector('section[aria-label="Teacher recording audio controls"]');
-      if (audioSection) audioSection.classList.toggle('hidden', m === 'match');
+      if (audioSection) audioSection.classList.toggle('hidden', m !== 'assemble');
       const headerWrap = el.slokaNumberLabel.closest('div.pb-4');
       if (headerWrap) headerWrap.classList.toggle('hidden', m === 'match');
       if (el.autoPlayToggleWrapper) el.autoPlayToggleWrapper.classList.toggle('hidden', m !== 'assemble');
@@ -3396,8 +3453,8 @@
     el.learnLayoutQuartersBtn.addEventListener('click', () => { state.learnLayout = 'quarters'; renderLearningMode(getCurrentItem()); });
 
     el.wholeSlokaBox.addEventListener('click', () => playItemPart('full', getCurrentItem(), getFullRepeat()));
-    el.halfBox1.addEventListener('click', () => playItemPart('line1', getCurrentItem(), getHalfRepeat()));
-    el.halfBox2.addEventListener('click', () => playItemPart('line2', getCurrentItem(), getHalfRepeat()));
+    el.halfBox1.addEventListener('click', () => playItemPart('line1', getCurrentItem(), getH1Repeat()));
+    el.halfBox2.addEventListener('click', () => playItemPart('line2', getCurrentItem(), getH2Repeat()));
 
     el.matchHighlightMpToggle.addEventListener('change', (e) => {
       state.highlightMahapranas = e.target.checked;
@@ -3443,8 +3500,8 @@
       renderMeaningPanel(getCurrentItem(), sState);
     });
 
-    el.playLine1Btn.addEventListener('click', () => playItemPart('line1', getCurrentItem(), state.appMode === 'learn' ? getHalfRepeat() : getRepeatCount()));
-    el.playLine2Btn.addEventListener('click', () => playItemPart('line2', getCurrentItem(), state.appMode === 'learn' ? getHalfRepeat() : getRepeatCount()));
+    el.playLine1Btn.addEventListener('click', () => playItemPart('line1', getCurrentItem(), state.appMode === 'learn' ? getH1Repeat() : getRepeatCount()));
+    el.playLine2Btn.addEventListener('click', () => playItemPart('line2', getCurrentItem(), state.appMode === 'learn' ? getH2Repeat() : getRepeatCount()));
     el.playFullBtn.addEventListener('click', () => playItemPart('full', getCurrentItem(), state.appMode === 'learn' ? getFullRepeat() : getRepeatCount()));
     el.cardPlayLine1Btn.addEventListener('click', () => playItemPart('line1'));
     el.cardPlayLine2Btn.addEventListener('click', () => playItemPart('line2'));
@@ -3466,6 +3523,7 @@
       const rate = parseFloat(el.rateSlider.value) || 1.0;
       el.rateValueLabel.textContent = `${rate.toFixed(2)}x`;
       el.teacherAudioEl.playbackRate = rate;
+      if (el.learnRateSlider) { el.learnRateSlider.value = String(rate); el.learnRateLabel.textContent = `${rate.toFixed(2)}x`; }
     });
 
 
@@ -3483,8 +3541,8 @@
     el.learnPlayQ2Btn.addEventListener('click', () => playLearningQuarter(1));
     el.learnPlayQ3Btn.addEventListener('click', () => playLearningQuarter(2));
     el.learnPlayQ4Btn.addEventListener('click', () => playLearningQuarter(3));
-    el.learnPlayH1Btn.addEventListener('click', () => playItemPart('line1', getCurrentItem(), getHalfRepeat()));
-    el.learnPlayH2Btn.addEventListener('click', () => playItemPart('line2', getCurrentItem(), getHalfRepeat()));
+    el.learnPlayH1Btn.addEventListener('click', () => playItemPart('line1', getCurrentItem(), getH1Repeat()));
+    el.learnPlayH2Btn.addEventListener('click', () => playItemPart('line2', getCurrentItem(), getH2Repeat()));
     el.learnPlayFullBtn.addEventListener('click', () => playItemPart('full', getCurrentItem(), getFullRepeat()));
     el.padaBoxes.forEach((box, idx) => {
       if (!box) return;
@@ -3522,9 +3580,20 @@
       incBtn.addEventListener('click', () => { inputEl.value = String(clampRepeat(parseInt(inputEl.value, 10) + 1)); });
       inputEl.addEventListener('change', () => { inputEl.value = String(clampRepeat(inputEl.value)); });
     }
-    wireRepeatStepper(el.repQDecBtn, el.repQInput, el.repQIncBtn);
-    wireRepeatStepper(el.repHDecBtn, el.repHInput, el.repHIncBtn);
+    wireRepeatStepper(el.repQ1DecBtn, el.repQ1Input, el.repQ1IncBtn);
+    wireRepeatStepper(el.repQ2DecBtn, el.repQ2Input, el.repQ2IncBtn);
+    wireRepeatStepper(el.repQ3DecBtn, el.repQ3Input, el.repQ3IncBtn);
+    wireRepeatStepper(el.repQ4DecBtn, el.repQ4Input, el.repQ4IncBtn);
+    wireRepeatStepper(el.repH1DecBtn, el.repH1Input, el.repH1IncBtn);
+    wireRepeatStepper(el.repH2DecBtn, el.repH2Input, el.repH2IncBtn);
     wireRepeatStepper(el.repFDecBtn, el.repFInput, el.repFIncBtn);
+    el.learnRateSlider.addEventListener('input', () => {
+      const rate = parseFloat(el.learnRateSlider.value) || 1.0;
+      el.learnRateLabel.textContent = `${rate.toFixed(2)}x`;
+      el.rateSlider.value = String(rate);
+      el.rateValueLabel.textContent = `${rate.toFixed(2)}x`;
+      el.teacherAudioEl.playbackRate = rate;
+    });
 
 
     el.learnStopBtn.addEventListener('click', stopTeacherAudio);
