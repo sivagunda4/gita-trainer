@@ -157,7 +157,7 @@
         Bhagavad Gita Chapter 6 — Sloka Assembly Trainer
       </h1>
       <p class="mt-1 text-sm sm:text-base text-indigoDeep-800/80">
-        Includes beginning &amp; ending salutations and all 29 ślokas (with అర్జున ఉవాచ inside Śloka 1 and శ్రీ భగవానువాచ inside Śloka 2) using your built-in teacher recording.
+        Includes beginning &amp; ending salutations and all 47 ślokas (with speaker intros inside Line 1 of 1, 33, 35, 37, &amp; 40) using your built-in teacher recording.
       </p>
 
       <!-- Overall Progress Bar -->
@@ -168,18 +168,21 @@
 
     <!-- Primary App Mode Switcher: Learning Mode | Sloka Assembler | Fill-in-the-Blank Match -->
     <nav aria-label="Study mode switcher" class="mb-4">
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-white p-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="tablist">
-        <button id="appModeLearnBtn" type="button" data-app-mode="learn" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
-          <span>📖</span><span>Learning Mode</span>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 bg-white p-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="tablist">
+        <button id="appModePratipadBtn" type="button" data-app-mode="pratipad" role="tab" aria-selected="true" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+          <span>📜</span><span>1. Pratipadārtham</span>
         </button>
-        <button id="appModeAssembleBtn" type="button" data-app-mode="assemble" role="tab" aria-selected="true" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
-          <span>🧩</span><span>Sloka Assembler</span>
+        <button id="appModeLearnBtn" type="button" data-app-mode="learn" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+          <span>📖</span><span>2. Learning Mode</span>
         </button>
-        <button id="appModeMatchBtn" type="button" data-app-mode="match" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
-          <span>🔢</span><span>Match by Number</span>
+        <button id="appModeAssembleBtn" type="button" data-app-mode="assemble" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+          <span>🧩</span><span>3. Assembler</span>
         </button>
-        <button id="appModeMultiBtn" type="button" data-app-mode="multi" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
-          <span>📚</span><span>Multi-Sloka</span>
+        <button id="appModeMultiBtn" type="button" data-app-mode="multi" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+          <span>📚</span><span>4. Multi-Sloka</span>
+        </button>
+        <button id="appModeMatchBtn" type="button" data-app-mode="match" role="tab" aria-selected="false" class="app-mode-btn col-span-2 sm:col-span-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+          <span>🔢</span><span>5. Order by #</span>
         </button>
       </div>
     </nav>
@@ -238,7 +241,7 @@
         <label for="slokaSelect" class="text-xs font-semibold uppercase tracking-wide text-maroon-800/75 shrink-0">
           Jump:
         </label>
-        <select id="slokaSelect" aria-label="Select Opening, any Śloka 1 to 29, or Colophon" class="w-full sm:w-72 px-3 py-2.5 rounded-xl text-sm font-medium bg-ivory-50 text-indigoDeep-900 border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-saffron-500/40"></select>
+        <select id="slokaSelect" aria-label="Select Opening, any Śloka 1 to 47, or Colophon" class="w-full sm:w-72 px-3 py-2.5 rounded-xl text-sm font-medium bg-ivory-50 text-indigoDeep-900 border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-saffron-500/40"></select>
       </div>
 
       <button id="orderToggleBtn" type="button" aria-pressed="false" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium border transition bg-ivory-50 hover:bg-ivory-100 text-maroon-900 border-ivory-300">
@@ -327,7 +330,95 @@
       </section>
 
       <!-- LEARNING MODE PANEL (Full text, 1/4 + 1/2 + Full synced audio, Mahāprāṇa spotlight) -->
+      
+      <!-- ================= 1. PRATIPADARTHAM MODE ================= -->
+      <section id="pratipadModePanel" class="space-y-5">
+        <div class="bg-ivory-100/85 border border-ivory-300 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-maroon-900">1. Pratipadārtham &amp; Meaning</h2>
+              <p class="text-xs text-indigoDeep-800/75">Study word-by-word meanings, repeat each śloka 1–10×, and auto-advance through your selected range.</p>
+            </div>
+            <span id="pratipadStatusPill" class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-white border border-ivory-300 text-maroon-900">Ready</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-ivory-300/70">
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9">
+              <span>From:</span>
+              <input id="pratipadFromInput" type="number" min="1" max="47" value="1" class="w-12 text-center font-bold text-maroon-900 focus:outline-none" />
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9">
+              <span>To:</span>
+              <input id="pratipadToInput" type="number" min="1" max="47" value="47" class="w-12 text-center font-bold text-maroon-900 focus:outline-none" />
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9">
+              <span>Repeat each:</span>
+              <select id="pratipadRepeatSelect" aria-label="Pratipadārtham repeat per śloka" class="bg-transparent font-bold text-maroon-900 focus:outline-none">
+                <option value="1">1×</option>
+                <option value="2">2×</option>
+                <option value="3" selected>3×</option>
+                <option value="4">4×</option>
+                <option value="5">5×</option>
+                <option value="6">6×</option>
+                <option value="7">7×</option>
+                <option value="8">8×</option>
+                <option value="9">9×</option>
+                <option value="10">10×</option>
+              </select>
+            </label>
+            <button id="pratipadStartSeqBtn" type="button" class="px-4 h-9 rounded-xl text-xs font-bold bg-maroon-800 text-white hover:bg-maroon-900 shadow-sm transition">▶ Play Range Sequence</button>
+            <button id="pratipadPlayOneBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-saffron-600 text-white hover:bg-saffron-700 transition">▶ This Śloka</button>
+            <button id="pratipadStopBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-200 text-maroon-900 hover:bg-ivory-300 transition">■ Stop</button>
+          </div>
+        </div>
+
+        <!-- Active Śloka Card -->
+        <div id="pratipadCard" class="bg-white border-2 border-saffron-500/35 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-ivory-200">
+            <div>
+              <span id="pratipadNumLabel" class="text-xs font-bold uppercase tracking-wider text-saffron-700">Śloka 1</span>
+              <h3 id="pratipadThemeText" class="text-sm sm:text-base font-bold text-maroon-900 mt-0.5"></h3>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="pratipadPrevBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-100 text-maroon-900 border border-ivory-300 hover:bg-ivory-200 transition">← Prev</button>
+              <button id="pratipadNextBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-100 text-maroon-900 border border-ivory-300 hover:bg-ivory-200 transition">Next →</button>
+            </div>
+          </div>
+
+          <div id="pratipadVerseBox" class="rounded-xl p-3.5 sm:p-4 bg-ivory-50 border border-ivory-200 space-y-1.5">
+            <p id="pratipadLine1" class="text-base sm:text-lg font-semibold text-maroon-900 telugu-serif leading-relaxed"></p>
+            <p id="pratipadLine2" class="text-base sm:text-lg font-semibold text-maroon-900 telugu-serif leading-relaxed"></p>
+          </div>
+
+          <!-- Word-by-word Meaning Table -->
+          <div id="pratipadTableWrap" class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-ivory-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-maroon-800/75 bg-ivory-50">
+                  <th class="py-2 px-3 rounded-tl-lg">Word (పదం)</th>
+                  <th class="py-2 px-3 rounded-tr-lg">Meaning (అర్థం)</th>
+                </tr>
+              </thead>
+              <tbody id="pratipadTableBody" class="divide-y divide-ivory-200 text-sm"></tbody>
+            </table>
+          </div>
+
+          <!-- Full Śloka Meaning -->
+          <div class="rounded-xl p-3.5 bg-forest-50 border border-forest-700/25">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-forest-800 mb-1" id="pratipadMeaningLabel">తాత్పర్యము (Full Meaning)</div>
+            <p id="pratipadMeaningText" class="text-sm text-indigoDeep-900 leading-relaxed"></p>
+          </div>
+        </div>
+      </section>
       <section id="learningModePanel" class="hidden mb-6 space-y-5">
+        <!-- Range Auto-Advance Sequence Bar (uses active From/To range & Full repeat count) -->
+        <div class="rounded-2xl p-3.5 bg-gradient-to-r from-forest-700/5 via-ivory-50 to-saffron-500/10 border border-forest-700/25 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="learnPlayRangeBtn" type="button" class="px-4 py-2 rounded-xl bg-forest-700 hover:bg-forest-600 text-white text-xs sm:text-sm font-bold shadow-sm transition active:scale-95">▶ Play Selected Range (Repeat Full ×)</button>
+            <button id="learnStopRangeBtn" type="button" class="px-3.5 py-2 rounded-xl bg-ivory-200 hover:bg-ivory-300 text-maroon-900 text-xs sm:text-sm font-bold transition active:scale-95">■ Stop</button>
+          </div>
+          <span id="learnSeqStatus" class="text-xs font-semibold text-maroon-800 px-2.5 py-1 rounded-full bg-white/80 border border-ivory-300">Ready — repeats each śloka in the selected range</span>
+        </div>
         <!-- Mahāprāṇa Spotlight Card (Unforgettable) -->
         <div class="rounded-2xl p-4 bg-gradient-to-r from-rose-50 via-amber-50 to-saffron-50 border-2 border-rose-300/70 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
@@ -426,6 +517,10 @@
             </div>
 
             <button id="learnStopBtn" type="button" disabled class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition disabled:bg-ivory-200 disabled:text-indigoDeep-800/45 disabled:cursor-not-allowed disabled:shadow-none">■ Stop</button>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ivory-50 border border-ivory-300 text-xs font-semibold text-maroon-900 cursor-pointer select-none">
+                  <input id="learnAutoAdvanceToggle" type="checkbox" checked class="accent-maroon-800 w-3.5 h-3.5" />
+                  <span>Auto-advance</span>
+                </label>
 
             <div class="inline-flex items-center gap-2 ml-auto flex-wrap">
               <label for="learnRateSlider" class="text-xs font-semibold text-indigoDeep-800">Speed: <span id="learnRateLabel">1.00x</span></label>
@@ -2753,13 +2848,14 @@
     };
 
     const state = {
-      appMode: 'assemble', // 'learn' | 'assemble' | 'match'
+      appMode: 'pratipad', // 'learn' | 'assemble' | 'match'
       learnLayout: 'quarters', // 'whole' | 'halves' | 'quarters'
       language: 'te', // 'te' | 'en'
       highlightMahapranas: true,
       rangeIncludeAll: true,
       rangeFrom: 1,
-      rangeTo: 29,
+      rangeTo: 47,
+      learnAutoAdvance: true,
       bankMode: 'combined',
       match: {
         rangeKey: null,
@@ -3123,7 +3219,7 @@
       });
     }
 
-    function playTeacherSegment(startSec, endSec, label, reps = getRepeatCount()) {
+    function playTeacherSegment(startSec, endSec, label, reps = getRepeatCount(), onComplete = null) {
       stopTeacherAudio();
       const token = audioEngine.runToken;
       const totalReps = Math.max(1, Math.min(20, reps || 1));
@@ -3162,6 +3258,7 @@
                 audioEngine.pauseTimerId = setTimeout(startOneRep, 550);
               } else {
                 stopTeacherAudio();
+                if (typeof onComplete === 'function') onComplete();
               }
               return;
             }
@@ -3276,8 +3373,9 @@
 
     function getActiveRangeBounds() {
       if (state.rangeIncludeAll) return [0, 30];
-      const lo = Math.max(1, Math.min(29, parseInt(state.rangeFrom, 10) || 1));
-      const hi = Math.max(lo, Math.min(29, parseInt(state.rangeTo, 10) || 29));
+      const maxS = CHAPTER_SLOKAS.length;
+      const lo = Math.max(1, Math.min(maxS, parseInt(state.rangeFrom, 10) || 1));
+      const hi = Math.max(lo, Math.min(maxS, parseInt(state.rangeTo, 10) || maxS));
       return [lo, hi];
     }
 
@@ -3853,6 +3951,28 @@
       return info;
     }
 
+        function playLearningFullWithAdvance(item) {
+      if (!item || !item.audio) return;
+      const start = item.speaker ? item.speaker.start : item.audio.l1Start;
+      const reps = getFullRepeat();
+      const autoAdv = Boolean(state.learnAutoAdvance && state.appMode === 'learn');
+      const onDone = autoAdv ? () => {
+        if (state.appMode !== 'learn') return;
+        if (state.currentPosition + 1 < state.displayOrder.length) {
+          state.currentPosition += 1;
+          const nextItem = getCurrentItem();
+          renderAll();
+          // Brief pause before auto-playing next śloka in the selected range
+          audioEngine.pauseTimerId = setTimeout(() => {
+            if (state.appMode === 'learn' && getCurrentItem().id === nextItem.id) {
+              playLearningFullWithAdvance(nextItem);
+            }
+          }, 650);
+        }
+      } : null;
+      playTeacherSegment(start, item.audio.l2End, `${item.label} (Full)`, reps, onDone);
+    }
+
     function renderLearningMode(item) {
       const view = getItemLangView(item);
       const info = renderMahapranaBadge(item);
@@ -3944,7 +4064,7 @@
     function getMatchNumbersForRange() {
       const [minNum, maxNum] = getActiveRangeBounds();
       const lo = Math.max(1, minNum);
-      const hi = Math.min(29, maxNum);
+      const hi = Math.min(CHAPTER_SLOKAS.length, maxNum);
       const nums = [];
       for (let n = lo; n <= hi; n++) nums.push(n);
       return nums;
@@ -4155,31 +4275,37 @@
           ? 'app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition bg-maroon-800 text-white shadow-sm'
           : 'app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition text-maroon-900 hover:bg-ivory-100';
       };
+      const pratipadBtn = document.getElementById('appModePratipadBtn');
+      if (pratipadBtn) setBtn(pratipadBtn, m === 'pratipad');
+      const pratipadPanel = document.getElementById('pratipadModePanel');
+      if (pratipadPanel) pratipadPanel.classList.toggle('hidden', m !== 'pratipad');
+
       setBtn(el.appModeLearnBtn, m === 'learn');
       setBtn(el.appModeAssembleBtn, m === 'assemble');
-      setBtn(el.appModeMatchBtn, m === 'match');
       const multiBtn = document.getElementById('appModeMultiBtn');
       if (multiBtn) setBtn(multiBtn, m === 'multi');
       const multiPanel = document.getElementById('multiModePanel');
       if (multiPanel) multiPanel.classList.toggle('hidden', m !== 'multi');
+      setBtn(el.appModeMatchBtn, m === 'match');
 
       el.learningModePanel.classList.toggle('hidden', m !== 'learn');
       el.assemblerModePanel.classList.toggle('hidden', m !== 'assemble');
       el.matchModePanel.classList.toggle('hidden', m !== 'match');
       el.bankModeToggleGroup.classList.toggle('hidden', m !== 'assemble');
-      el.singleItemNavBar.classList.toggle('hidden', m === 'match' || m === 'multi');
-      el.mahapranaHeaderBadge.classList.toggle('hidden', m === 'match' || m === 'multi');
-      // Hide single-item audio bar when in Match-by-Number or Multi-Sloka mode
+      const hideSingleChrome = (m === 'pratipad' || m === 'match' || m === 'multi');
+      el.singleItemNavBar.classList.toggle('hidden', hideSingleChrome);
+      el.mahapranaHeaderBadge.classList.toggle('hidden', hideSingleChrome);
       const audioSection = document.querySelector('section[aria-label="Teacher recording audio controls"]');
       if (audioSection) audioSection.classList.toggle('hidden', m !== 'assemble');
       const headerWrap = el.slokaNumberLabel.closest('div.pb-4');
-      if (headerWrap) headerWrap.classList.toggle('hidden', m === 'match' || m === 'multi');
+      if (headerWrap) headerWrap.classList.toggle('hidden', hideSingleChrome);
       if (el.autoPlayToggleWrapper) el.autoPlayToggleWrapper.classList.toggle('hidden', m !== 'assemble');
       if (el.assemblerRepeatControls) el.assemblerRepeatControls.classList.toggle('hidden', m !== 'assemble');
     }
 
     function switchAppMode(nextMode) {
       if (state.appMode === nextMode) return;
+      if (typeof stopRangeSequence === 'function') stopRangeSequence();
       stopTeacherAudio();
       state.appMode = nextMode;
       renderAll();
@@ -4194,7 +4320,9 @@
       renderDropdown();
       const curItem = getCurrentItem();
       renderMahapranaBadge(curItem);
-      if (state.appMode === 'learn') {
+      if (state.appMode === 'pratipad') {
+        if (typeof renderPratipadMode === 'function') renderPratipadMode();
+      } else if (state.appMode === 'learn') {
         renderLearningMode(curItem);
       } else if (state.appMode === 'assemble') {
         renderWorkspace();
@@ -4235,7 +4363,7 @@
       stopTeacherAudio();
       state.rangeIncludeAll = true;
       state.rangeFrom = 1;
-      state.rangeTo = 29;
+      state.rangeTo = CHAPTER_SLOKAS.length;
       updateRangeDisplayOrder(null);
       initMatchForRange(true);
       renderAll();
@@ -4267,7 +4395,7 @@
       } else {
         state.rangeIncludeAll = true;
         state.rangeFrom = 1;
-        state.rangeTo = 29;
+        state.rangeTo = CHAPTER_SLOKAS.length;
         updateRangeDisplayOrder(targetId);
       }
       renderAll();
@@ -4992,6 +5120,271 @@
     }
 
     bindMultiEvents();
+
+  
+    const learnAutoAdvEl = document.getElementById('learnAutoAdvanceToggle');
+    if (learnAutoAdvEl) {
+      learnAutoAdvEl.checked = Boolean(state.learnAutoAdvance);
+      learnAutoAdvEl.addEventListener('change', () => {
+        state.learnAutoAdvance = learnAutoAdvEl.checked;
+      });
+    }
+  
+    const PRATIPADARTHA_DATA = {"1": [["శ్రీ భగవానువాచ", "śrī bhagavānuvāca", "శ్రీ భగవానుడు చెప్పెను", "The Lord said"], ["అనాశ్రితః కర్మఫలం", "anāśritaḥ karmaphalaṁ", "కర్మఫలమును ఆశించక", "not depending on fruits of action"], ["కార్యం కర్మ కరోతి యః", "kāryaṁ karma karōti yaḥ", "చేయదగిన కర్మ చేసేవాడు", "who performs obligatory action"], ["స సన్న్యాసీ చ యోగీ చ", "sa sannyāsī ca yōgī ca", "అతడే సన్న్యాసి మరియు యోగి", "he is both sannyāsī and yogī"], ["న నిరగ్నిర్న చాక్రియః", "na niragnirna cākriyaḥ", "అగ్నిని/కర్మలను విడిచినవాడు కాదు", "not merely without fire or action"]], "5": [["ఉద్ధరేదాత్మనాత్మానం", "uddharēdātmanā''tmānaṁ", "తనను తాను ఉద్ధరించుకోవాలి", "lift oneself by oneself"], ["నాత్మానమవసాదయేత్", "nātmānamavasādayēt", "తనను తాను దిగజార్చుకోకూడదు", "do not degrade oneself"], ["ఆత్మైవ హ్యాత్మనో బన్ధుః", "ātmaiva hyātmanō bandhuḥ", "మనస్సే తనకు బంధువు", "the self alone is friend of self"], ["ఆత్మైవ రిపురాత్మనః", "ātmaiva ripurātmanaḥ", "మనస్సే తనకు శత్రువు", "the self alone is enemy of self"]], "47": [["యోగినామపి సర్వేషాం", "yōgināmapi sarvēṣāṁ", "సమస్త యోగులలోనూ", "of all yogīs"], ["మద్గతేనాన్తరాత్మనా", "madgatēnāntarātmanā", "నాయందే అంతరాత్మను నిలిపి", "with inner self absorbed in Me"], ["శ్రద్ధావాన్ భజతే యో మాం", "śraddhāvān bhajatē yō māṁ", "శ్రద్ధతో నన్ను భజించేవాడు", "who worships Me with faith"], ["స మే యుక్తతమో మతః", "sa mē yuktatamō mataḥ", "నా దృష్టిలో అత్యుత్తమ యోగి", "most steadfast in My view"]]};
+
+    // ================= 1. PRATIPADARTHAM + RANGE SEQUENCE ENGINE =================
+    const seqEngine = {
+      active: false,
+      runToken: 0,
+      mode: null, // 'pratipad' | 'learn'
+      nums: [],
+      idx: 0,
+      rep: 1,
+      repsPerSloka: 3,
+      pauseTimer: null,
+      rafId: null,
+    };
+
+    const pratipadState = {
+      currentNum: 1,
+      repeatCount: 3,
+    };
+
+    function stopRangeSequence() {
+      seqEngine.active = false;
+      seqEngine.runToken += 1;
+      if (seqEngine.pauseTimer) { clearTimeout(seqEngine.pauseTimer); seqEngine.pauseTimer = null; }
+      if (seqEngine.rafId) { cancelAnimationFrame(seqEngine.rafId); seqEngine.rafId = null; }
+      const pill = document.getElementById('pratipadStatusPill');
+      if (pill) pill.textContent = 'Ready';
+      const lPill = document.getElementById('learnSeqStatus');
+      if (lPill) lPill.textContent = '';
+    }
+
+    function getPratipadEls() {
+      return {
+        panel: document.getElementById('pratipadModePanel'),
+        from: document.getElementById('pratipadFromInput'),
+        to: document.getElementById('pratipadToInput'),
+        repSel: document.getElementById('pratipadRepeatSelect'),
+        startBtn: document.getElementById('pratipadStartSeqBtn'),
+        oneBtn: document.getElementById('pratipadPlayOneBtn'),
+        stopBtn: document.getElementById('pratipadStopBtn'),
+        prevBtn: document.getElementById('pratipadPrevBtn'),
+        nextBtn: document.getElementById('pratipadNextBtn'),
+        status: document.getElementById('pratipadStatusPill'),
+        numLabel: document.getElementById('pratipadNumLabel'),
+        theme: document.getElementById('pratipadThemeText'),
+        line1: document.getElementById('pratipadLine1'),
+        line2: document.getElementById('pratipadLine2'),
+        tbody: document.getElementById('pratipadTableBody'),
+        tableWrap: document.getElementById('pratipadTableWrap'),
+        meaningLabel: document.getElementById('pratipadMeaningLabel'),
+        meaningText: document.getElementById('pratipadMeaningText'),
+        verseBox: document.getElementById('pratipadVerseBox'),
+      };
+    }
+
+    function renderPratipadMode() {
+      const pEl = getPratipadEls();
+      if (!pEl.panel) return;
+      const maxN = CHAPTER_SLOKAS.length;
+      if (pEl.from) pEl.from.max = String(maxN);
+      if (pEl.to) pEl.to.max = String(maxN);
+      const num = Math.max(1, Math.min(maxN, pratipadState.currentNum || 1));
+      pratipadState.currentNum = num;
+      const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === num);
+      if (!item) return;
+      const view = getItemLangView(item);
+      const isEn = state.language === 'en';
+
+      pEl.numLabel.textContent = isEn ? `Śloka ${num} of ${maxN}` : `శ్లోకము ${num} / ${maxN}`;
+      pEl.theme.textContent = view.theme || '';
+      pEl.line1.textContent = view.line1Text || '';
+      pEl.line2.textContent = view.line2Text || '';
+      pEl.meaningLabel.textContent = isEn ? 'Full Meaning' : 'తాత్పర్యము (Full Meaning)';
+      pEl.meaningText.textContent = view.meaning || '';
+
+      const entries = (typeof PRATIPADARTHA_DATA !== 'undefined' && PRATIPADARTHA_DATA[String(num)]) || [];
+      pEl.tbody.innerHTML = '';
+      if (entries.length === 0) {
+        pEl.tableWrap.classList.add('hidden');
+      } else {
+        pEl.tableWrap.classList.remove('hidden');
+        entries.forEach((row) => {
+          const [wTe, wEn, mTe, mEn] = row;
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-saffron-50/50 transition';
+          const tdW = document.createElement('td');
+          tdW.className = 'py-2 px-3 font-semibold text-maroon-900 align-top whitespace-nowrap ' + (isEn ? '' : 'telugu-serif');
+          tdW.textContent = isEn ? wEn : wTe;
+          const tdM = document.createElement('td');
+          tdM.className = 'py-2 px-3 text-indigoDeep-900 align-top';
+          tdM.textContent = isEn ? mEn : mTe;
+          tr.appendChild(tdW);
+          tr.appendChild(tdM);
+          pEl.tbody.appendChild(tr);
+        });
+      }
+
+      pEl.prevBtn.disabled = num <= 1;
+      pEl.nextBtn.disabled = num >= maxN;
+      pEl.prevBtn.classList.toggle('opacity-40', num <= 1);
+      pEl.nextBtn.classList.toggle('opacity-40', num >= maxN);
+    }
+
+    function playSlokaRangeSequence(mode, nums, repsPerSloka) {
+      stopTeacherAudio();
+      stopRangeSequence();
+      if (!nums || nums.length === 0) return;
+
+      const token = seqEngine.runToken;
+      seqEngine.active = true;
+      seqEngine.mode = mode;
+      seqEngine.nums = nums.slice();
+      seqEngine.idx = 0;
+      seqEngine.rep = 1;
+      seqEngine.repsPerSloka = Math.max(1, Math.min(20, repsPerSloka || 1));
+
+      try {
+        if (el.teacherAudioEl.readyState === 0) el.teacherAudioEl.load();
+      } catch (_) {}
+
+      const playStep = () => {
+        if (!seqEngine.active || token !== seqEngine.runToken) return;
+        const num = seqEngine.nums[seqEngine.idx];
+        const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === num);
+        const ts = (item && item.audio) || AUDIO_TIMESTAMPS.slokas[String(num)];
+        if (!ts) { advanceStep(); return; }
+
+        if (mode === 'pratipad') {
+          pratipadState.currentNum = num;
+          renderPratipadMode();
+          const pEl = getPratipadEls();
+          if (pEl.status) pEl.status.textContent = `Śloka ${num} • Rep ${seqEngine.rep}/${seqEngine.repsPerSloka}`;
+          if (pEl.verseBox) pEl.verseBox.classList.add('ring-2', 'ring-saffron-500', 'bg-saffron-50');
+        } else if (mode === 'learn') {
+          const itemIdx = ALL_ITEMS.findIndex((it) => it.kind === 'sloka' && it.number === num);
+          if (itemIdx !== -1) {
+            state.currentIndex = itemIdx;
+            renderAll();
+          }
+          const lPill = document.getElementById('learnSeqStatus');
+          if (lPill) lPill.textContent = `Playing Śloka ${num} • Rep ${seqEngine.rep}/${seqEngine.repsPerSloka} (${seqEngine.idx + 1}/${seqEngine.nums.length})`;
+        }
+
+        const audio = el.teacherAudioEl;
+        audio.playbackRate = parseFloat(el.rateSlider.value) || 1.0;
+
+        const beginWatch = () => {
+          if (!seqEngine.active || token !== seqEngine.runToken) return;
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => { if (token === seqEngine.runToken) stopRangeSequence(); });
+          }
+          const tick = () => {
+            if (!seqEngine.active || token !== seqEngine.runToken) return;
+            if (mode === 'learn') updatePadaHighlightForTime(audio.currentTime, item);
+            if (audio.currentTime >= ts.l2End - 0.03 || audio.ended) {
+              audio.pause();
+              advanceStep();
+              return;
+            }
+            seqEngine.rafId = requestAnimationFrame(tick);
+          };
+          seqEngine.rafId = requestAnimationFrame(tick);
+        };
+
+        if (Math.abs(audio.currentTime - ts.l1Start) > 0.08) {
+          const onSeeked = () => {
+            audio.removeEventListener('seeked', onSeeked);
+            beginWatch();
+          };
+          audio.addEventListener('seeked', onSeeked, { once: true });
+          try { audio.currentTime = ts.l1Start; } catch (_) { beginWatch(); }
+        } else {
+          beginWatch();
+        }
+      };
+
+      const advanceStep = () => {
+        if (!seqEngine.active || token !== seqEngine.runToken) return;
+        if (seqEngine.rep < seqEngine.repsPerSloka) {
+          seqEngine.rep += 1;
+          seqEngine.pauseTimer = setTimeout(playStep, 550);
+        } else if (seqEngine.idx < seqEngine.nums.length - 1) {
+          seqEngine.idx += 1;
+          seqEngine.rep = 1;
+          seqEngine.pauseTimer = setTimeout(playStep, 900);
+        } else {
+          const doneLabel = mode === 'pratipad' ? 'Sequence complete!' : 'Range complete!';
+          const pEl = getPratipadEls();
+          if (mode === 'pratipad' && pEl.verseBox) pEl.verseBox.classList.remove('ring-2', 'ring-saffron-500', 'bg-saffron-50');
+          stopRangeSequence();
+          if (mode === 'pratipad' && pEl.status) pEl.status.textContent = doneLabel;
+          const lPill = document.getElementById('learnSeqStatus');
+          if (mode === 'learn' && lPill) lPill.textContent = doneLabel;
+        }
+      };
+
+      playStep();
+    }
+
+    function bindPratipadEvents() {
+      const pEl = getPratipadEls();
+      if (!pEl.panel) return;
+      const maxN = CHAPTER_SLOKAS.length;
+      if (pEl.to) pEl.to.value = String(maxN);
+      if (pEl.repSel) {
+        pEl.repSel.addEventListener('change', () => {
+          pratipadState.repeatCount = Math.max(1, Math.min(10, parseInt(pEl.repSel.value, 10) || 1));
+        });
+      }
+      pEl.prevBtn.addEventListener('click', () => {
+        stopRangeSequence(); stopTeacherAudio();
+        if (pratipadState.currentNum > 1) { pratipadState.currentNum -= 1; renderPratipadMode(); }
+      });
+      pEl.nextBtn.addEventListener('click', () => {
+        stopRangeSequence(); stopTeacherAudio();
+        if (pratipadState.currentNum < maxN) { pratipadState.currentNum += 1; renderPratipadMode(); }
+      });
+      pEl.stopBtn.addEventListener('click', () => {
+        stopRangeSequence(); stopTeacherAudio();
+        if (pEl.verseBox) pEl.verseBox.classList.remove('ring-2', 'ring-saffron-500', 'bg-saffron-50');
+      });
+      pEl.oneBtn.addEventListener('click', () => {
+        playSlokaRangeSequence('pratipad', [pratipadState.currentNum], pratipadState.repeatCount);
+      });
+      pEl.startBtn.addEventListener('click', () => {
+        let lo = Math.max(1, Math.min(maxN, parseInt(pEl.from.value, 10) || 1));
+        let hi = Math.max(1, Math.min(maxN, parseInt(pEl.to.value, 10) || maxN));
+        if (lo > hi) { const t = lo; lo = hi; hi = t; }
+        pEl.from.value = String(lo);
+        pEl.to.value = String(hi);
+        const nums = [];
+        for (let n = lo; n <= hi; n++) nums.push(n);
+        playSlokaRangeSequence('pratipad', nums, pratipadState.repeatCount);
+      });
+      const pTabBtn = document.getElementById('appModePratipadBtn');
+      if (pTabBtn) pTabBtn.addEventListener('click', () => switchAppMode('pratipad'));
+
+      const learnSeqBtn = document.getElementById('learnPlayRangeBtn');
+      if (learnSeqBtn) {
+        learnSeqBtn.addEventListener('click', () => {
+          const b = getActiveRangeBounds();
+          const nums = [];
+          for (let n = b.start; n <= b.end; n++) nums.push(n);
+          const reps = (typeof getFullRepeat === 'function') ? getFullRepeat() : 1;
+          playSlokaRangeSequence('learn', nums, reps);
+        });
+      }
+      const learnSeqStopBtn = document.getElementById('learnStopRangeBtn');
+      if (learnSeqStopBtn) {
+        learnSeqStopBtn.addEventListener('click', () => { stopRangeSequence(); stopTeacherAudio(); });
+      }
+    }
+
+    bindPratipadEvents();
 
   </script>
   <!-- Sticky Mobile Audio Bar (appears while teacher audio plays) -->

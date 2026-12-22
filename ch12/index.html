@@ -136,9 +136,7 @@
     <header class="mb-6">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
         <div class="flex flex-wrap items-center gap-2">
-          <a href="../" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-white hover:bg-ivory-100 text-maroon-900 border border-ivory-300 transition shadow-sm">
-            ← All Chapters
-          </a>
+          
           <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-saffron-100 text-maroon-800 border border-saffron-500/30">
             శ్రీమద్భగవద్గీతా • అధ్యాయము 12 • భక్తియోగః
           </span>
@@ -157,7 +155,7 @@
         Bhagavad Gita Chapter 12 — Sloka Assembly Trainer
       </h1>
       <p class="mt-1 text-sm sm:text-base text-indigoDeep-800/80">
-        Includes beginning &amp; ending salutations and all 29 ślokas (with అర్జున ఉవాచ inside Śloka 1 and శ్రీ భగవానువాచ inside Śloka 2) using your built-in teacher recording.
+        Includes beginning &amp; ending salutations and all 20 ślokas (with అర్జున ఉవాచ inside 1 &amp; శ్రీ భగవానువాచ inside 2) using your built-in teacher recording.
       </p>
 
       <!-- Overall Progress Bar -->
@@ -168,18 +166,21 @@
 
     <!-- Primary App Mode Switcher: Learning Mode | Sloka Assembler | Fill-in-the-Blank Match -->
     <nav aria-label="Study mode switcher" class="mb-4">
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-white p-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="tablist">
-        <button id="appModeLearnBtn" type="button" data-app-mode="learn" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
-          <span>📖</span><span>Learning Mode</span>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 bg-white p-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="tablist">
+        <button id="appModePratipadBtn" type="button" data-app-mode="pratipad" role="tab" aria-selected="true" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+          <span>📜</span><span>1. Pratipadārtham</span>
         </button>
-        <button id="appModeAssembleBtn" type="button" data-app-mode="assemble" role="tab" aria-selected="true" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
-          <span>🧩</span><span>Sloka Assembler</span>
+        <button id="appModeLearnBtn" type="button" data-app-mode="learn" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+          <span>📖</span><span>2. Learning Mode</span>
         </button>
-        <button id="appModeMatchBtn" type="button" data-app-mode="match" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
-          <span>🔢</span><span>Match by Number</span>
+        <button id="appModeAssembleBtn" type="button" data-app-mode="assemble" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+          <span>🧩</span><span>3. Assembler</span>
         </button>
-        <button id="appModeMultiBtn" type="button" data-app-mode="multi" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
-          <span>📚</span><span>Multi-Sloka</span>
+        <button id="appModeMultiBtn" type="button" data-app-mode="multi" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+          <span>📚</span><span>4. Multi-Sloka</span>
+        </button>
+        <button id="appModeMatchBtn" type="button" data-app-mode="match" role="tab" aria-selected="false" class="app-mode-btn col-span-2 sm:col-span-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+          <span>🔢</span><span>5. Order by #</span>
         </button>
       </div>
     </nav>
@@ -238,7 +239,7 @@
         <label for="slokaSelect" class="text-xs font-semibold uppercase tracking-wide text-maroon-800/75 shrink-0">
           Jump:
         </label>
-        <select id="slokaSelect" aria-label="Select Opening, any Śloka 1 to 29, or Colophon" class="w-full sm:w-72 px-3 py-2.5 rounded-xl text-sm font-medium bg-ivory-50 text-indigoDeep-900 border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-saffron-500/40"></select>
+        <select id="slokaSelect" aria-label="Select Opening, any Śloka 1 to 20, or Colophon" class="w-full sm:w-72 px-3 py-2.5 rounded-xl text-sm font-medium bg-ivory-50 text-indigoDeep-900 border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-saffron-500/40"></select>
       </div>
 
       <button id="orderToggleBtn" type="button" aria-pressed="false" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium border transition bg-ivory-50 hover:bg-ivory-100 text-maroon-900 border-ivory-300">
@@ -327,7 +328,95 @@
       </section>
 
       <!-- LEARNING MODE PANEL (Full text, 1/4 + 1/2 + Full synced audio, Mahāprāṇa spotlight) -->
+      
+      <!-- ================= 1. PRATIPADARTHAM MODE ================= -->
+      <section id="pratipadModePanel" class="space-y-5">
+        <div class="bg-ivory-100/85 border border-ivory-300 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-maroon-900">1. Pratipadārtham &amp; Meaning</h2>
+              <p class="text-xs text-indigoDeep-800/75">Study word-by-word meanings, repeat each śloka 1–10×, and auto-advance through your selected range.</p>
+            </div>
+            <span id="pratipadStatusPill" class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-white border border-ivory-300 text-maroon-900">Ready</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-ivory-300/70">
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9">
+              <span>From:</span>
+              <input id="pratipadFromInput" type="number" min="1" max="20" value="1" class="w-12 text-center font-bold text-maroon-900 focus:outline-none" />
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9">
+              <span>To:</span>
+              <input id="pratipadToInput" type="number" min="1" max="20" value="20" class="w-12 text-center font-bold text-maroon-900 focus:outline-none" />
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9">
+              <span>Repeat each:</span>
+              <select id="pratipadRepeatSelect" aria-label="Pratipadārtham repeat per śloka" class="bg-transparent font-bold text-maroon-900 focus:outline-none">
+                <option value="1">1×</option>
+                <option value="2">2×</option>
+                <option value="3" selected>3×</option>
+                <option value="4">4×</option>
+                <option value="5">5×</option>
+                <option value="6">6×</option>
+                <option value="7">7×</option>
+                <option value="8">8×</option>
+                <option value="9">9×</option>
+                <option value="10">10×</option>
+              </select>
+            </label>
+            <button id="pratipadStartSeqBtn" type="button" class="px-4 h-9 rounded-xl text-xs font-bold bg-maroon-800 text-white hover:bg-maroon-900 shadow-sm transition">▶ Play Range Sequence</button>
+            <button id="pratipadPlayOneBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-saffron-600 text-white hover:bg-saffron-700 transition">▶ This Śloka</button>
+            <button id="pratipadStopBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-200 text-maroon-900 hover:bg-ivory-300 transition">■ Stop</button>
+          </div>
+        </div>
+
+        <!-- Active Śloka Card -->
+        <div id="pratipadCard" class="bg-white border-2 border-saffron-500/35 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-ivory-200">
+            <div>
+              <span id="pratipadNumLabel" class="text-xs font-bold uppercase tracking-wider text-saffron-700">Śloka 1</span>
+              <h3 id="pratipadThemeText" class="text-sm sm:text-base font-bold text-maroon-900 mt-0.5"></h3>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="pratipadPrevBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-100 text-maroon-900 border border-ivory-300 hover:bg-ivory-200 transition">← Prev</button>
+              <button id="pratipadNextBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-100 text-maroon-900 border border-ivory-300 hover:bg-ivory-200 transition">Next →</button>
+            </div>
+          </div>
+
+          <div id="pratipadVerseBox" class="rounded-xl p-3.5 sm:p-4 bg-ivory-50 border border-ivory-200 space-y-1.5">
+            <p id="pratipadLine1" class="text-base sm:text-lg font-semibold text-maroon-900 telugu-serif leading-relaxed"></p>
+            <p id="pratipadLine2" class="text-base sm:text-lg font-semibold text-maroon-900 telugu-serif leading-relaxed"></p>
+          </div>
+
+          <!-- Word-by-word Meaning Table -->
+          <div id="pratipadTableWrap" class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-ivory-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-maroon-800/75 bg-ivory-50">
+                  <th class="py-2 px-3 rounded-tl-lg">Word (పదం)</th>
+                  <th class="py-2 px-3 rounded-tr-lg">Meaning (అర్థం)</th>
+                </tr>
+              </thead>
+              <tbody id="pratipadTableBody" class="divide-y divide-ivory-200 text-sm"></tbody>
+            </table>
+          </div>
+
+          <!-- Full Śloka Meaning -->
+          <div class="rounded-xl p-3.5 bg-forest-50 border border-forest-700/25">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-forest-800 mb-1" id="pratipadMeaningLabel">తాత్పర్యము (Full Meaning)</div>
+            <p id="pratipadMeaningText" class="text-sm text-indigoDeep-900 leading-relaxed"></p>
+          </div>
+        </div>
+      </section>
       <section id="learningModePanel" class="hidden mb-6 space-y-5">
+        <!-- Range Auto-Advance Sequence Bar (uses active From/To range & Full repeat count) -->
+        <div class="rounded-2xl p-3.5 bg-gradient-to-r from-forest-700/5 via-ivory-50 to-saffron-500/10 border border-forest-700/25 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="learnPlayRangeBtn" type="button" class="px-4 py-2 rounded-xl bg-forest-700 hover:bg-forest-600 text-white text-xs sm:text-sm font-bold shadow-sm transition active:scale-95">▶ Play Selected Range (Repeat Full ×)</button>
+            <button id="learnStopRangeBtn" type="button" class="px-3.5 py-2 rounded-xl bg-ivory-200 hover:bg-ivory-300 text-maroon-900 text-xs sm:text-sm font-bold transition active:scale-95">■ Stop</button>
+          </div>
+          <span id="learnSeqStatus" class="text-xs font-semibold text-maroon-800 px-2.5 py-1 rounded-full bg-white/80 border border-ivory-300">Ready — repeats each śloka in the selected range</span>
+        </div>
         <!-- Mahāprāṇa Spotlight Card (Unforgettable) -->
         <div class="rounded-2xl p-4 bg-gradient-to-r from-rose-50 via-amber-50 to-saffron-50 border-2 border-rose-300/70 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
@@ -426,6 +515,10 @@
             </div>
 
             <button id="learnStopBtn" type="button" disabled class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition disabled:bg-ivory-200 disabled:text-indigoDeep-800/45 disabled:cursor-not-allowed disabled:shadow-none">■ Stop</button>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ivory-50 border border-ivory-300 text-xs font-semibold text-maroon-900 cursor-pointer select-none">
+                  <input id="learnAutoAdvanceToggle" type="checkbox" checked class="accent-maroon-800 w-3.5 h-3.5" />
+                  <span>Auto-advance</span>
+                </label>
 
             <div class="inline-flex items-center gap-2 ml-auto flex-wrap">
               <label for="learnRateSlider" class="text-xs font-semibold text-indigoDeep-800">Speed: <span id="learnRateLabel">1.00x</span></label>
@@ -750,6 +843,60 @@
 
         <!-- Selected Sloka Assembly Slots -->
         <div id="multiSlotsContainer" class="space-y-3.5"></div>
+      </section>
+    
+      <!-- ================= PRATIPADARTHAM (WORD-BY-WORD MEANING) MODE ================= -->
+      <section id="wordsModePanel" class="hidden space-y-5">
+        <div class="bg-ivory-100/80 border border-ivory-300 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-maroon-900">Pratipadārtham (ప్రతిపదార్థం)</h2>
+              <p class="text-xs text-indigoDeep-800/75">Sanskrit word pronunciation from your <strong>teacher recording</strong>, followed by meanings in a calm generated voice.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="wordsPrevBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-maroon-900 hover:bg-ivory-50 transition">← Prev</button>
+              <select id="wordsSlokaSelect" aria-label="Choose sloka for Pratipadartham" class="h-9 px-2.5 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-maroon-900 focus:outline-none focus:ring-2 focus:ring-saffron-500"></select>
+              <button id="wordsNextBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-maroon-900 hover:bg-ivory-50 transition">Next →</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-ivory-300/70">
+            <button id="wordsReadAllBtn" type="button" class="px-4 h-9 rounded-xl text-xs font-bold bg-maroon-800 text-white hover:bg-maroon-900 shadow-sm transition">▶ Read All (Words + Meanings + Full)</button>
+            <button id="wordsReadFullMeaningBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-saffron-100 border border-saffron-500/40 text-maroon-900 hover:bg-saffron-500/20 transition">🔊 Read Full Meaning</button>
+            <button id="wordsStopBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-200 border border-ivory-300 text-maroon-900 hover:bg-ivory-300 transition">■ Stop</button>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9 sm:ml-auto">
+              <span>Pause:</span>
+              <select id="wordsPauseSelect" aria-label="Pause between words" class="bg-transparent font-bold text-maroon-900 focus:outline-none">
+                <option value="1000">1 sec</option>
+                <option value="1500" selected>1.5 sec</option>
+                <option value="2000">2 sec</option>
+              </select>
+            </label>
+            <span id="wordsActiveLangBadge" class="inline-flex items-center px-2.5 h-9 rounded-xl text-[11px] font-bold bg-ivory-200 text-maroon-900 border border-ivory-300">
+              Voice: follows top toggle
+            </span>
+          </div>
+          <p id="wordsStatusText" class="text-xs font-semibold text-saffron-700 hidden"></p>
+        </div>
+
+        <!-- Word-by-word list -->
+        <div id="wordsListContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- Full Sloka Meaning Card -->
+        <div id="wordsFullMeaningCard" class="bg-forest-50 border-2 border-forest-700/30 rounded-2xl p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-forest-800">Full Śloka Meaning (భావం)</h3>
+            <div class="flex items-center gap-1.5">
+              <button id="wordsPlayFullTeacherBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white border border-forest-700/30 text-forest-800 hover:bg-forest-100 transition">▶ Teacher Śloka</button>
+              <button id="wordsSpeakFullBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-forest-700 text-white hover:bg-forest-800 transition">🔊 Read Meaning</button>
+            </div>
+          </div>
+          <p id="wordsFullMeaningTe" class="telugu-serif text-sm sm:text-base text-indigoDeep-900 leading-relaxed"></p>
+          <p id="wordsFullMeaningEn" class="text-xs sm:text-sm text-indigoDeep-800/85 leading-relaxed"></p>
+        </div>
+        <p class="text-[11px] text-maroon-800/65 text-center">
+          Note: Individual word clips play estimated slices from your teacher's continuous recording; use <strong>▶ Teacher Śloka</strong> to hear the full unbroken sandhi chant. Meanings use your browser's closest calm voice.
+        </p>
       </section>
     </main>
 
@@ -1739,13 +1886,14 @@
     };
 
     const state = {
-      appMode: 'assemble', // 'learn' | 'assemble' | 'match'
+      appMode: 'pratipad', // 'learn' | 'assemble' | 'match'
       learnLayout: 'quarters', // 'whole' | 'halves' | 'quarters'
       language: 'te', // 'te' | 'en'
       highlightMahapranas: true,
       rangeIncludeAll: true,
       rangeFrom: 1,
-      rangeTo: 29,
+      rangeTo: 20,
+      learnAutoAdvance: true,
       bankMode: 'combined',
       match: {
         rangeKey: null,
@@ -2109,7 +2257,7 @@
       });
     }
 
-    function playTeacherSegment(startSec, endSec, label, reps = getRepeatCount()) {
+    function playTeacherSegment(startSec, endSec, label, reps = getRepeatCount(), onComplete = null) {
       stopTeacherAudio();
       const token = audioEngine.runToken;
       const totalReps = Math.max(1, Math.min(20, reps || 1));
@@ -2148,6 +2296,7 @@
                 audioEngine.pauseTimerId = setTimeout(startOneRep, 550);
               } else {
                 stopTeacherAudio();
+                if (typeof onComplete === 'function') onComplete();
               }
               return;
             }
@@ -2262,8 +2411,9 @@
 
     function getActiveRangeBounds() {
       if (state.rangeIncludeAll) return [0, 30];
-      const lo = Math.max(1, Math.min(29, parseInt(state.rangeFrom, 10) || 1));
-      const hi = Math.max(lo, Math.min(29, parseInt(state.rangeTo, 10) || 29));
+      const maxS = CHAPTER_SLOKAS.length;
+      const lo = Math.max(1, Math.min(maxS, parseInt(state.rangeFrom, 10) || 1));
+      const hi = Math.max(lo, Math.min(maxS, parseInt(state.rangeTo, 10) || maxS));
       return [lo, hi];
     }
 
@@ -2839,6 +2989,28 @@
       return info;
     }
 
+        function playLearningFullWithAdvance(item) {
+      if (!item || !item.audio) return;
+      const start = item.speaker ? item.speaker.start : item.audio.l1Start;
+      const reps = getFullRepeat();
+      const autoAdv = Boolean(state.learnAutoAdvance && state.appMode === 'learn');
+      const onDone = autoAdv ? () => {
+        if (state.appMode !== 'learn') return;
+        if (state.currentPosition + 1 < state.displayOrder.length) {
+          state.currentPosition += 1;
+          const nextItem = getCurrentItem();
+          renderAll();
+          // Brief pause before auto-playing next śloka in the selected range
+          audioEngine.pauseTimerId = setTimeout(() => {
+            if (state.appMode === 'learn' && getCurrentItem().id === nextItem.id) {
+              playLearningFullWithAdvance(nextItem);
+            }
+          }, 650);
+        }
+      } : null;
+      playTeacherSegment(start, item.audio.l2End, `${item.label} (Full)`, reps, onDone);
+    }
+
     function renderLearningMode(item) {
       const view = getItemLangView(item);
       const info = renderMahapranaBadge(item);
@@ -2930,7 +3102,7 @@
     function getMatchNumbersForRange() {
       const [minNum, maxNum] = getActiveRangeBounds();
       const lo = Math.max(1, minNum);
-      const hi = Math.min(29, maxNum);
+      const hi = Math.min(CHAPTER_SLOKAS.length, maxNum);
       const nums = [];
       for (let n = lo; n <= hi; n++) nums.push(n);
       return nums;
@@ -3141,31 +3313,37 @@
           ? 'app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition bg-maroon-800 text-white shadow-sm'
           : 'app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition text-maroon-900 hover:bg-ivory-100';
       };
+            const pratipadBtn = document.getElementById('appModePratipadBtn');
+      if (pratipadBtn) setBtn(pratipadBtn, m === 'pratipad');
+      const pratipadPanel = document.getElementById('pratipadModePanel');
+      if (pratipadPanel) pratipadPanel.classList.toggle('hidden', m !== 'pratipad');
+
       setBtn(el.appModeLearnBtn, m === 'learn');
       setBtn(el.appModeAssembleBtn, m === 'assemble');
-      setBtn(el.appModeMatchBtn, m === 'match');
       const multiBtn = document.getElementById('appModeMultiBtn');
       if (multiBtn) setBtn(multiBtn, m === 'multi');
       const multiPanel = document.getElementById('multiModePanel');
       if (multiPanel) multiPanel.classList.toggle('hidden', m !== 'multi');
+      setBtn(el.appModeMatchBtn, m === 'match');
 
       el.learningModePanel.classList.toggle('hidden', m !== 'learn');
       el.assemblerModePanel.classList.toggle('hidden', m !== 'assemble');
       el.matchModePanel.classList.toggle('hidden', m !== 'match');
       el.bankModeToggleGroup.classList.toggle('hidden', m !== 'assemble');
-      el.singleItemNavBar.classList.toggle('hidden', m === 'match' || m === 'multi');
-      el.mahapranaHeaderBadge.classList.toggle('hidden', m === 'match' || m === 'multi');
-      // Hide single-item audio bar when in Match-by-Number or Multi-Sloka mode
+      const hideSingleChrome = (m === 'pratipad' || m === 'match' || m === 'multi');
+      el.singleItemNavBar.classList.toggle('hidden', hideSingleChrome);
+      el.mahapranaHeaderBadge.classList.toggle('hidden', hideSingleChrome);
       const audioSection = document.querySelector('section[aria-label="Teacher recording audio controls"]');
       if (audioSection) audioSection.classList.toggle('hidden', m !== 'assemble');
       const headerWrap = el.slokaNumberLabel.closest('div.pb-4');
-      if (headerWrap) headerWrap.classList.toggle('hidden', m === 'match' || m === 'multi');
+      if (headerWrap) headerWrap.classList.toggle('hidden', hideSingleChrome);
       if (el.autoPlayToggleWrapper) el.autoPlayToggleWrapper.classList.toggle('hidden', m !== 'assemble');
       if (el.assemblerRepeatControls) el.assemblerRepeatControls.classList.toggle('hidden', m !== 'assemble');
     }
 
     function switchAppMode(nextMode) {
       if (state.appMode === nextMode) return;
+      if (typeof stopWordsPlayback === 'function') stopWordsPlayback();
       stopTeacherAudio();
       state.appMode = nextMode;
       renderAll();
@@ -3180,7 +3358,9 @@
       renderDropdown();
       const curItem = getCurrentItem();
       renderMahapranaBadge(curItem);
-      if (state.appMode === 'learn') {
+      if (state.appMode === 'pratipad') {
+        if (typeof renderPratipadMode === 'function') renderPratipadMode();
+      } else if (state.appMode === 'learn') {
         renderLearningMode(curItem);
       } else if (state.appMode === 'assemble') {
         renderWorkspace();
@@ -3188,6 +3368,8 @@
         renderMatchMode();
       } else if (state.appMode === 'multi') {
         if (typeof renderMultiMode === 'function') renderMultiMode();
+      } else if (state.appMode === 'words') {
+        if (typeof renderWordsMode === 'function') renderWordsMode();
       }
     }
 
@@ -3221,7 +3403,7 @@
       stopTeacherAudio();
       state.rangeIncludeAll = true;
       state.rangeFrom = 1;
-      state.rangeTo = 29;
+      state.rangeTo = CHAPTER_SLOKAS.length;
       updateRangeDisplayOrder(null);
       initMatchForRange(true);
       renderAll();
@@ -3253,7 +3435,7 @@
       } else {
         state.rangeIncludeAll = true;
         state.rangeFrom = 1;
-        state.rangeTo = 29;
+        state.rangeTo = CHAPTER_SLOKAS.length;
         updateRangeDisplayOrder(targetId);
       }
       renderAll();
@@ -3978,6 +4160,2091 @@
     }
 
     bindMultiEvents();
+
+  
+    // ================= PRATIPADARTHAM (WORD-BY-WORD MEANING) =================
+    const PRATIPADARTHAM_DATA = {
+  "1": [
+    [
+      "ఏవమ్",
+      "ēvam",
+      "ఈ విధముగా",
+      "thus / in this manner",
+      0
+    ],
+    [
+      "సతతయుక్తాః",
+      "satatayuktāḥ",
+      "ఎల్లప్పుడూ యుక్తులైనవారు",
+      "ever steadfast / constantly united",
+      0
+    ],
+    [
+      "యే",
+      "yē",
+      "ఎవరు",
+      "those who",
+      0
+    ],
+    [
+      "భక్తాః",
+      "bhaktāḥ",
+      "భక్తులు",
+      "devotees",
+      1
+    ],
+    [
+      "త్వామ్",
+      "tvām",
+      "నిన్ను",
+      "You",
+      1
+    ],
+    [
+      "పర్యుపాసతే",
+      "paryupāsatē",
+      "చక్కగా ఉపాసిస్తారో",
+      "worship with devotion",
+      1
+    ],
+    [
+      "యే",
+      "yē",
+      "ఎవరు",
+      "those who",
+      2
+    ],
+    [
+      "చ అపి",
+      "ca api",
+      "మరియు కూడా",
+      "and also",
+      2
+    ],
+    [
+      "అక్షరమ్",
+      "akṣaram",
+      "నాశరహితమైన",
+      "the imperishable",
+      2
+    ],
+    [
+      "అవ్యక్తమ్",
+      "avyaktam",
+      "కనిపించని (నిర్గుణ) తత్త్వాన్ని",
+      "the unmanifest",
+      2
+    ],
+    [
+      "తేషామ్",
+      "tēṣām",
+      "ఆ ఇద్దరిలో",
+      "of them",
+      3
+    ],
+    [
+      "కే",
+      "kē",
+      "ఎవరు",
+      "who",
+      3
+    ],
+    [
+      "యోగవిత్తమాః",
+      "yōgavittamāḥ",
+      "ఉత్తమ యోగవేత్తలు",
+      "best knowers of yoga",
+      3
+    ]
+  ],
+  "2": [
+    [
+      "మయి",
+      "mayi",
+      "నాయందు",
+      "in Me",
+      0
+    ],
+    [
+      "ఆవేశ్య",
+      "āvēśya",
+      "నిలిపి / లగ్నంచేసి",
+      "fixing / absorbing",
+      0
+    ],
+    [
+      "మనః",
+      "manaḥ",
+      "మనస్సును",
+      "the mind",
+      0
+    ],
+    [
+      "యే",
+      "yē",
+      "ఎవరు",
+      "those who",
+      0
+    ],
+    [
+      "మామ్",
+      "mām",
+      "నన్ను",
+      "Me",
+      0
+    ],
+    [
+      "నిత్యయుక్తాః",
+      "nityayuktāḥ",
+      "నిత్యం యుక్తులై",
+      "ever steadfast",
+      1
+    ],
+    [
+      "ఉపాసతే",
+      "upāsatē",
+      "ఉపాసిస్తారో",
+      "worship",
+      1
+    ],
+    [
+      "శ్రద్ధయా",
+      "śraddhayā",
+      "శ్రద్ధతో",
+      "with faith",
+      2
+    ],
+    [
+      "పరయా",
+      "parayā",
+      "పరమోత్తమమైన",
+      "supreme",
+      2
+    ],
+    [
+      "ఉపేతాః",
+      "upētāḥ",
+      "కూడినవారై",
+      "endowed with",
+      2
+    ],
+    [
+      "తే",
+      "tē",
+      "వారు",
+      "they",
+      3
+    ],
+    [
+      "మే",
+      "mē",
+      "నాకు / నా దృష్టిలో",
+      "to Me",
+      3
+    ],
+    [
+      "యుక్తతమాః",
+      "yuktatamāḥ",
+      "అత్యుత్తమ యోగులు",
+      "most steadfast in yoga",
+      3
+    ],
+    [
+      "మతాః",
+      "matāḥ",
+      "అని నా అభిప్రాయము",
+      "considered / deemed",
+      3
+    ]
+  ],
+  "3": [
+    [
+      "యే",
+      "yē",
+      "ఎవరు",
+      "those who",
+      0
+    ],
+    [
+      "తు",
+      "tu",
+      "కానీ",
+      "but / indeed",
+      0
+    ],
+    [
+      "అక్షరమ్",
+      "akṣaram",
+      "నాశరహితమైన",
+      "the imperishable",
+      0
+    ],
+    [
+      "అనిర్దేశ్యమ్",
+      "anirdēśyam",
+      "నిర్దేశింపవీలుకాని",
+      "indefinable",
+      0
+    ],
+    [
+      "అవ్యక్తమ్",
+      "avyaktam",
+      "కంటికి కనిపించని",
+      "unmanifest",
+      1
+    ],
+    [
+      "పర్యుపాసతే",
+      "paryupāsatē",
+      "పూర్తిగా ఉపాసిస్తారో",
+      "thoroughly worship",
+      1
+    ],
+    [
+      "సర్వత్రగమ్",
+      "sarvatragam",
+      "అంతటా వ్యాపించినది",
+      "all-pervading",
+      2
+    ],
+    [
+      "అచిన్త్యమ్",
+      "acintyam",
+      "ఊహింపవీలుకానిది",
+      "unthinkable",
+      2
+    ],
+    [
+      "చ",
+      "ca",
+      "మరియు",
+      "and",
+      2
+    ],
+    [
+      "కూటస్థమ్",
+      "kūṭastham",
+      "మార్పులేనిది",
+      "unchanging",
+      3
+    ],
+    [
+      "అచలమ్",
+      "acalam",
+      "కదలనిది",
+      "immovable",
+      3
+    ],
+    [
+      "ధ్రువమ్",
+      "dhruvam",
+      "శాశ్వతమైనది",
+      "constant / eternal",
+      3
+    ]
+  ],
+  "4": [
+    [
+      "సన్నియమ్య",
+      "sanniyamya",
+      "చక్కగా నియంత్రించి",
+      "fully restraining",
+      0
+    ],
+    [
+      "ఇన్ద్రియగ్రామమ్",
+      "indriyagrāmam",
+      "ఇంద్రియ సమూహాన్ని",
+      "the group of senses",
+      0
+    ],
+    [
+      "సర్వత్ర",
+      "sarvatra",
+      "అన్నిచోట్లా",
+      "everywhere",
+      1
+    ],
+    [
+      "సమబుద్ధయః",
+      "samabuddhayaḥ",
+      "సమబుద్ధి కలవారై",
+      "even-minded",
+      1
+    ],
+    [
+      "తే",
+      "tē",
+      "వారు",
+      "they",
+      2
+    ],
+    [
+      "ప్రాప్నువన్తి",
+      "prāpnuvanti",
+      "పొందుతారు",
+      "attain",
+      2
+    ],
+    [
+      "మామ్ ఏవ",
+      "mām ēva",
+      "నన్నే",
+      "Me alone",
+      2
+    ],
+    [
+      "సర్వభూతహితే",
+      "sarvabhūtahitē",
+      "సమస్త ప్రాణుల మేలులో",
+      "in the welfare of all beings",
+      3
+    ],
+    [
+      "రతాః",
+      "ratāḥ",
+      "ఆసక్తి కలవారు",
+      "devoted / rejoicing",
+      3
+    ]
+  ],
+  "5": [
+    [
+      "క్లేశః",
+      "klēśaḥ",
+      "కష్టం / శ్రమ",
+      "difficulty / trouble",
+      0
+    ],
+    [
+      "అధికతరః",
+      "adhikataraḥ",
+      "మరింత ఎక్కువ",
+      "much greater",
+      0
+    ],
+    [
+      "తేషామ్",
+      "tēṣām",
+      "వారికి",
+      "for them",
+      0
+    ],
+    [
+      "అవ్యక్తాసక్తచేతసామ్",
+      "avyaktāsaktacētasām",
+      "అవ్యక్తంపై మనస్సు నిలిపినవారికి",
+      "whose minds are attached to the unmanifest",
+      1
+    ],
+    [
+      "అవ్యక్తా",
+      "avyaktā",
+      "అవ్యక్తమైన",
+      "unmanifest",
+      2
+    ],
+    [
+      "హి",
+      "hi",
+      "ఎందుకంటే",
+      "indeed / for",
+      2
+    ],
+    [
+      "గతిః",
+      "gatiḥ",
+      "లక్ష్యం / గమ్యం",
+      "goal / path",
+      2
+    ],
+    [
+      "దుఃఖమ్",
+      "duḥkham",
+      "కష్టంతోనే",
+      "with hardship",
+      2
+    ],
+    [
+      "దేహవద్భిః",
+      "dēhavadbhiḥ",
+      "దేహధారుల చేత",
+      "by embodied beings",
+      3
+    ],
+    [
+      "అవాప్యతే",
+      "avāpyatē",
+      "పొందబడుతుంది",
+      "is attained",
+      3
+    ]
+  ],
+  "6": [
+    [
+      "యే తు",
+      "yē tu",
+      "కానీ ఎవరు",
+      "but those who",
+      0
+    ],
+    [
+      "సర్వాణి",
+      "sarvāṇi",
+      "సమస్తమైన",
+      "all",
+      0
+    ],
+    [
+      "కర్మాణి",
+      "karmāṇi",
+      "కర్మలను",
+      "actions",
+      0
+    ],
+    [
+      "మయి",
+      "mayi",
+      "నాయందు",
+      "in Me",
+      1
+    ],
+    [
+      "సన్న్యస్య",
+      "sannyasya",
+      "సమర్పించి",
+      "renouncing / surrendering",
+      1
+    ],
+    [
+      "మత్పరాః",
+      "matparāḥ",
+      "నన్నే పరమగతిగా భావించి",
+      "holding Me as supreme",
+      1
+    ],
+    [
+      "అనన్యేన ఏవ",
+      "ananyēna ēva",
+      "అనన్యమైన (మరొకటి లేని)",
+      "single-minded / unswerving",
+      2
+    ],
+    [
+      "యోగేన",
+      "yōgēna",
+      "యోగముచే",
+      "by yoga",
+      2
+    ],
+    [
+      "మామ్",
+      "mām",
+      "నన్ను",
+      "Me",
+      3
+    ],
+    [
+      "ధ్యాయన్తః",
+      "dhyāyantaḥ",
+      "ధ్యానిస్తూ",
+      "meditating upon",
+      3
+    ],
+    [
+      "ఉపాసతే",
+      "upāsatē",
+      "ఉపాసిస్తారో",
+      "worship",
+      3
+    ]
+  ],
+  "7": [
+    [
+      "తేషామ్",
+      "tēṣām",
+      "వారికి",
+      "for them",
+      0
+    ],
+    [
+      "అహమ్",
+      "aham",
+      "నేను",
+      "I",
+      0
+    ],
+    [
+      "సముద్ధర్తా",
+      "samuddhartā",
+      "ఉద్ధరించేవాడను",
+      "deliverer / savior",
+      0
+    ],
+    [
+      "మృత్యుసంసారసాగరాత్",
+      "mṛtyusaṁsārasāgarāt",
+      "మృత్యురూప సంసార సముద్రం నుండి",
+      "from the ocean of mortal existence",
+      1
+    ],
+    [
+      "భవామి",
+      "bhavāmi",
+      "అవుతాను",
+      "become",
+      2
+    ],
+    [
+      "నచిరాత్",
+      "nacirāt",
+      "త్వరలోనే",
+      "swiftly / ere long",
+      2
+    ],
+    [
+      "పార్థ",
+      "pārtha",
+      "ఓ అర్జునా",
+      "O Pārtha (Arjuna)",
+      2
+    ],
+    [
+      "మయ్యావేశితచేతసామ్",
+      "mayyāvēśitacētasām",
+      "నాయందే చిత్తాన్ని నిలిపినవారికి",
+      "whose minds are fixed in Me",
+      3
+    ]
+  ],
+  "8": [
+    [
+      "మయి ఏవ",
+      "mayi ēva",
+      "నాయందే",
+      "in Me alone",
+      0
+    ],
+    [
+      "మనః",
+      "manaḥ",
+      "మనస్సును",
+      "the mind",
+      0
+    ],
+    [
+      "ఆధత్స్వ",
+      "ādhatsva",
+      "నిలుపుము",
+      "fix / place",
+      0
+    ],
+    [
+      "మయి",
+      "mayi",
+      "నాయందు",
+      "in Me",
+      1
+    ],
+    [
+      "బుద్ధిమ్",
+      "buddhim",
+      "బుద్ధిని",
+      "the intellect",
+      1
+    ],
+    [
+      "నివేశయ",
+      "nivēśaya",
+      "ప్రవేశపెట్టుము",
+      "let enter / rest",
+      1
+    ],
+    [
+      "నివసిష్యసి",
+      "nivasiṣyasi",
+      "నివసిస్తావు",
+      "you shall dwell",
+      2
+    ],
+    [
+      "మయి ఏవ",
+      "mayi ēva",
+      "నాయందే",
+      "in Me alone",
+      2
+    ],
+    [
+      "అతః ఊర్ధ్వమ్",
+      "ataḥ ūrdhvam",
+      "ఆ పిమ్మట",
+      "hereafter",
+      3
+    ],
+    [
+      "న సంశయః",
+      "na saṁśayaḥ",
+      "సందేహం లేదు",
+      "no doubt",
+      3
+    ]
+  ],
+  "9": [
+    [
+      "అథ",
+      "atha",
+      "ఒకవేళ",
+      "if / however",
+      0
+    ],
+    [
+      "చిత్తమ్",
+      "cittam",
+      "చిత్తాన్ని",
+      "the mind / thought",
+      0
+    ],
+    [
+      "సమాధాతుమ్",
+      "samādhātum",
+      "సమాధానపరచి నిలపడానికి",
+      "to fix steadily",
+      0
+    ],
+    [
+      "న శక్నోషి",
+      "na śaknōṣi",
+      "శక్తి లేకపోతే",
+      "you are not able",
+      1
+    ],
+    [
+      "మయి",
+      "mayi",
+      "నాయందు",
+      "in Me",
+      1
+    ],
+    [
+      "స్థిరమ్",
+      "sthiram",
+      "స్థిరంగా",
+      "steadily",
+      1
+    ],
+    [
+      "అభ్యాసయోగేన",
+      "abhyāsayōgēna",
+      "అభ్యాసయోగం ద్వారా",
+      "by the yoga of practice",
+      2
+    ],
+    [
+      "తతః",
+      "tataḥ",
+      "అప్పుడు",
+      "then",
+      2
+    ],
+    [
+      "మామ్",
+      "mām",
+      "నన్ను",
+      "Me",
+      3
+    ],
+    [
+      "ఇచ్ఛ ఆప్తుమ్",
+      "iccha āptum",
+      "పొందాలని కోరుకో / ప్రయత్నించు",
+      "seek to attain",
+      3
+    ],
+    [
+      "ధనఞ్జయ",
+      "dhanañjaya",
+      "ఓ అర్జునా",
+      "O Dhanañjaya",
+      3
+    ]
+  ],
+  "10": [
+    [
+      "అభ్యాసే అపి",
+      "abhyāsē api",
+      "అభ్యాసం చేయడంలో కూడా",
+      "even in practice",
+      0
+    ],
+    [
+      "అసమర్థః అసి",
+      "asamarthaḥ asi",
+      "అసమర్థుడవైతే",
+      "if you are unable",
+      0
+    ],
+    [
+      "మత్కర్మపరమః",
+      "matkarmaparamaḥ",
+      "నా కర్మలనే ప్రధానంగా చేసుకొన్నవాడివి",
+      "intent on working for Me",
+      1
+    ],
+    [
+      "భవ",
+      "bhava",
+      "కా / ఉండు",
+      "be / become",
+      1
+    ],
+    [
+      "మదర్థమ్ అపి",
+      "madartham api",
+      "నా కోసమైనా",
+      "for My sake also",
+      2
+    ],
+    [
+      "కర్మాణి",
+      "karmāṇi",
+      "కర్మలను",
+      "actions",
+      2
+    ],
+    [
+      "కుర్వన్",
+      "kurvan",
+      "చేస్తూ",
+      "performing",
+      3
+    ],
+    [
+      "సిద్ధిమ్",
+      "siddhim",
+      "మోక్షసిద్ధిని",
+      "perfection",
+      3
+    ],
+    [
+      "అవాప్స్యసి",
+      "avāpsyasi",
+      "పొందుతావు",
+      "you will attain",
+      3
+    ]
+  ],
+  "11": [
+    [
+      "అథ",
+      "atha",
+      "ఒకవేళ",
+      "if",
+      0
+    ],
+    [
+      "ఏతత్ అపి",
+      "ētat api",
+      "దీనిని కూడా",
+      "even this",
+      0
+    ],
+    [
+      "అశక్తః అసి",
+      "aśaktaḥ asi",
+      "చేయలేనివాడవైతే",
+      "you are unable",
+      0
+    ],
+    [
+      "కర్తుమ్",
+      "kartum",
+      "చేయడానికి",
+      "to do",
+      1
+    ],
+    [
+      "మద్యోగమ్",
+      "madyōgam",
+      "నా యోగాన్ని",
+      "My yoga",
+      1
+    ],
+    [
+      "ఆశ్రితః",
+      "āśritaḥ",
+      "ఆశ్రయించి",
+      "taking refuge in",
+      1
+    ],
+    [
+      "సర్వకర్మఫలత్యాగమ్",
+      "sarvakarmaphalatyāgam",
+      "సమస్త కర్మఫల త్యాగాన్ని",
+      "renunciation of all fruits of action",
+      2
+    ],
+    [
+      "తతః",
+      "tataḥ",
+      "అప్పుడు",
+      "then",
+      3
+    ],
+    [
+      "కురు",
+      "kuru",
+      "చేయుము",
+      "do / perform",
+      3
+    ],
+    [
+      "యతాత్మవాన్",
+      "yatātmavān",
+      "ఆత్మనిగ్రహం కలవాడై",
+      "self-controlled",
+      3
+    ]
+  ],
+  "12": [
+    [
+      "శ్రేయః",
+      "śrēyaḥ",
+      "శ్రేష్ఠమైనది",
+      "better / superior",
+      0
+    ],
+    [
+      "హి",
+      "hi",
+      "నిశ్చయంగా",
+      "indeed",
+      0
+    ],
+    [
+      "జ్ఞానమ్",
+      "jñānam",
+      "జ్ఞానం",
+      "knowledge",
+      0
+    ],
+    [
+      "అభ్యాసాత్",
+      "abhyāsāt",
+      "అభ్యాసం కంటే",
+      "than practice",
+      0
+    ],
+    [
+      "జ్ఞానాత్",
+      "jñānāt",
+      "జ్ఞానం కంటే",
+      "than knowledge",
+      1
+    ],
+    [
+      "ధ్యానమ్",
+      "dhyānam",
+      "ధ్యానం",
+      "meditation",
+      1
+    ],
+    [
+      "విశిష్యతే",
+      "viśiṣyatē",
+      "విశిష్టమైనది",
+      "is superior",
+      1
+    ],
+    [
+      "ధ్యానాత్",
+      "dhyānāt",
+      "ధ్యానం కంటే",
+      "than meditation",
+      2
+    ],
+    [
+      "కర్మఫలత్యాగః",
+      "karmaphalatyāgaḥ",
+      "కర్మఫలత్యాగం",
+      "renunciation of fruits of action",
+      2
+    ],
+    [
+      "త్యాగాత్",
+      "tyāgāt",
+      "త్యాగం వల్ల",
+      "from renunciation",
+      3
+    ],
+    [
+      "శాన్తిః",
+      "śāntiḥ",
+      "శాంతి",
+      "peace",
+      3
+    ],
+    [
+      "అనన్తరమ్",
+      "anantaram",
+      "వెంటనే కలుగుతుంది",
+      "immediately follows",
+      3
+    ]
+  ],
+  "13": [
+    [
+      "అద్వేష్టా",
+      "advēṣṭā",
+      "ద్వేషించనివాడు",
+      "one who hates none",
+      0
+    ],
+    [
+      "సర్వభూతానామ్",
+      "sarvabhūtānām",
+      "సమస్త ప్రాణులపట్ల",
+      "of all beings",
+      0
+    ],
+    [
+      "మైత్రః",
+      "maitraḥ",
+      "స్నేహభావం గలవాడు",
+      "friendly",
+      1
+    ],
+    [
+      "కరుణః",
+      "karuṇaḥ",
+      "దయ గలవాడు",
+      "compassionate",
+      1
+    ],
+    [
+      "ఏవ చ",
+      "ēva ca",
+      "మరియు కూడా",
+      "indeed and",
+      1
+    ],
+    [
+      "నిర్మమః",
+      "nirmamaḥ",
+      "మమకారం లేనివాడు",
+      "free from 'mine' / possessiveness",
+      2
+    ],
+    [
+      "నిరహఙ్కారః",
+      "nirahaṅkāraḥ",
+      "అహంకారం లేనివాడు",
+      "free from ego",
+      2
+    ],
+    [
+      "సమదుఃఖసుఖః",
+      "samaduḥkhasukhaḥ",
+      "దుఃఖసుఖాలలో సమంగా ఉండేవాడు",
+      "equal in pain and pleasure",
+      3
+    ],
+    [
+      "క్షమీ",
+      "kṣamī",
+      "ఓర్పు గలవాడు",
+      "forgiving",
+      3
+    ]
+  ],
+  "14": [
+    [
+      "సన్తుష్టః",
+      "santuṣṭaḥ",
+      "సంతృప్తి కలవాడు",
+      "content",
+      0
+    ],
+    [
+      "సతతమ్",
+      "satatam",
+      "ఎల్లప్పుడూ",
+      "ever / always",
+      0
+    ],
+    [
+      "యోగీ",
+      "yōgī",
+      "యోగి",
+      "yogi",
+      0
+    ],
+    [
+      "యతాత్మా",
+      "yatātmā",
+      "మనస్సును నిగ్రహించుకున్నవాడు",
+      "self-controlled",
+      1
+    ],
+    [
+      "దృఢనిశ్చయః",
+      "dṛḍhaniścayaḥ",
+      "దృఢ నిశ్చయం గలవాడు",
+      "firm in resolve",
+      1
+    ],
+    [
+      "మయ్యర్పితమనోబుద్ధిః",
+      "mayyarpitamanōbuddhiḥ",
+      "నాకు మనోబుద్ధులను అర్పించినవాడు",
+      "mind and intellect offered to Me",
+      2
+    ],
+    [
+      "యః",
+      "yaḥ",
+      "ఎవరు",
+      "he who",
+      3
+    ],
+    [
+      "మద్భక్తః",
+      "madbhaktaḥ",
+      "నా భక్తుడు",
+      "My devotee",
+      3
+    ],
+    [
+      "సః",
+      "saḥ",
+      "అతడు",
+      "he",
+      3
+    ],
+    [
+      "మే ప్రియః",
+      "mē priyaḥ",
+      "నాకు ప్రియుడు",
+      "is dear to Me",
+      3
+    ]
+  ],
+  "15": [
+    [
+      "యస్మాత్",
+      "yasmāt",
+      "ఎవరి వల్ల",
+      "from whom",
+      0
+    ],
+    [
+      "న ఉద్విజతే",
+      "na udvijatē",
+      "కలత చెందదో",
+      "is not agitated",
+      0
+    ],
+    [
+      "లోకః",
+      "lōkaḥ",
+      "లోకం",
+      "the world",
+      0
+    ],
+    [
+      "లోకాత్",
+      "lōkāt",
+      "లోకం వల్ల",
+      "from the world",
+      1
+    ],
+    [
+      "న ఉద్విజతే",
+      "na udvijatē",
+      "కలత చెందరో",
+      "is not agitated",
+      1
+    ],
+    [
+      "చ యః",
+      "ca yaḥ",
+      "మరియు ఎవరు",
+      "and who",
+      1
+    ],
+    [
+      "హర్షామర్షభయోద్వేగైః",
+      "harṣāmarṣabhayōdvēgaiḥ",
+      "హర్షం, కోపం, భయం, ఆందోళనల నుండి",
+      "from joy, anger, fear, and anxiety",
+      2
+    ],
+    [
+      "ముక్తః",
+      "muktaḥ",
+      "విముక్తుడైనవాడు",
+      "freed",
+      3
+    ],
+    [
+      "యః",
+      "yaḥ",
+      "ఎవరు",
+      "who",
+      3
+    ],
+    [
+      "సః చ మే ప్రియః",
+      "saḥ ca mē priyaḥ",
+      "అతడు కూడా నాకు ప్రియుడు",
+      "he too is dear to Me",
+      3
+    ]
+  ],
+  "16": [
+    [
+      "అనపేక్షః",
+      "anapēkṣaḥ",
+      "ఆపేక్ష లేనివాడు",
+      "free from expectation",
+      0
+    ],
+    [
+      "శుచిః",
+      "śuciḥ",
+      "పవిత్రుడు",
+      "pure",
+      0
+    ],
+    [
+      "దక్షః",
+      "dakṣaḥ",
+      "సమర్థుడు / నేర్పరి",
+      "skillful / expert",
+      0
+    ],
+    [
+      "ఉదాసీనః",
+      "udāsīnaḥ",
+      "తటస్థుడు",
+      "impartial / unconcerned",
+      1
+    ],
+    [
+      "గతవ్యథః",
+      "gatavyathaḥ",
+      "బాధలు తొలగినవాడు",
+      "free from distress",
+      1
+    ],
+    [
+      "సర్వారమ్భపరిత్యాగీ",
+      "sarvārambhaparityāgī",
+      "స్వార్థ ప్రయత్నాలను త్యజించినవాడు",
+      "renouncing all selfish undertakings",
+      2
+    ],
+    [
+      "యః మద్భక్తః",
+      "yaḥ madbhaktaḥ",
+      "ఏ నా భక్తుడు",
+      "which devotee of Mine",
+      3
+    ],
+    [
+      "సః మే ప్రియః",
+      "saḥ mē priyaḥ",
+      "అతడు నాకు ప్రియుడు",
+      "he is dear to Me",
+      3
+    ]
+  ],
+  "17": [
+    [
+      "యః",
+      "yaḥ",
+      "ఎవరు",
+      "who",
+      0
+    ],
+    [
+      "న హృష్యతి",
+      "na hṛṣyati",
+      "ఉప్పొంగరో",
+      "neither rejoices",
+      0
+    ],
+    [
+      "న ద్వేష్టి",
+      "na dvēṣṭi",
+      "ద్వేషించరో",
+      "nor hates",
+      0
+    ],
+    [
+      "న శోచతి",
+      "na śōcati",
+      "శోకించరో",
+      "neither grieves",
+      1
+    ],
+    [
+      "న కాఙ్క్షతి",
+      "na kāṅkṣati",
+      "ఆశించరో",
+      "nor craves",
+      1
+    ],
+    [
+      "శుభాశుభపరిత్యాగీ",
+      "śubhāśubhaparityāgī",
+      "శుభాశుభ ఫలాలను త్యజించినవాడు",
+      "renouncing both good and evil",
+      2
+    ],
+    [
+      "భక్తిమాన్",
+      "bhaktimān",
+      "భక్తి కలవాడు",
+      "full of devotion",
+      3
+    ],
+    [
+      "యః సః మే ప్రియః",
+      "yaḥ saḥ mē priyaḥ",
+      "ఎవరో అతడు నాకు ప్రియుడు",
+      "who is, he is dear to Me",
+      3
+    ]
+  ],
+  "18": [
+    [
+      "సమః",
+      "samaḥ",
+      "సమభావం గలవాడు",
+      "alike / equal",
+      0
+    ],
+    [
+      "శత్రౌ",
+      "śatrau",
+      "శత్రువుపట్ల",
+      "to enemy",
+      0
+    ],
+    [
+      "చ మిత్రే చ",
+      "ca mitrē ca",
+      "మరియు మిత్రునిపట్ల",
+      "and to friend",
+      0
+    ],
+    [
+      "తథా",
+      "tathā",
+      "అలాగే",
+      "likewise",
+      1
+    ],
+    [
+      "మానాపమానయోః",
+      "mānāpamānayōḥ",
+      "మాన-అపమానాలలో",
+      "in honor and dishonor",
+      1
+    ],
+    [
+      "శీతోష్ణసుఖదుఃఖేషు",
+      "śītōṣṇasukhaduḥkhēṣu",
+      "చలి-వేడి, సుఖ-దుఃఖాలలో",
+      "in cold, heat, pleasure, and pain",
+      2
+    ],
+    [
+      "సమః",
+      "samaḥ",
+      "సమంగా ఉండేవాడు",
+      "even / equal",
+      3
+    ],
+    [
+      "సఙ్గవివర్జితః",
+      "saṅgavivarjitaḥ",
+      "ఆసక్తిని విడిచినవాడు",
+      "free from attachment",
+      3
+    ]
+  ],
+  "19": [
+    [
+      "తుల్యనిన్దాస్తుతిః",
+      "tulyanindāstutiḥ",
+      "నిందాస్తుతులలో సమత్వం గలవాడు",
+      "equal in blame and praise",
+      0
+    ],
+    [
+      "మౌనీ",
+      "maunī",
+      "మౌని (మితభాషి)",
+      "silent / restrained in speech",
+      0
+    ],
+    [
+      "సన్తుష్టః",
+      "santuṣṭaḥ",
+      "సంతృప్తి కలవాడు",
+      "content",
+      1
+    ],
+    [
+      "యేన కేనచిత్",
+      "yēna kēnacit",
+      "దొరికిన దానితోనే",
+      "with whatever comes",
+      1
+    ],
+    [
+      "అనికేతః",
+      "anikētaḥ",
+      "నివాసంపై మమకారం లేనివాడు",
+      "homeless / unattached to dwelling",
+      2
+    ],
+    [
+      "స్థిరమతిః",
+      "sthiramatiḥ",
+      "స్థిరమైన బుద్ధి గలవాడు",
+      "steady-minded",
+      2
+    ],
+    [
+      "భక్తిమాన్",
+      "bhaktimān",
+      "భక్తి కలవాడు",
+      "full of devotion",
+      3
+    ],
+    [
+      "మే ప్రియః నరః",
+      "mē priyaḥ naraḥ",
+      "నాకు ప్రియమైన మనిషి",
+      "person is dear to Me",
+      3
+    ]
+  ],
+  "20": [
+    [
+      "యే తు",
+      "yē tu",
+      "కానీ ఎవరు",
+      "but those who",
+      0
+    ],
+    [
+      "ధర్మ్యామృతమ్",
+      "dharmyāmṛtam",
+      "ధర్మరూప అమృతాన్ని",
+      "immortal nectar of dharma",
+      0
+    ],
+    [
+      "ఇదమ్",
+      "idam",
+      "దీనిని",
+      "this",
+      0
+    ],
+    [
+      "యథోక్తమ్",
+      "yathōktam",
+      "చెప్పబడినట్లుగా",
+      "as taught / declared",
+      1
+    ],
+    [
+      "పర్యుపాసతే",
+      "paryupāsatē",
+      "అనుసరిస్తారో",
+      "partake of / practice",
+      1
+    ],
+    [
+      "శ్రద్ధధానాః",
+      "śraddadhānāḥ",
+      "శ్రద్ధ కలవారై",
+      "endowed with faith",
+      2
+    ],
+    [
+      "మత్పరమాః",
+      "matparamāḥ",
+      "నన్నే పరమలక్ష్యంగా కలవారు",
+      "holding Me as supreme",
+      2
+    ],
+    [
+      "భక్తాః",
+      "bhaktāḥ",
+      "భక్తులు",
+      "devotees",
+      3
+    ],
+    [
+      "తే",
+      "tē",
+      "వారు",
+      "they",
+      3
+    ],
+    [
+      "అతీవ మే ప్రియాః",
+      "atīva mē priyāḥ",
+      "నాకు అత్యంత ప్రియమైనవారు",
+      "exceedingly dear to Me",
+      3
+    ]
+  ]
+};
+
+    const wordsState = {
+      slokaNum: 1,
+      running: false,
+      runToken: 0,
+      activeIdx: -1,
+    };
+
+    function pickSimilarVoice(langCode) {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const isTe = langCode.toLowerCase().startsWith('te');
+      const prefix = isTe ? 'te' : 'en';
+      const matching = voices.filter((v) => (v.lang || '').toLowerCase().startsWith(prefix));
+      if (!matching.length) return null;
+      if (isTe) {
+        // Prioritize clearest native Telugu voices (Google, Microsoft Neural/Natural, Mohan, Shruti)
+        const best = matching.find((v) => /google|natural|neural|shruti|mohan/i.test(v.name));
+        if (best) return best;
+        const exactIn = matching.find((v) => (v.lang || '').toLowerCase() === 'te-in');
+        return exactIn || matching[0];
+      }
+      const preferred = matching.find((v) => /google|natural|neural|rishi|prabhat|neerja|en-in/i.test(`${v.name} ${v.lang}`));
+      return preferred || matching[0];
+    }
+
+    function sleepToken(ms, token) {
+      return new Promise((resolve) => {
+        if (token !== wordsState.runToken) return resolve(false);
+        const id = setTimeout(() => resolve(token === wordsState.runToken), ms);
+        // Check periodically in case Stop is pressed
+        const watcher = setInterval(() => {
+          if (token !== wordsState.runToken) {
+            clearTimeout(id);
+            clearInterval(watcher);
+            resolve(false);
+          }
+        }, 120);
+        setTimeout(() => clearInterval(watcher), ms + 20);
+      });
+    }
+
+    function getWordsPauseMs() {
+      const sel = document.getElementById('wordsPauseSelect');
+      return Math.max(1000, Math.min(2500, parseInt(sel ? sel.value : '1500', 10) || 1500));
+    }
+
+    function stopWordsPlayback() {
+      wordsState.runToken += 1;
+      wordsState.running = false;
+      wordsState.activeIdx = -1;
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+      stopTeacherAudio();
+      const st = document.getElementById('wordsStatusText');
+      if (st) { st.classList.add('hidden'); st.textContent = ''; }
+      document.querySelectorAll('.pratipada-card').forEach((c) => c.classList.remove('ring-2', 'ring-saffron-600', 'bg-saffron-50'));
+    }
+
+    function playTeacherSlicePromise(startSec, endSec, token) {
+      return new Promise((resolve) => {
+        if (token !== wordsState.runToken) return resolve(false);
+        const audio = el.teacherAudioEl;
+        if (!audio) return resolve(false);
+        try {
+          if (audio.readyState === 0) audio.load();
+        } catch (_) {}
+        audio.pause();
+        audio.playbackRate = parseFloat(el.rateSlider.value) || 1.0;
+
+        let finished = false;
+        const done = (ok) => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(safetyTimer);
+          try { audio.pause(); } catch (_) {}
+          resolve(ok);
+        };
+        const safetyMs = Math.max(1200, Math.round((endSec - startSec + 1.5) * 1000 / (audio.playbackRate || 1)));
+        const safetyTimer = setTimeout(() => done(true), safetyMs);
+
+        const watch = () => {
+          if (token !== wordsState.runToken) return done(false);
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') p.catch(() => done(false));
+          const tick = () => {
+            if (token !== wordsState.runToken) return done(false);
+            if (audio.currentTime >= endSec - 0.02 || audio.ended) return done(true);
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        };
+
+        if (Math.abs(audio.currentTime - startSec) > 0.08) {
+          audio.addEventListener('seeked', watch, { once: true });
+          try { audio.currentTime = Math.max(0, startSec); } catch (_) { watch(); }
+        } else {
+          watch();
+        }
+      });
+    }
+
+    function speakTextPromise(text, langCode, token) {
+      return new Promise((resolve) => {
+        if (token !== wordsState.runToken || !text || !('speechSynthesis' in window)) return resolve(false);
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = langCode;
+        const v = pickSimilarVoice(langCode);
+        if (v) utter.voice = v;
+        // Natural pitch (1.0) prevents muffled/garbled Telugu TTS; slower pace improves clarity
+        const isTe = langCode.toLowerCase().startsWith('te');
+        utter.rate = isTe ? 0.80 : 0.88;
+        utter.pitch = 1.0;
+        if (isTe && !v) {
+          setWordsStatus('Tip: No native Telugu voice found in this browser — Chrome/Edge on desktop or Android usually offers clearer Telugu.');
+        }
+        utter.onend = () => resolve(true);
+        utter.onerror = () => resolve(false);
+        try {
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(utter);
+        } catch (_) {
+          resolve(false);
+        }
+      });
+    }
+
+    function getWordSliceRange(slokaNum, entries, entryIdx) {
+      const qIdx = entries[entryIdx][4] || 0;
+      const padas = PADA_TIMESTAMPS[String(slokaNum)];
+      const ts = AUDIO_TIMESTAMPS.slokas[String(slokaNum)];
+      const qKey = `p${qIdx + 1}`;
+      let qStart = ts.l1Start;
+      let qEnd = ts.l2End;
+      if (padas && padas[qKey]) {
+        qStart = padas[qKey][0];
+        qEnd = padas[qKey][1];
+        // For Ślokas 1 & 2, skip the speaker intro inside p1 when estimating individual word slices
+        if (qIdx === 0 && AUDIO_TIMESTAMPS.speakers && AUDIO_TIMESTAMPS.speakers[String(slokaNum)]) {
+          const spEnd = AUDIO_TIMESTAMPS.speakers[String(slokaNum)].end;
+          if (qStart < spEnd && spEnd + 0.3 < qEnd) qStart = spEnd + 0.3;
+        }
+      }
+      const sameQ = entries
+        .map((e, i) => ({ e, i }))
+        .filter((x) => (x.e[4] || 0) === qIdx);
+      const pos = sameQ.findIndex((x) => x.i === entryIdx);
+      const weights = sameQ.map((x) => Math.max(2, (x.e[1] || '').replace(/\s+/g, '').length));
+      const totalW = weights.reduce((a, b) => a + b, 0) || 1;
+      const prevW = weights.slice(0, pos).reduce((a, b) => a + b, 0);
+      const wStart = qStart + (qEnd - qStart) * (prevW / totalW);
+      const wEnd = qStart + (qEnd - qStart) * ((prevW + weights[pos]) / totalW);
+      return [Math.max(0, wStart), Math.max(wStart + 0.45, wEnd)];
+    }
+
+    async function speakWordMeaning(entry, token) {
+      const lang = state.language === 'en' ? 'en' : 'te';
+      if (lang === 'te') {
+        await speakTextPromise(entry[2], 'te-IN', token);
+      } else {
+        await speakTextPromise(entry[3], 'en-IN', token);
+      }
+    }
+
+    async function speakFullMeaning(num, token) {
+      const lang = state.language === 'en' ? 'en' : 'te';
+      const teObj = CHAPTER_SLOKAS.find((s) => s.number === num);
+      const enObj = ENGLISH_DATA.slokas[String(num)];
+      if (lang === 'te' && teObj && teObj.meaning) {
+        await speakTextPromise(teObj.meaning, 'te-IN', token);
+      } else if (lang === 'en' && enObj && enObj.meaning) {
+        await speakTextPromise(enObj.meaning, 'en-IN', token);
+      }
+    }
+
+    function setWordsStatus(msg) {
+      const st = document.getElementById('wordsStatusText');
+      if (!st) return;
+      if (!msg) { st.classList.add('hidden'); st.textContent = ''; return; }
+      st.classList.remove('hidden');
+      st.textContent = msg;
+    }
+
+    function highlightPratipadaCard(idx) {
+      document.querySelectorAll('.pratipada-card').forEach((c) => {
+        const match = parseInt(c.getAttribute('data-widx'), 10) === idx;
+        c.classList.toggle('ring-2', match);
+        c.classList.toggle('ring-saffron-600', match);
+        c.classList.toggle('bg-saffron-50', match);
+      });
+    }
+
+    function renderWordsMode() {
+      const sel = document.getElementById('wordsSlokaSelect');
+      const list = document.getElementById('wordsListContainer');
+      const fullTe = document.getElementById('wordsFullMeaningTe');
+      const fullEn = document.getElementById('wordsFullMeaningEn');
+      if (!sel || !list) return;
+      const langBadge = document.getElementById('wordsActiveLangBadge');
+      if (langBadge) {
+        langBadge.textContent = state.language === 'en' ? 'Voice: English' : 'Voice: తెలుగు';
+      }
+
+      if (sel.options.length === 0) {
+        CHAPTER_SLOKAS.forEach((s) => {
+          const opt = document.createElement('option');
+          opt.value = String(s.number);
+          opt.textContent = `Śloka ${s.number}`;
+          sel.appendChild(opt);
+        });
+      }
+      const num = Math.max(1, Math.min(CHAPTER_SLOKAS.length, wordsState.slokaNum || 1));
+      wordsState.slokaNum = num;
+      sel.value = String(num);
+
+      const entries = PRATIPADARTHAM_DATA[String(num)] || [];
+      list.innerHTML = '';
+      entries.forEach((entry, idx) => {
+        const [teWord, iastWord, teMean, enMean] = entry;
+        const card = document.createElement('div');
+        card.setAttribute('data-widx', String(idx));
+        card.className = 'pratipada-card bg-white border border-ivory-300 rounded-2xl p-3.5 shadow-sm flex flex-col justify-between gap-2.5 transition';
+
+        const top = document.createElement('div');
+        top.innerHTML = `
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="telugu-serif text-lg font-bold text-maroon-900">${teWord}</span>
+            <span class="text-xs font-medium text-saffron-700">${iastWord}</span>
+          </div>
+          <p class="telugu-serif text-sm text-indigoDeep-900 mt-1.5">${teMean}</p>
+          <p class="text-xs text-indigoDeep-800/80 mt-0.5">${enMean}</p>
+        `;
+
+        const btns = document.createElement('div');
+        btns.className = 'flex flex-wrap items-center gap-1.5 pt-2 border-t border-ivory-200';
+
+        const bTeacher = document.createElement('button');
+        bTeacher.type = 'button';
+        bTeacher.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-saffron-100 text-maroon-900 border border-saffron-500/40 hover:bg-saffron-500/20 transition';
+        bTeacher.textContent = '▶ Teacher Word';
+        bTeacher.addEventListener('click', async () => {
+          stopWordsPlayback();
+          const tok = wordsState.runToken;
+          highlightPratipadaCard(idx);
+          const [s, e] = getWordSliceRange(num, entries, idx);
+          setWordsStatus(`Playing teacher word: ${teWord} (${iastWord})`);
+          await playTeacherSlicePromise(s, e, tok);
+          if (tok === wordsState.runToken) setWordsStatus('');
+        });
+
+        const bMean = document.createElement('button');
+        bMean.type = 'button';
+        bMean.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-ivory-100 text-indigoDeep-900 border border-ivory-300 hover:bg-ivory-200 transition';
+        bMean.textContent = '🔊 Meaning';
+        bMean.addEventListener('click', async () => {
+          stopWordsPlayback();
+          const tok = wordsState.runToken;
+          highlightPratipadaCard(idx);
+          setWordsStatus(`Reading meaning: ${teWord}`);
+          await speakWordMeaning(entry, tok);
+          if (tok === wordsState.runToken) setWordsStatus('');
+        });
+
+        const bBoth = document.createElement('button');
+        bBoth.type = 'button';
+        bBoth.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-maroon-800 text-white hover:bg-maroon-900 transition';
+        bBoth.textContent = '▶ Word + Meaning';
+        bBoth.addEventListener('click', async () => {
+          stopWordsPlayback();
+          const tok = wordsState.runToken;
+          highlightPratipadaCard(idx);
+          const [s, e] = getWordSliceRange(num, entries, idx);
+          setWordsStatus(`Playing: ${teWord} → meaning`);
+          await playTeacherSlicePromise(s, e, tok);
+          if (tok !== wordsState.runToken) return;
+          await speakWordMeaning(entry, tok);
+          if (tok === wordsState.runToken) setWordsStatus('');
+        });
+
+        btns.appendChild(bTeacher);
+        btns.appendChild(bMean);
+        btns.appendChild(bBoth);
+        card.appendChild(top);
+        card.appendChild(btns);
+        list.appendChild(card);
+      });
+
+      const teObj = CHAPTER_SLOKAS.find((s) => s.number === num);
+      const enObj = ENGLISH_DATA.slokas[String(num)];
+      if (fullTe) fullTe.textContent = teObj ? teObj.meaning : '';
+      if (fullEn) fullEn.textContent = enObj ? enObj.meaning : '';
+    }
+
+    function bindWordsEvents() {
+      const btn = document.getElementById('appModeWordsBtn');
+      const sel = document.getElementById('wordsSlokaSelect');
+      const prev = document.getElementById('wordsPrevBtn');
+      const next = document.getElementById('wordsNextBtn');
+      const readAll = document.getElementById('wordsReadAllBtn');
+      const readFull = document.getElementById('wordsReadFullMeaningBtn');
+      const stopBtn = document.getElementById('wordsStopBtn');
+      const playFullTeacher = document.getElementById('wordsPlayFullTeacherBtn');
+      const speakFull = document.getElementById('wordsSpeakFullBtn');
+
+      if (btn) btn.addEventListener('click', () => {
+        const cur = getCurrentItem();
+        if (cur && cur.kind === 'sloka') wordsState.slokaNum = cur.number;
+        switchAppMode('words');
+      });
+      if (sel) sel.addEventListener('change', () => {
+        stopWordsPlayback();
+        wordsState.slokaNum = parseInt(sel.value, 10) || 1;
+        renderWordsMode();
+      });
+      if (prev) prev.addEventListener('click', () => {
+        stopWordsPlayback();
+        wordsState.slokaNum = wordsState.slokaNum > 1 ? wordsState.slokaNum - 1 : CHAPTER_SLOKAS.length;
+        renderWordsMode();
+      });
+      if (next) next.addEventListener('click', () => {
+        stopWordsPlayback();
+        wordsState.slokaNum = wordsState.slokaNum < CHAPTER_SLOKAS.length ? wordsState.slokaNum + 1 : 1;
+        renderWordsMode();
+      });
+      if (stopBtn) stopBtn.addEventListener('click', () => stopWordsPlayback());
+      if (playFullTeacher) playFullTeacher.addEventListener('click', () => {
+        stopWordsPlayback();
+        const ts = AUDIO_TIMESTAMPS.slokas[String(wordsState.slokaNum)];
+        if (ts) playTeacherSegment(ts.l1Start, ts.l2End, `Śloka ${wordsState.slokaNum}`, 1);
+      });
+      const doFullMeaning = async () => {
+        stopWordsPlayback();
+        const tok = wordsState.runToken;
+        setWordsStatus(`Reading full meaning of Śloka ${wordsState.slokaNum}...`);
+        await speakFullMeaning(wordsState.slokaNum, tok);
+        if (tok === wordsState.runToken) setWordsStatus('');
+      };
+      if (readFull) readFull.addEventListener('click', doFullMeaning);
+      if (speakFull) speakFull.addEventListener('click', doFullMeaning);
+
+      if (readAll) readAll.addEventListener('click', async () => {
+        stopWordsPlayback();
+        const tok = wordsState.runToken;
+        const num = wordsState.slokaNum;
+        const entries = PRATIPADARTHAM_DATA[String(num)] || [];
+        for (let i = 0; i < entries.length; i++) {
+          if (tok !== wordsState.runToken) return;
+          highlightPratipadaCard(i);
+          const [s, e] = getWordSliceRange(num, entries, i);
+          setWordsStatus(`(${i + 1}/${entries.length}) ${entries[i][0]} (${entries[i][1]})`);
+          await playTeacherSlicePromise(s, e, tok);
+          if (tok !== wordsState.runToken) return;
+          await sleepToken(550, tok);
+          if (tok !== wordsState.runToken) return;
+          await speakWordMeaning(entries[i], tok);
+          if (tok !== wordsState.runToken) return;
+          if (i < entries.length - 1) {
+            await sleepToken(getWordsPauseMs(), tok);
+          }
+        }
+        if (tok !== wordsState.runToken) return;
+        highlightPratipadaCard(-1);
+        setWordsStatus(`Reading full meaning of Śloka ${num}...`);
+        await speakFullMeaning(num, tok);
+        if (tok === wordsState.runToken) setWordsStatus('');
+      });
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+    }
+
+    bindWordsEvents();
+
+  
+    const learnAutoAdvEl = document.getElementById('learnAutoAdvanceToggle');
+    if (learnAutoAdvEl) {
+      learnAutoAdvEl.checked = Boolean(state.learnAutoAdvance);
+      learnAutoAdvEl.addEventListener('change', () => {
+        state.learnAutoAdvance = learnAutoAdvEl.checked;
+      });
+    }
+  
+    const PRATIPADARTHA_DATA = {"1": [["అర్జున ఉవాచ", "arjuna uvāca", "అర్జునుడు పలికెను", "Arjuna said"], ["ఏవం", "ēvaṁ", "ఈ విధముగా", "thus / in this manner"], ["సతతయుక్తాః", "satatayuktāḥ", "ఎల్లప్పుడూ యుక్తులైనవారు", "ever steadfast / constantly engaged"], ["యే", "yē", "ఎవరు", "those who"], ["భక్తాః", "bhaktāḥ", "భక్తులు", "devotees"], ["త్వాం", "tvāṁ", "నిన్ను", "You"], ["పర్యుపాసతే", "paryupāsatē", "సేవిస్తారో / ఉపాసిస్తారో", "worship devotedly"], ["యే చ అపి", "yē cāpi", "మరియు ఎవరైతే", "and those who also"], ["అక్షరం", "akṣaram", "నాశనము లేని దానిని", "the imperishable"], ["అవ్యక్తం", "avyaktaṁ", "కనిపించని బ్రహ్మమును", "the unmanifest"], ["తేషాం", "tēṣāṁ", "వారిలో", "of them"], ["కే", "kē", "ఎవరు", "who"], ["యోగవిత్తమాః", "yōgavittamāḥ", "యోగవేత్తలలో ఉత్తములు", "best versed in yoga"]], "2": [["శ్రీ భగవానువాచ", "śrī bhagavānuvāca", "శ్రీ భగవానుడు చెప్పెను", "The Blessed Lord said"], ["మయి", "mayi", "నాయందు", "on Me"], ["ఆవేశ్య", "āvēśya", "నిలిపి", "fixing"], ["మనః", "manaḥ", "మనస్సును", "the mind"], ["యే", "yē", "ఎవరు", "those who"], ["మాం", "māṁ", "నన్ను", "Me"], ["నిత్యయుక్తాః", "nityayuktāḥ", "నిరంతరం యుక్తులై", "ever steadfast"], ["ఉపాసతే", "upāsatē", "ఉపాసిస్తారో", "worship"], ["శ్రద్ధయా", "śraddhayā", "శ్రద్ధతో", "with faith"], ["పరయా ఉపేతాః", "parayōpētāḥ", "పరమ (శ్రేష్ఠమైన) శ్రద్ధతో కూడినవారు", "endowed with supreme (faith)"], ["తే", "tē", "వారు", "they"], ["మే", "mē", "నా దృష్టిలో", "by Me / to Me"], ["యుక్తతమాః", "yuktatamāḥ", "అత్యుత్తమ యోగులు", "most steadfast in yoga"], ["మతాః", "matāḥ", "భావింపబడుతున్నారు", "are considered"]], "3": [["యే", "yē", "ఎవరైతే", "those who"], ["తు", "tu", "కానీ / అయితే", "but / however"], ["అక్షరం", "akṣaram", "నాశనరహితమైన", "the imperishable"], ["అనిర్దేశ్యం", "anirdēśyaṁ", "నిర్దేశింపవీలుకాని", "indefinable"], ["అవ్యక్తం", "avyaktaṁ", "అవ్యక్తమైన", "unmanifest"], ["పర్యుపాసతే", "paryupāsatē", "చక్కగా ఉపాసిస్తారో", "worship completely"], ["సర్వత్రగం", "sarvatragam", "అంతటా వ్యాపించిన", "all-pervading"], ["అచిన్త్యం చ", "acintyaṁ ca", "మనస్సుకు అందని దానిని మరియు", "and unthinkable"], ["కూటస్థం", "kūṭastham", "మార్పులేని", "unchanging / immovable"], ["అచలం", "acalaṁ", "కదలిక లేని", "unmoving"], ["ధ్రువమ్", "dhruvam", "శాశ్వతమైన దానిని", "eternal / constant"]], "4": [["సన్నియమ్య", "sanniyamya", "చక్కగా నియంత్రించి", "having thoroughly restrained"], ["ఇన్ద్రియగ్రామం", "indriyagrāmaṁ", "ఇంద్రియ సముదాయాన్ని", "all the senses"], ["సర్వత్ర", "sarvatra", "అంతటా", "everywhere"], ["సమబుద్ధయః", "samabuddhayaḥ", "సమబుద్ధి కలవారు", "even-minded"], ["తే", "tē", "వారు", "they"], ["ప్రాప్నువన్తి", "prāpnuvanti", "పొందుతారు", "attain"], ["మామేవ", "māmēva", "నన్నే", "Me alone"], ["సర్వభూతహితే", "sarvabhūtahitē", "సమస్త ప్రాణుల హితములో", "in the welfare of all beings"], ["రతాః", "ratāḥ", "ఆసక్తి కలవారు", "devoted / rejoicing"]], "5": [["క్లేశః", "klēśaḥ", "కష్టము", "difficulty / trouble"], ["అధికతరః", "adhikataraḥ", "మరింత ఎక్కువ", "greater"], ["తేషాం", "tēṣāṁ", "వారికి", "for those"], ["అవ్యక్తాసక్తచేతసామ్", "avyaktāsaktacētasām", "అవ్యక్తముపై మనస్సు నిలిపినవారికి", "whose minds are attached to the unmanifest"], ["అవ్యక్తా హి", "avyaktā hi", "అవ్యక్తమైన (మార్గము) కదా", "the unmanifest indeed"], ["గతిః", "gatiḥ", "గతి / లక్ష్యము", "goal / path"], ["దుఃఖం", "duḥkhaṁ", "కష్టంతో / దుఃఖంతో", "with hardship / pain"], ["దేహవద్భిః", "dēhavadbhiḥ", "దేహాభిమానం గలవారిచే", "by the embodied"], ["అవాప్యతే", "avāpyatē", "పొందబడుతుంది", "is attained"]], "6": [["యే తు", "yē tu", "కానీ ఎవరైతే", "but those who"], ["సర్వాణి కర్మాణి", "sarvāṇi karmāṇi", "సమస్త కర్మలనూ", "all actions"], ["మయి", "mayi", "నాయందు", "in Me"], ["సన్న్యస్య", "sannyasya", "అర్పించి / విడిచి", "renouncing / dedicating"], ["మత్పరాః", "matparāḥ", "నన్నే పరమగతిగా భావించి", "holding Me as supreme"], ["అనన్యేన ఏవ", "ananyēnaiva", "ఇతరము కాని (ఏకాగ్రమైన)", "with unswerving"], ["యోగేన", "yōgēna", "యోగముతో", "yoga / devotion"], ["మాం", "māṁ", "నన్ను", "Me"], ["ధ్యాయన్తః", "dhyāyantaḥ", "ధ్యానిస్తూ", "meditating"], ["ఉపాసతే", "upāsatē", "ఉపాసిస్తారో", "worship"]], "7": [["తేషాం", "tēṣāṁ", "వారికి", "for them"], ["అహం", "ahaṁ", "నేను", "I"], ["సముద్ధర్తా", "samuddhartā", "ఉద్ధరించేవాడను", "deliverer / savior"], ["మృత్యుసంసారసాగరాత్", "mṛtyusaṁsārasāgarāt", "మృత్యురూప సంసారసాగరం నుండి", "from the ocean of mortal samsāra"], ["భవామి", "bhavāmi", "అవుతాను", "become"], ["నచిరాత్", "nacirāt", "త్వరలోనే", "before long / swiftly"], ["పార్థ", "pārtha", "ఓ పార్థా (అర్జునా)", "O Pārtha (Arjuna)"], ["మయ్యావేశితచేతసామ్", "mayyāvēśitacētasām", "నాయందే చిత్తాన్ని నిలిపినవారికి", "whose minds are fixed in Me"]], "8": [["మయి ఏవ", "mayyēva", "నాయందే", "in Me alone"], ["మనః", "manaḥ", "మనస్సును", "the mind"], ["ఆధత్స్వ", "ādhatsva", "నిలుపుము", "fix / place"], ["మయి", "mayi", "నాయందు", "in Me"], ["బుద్ధిం", "buddhiṁ", "బుద్ధిని", "the intellect"], ["నివేశయ", "nivēśaya", "ప్రవేశపెట్టుము", "let enter / rest"], ["నివసిష్యసి", "nivasiṣyasi", "నీవు నివసిస్తావు", "you will dwell"], ["మయ్యేవ", "mayyēva", "నాయందే", "in Me alone"], ["అతః ఊర్ధ్వం", "ata ūrdhvaṁ", "ఆ తర్వాత", "hereafter / above this"], ["న సంశయః", "na saṁśayaḥ", "సందేహం లేదు", "no doubt"]], "9": [["అథ", "atha", "ఒకవేళ", "if / then"], ["చిత్తం", "cittaṁ", "చిత్తమును", "the mind"], ["సమాధాతుం", "samādhātuṁ", "నిలుపుటకు", "to fix steadily"], ["న శక్నోషి", "na śaknōṣi", "సమర్థుడవు కాకపోతే", "you are not able"], ["మయి", "mayi", "నాయందు", "in Me"], ["స్థిరమ్", "sthiram", "స్థిరంగా", "steadily"], ["అభ్యాసయోగేన", "abhyāsayōgēna", "అభ్యాసయోగము ద్వారా", "by the yoga of practice"], ["తతః", "tataḥ", "అప్పుడు", "then"], ["మాం", "māṁ", "నన్ను", "Me"], ["ఇచ్ఛ ఆప్తుం", "icchāptuṁ", "పొందుటకు కోరుము", "seek to attain"], ["ధనఞ్జయ", "dhanañjaya", "ఓ ధనంజయా (అర్జునా)", "O Dhanañjaya"]], "10": [["అభ్యాసే అపి", "abhyāsē'pi", "అభ్యాసమందు కూడా", "even in practice"], ["అసమర్థః అసి", "asamarthō'si", "అసమర్థుడవైతే", "if you are unable"], ["మత్కర్మపరమః", "matkarmaparamaḥ", "నా కర్మయే పరమలక్ష్యంగా గలవాడు", "intent on working for Me"], ["భవ", "bhava", "అగుము", "be"], ["మదర్థం అపి", "madarthamapi", "నా కోసమై కూడా", "even for My sake"], ["కర్మాణి", "karmāṇi", "కర్మలను", "actions"], ["కుర్వన్", "kurvan", "చేస్తూ", "performing"], ["సిద్ధిం", "siddhiṁ", "సిద్ధిని (మోక్షాన్ని)", "perfection"], ["అవాప్స్యసి", "avāpsyasi", "పొందుతావు", "you will attain"]], "11": [["అథ ఏతత్ అపి", "athaitadapi", "ఒకవేళ ఇది కూడా", "if even this"], ["అశక్తః అసి", "aśaktō'si", "చేయలేనివాడవైతే", "you are unable"], ["కర్తుం", "kartuṁ", "చేయుటకు", "to do"], ["మద్యోగమాశ్రితః", "madyōgamāśritaḥ", "నా యోగాన్ని ఆశ్రయించి", "taking refuge in My yoga"], ["సర్వకర్మఫలత్యాగం", "sarvakarmaphalatyāgaṁ", "సమస్త కర్మఫలాల త్యాగాన్ని", "renunciation of all fruits of action"], ["తతః", "tataḥ", "అప్పుడు", "then"], ["కురు", "kuru", "చేయుము", "do"], ["యతాత్మవాన్", "yatātmavān", "ఆత్మనిగ్రహం కలవాడవై", "with self-control"]], "12": [["శ్రేయః హి", "śrēyō hi", "శ్రేష్ఠమైనది కదా", "better indeed"], ["జ్ఞానం", "jñānam", "జ్ఞానము", "knowledge"], ["అభ్యాసాత్", "abhyāsāt", "అభ్యాసము కంటే", "than practice"], ["జ్ఞానాత్", "jñānāt", "జ్ఞానము కంటే", "than knowledge"], ["ధ్యానం", "dhyānaṁ", "ధ్యానము", "meditation"], ["విశిష్యతే", "viśiṣyatē", "విశిష్టమైనది", "is superior"], ["ధ్యానాత్", "dhyānāt", "ధ్యానము కంటే", "than meditation"], ["కర్మఫలత్యాగః", "karmaphalatyāgaḥ", "కర్మఫల త్యాగము", "renouncing the fruits of action"], ["త్యాగాత్", "tyāgāt", "త్యాగము వల్ల", "from renunciation"], ["శాన్తిః", "śāntiḥ", "శాంతి", "peace"], ["అనన్తరమ్", "anantaram", "వెంటనే", "immediately"]], "13": [["అద్వేష్టా", "advēṣṭā", "ద్వేషించనివాడు", "free from hatred"], ["సర్వభూతానాం", "sarvabhūtānāṁ", "సమస్త ప్రాణులయందు", "toward all beings"], ["మైత్రః", "maitraḥ", "మిత్రభావం కలవాడు", "friendly"], ["కరుణః ఏవ చ", "karuṇa ēva ca", "మరియు కరుణ కలవాడు", "and compassionate"], ["నిర్మమః", "nirmamaḥ", "మమకారం లేనివాడు", "free from possessiveness"], ["నిరహఙ్కారః", "nirahaṅkāraḥ", "అహంకారం లేనివాడు", "free from ego"], ["సమదుఃఖసుఖః", "samaduḥkhasukhaḥ", "సుఖదుఃఖాలలో సమంగా ఉండేవాడు", "equal in pain and pleasure"], ["క్షమీ", "kṣamī", "ఓర్పు / క్షమ కలవాడు", "forgiving"]], "14": [["సన్తుష్టః", "santuṣṭaḥ", "సంతృప్తి కలవాడు", "content"], ["సతతం", "satataṁ", "ఎల్లప్పుడూ", "always"], ["యోగీ", "yōgī", "యోగి", "yogī"], ["యతాత్మా", "yatātmā", "ఆత్మనిగ్రహం గలవాడు", "self-controlled"], ["దృఢనిశ్చయః", "dṛḍhaniścayaḥ", "దృఢనిశ్చయం కలవాడు", "firm in resolve"], ["మయ్యర్పితమనోబుద్ధిః", "mayyarpitamanōbuddhiḥ", "నాయందు మనోబుద్ధులు అర్పించినవాడు", "mind and intellect dedicated to Me"], ["యః", "yaḥ", "ఎవరో", "who"], ["మద్భక్తః", "madbhaktaḥ", "నా భక్తుడు", "My devotee"], ["సః", "saḥ", "అతడు", "he"], ["మే ప్రియః", "mē priyaḥ", "నాకు ప్రియమైనవాడు", "dear to Me"]], "15": [["యస్మాత్", "yasmāt", "ఎవరి వల్ల", "from whom"], ["న ఉద్విజతే", "nōdvijatē", "కలత చెందదో", "is not agitated"], ["లోకః", "lōkaḥ", "లోకము", "the world"], ["లోకాత్", "lōkāt", "లోకము వల్ల", "from the world"], ["న ఉద్విజతే చ యః", "nōdvijatē ca yaḥ", "మరియు ఎవరు కలత చెందరో", "and who is not agitated"], ["హర్షామర్షభయోద్వేగైః", "harṣāmarṣabhayōdvēgaiḥ", "హర్షం, కోపం, భయం, ఆందోళనల నుండి", "from joy, impatience, fear, and anxiety"], ["ముక్తః యః", "muktō yaḥ", "విముక్తుడైనవాడు ఎవరో", "who is freed"], ["స చ మే ప్రియః", "sa ca mē priyaḥ", "అతడు నాకు ప్రియమైనవాడు", "he is dear to Me"]], "16": [["అనపేక్షః", "anapēkṣaḥ", "ఆశ / కోరిక లేనివాడు", "free from expectation"], ["శుచిః", "śuciḥ", "పవిత్రుడు", "pure"], ["దక్షః", "dakṣaḥ", "నేర్పరి / సమర్థుడు", "skillful / capable"], ["ఉదాసీనః", "udāsīnaḥ", "తటస్థుడు (నిష్పక్షపాతి)", "impartial / unconcerned"], ["గతవ్యథః", "gatavyathaḥ", "వ్యథ (బాధ) తొలగినవాడు", "free from distress"], ["సర్వారమ్భపరిత్యాగీ", "sarvārambhaparityāgī", "స్వార్థ ప్రయత్నాలను త్యజించినవాడు", "renouncing all selfish undertakings"], ["యః మద్భక్తః", "yō madbhaktaḥ", "ఎవరు నా భక్తుడో", "who is My devotee"], ["స మే ప్రియః", "sa mē priyaḥ", "అతడు నాకు ప్రియమైనవాడు", "he is dear to Me"]], "17": [["యః", "yaḥ", "ఎవరు", "who"], ["న హృష్యతి", "na hṛṣyati", "అతిగా ఆనందించరో", "neither rejoices"], ["న ద్వేష్టి", "na dvēṣṭi", "ద్వేషించరో", "nor hates"], ["న శోచతి", "na śōcati", "శోకించరో", "nor grieves"], ["న కాఙ్క్షతి", "na kāṅkṣati", "ఆకాంక్షించరో", "nor desires"], ["శుభాశుభపరిత్యాగీ", "śubhāśubhaparityāgī", "శుభాశుభాలను త్యజించినవాడు", "renouncing good and evil"], ["భక్తిమాన్ యః", "bhaktimānyaḥ", "భక్తి కలవాడు ఎవరో", "who is full of devotion"], ["స మే ప్రియః", "sa mē priyaḥ", "అతడు నాకు ప్రియమైనవాడు", "he is dear to Me"]], "18": [["సమః", "samaḥ", "సమానమైనవాడు", "equal / alike"], ["శత్రౌ చ మిత్రే చ", "śatrau ca mitrē ca", "శత్రువు మరియు మిత్రునియందు", "to foe and friend"], ["తథా", "tathā", "అలాగే", "likewise"], ["మానాపమానయోః", "mānāpamānayōḥ", "మాన-అపమానాలలో", "in honor and dishonor"], ["శీతోష్ణసుఖదుఃఖేషు", "śītōṣṇasukhaduḥkhēṣu", "చలి-వేడి, సుఖ-దుఃఖాలలో", "in cold, heat, pleasure, and pain"], ["సమః", "samaḥ", "సమభావం గలవాడు", "even-minded"], ["సఙ్గవివర్జితః", "saṅgavivarjitaḥ", "సంగము (ఆసక్తి) లేనివాడు", "free from attachment"]], "19": [["తుల్యనిన్దాస్తుతిః", "tulyanindāstutiḥ", "నిందను, స్తుతిని సమానంగా చూసేవాడు", "equal in blame and praise"], ["మౌనీ", "maunī", "మౌనంగా ఉండేవాడు", "silent / restrained in speech"], ["సన్తుష్టః", "santuṣṭaḥ", "సంతృప్తి చెందేవాడు", "content"], ["యేన కేనచిత్", "yēna kēnacit", "దొరికిన దానితోనే", "with whatever comes"], ["అనికేతః", "anikētaḥ", "నివాసంపై మమకారం లేనివాడు", "without fixed attachment to abode"], ["స్థిరమతిః", "sthiramatiḥ", "స్థిరమైన బుద్ధి కలవాడు", "steady-minded"], ["భక్తిమాన్", "bhaktimān", "భక్తి గల", "devoted"], ["మే ప్రియః నరః", "mē priyō naraḥ", "నరుడు నాకు ప్రియుడు", "person is dear to Me"]], "20": [["యే తు", "yē tu", "కానీ ఎవరైతే", "but those who"], ["ధర్మ్యామృతం", "dharmyāmṛtaṁ", "ధర్మరూపమైన అమృతమును", "this immortal nectar of dharma"], ["ఇదం", "idaṁ", "దీనిని", "this"], ["యథోక్తం", "yathōktaṁ", "చెప్పిన ప్రకారం", "as spoken / taught"], ["పర్యుపాసతే", "paryupāsatē", "అనుసరించి ఉపాసిస్తారో", "follow / partake of"], ["శ్రద్ధధానాః", "śraddadhānāḥ", "శ్రద్ధ గలవారు", "endowed with faith"], ["మత్పరమాః", "matparamāḥ", "నన్నే పరమగతిగా భావించేవారు", "holding Me as supreme"], ["భక్తాః", "bhaktāḥ", "భక్తులు", "devotees"], ["తే అతీవ మే ప్రియాః", "tē'tīva mē priyāḥ", "వారు నాకు అత్యంత ప్రియమైనవారు", "they are exceedingly dear to Me"]]};
+
+    // ================= 1. PRATIPADARTHAM + RANGE SEQUENCE ENGINE =================
+    const seqEngine = {
+      active: false,
+      runToken: 0,
+      mode: null, // 'pratipad' | 'learn'
+      nums: [],
+      idx: 0,
+      rep: 1,
+      repsPerSloka: 3,
+      pauseTimer: null,
+      rafId: null,
+    };
+
+    const pratipadState = {
+      currentNum: 1,
+      repeatCount: 3,
+    };
+
+    function stopRangeSequence() {
+      seqEngine.active = false;
+      seqEngine.runToken += 1;
+      if (seqEngine.pauseTimer) { clearTimeout(seqEngine.pauseTimer); seqEngine.pauseTimer = null; }
+      if (seqEngine.rafId) { cancelAnimationFrame(seqEngine.rafId); seqEngine.rafId = null; }
+      const pill = document.getElementById('pratipadStatusPill');
+      if (pill) pill.textContent = 'Ready';
+      const lPill = document.getElementById('learnSeqStatus');
+      if (lPill) lPill.textContent = '';
+    }
+
+    function getPratipadEls() {
+      return {
+        panel: document.getElementById('pratipadModePanel'),
+        from: document.getElementById('pratipadFromInput'),
+        to: document.getElementById('pratipadToInput'),
+        repSel: document.getElementById('pratipadRepeatSelect'),
+        startBtn: document.getElementById('pratipadStartSeqBtn'),
+        oneBtn: document.getElementById('pratipadPlayOneBtn'),
+        stopBtn: document.getElementById('pratipadStopBtn'),
+        prevBtn: document.getElementById('pratipadPrevBtn'),
+        nextBtn: document.getElementById('pratipadNextBtn'),
+        status: document.getElementById('pratipadStatusPill'),
+        numLabel: document.getElementById('pratipadNumLabel'),
+        theme: document.getElementById('pratipadThemeText'),
+        line1: document.getElementById('pratipadLine1'),
+        line2: document.getElementById('pratipadLine2'),
+        tbody: document.getElementById('pratipadTableBody'),
+        tableWrap: document.getElementById('pratipadTableWrap'),
+        meaningLabel: document.getElementById('pratipadMeaningLabel'),
+        meaningText: document.getElementById('pratipadMeaningText'),
+        verseBox: document.getElementById('pratipadVerseBox'),
+      };
+    }
+
+    function renderPratipadMode() {
+      const pEl = getPratipadEls();
+      if (!pEl.panel) return;
+      const maxN = CHAPTER_SLOKAS.length;
+      if (pEl.from) pEl.from.max = String(maxN);
+      if (pEl.to) pEl.to.max = String(maxN);
+      const num = Math.max(1, Math.min(maxN, pratipadState.currentNum || 1));
+      pratipadState.currentNum = num;
+      const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === num);
+      if (!item) return;
+      const view = getItemLangView(item);
+      const isEn = state.language === 'en';
+
+      pEl.numLabel.textContent = isEn ? `Śloka ${num} of ${maxN}` : `శ్లోకము ${num} / ${maxN}`;
+      pEl.theme.textContent = view.theme || '';
+      pEl.line1.textContent = view.line1Text || '';
+      pEl.line2.textContent = view.line2Text || '';
+      pEl.meaningLabel.textContent = isEn ? 'Full Meaning' : 'తాత్పర్యము (Full Meaning)';
+      pEl.meaningText.textContent = view.meaning || '';
+
+      const entries = (typeof PRATIPADARTHA_DATA !== 'undefined' && PRATIPADARTHA_DATA[String(num)]) || [];
+      pEl.tbody.innerHTML = '';
+      if (entries.length === 0) {
+        pEl.tableWrap.classList.add('hidden');
+      } else {
+        pEl.tableWrap.classList.remove('hidden');
+        entries.forEach((row) => {
+          const [wTe, wEn, mTe, mEn] = row;
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-saffron-50/50 transition';
+          const tdW = document.createElement('td');
+          tdW.className = 'py-2 px-3 font-semibold text-maroon-900 align-top whitespace-nowrap ' + (isEn ? '' : 'telugu-serif');
+          tdW.textContent = isEn ? wEn : wTe;
+          const tdM = document.createElement('td');
+          tdM.className = 'py-2 px-3 text-indigoDeep-900 align-top';
+          tdM.textContent = isEn ? mEn : mTe;
+          tr.appendChild(tdW);
+          tr.appendChild(tdM);
+          pEl.tbody.appendChild(tr);
+        });
+      }
+
+      pEl.prevBtn.disabled = num <= 1;
+      pEl.nextBtn.disabled = num >= maxN;
+      pEl.prevBtn.classList.toggle('opacity-40', num <= 1);
+      pEl.nextBtn.classList.toggle('opacity-40', num >= maxN);
+    }
+
+    function playSlokaRangeSequence(mode, nums, repsPerSloka) {
+      stopTeacherAudio();
+      stopRangeSequence();
+      if (!nums || nums.length === 0) return;
+
+      const token = seqEngine.runToken;
+      seqEngine.active = true;
+      seqEngine.mode = mode;
+      seqEngine.nums = nums.slice();
+      seqEngine.idx = 0;
+      seqEngine.rep = 1;
+      seqEngine.repsPerSloka = Math.max(1, Math.min(20, repsPerSloka || 1));
+
+      try {
+        if (el.teacherAudioEl.readyState === 0) el.teacherAudioEl.load();
+      } catch (_) {}
+
+      const playStep = () => {
+        if (!seqEngine.active || token !== seqEngine.runToken) return;
+        const num = seqEngine.nums[seqEngine.idx];
+        const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === num);
+        const ts = (item && item.audio) || AUDIO_TIMESTAMPS.slokas[String(num)];
+        if (!ts) { advanceStep(); return; }
+
+        if (mode === 'pratipad') {
+          pratipadState.currentNum = num;
+          renderPratipadMode();
+          const pEl = getPratipadEls();
+          if (pEl.status) pEl.status.textContent = `Śloka ${num} • Rep ${seqEngine.rep}/${seqEngine.repsPerSloka}`;
+          if (pEl.verseBox) pEl.verseBox.classList.add('ring-2', 'ring-saffron-500', 'bg-saffron-50');
+        } else if (mode === 'learn') {
+          const itemIdx = ALL_ITEMS.findIndex((it) => it.kind === 'sloka' && it.number === num);
+          if (itemIdx !== -1) {
+            state.currentIndex = itemIdx;
+            renderAll();
+          }
+          const lPill = document.getElementById('learnSeqStatus');
+          if (lPill) lPill.textContent = `Playing Śloka ${num} • Rep ${seqEngine.rep}/${seqEngine.repsPerSloka} (${seqEngine.idx + 1}/${seqEngine.nums.length})`;
+        }
+
+        const audio = el.teacherAudioEl;
+        audio.playbackRate = parseFloat(el.rateSlider.value) || 1.0;
+
+        const beginWatch = () => {
+          if (!seqEngine.active || token !== seqEngine.runToken) return;
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => { if (token === seqEngine.runToken) stopRangeSequence(); });
+          }
+          const tick = () => {
+            if (!seqEngine.active || token !== seqEngine.runToken) return;
+            if (mode === 'learn') updatePadaHighlightForTime(audio.currentTime, item);
+            if (audio.currentTime >= ts.l2End - 0.03 || audio.ended) {
+              audio.pause();
+              advanceStep();
+              return;
+            }
+            seqEngine.rafId = requestAnimationFrame(tick);
+          };
+          seqEngine.rafId = requestAnimationFrame(tick);
+        };
+
+        if (Math.abs(audio.currentTime - ts.l1Start) > 0.08) {
+          const onSeeked = () => {
+            audio.removeEventListener('seeked', onSeeked);
+            beginWatch();
+          };
+          audio.addEventListener('seeked', onSeeked, { once: true });
+          try { audio.currentTime = ts.l1Start; } catch (_) { beginWatch(); }
+        } else {
+          beginWatch();
+        }
+      };
+
+      const advanceStep = () => {
+        if (!seqEngine.active || token !== seqEngine.runToken) return;
+        if (seqEngine.rep < seqEngine.repsPerSloka) {
+          seqEngine.rep += 1;
+          seqEngine.pauseTimer = setTimeout(playStep, 550);
+        } else if (seqEngine.idx < seqEngine.nums.length - 1) {
+          seqEngine.idx += 1;
+          seqEngine.rep = 1;
+          seqEngine.pauseTimer = setTimeout(playStep, 900);
+        } else {
+          const doneLabel = mode === 'pratipad' ? 'Sequence complete!' : 'Range complete!';
+          const pEl = getPratipadEls();
+          if (mode === 'pratipad' && pEl.verseBox) pEl.verseBox.classList.remove('ring-2', 'ring-saffron-500', 'bg-saffron-50');
+          stopRangeSequence();
+          if (mode === 'pratipad' && pEl.status) pEl.status.textContent = doneLabel;
+          const lPill = document.getElementById('learnSeqStatus');
+          if (mode === 'learn' && lPill) lPill.textContent = doneLabel;
+        }
+      };
+
+      playStep();
+    }
+
+    function bindPratipadEvents() {
+      const pEl = getPratipadEls();
+      if (!pEl.panel) return;
+      const maxN = CHAPTER_SLOKAS.length;
+      if (pEl.to) pEl.to.value = String(maxN);
+      if (pEl.repSel) {
+        pEl.repSel.addEventListener('change', () => {
+          pratipadState.repeatCount = Math.max(1, Math.min(10, parseInt(pEl.repSel.value, 10) || 1));
+        });
+      }
+      pEl.prevBtn.addEventListener('click', () => {
+        stopRangeSequence(); stopTeacherAudio();
+        if (pratipadState.currentNum > 1) { pratipadState.currentNum -= 1; renderPratipadMode(); }
+      });
+      pEl.nextBtn.addEventListener('click', () => {
+        stopRangeSequence(); stopTeacherAudio();
+        if (pratipadState.currentNum < maxN) { pratipadState.currentNum += 1; renderPratipadMode(); }
+      });
+      pEl.stopBtn.addEventListener('click', () => {
+        stopRangeSequence(); stopTeacherAudio();
+        if (pEl.verseBox) pEl.verseBox.classList.remove('ring-2', 'ring-saffron-500', 'bg-saffron-50');
+      });
+      pEl.oneBtn.addEventListener('click', () => {
+        playSlokaRangeSequence('pratipad', [pratipadState.currentNum], pratipadState.repeatCount);
+      });
+      pEl.startBtn.addEventListener('click', () => {
+        let lo = Math.max(1, Math.min(maxN, parseInt(pEl.from.value, 10) || 1));
+        let hi = Math.max(1, Math.min(maxN, parseInt(pEl.to.value, 10) || maxN));
+        if (lo > hi) { const t = lo; lo = hi; hi = t; }
+        pEl.from.value = String(lo);
+        pEl.to.value = String(hi);
+        const nums = [];
+        for (let n = lo; n <= hi; n++) nums.push(n);
+        playSlokaRangeSequence('pratipad', nums, pratipadState.repeatCount);
+      });
+      const pTabBtn = document.getElementById('appModePratipadBtn');
+      if (pTabBtn) pTabBtn.addEventListener('click', () => switchAppMode('pratipad'));
+
+      const learnSeqBtn = document.getElementById('learnPlayRangeBtn');
+      if (learnSeqBtn) {
+        learnSeqBtn.addEventListener('click', () => {
+          const b = getActiveRangeBounds();
+          const nums = [];
+          for (let n = b.start; n <= b.end; n++) nums.push(n);
+          const reps = (typeof getFullRepeat === 'function') ? getFullRepeat() : 1;
+          playSlokaRangeSequence('learn', nums, reps);
+        });
+      }
+      const learnSeqStopBtn = document.getElementById('learnStopRangeBtn');
+      if (learnSeqStopBtn) {
+        learnSeqStopBtn.addEventListener('click', () => { stopRangeSequence(); stopTeacherAudio(); });
+      }
+    }
+
+    bindPratipadEvents();
 
   </script>
   <!-- Sticky Mobile Audio Bar (appears while teacher audio plays) -->
