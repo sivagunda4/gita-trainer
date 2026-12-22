@@ -1,0 +1,4345 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#55141f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Bhagavad Gita Chapter 6 (Atma Samyama Yoga) — Sloka Assembly Trainer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Telugu', 'sans-serif'],
+            telugu: ['Noto Sans Telugu', 'Inter', 'sans-serif'],
+            teluguSerif: ['Noto Serif Telugu', 'Noto Sans Telugu', 'serif'],
+          },
+          colors: {
+            ivory: { 50: '#fdfbf7', 100: '#f7f1e5', 200: '#ede3d0', 300: '#dfd0b5' },
+            saffron: { 50: '#fff8ec', 100: '#ffedd0', 500: '#d97706', 600: '#c25914', 700: '#9e440d' },
+            maroon: { 700: '#6e1d2a', 800: '#55141f', 900: '#3d0e16' },
+            indigoDeep: { 800: '#27294b', 900: '#1c1d38' },
+            forest: { 50: '#f1f7f3', 100: '#dceedf', 700: '#1f5c3e', 800: '#174730' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      background-color: #fdfbf7;
+      color: #1c1d38;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .telugu-text { font-family: 'Noto Sans Telugu', 'Inter', sans-serif; line-height: 1.9; letter-spacing: 0.015em; }
+    .telugu-serif { font-family: 'Noto Serif Telugu', 'Noto Sans Telugu', serif; line-height: 1.9; }
+    .tile-card { user-select: none; touch-action: manipulation; transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+    .tile-card:hover { transform: translateY(-2px); box-shadow: 0 4px 10px -2px rgba(110, 29, 42, 0.14); }
+    .tile-card:active { transform: scale(0.97); }
+    .dragging-tile { opacity: 0.4; transform: scale(0.96); }
+    .drop-zone-active { border-style: solid !important; border-color: #c25914 !important; background-color: rgba(255, 237, 208, 0.55) !important; }
+    .active-line-ring { border-color: #c25914 !important; box-shadow: 0 0 0 3px rgba(194, 89, 20, 0.16); }
+    .mahaprana-mark {
+      background: linear-gradient(180deg, rgba(254, 215, 170, 0.35) 0%, rgba(251, 146, 60, 0.48) 100%);
+      color: #881337;
+      font-weight: 700;
+      padding: 0 2px;
+      border-radius: 5px;
+      border-bottom: 2.5px solid #be123c;
+      box-shadow: 0 0 0 1px rgba(190, 18, 60, 0.14);
+    }
+    .pada-box {
+      transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+    .pada-playing {
+      background-color: #fff3d6 !important;
+      border-color: #c25914 !important;
+      box-shadow: 0 0 0 3px rgba(194, 89, 20, 0.24), 0 6px 16px -4px rgba(194, 89, 20, 0.18) !important;
+      transform: translateY(-1px);
+    }
+    .pada-box {
+      position: relative;
+      overflow: hidden;
+    }
+    .pada-playing {
+      background: linear-gradient(135deg, #fff8e6 0%, #ffedc2 100%) !important;
+      border-color: #c25914 !important;
+      box-shadow: 0 0 0 4px rgba(194, 89, 20, 0.28), 0 8px 20px -4px rgba(194, 89, 20, 0.25) !important;
+      transform: translateY(-2px);
+    }
+    .sync-progress-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #c25914, #d97706);
+      width: 0%;
+      transition: width 80ms linear;
+      pointer-events: none;
+    }
+    .sync-word-active {
+      background-color: rgba(194, 89, 20, 0.22);
+      border-radius: 5px;
+      padding: 0 3px;
+      color: #3d0e16;
+      box-shadow: 0 1px 0 0 #c25914;
+    }
+    .match-selected {
+      border-color: #c25914 !important;
+      box-shadow: 0 0 0 3px rgba(194, 89, 20, 0.25) !important;
+      background-color: #fff8ec !important;
+    }
+    .match-slot-hover {
+      border-style: solid !important;
+      border-color: #c25914 !important;
+      background-color: rgba(255, 237, 208, 0.55) !important;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    button, select, input { touch-action: manipulation; }
+    @media (max-width: 639px) {
+      .tile-card {
+        padding: 0.55rem 0.75rem !important;
+        font-size: 0.95rem !important;
+        min-height: 42px;
+      }
+      .pada-box p {
+        font-size: 1.15rem !important;
+        line-height: 1.85 !important;
+      }
+      #wholeSlokaText {
+        font-size: 1.25rem !important;
+        line-height: 1.9 !important;
+      }
+      #matchBankZone, #matchSlotsZone {
+        max-height: none !important;
+        overflow-y: visible !important;
+      }
+    }
+    #mobileStickyBar {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-ivory-50 text-indigoDeep-900 antialiased">
+  <audio id="teacherAudioEl" preload="metadata" playsinline webkit-playsinline class="hidden"></audio>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    <!-- Top Header & Progress -->
+    <header class="mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="../" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-white hover:bg-ivory-100 text-maroon-900 border border-ivory-300 transition shadow-sm">
+            ← All Chapters
+          </a>
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-saffron-100 text-maroon-800 border border-saffron-500/30">
+            శ్రీమద్భగవద్గీతా • అధ్యాయము 6 • ఆత్మసంయమయోగః
+          </span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span id="completedTracker" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-forest-50 text-forest-800 border border-forest-700/25">
+            Completed: 0 / 31
+          </span>
+          <span id="progressCounter" class="text-sm font-medium text-maroon-800/80">
+            Item 1 of 31
+          </span>
+        </div>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-maroon-900">
+        Bhagavad Gita Chapter 6 — Sloka Assembly Trainer
+      </h1>
+      <p class="mt-1 text-sm sm:text-base text-indigoDeep-800/80">
+        Includes beginning &amp; ending salutations and all 29 ślokas (with అర్జున ఉవాచ inside Śloka 1 and శ్రీ భగవానువాచ inside Śloka 2) using your built-in teacher recording.
+      </p>
+
+      <!-- Overall Progress Bar -->
+      <div class="mt-4 w-full h-2.5 bg-ivory-200 rounded-full overflow-hidden border border-ivory-300/60">
+        <div id="overallProgressBar" class="h-full bg-gradient-to-r from-saffron-600 to-forest-700 rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+    </header>
+
+    <!-- Primary App Mode Switcher: Learning Mode | Sloka Assembler | Fill-in-the-Blank Match -->
+    <nav aria-label="Study mode switcher" class="mb-4">
+      <div class="grid grid-cols-3 gap-1.5 bg-white p-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="tablist">
+        <button id="appModeLearnBtn" type="button" data-app-mode="learn" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
+          <span>📖</span><span>Learning Mode</span>
+        </button>
+        <button id="appModeAssembleBtn" type="button" data-app-mode="assemble" role="tab" aria-selected="true" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
+          <span>🧩</span><span>Sloka Assembler</span>
+        </button>
+        <button id="appModeMatchBtn" type="button" data-app-mode="match" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
+          <span>🔢</span><span>Match by Number</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Language Toggle, Bank Mode Toggle & Range Filters -->
+    <section aria-label="Language, bank mode and range filters" class="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- Language Toggle (Telugu / English) -->
+        <div class="inline-flex items-center gap-1 bg-maroon-900/5 p-1.5 rounded-2xl border border-maroon-800/20 shadow-sm" role="group" aria-label="Script and language toggle">
+          <button id="langTeBtn" type="button" data-lang="te" aria-pressed="true" class="lang-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+            తెలుగు
+          </button>
+          <button id="langEnBtn" type="button" data-lang="en" aria-pressed="false" class="lang-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+            English
+          </button>
+        </div>
+
+        <div id="bankModeToggleGroup" class="flex flex-wrap items-center gap-2 bg-ivory-100 p-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="group" aria-label="Word bank mode toggle">
+        <button id="modeCombinedBtn" type="button" data-mode="combined" aria-pressed="true" class="mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+          1-Line (Combined Bank)
+        </button>
+        <button id="modeSeparateBtn" type="button" data-mode="separate" aria-pressed="false" class="mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+          2-Line (Separate Banks)
+        </button>
+      </div>
+
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 bg-ivory-100 px-3 py-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="group" aria-label="Custom śloka range selector">
+        <button id="rangeAllBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition">
+          All
+        </button>
+        <span class="text-ivory-300 hidden sm:inline">|</span>
+        <label for="rangeFromInput" class="text-xs font-semibold text-maroon-900">From:</label>
+        <input id="rangeFromInput" type="number" min="1" max="47" value="1" aria-label="Starting śloka number" class="w-14 text-center px-2 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-indigoDeep-900 border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-saffron-500/40" />
+        <label for="rangeToInput" class="text-xs font-semibold text-maroon-900">To:</label>
+        <input id="rangeToInput" type="number" min="1" max="47" value="47" aria-label="Ending śloka number" class="w-14 text-center px-2 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-indigoDeep-900 border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-saffron-500/40" />
+        <button id="rangeApplyBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-saffron-600 hover:bg-saffron-700 text-white transition shadow-sm">
+          Apply
+        </button>
+      </div>
+    </section>
+
+    <!-- Navigation Bar -->
+    <section id="singleItemNavBar" aria-label="Navigation controls" class="bg-white border border-ivory-300 rounded-2xl p-3.5 sm:p-4 mb-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <button id="prevBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-ivory-100 hover:bg-ivory-200 text-maroon-900 border border-ivory-300 transition disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Previous item">
+          <span aria-hidden="true">←</span><span>Previous</span>
+        </button>
+        <button id="nextBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-ivory-100 hover:bg-ivory-200 text-maroon-900 border border-ivory-300 transition disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Next item">
+          <span>Next</span><span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 flex-1 sm:flex-initial min-w-[210px]">
+        <label for="slokaSelect" class="text-xs font-semibold uppercase tracking-wide text-maroon-800/75 shrink-0">
+          Jump:
+        </label>
+        <select id="slokaSelect" aria-label="Select Opening, any Śloka 1 to 29, or Colophon" class="w-full sm:w-72 px-3 py-2.5 rounded-xl text-sm font-medium bg-ivory-50 text-indigoDeep-900 border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-saffron-500/40"></select>
+      </div>
+
+      <button id="orderToggleBtn" type="button" aria-pressed="false" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium border transition bg-ivory-50 hover:bg-ivory-100 text-maroon-900 border-ivory-300">
+        <span id="orderModeBadge" class="w-2.5 h-2.5 rounded-full bg-forest-700"></span>
+        <span id="orderModeText">Order: Sequential</span>
+      </button>
+    </section>
+
+    <!-- Main Workspace Card -->
+    <main class="bg-white border border-ivory-300 rounded-3xl p-5 sm:p-7 shadow-sm">
+      <!-- Current Item Header -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-ivory-200">
+        <div>
+          <span id="slokaNumberLabel" class="text-xs font-semibold uppercase tracking-wider text-saffron-700"></span>
+          <h2 id="slokaThemeLabel" class="text-lg sm:text-xl font-semibold text-maroon-900 telugu-serif"></h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="mahapranaHeaderBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-900 border border-rose-400/50 shadow-sm"></div>
+          <div id="masteryStatusBadge" class="hidden px-3 py-1 rounded-full text-xs font-semibold"></div>
+        </div>
+      </div>
+
+      <!-- Teacher Recording Audio Control Bar (ONLY Audio Source) -->
+      <section aria-label="Teacher recording audio controls" class="mb-5 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-saffron-50 to-ivory-100 border border-saffron-500/25 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 text-sm font-bold text-maroon-800">
+              <span aria-hidden="true">♪</span>
+              <span>Teacher Audio</span>
+            </span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-forest-100 text-forest-800 border border-forest-700/25 font-semibold">
+              Teacher recording (12:32)
+            </span>
+          </div>
+          <label id="autoPlayToggleWrapper" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-indigoDeep-900 cursor-pointer select-none">
+            <input id="autoSingToggle" type="checkbox" checked class="w-4 h-4 accent-saffron-600 rounded" />
+            <span>Auto-play on line completion</span>
+          </label>
+        </div>
+
+        <!-- Play Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="playLine1Btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-saffron-100 text-maroon-800 border border-saffron-500/30 shadow-sm transition">
+            <span>▶</span><span>Play Line 1</span>
+            <span id="line1TimeTag" class="text-[11px] font-normal text-maroon-800/65"></span>
+          </button>
+          <button id="playLine2Btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-saffron-100 text-maroon-800 border border-saffron-500/30 shadow-sm transition">
+            <span>▶</span><span>Play Line 2</span>
+            <span id="line2TimeTag" class="text-[11px] font-normal text-maroon-800/65"></span>
+          </button>
+          <button id="playFullBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-saffron-600 hover:bg-saffron-700 text-white shadow-sm transition">
+            <span>▶</span><span id="playFullBtnLabel">Play Full</span>
+          </button>
+          <button id="stopAudioBtn" type="button" disabled class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition disabled:bg-ivory-200 disabled:text-indigoDeep-800/45 disabled:cursor-not-allowed disabled:shadow-none">
+            <span>■</span><span>Stop</span>
+          </button>
+          <span id="playbackStatusPill" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-saffron-100 text-maroon-900 border border-saffron-500/30"></span>
+        </div>
+
+        <!-- Repeat (1–20), Speed, Salutation & Speaker Quick-Play -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-saffron-500/15">
+          <div id="assemblerRepeatControls" class="flex flex-wrap items-center gap-2.5">
+            <span class="text-xs font-semibold text-maroon-900">Repeat:</span>
+            <div class="inline-flex items-center rounded-xl bg-white border border-ivory-300 overflow-hidden shadow-sm">
+              <button id="repeatDecBtn" type="button" aria-label="Decrease repetitions" class="px-2.5 py-1.5 text-sm font-bold text-maroon-900 hover:bg-ivory-100 transition">−</button>
+              <input id="repeatCountInput" type="number" min="1" max="20" value="1" aria-label="Repetitions from 1 to 20" class="w-12 text-center text-xs sm:text-sm font-bold text-indigoDeep-900 border-x border-ivory-200 py-1.5 focus:outline-none" />
+              <button id="repeatIncBtn" type="button" aria-label="Increase repetitions" class="px-2.5 py-1.5 text-sm font-bold text-maroon-900 hover:bg-ivory-100 transition">+</button>
+            </div>
+            <input id="repeatSlider" type="range" min="1" max="20" step="1" value="1" aria-label="Repeat slider 1 to 20" class="w-24 sm:w-28 accent-saffron-600" />
+            <span id="repeatLabel" class="text-xs font-semibold text-indigoDeep-800/85">1×</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="quickOpeningBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-saffron-100 text-maroon-800 border border-ivory-300 transition" title="Beginning Salutation (0:00.9–0:15.0)">
+              ♪ Opening
+            </button>
+            <button id="quickColophonBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-saffron-100 text-maroon-800 border border-ivory-300 transition" title="Ending Salutation / Colophon (12:09.7–12:31.8)">
+              ♪ Colophon
+            </button>
+            <label for="rateSlider" class="text-xs font-medium text-indigoDeep-800 ml-1">
+              Speed: <span id="rateValueLabel">1.00x</span>
+            </label>
+            <input id="rateSlider" type="range" min="0.6" max="1.2" step="0.05" value="1.00" class="w-20 accent-saffron-600" />
+          </div>
+        </div>
+      </section>
+
+      <!-- LEARNING MODE PANEL (Full text, 1/4 + 1/2 + Full synced audio, Mahāprāṇa spotlight) -->
+      <section id="learningModePanel" class="hidden mb-6 space-y-5">
+        <!-- Mahāprāṇa Spotlight Card (Unforgettable) -->
+        <div class="rounded-2xl p-4 bg-gradient-to-r from-rose-50 via-amber-50 to-saffron-50 border-2 border-rose-300/70 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="learnMahapranaTitle" class="text-sm font-bold text-rose-900">మహాప్రాణ అక్షరాలు (Aspirated Letters)</span>
+              <span id="learnMahapranaCountPill" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-700 text-white shadow-sm">0</span>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-rose-950 cursor-pointer select-none">
+              <input id="highlightMahapranaToggle" type="checkbox" checked class="w-4 h-4 accent-rose-700 rounded" />
+              <span id="highlightMahapranaLabel">Highlight Mahāprāṇas</span>
+            </label>
+          </div>
+          <div id="learnMahapranaChips" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+
+        <!-- Learning View Layout Choice: 1 Whole | 2 Halves | 4 Quarters -->
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-2xl bg-ivory-50 border border-ivory-300">
+          <span class="text-xs font-bold uppercase tracking-wide text-maroon-800/80 pl-1">Display Layout:</span>
+          <div class="inline-flex flex-wrap items-center gap-1 bg-ivory-100 p-1 rounded-xl border border-ivory-300" role="group" aria-label="Śloka display layout">
+            <button id="learnLayoutWholeBtn" type="button" data-layout="whole" aria-pressed="false" class="learn-layout-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">1 Whole</button>
+            <button id="learnLayoutHalvesBtn" type="button" data-layout="halves" aria-pressed="false" class="learn-layout-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">2 Halves</button>
+            <button id="learnLayoutQuartersBtn" type="button" data-layout="quarters" aria-pressed="true" class="learn-layout-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">4 Quarters</button>
+          </div>
+        </div>
+
+        <!-- Unified Sync Play + Individual Repeat Controls (1–20× per Quarter, Half, or Full) -->
+        <div class="rounded-2xl p-3.5 sm:p-4 bg-gradient-to-r from-saffron-50 to-ivory-100 border border-saffron-500/30 space-y-3">
+          <!-- Row 1: 4 Quarters (Q1–Q4) each with independent Play & Repeat -->
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+            <span class="col-span-2 text-[11px] font-bold uppercase tracking-wider text-maroon-800/75 sm:w-16 shrink-0">Quarters</span>
+
+            <div class="flex sm:inline-flex items-center justify-between gap-1 bg-white p-1 rounded-xl border border-saffron-500/30 shadow-sm">
+              <button id="learnPlayQ1Btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-50 hover:bg-saffron-100 text-maroon-900 transition">▶ Q1</button>
+              <button id="repQ1DecBtn" type="button" aria-label="Decrease Q1 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
+              <input id="repQ1Input" type="number" min="1" max="20" value="3" aria-label="Q1 repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
+              <button id="repQ1IncBtn" type="button" aria-label="Increase Q1 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">+</button>
+              <span class="text-[11px] font-semibold text-indigoDeep-800/65 pr-1">×</span>
+            </div>
+
+            <div class="flex sm:inline-flex items-center justify-between gap-1 bg-white p-1 rounded-xl border border-saffron-500/30 shadow-sm">
+              <button id="learnPlayQ2Btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-50 hover:bg-saffron-100 text-maroon-900 transition">▶ Q2</button>
+              <button id="repQ2DecBtn" type="button" aria-label="Decrease Q2 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
+              <input id="repQ2Input" type="number" min="1" max="20" value="3" aria-label="Q2 repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
+              <button id="repQ2IncBtn" type="button" aria-label="Increase Q2 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">+</button>
+              <span class="text-[11px] font-semibold text-indigoDeep-800/65 pr-1">×</span>
+            </div>
+
+            <div class="flex sm:inline-flex items-center justify-between gap-1 bg-white p-1 rounded-xl border border-saffron-500/30 shadow-sm">
+              <button id="learnPlayQ3Btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-50 hover:bg-saffron-100 text-maroon-900 transition">▶ Q3</button>
+              <button id="repQ3DecBtn" type="button" aria-label="Decrease Q3 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
+              <input id="repQ3Input" type="number" min="1" max="20" value="3" aria-label="Q3 repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
+              <button id="repQ3IncBtn" type="button" aria-label="Increase Q3 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">+</button>
+              <span class="text-[11px] font-semibold text-indigoDeep-800/65 pr-1">×</span>
+            </div>
+
+            <div class="flex sm:inline-flex items-center justify-between gap-1 bg-white p-1 rounded-xl border border-saffron-500/30 shadow-sm">
+              <button id="learnPlayQ4Btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-50 hover:bg-saffron-100 text-maroon-900 transition">▶ Q4</button>
+              <button id="repQ4DecBtn" type="button" aria-label="Decrease Q4 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
+              <input id="repQ4Input" type="number" min="1" max="20" value="3" aria-label="Q4 repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
+              <button id="repQ4IncBtn" type="button" aria-label="Increase Q4 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">+</button>
+              <span class="text-[11px] font-semibold text-indigoDeep-800/65 pr-1">×</span>
+            </div>
+          </div>
+
+          <!-- Row 2: 2 Halves (½ Line 1, ½ Line 2) each with independent Play & Repeat -->
+          <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 pt-2 border-t border-saffron-500/15">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-maroon-800/75 w-full sm:w-16 shrink-0">Halves</span>
+
+            <div class="flex sm:inline-flex items-center justify-between gap-1 bg-white p-1 rounded-xl border border-saffron-500/35 shadow-sm">
+              <button id="learnPlayH1Btn" type="button" class="px-3 py-1 rounded-lg text-xs font-bold bg-saffron-100 hover:bg-saffron-200 text-maroon-900 transition">▶ ½ Line 1</button>
+              <button id="repH1DecBtn" type="button" aria-label="Decrease Line 1 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
+              <input id="repH1Input" type="number" min="1" max="20" value="2" aria-label="Line 1 repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
+              <button id="repH1IncBtn" type="button" aria-label="Increase Line 1 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">+</button>
+              <span class="text-[11px] font-semibold text-indigoDeep-800/65 pr-1">×</span>
+            </div>
+
+            <div class="flex sm:inline-flex items-center justify-between gap-1 bg-white p-1 rounded-xl border border-saffron-500/35 shadow-sm">
+              <button id="learnPlayH2Btn" type="button" class="px-3 py-1 rounded-lg text-xs font-bold bg-saffron-100 hover:bg-saffron-200 text-maroon-900 transition">▶ ½ Line 2</button>
+              <button id="repH2DecBtn" type="button" aria-label="Decrease Line 2 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
+              <input id="repH2Input" type="number" min="1" max="20" value="2" aria-label="Line 2 repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
+              <button id="repH2IncBtn" type="button" aria-label="Increase Line 2 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">+</button>
+              <span class="text-[11px] font-semibold text-indigoDeep-800/65 pr-1">×</span>
+            </div>
+          </div>
+
+          <!-- Row 3: Full Śloka Play + Repeat, Speed, Stop, and Live Status Pill -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-saffron-500/15">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-maroon-800/75 w-full sm:w-16 shrink-0">Full</span>
+
+            <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-saffron-600/40 shadow-sm">
+              <button id="learnPlayFullBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-saffron-600 hover:bg-saffron-700 text-white transition">▶ Full Śloka</button>
+              <button id="repFDecBtn" type="button" aria-label="Decrease full repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
+              <input id="repFInput" type="number" min="1" max="20" value="1" aria-label="Full śloka repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
+              <button id="repFIncBtn" type="button" aria-label="Increase full repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">+</button>
+              <span class="text-[11px] font-semibold text-indigoDeep-800/65 pr-1">×</span>
+            </div>
+
+            <button id="learnStopBtn" type="button" disabled class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition disabled:bg-ivory-200 disabled:text-indigoDeep-800/45 disabled:cursor-not-allowed disabled:shadow-none">■ Stop</button>
+
+            <div class="inline-flex items-center gap-2 ml-auto flex-wrap">
+              <label for="learnRateSlider" class="text-xs font-semibold text-indigoDeep-800">Speed: <span id="learnRateLabel">1.00x</span></label>
+              <input id="learnRateSlider" type="range" min="0.6" max="1.2" step="0.05" value="1.00" class="w-24 accent-saffron-600" />
+            </div>
+
+            <span id="learnStatusPill" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-saffron-100 text-maroon-900 border border-saffron-500/35"></span>
+          </div>
+        </div>
+
+        <!-- Synced 1 Whole Śloka Display -->
+        <div id="learnWholeView" class="hidden">
+          <div id="wholeSlokaBox" role="button" tabindex="0" class="pada-box cursor-pointer rounded-2xl p-5 sm:p-6 bg-white border-2 border-ivory-200 hover:border-saffron-500/50 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Complete Śloka</span>
+              <span id="wholeSlokaTime" class="text-[11px] font-medium text-indigoDeep-800/60"></span>
+            </div>
+            <p id="wholeSlokaText" class="telugu-serif text-2xl sm:text-3xl font-semibold text-maroon-900 leading-[2.0]"></p>
+            <div id="wholeProgBar" class="sync-progress-bar"></div>
+          </div>
+        </div>
+
+        <!-- Synced 2 Halves (Line 1 & Line 2) Display -->
+        <div id="learnHalvesView" class="hidden space-y-3">
+          <div id="halfBox1" role="button" tabindex="0" class="pada-box cursor-pointer rounded-2xl p-4 sm:p-5 bg-white border-2 border-ivory-200 hover:border-saffron-500/50 shadow-sm">
+            <div class="flex items-center justify-between mb-1.5">
+              <span id="halfLabel1" class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Line 1 (½ Śloka)</span>
+              <span id="halfTime1" class="text-[11px] font-medium text-indigoDeep-800/60"></span>
+            </div>
+            <p id="halfText1" class="telugu-serif text-xl sm:text-2xl font-semibold text-maroon-900 leading-relaxed"></p>
+            <div id="halfProgBar1" class="sync-progress-bar"></div>
+          </div>
+          <div id="halfBox2" role="button" tabindex="0" class="pada-box cursor-pointer rounded-2xl p-4 sm:p-5 bg-white border-2 border-ivory-200 hover:border-saffron-500/50 shadow-sm">
+            <div class="flex items-center justify-between mb-1.5">
+              <span id="halfLabel2" class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Line 2 (½ Śloka)</span>
+              <span id="halfTime2" class="text-[11px] font-medium text-indigoDeep-800/60"></span>
+            </div>
+            <p id="halfText2" class="telugu-serif text-xl sm:text-2xl font-semibold text-maroon-900 leading-relaxed"></p>
+            <div id="halfProgBar2" class="sync-progress-bar"></div>
+          </div>
+        </div>
+
+        <!-- Synced 4-Quarter Full Śloka Display -->
+        <div id="learnQuartersView" class="space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div id="padaBox1" role="button" tabindex="0" class="pada-box cursor-pointer rounded-2xl p-4 sm:p-5 bg-white border-2 border-ivory-200 hover:border-saffron-500/50 shadow-sm">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Quarter 1 (¼ Pāda 1)</span>
+                <span id="padaTime1" class="text-[11px] font-medium text-indigoDeep-800/60"></span>
+              </div>
+              <p id="padaText1" class="telugu-serif text-xl sm:text-2xl font-semibold text-maroon-900 leading-relaxed"></p>
+              <div id="padaProgBar1" class="sync-progress-bar"></div>
+            </div>
+            <div id="padaBox2" role="button" tabindex="0" class="pada-box cursor-pointer rounded-2xl p-4 sm:p-5 bg-white border-2 border-ivory-200 hover:border-saffron-500/50 shadow-sm">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Quarter 2 (¼ Pāda 2)</span>
+                <span id="padaTime2" class="text-[11px] font-medium text-indigoDeep-800/60"></span>
+              </div>
+              <p id="padaText2" class="telugu-serif text-xl sm:text-2xl font-semibold text-maroon-900 leading-relaxed"></p>
+              <div id="padaProgBar2" class="sync-progress-bar"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div id="padaBox3" role="button" tabindex="0" class="pada-box cursor-pointer rounded-2xl p-4 sm:p-5 bg-white border-2 border-ivory-200 hover:border-saffron-500/50 shadow-sm">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Quarter 3 (¼ Pāda 3)</span>
+                <span id="padaTime3" class="text-[11px] font-medium text-indigoDeep-800/60"></span>
+              </div>
+              <p id="padaText3" class="telugu-serif text-xl sm:text-2xl font-semibold text-maroon-900 leading-relaxed"></p>
+              <div id="padaProgBar3" class="sync-progress-bar"></div>
+            </div>
+            <div id="padaBox4" role="button" tabindex="0" class="pada-box cursor-pointer rounded-2xl p-4 sm:p-5 bg-white border-2 border-ivory-200 hover:border-saffron-500/50 shadow-sm">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Quarter 4 (¼ Pāda 4)</span>
+                <span id="padaTime4" class="text-[11px] font-medium text-indigoDeep-800/60"></span>
+              </div>
+              <p id="padaText4" class="telugu-serif text-xl sm:text-2xl font-semibold text-maroon-900 leading-relaxed"></p>
+              <div id="padaProgBar4" class="sync-progress-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Always-visible Meaning in Learning Mode -->
+        <div class="rounded-2xl p-4 sm:p-5 bg-forest-50/90 border border-forest-700/25">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <h3 id="learnMeaningHeading" class="text-sm font-bold text-forest-800">తెలుగు తాత్పర్యము (Telugu Meaning)</h3>
+            <span id="learnMeaningTag" class="text-xs font-semibold text-forest-700"></span>
+          </div>
+          <p id="learnMeaningText" class="telugu-text text-base sm:text-lg text-indigoDeep-900"></p>
+        </div>
+      </section>
+
+      <!-- WRAPPER FOR EXISTING SLOKA ASSEMBLER MODE -->
+      <div id="assemblerModePanel">
+      <!-- Active Line Indicator (1-Line Combined Bank mode) -->
+      <div id="activeLineBanner" class="mb-4 flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-saffron-50 border border-saffron-500/30 text-xs sm:text-sm">
+        <span class="font-medium text-maroon-900">
+          Tap/Click placement target:
+          <strong id="activeLineLabel" class="text-saffron-700">Line 1 (ప్రథమ పాదము)</strong>
+        </span>
+        <div class="flex items-center gap-1.5">
+          <button id="targetLine1Btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition border">Target Line 1</button>
+          <button id="targetLine2Btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition border">Target Line 2</button>
+        </div>
+      </div>
+
+      <!-- TWO TARGET DROP ZONES -->
+      <div class="space-y-5 mb-5">
+        <!-- LINE 1 SECTION -->
+        <section id="line1Card" class="rounded-2xl p-4 sm:p-5 bg-ivory-50 border-2 border-ivory-200 transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <h3 id="line1Heading" class="text-sm sm:text-base font-bold text-maroon-900">Line 1 (ప్రథమ పాదము)</h3>
+              <span id="line1ActivePill" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-saffron-100 text-saffron-700 border border-saffron-500/30">Active</span>
+              <span id="line1Badge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="cardPlayLine1Btn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-saffron-100 text-maroon-800 border border-saffron-500/30 transition">
+                ▶ Play
+              </button>
+              <button id="checkLine1Btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-saffron-600 hover:bg-saffron-700 text-white transition">
+                Check Line 1
+              </button>
+            </div>
+          </div>
+
+          <div id="assembledLine1Zone" role="region" aria-label="Assembled Line 1 drop zone" class="min-h-[84px] p-3.5 rounded-xl bg-white border-2 border-dashed border-ivory-300 flex flex-wrap items-start content-start gap-2 transition">
+            <p id="assembledLine1Placeholder" class="w-full text-center py-4 text-xs sm:text-sm text-indigoDeep-800/45 pointer-events-none">
+              Drag or tap words here to build Line 1…
+            </p>
+          </div>
+
+          <div id="separateBank1Wrapper" class="hidden mt-3.5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-semibold text-maroon-800/75">Line 1 Word Bank</span>
+              <span id="remainingLine1Label" class="text-xs text-indigoDeep-800/60">0 remaining</span>
+            </div>
+            <div id="bankLine1Zone" role="region" aria-label="Line 1 word bank" class="min-h-[68px] p-3 rounded-xl bg-ivory-100/90 border border-ivory-300 flex flex-wrap items-start content-start gap-2 transition"></div>
+          </div>
+        </section>
+
+        <!-- LINE 2 SECTION -->
+        <section id="line2Card" class="rounded-2xl p-4 sm:p-5 bg-ivory-50 border-2 border-ivory-200 transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <h3 id="line2Heading" class="text-sm sm:text-base font-bold text-maroon-900">Line 2 (ద్వితీయ పాదము)</h3>
+              <span id="line2ActivePill" class="hidden px-2 py-0.5 rounded-full text-[11px] font-semibold bg-saffron-100 text-saffron-700 border border-saffron-500/30">Active</span>
+              <span id="line2Badge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="cardPlayLine2Btn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-saffron-100 text-maroon-800 border border-saffron-500/30 transition">
+                ▶ Play
+              </button>
+              <button id="checkLine2Btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-saffron-600 hover:bg-saffron-700 text-white transition">
+                Check Line 2
+              </button>
+            </div>
+          </div>
+
+          <div id="assembledLine2Zone" role="region" aria-label="Assembled Line 2 drop zone" class="min-h-[84px] p-3.5 rounded-xl bg-white border-2 border-dashed border-ivory-300 flex flex-wrap items-start content-start gap-2 transition">
+            <p id="assembledLine2Placeholder" class="w-full text-center py-4 text-xs sm:text-sm text-indigoDeep-800/45 pointer-events-none">
+              Drag or tap words here to build Line 2…
+            </p>
+          </div>
+
+          <div id="separateBank2Wrapper" class="hidden mt-3.5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-semibold text-maroon-800/75">Line 2 Word Bank</span>
+              <span id="remainingLine2Label" class="text-xs text-indigoDeep-800/60">0 remaining</span>
+            </div>
+            <div id="bankLine2Zone" role="region" aria-label="Line 2 word bank" class="min-h-[68px] p-3 rounded-xl bg-ivory-100/90 border border-ivory-300 flex flex-wrap items-start content-start gap-2 transition"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- COMBINED WORD BANK -->
+      <section id="combinedBankWrapper" class="mb-6 rounded-2xl p-4 sm:p-5 bg-ivory-100 border border-ivory-300">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <h3 class="text-sm font-bold text-maroon-900">Combined Jumbled Word Bank (Lines 1 &amp; 2)</h3>
+          <span id="remainingCombinedLabel" class="text-xs font-semibold text-maroon-800/75">0 remaining</span>
+        </div>
+        <div id="combinedBankZone" role="region" aria-label="Combined jumbled word bank" class="min-h-[88px] p-3.5 rounded-xl bg-white/90 border-2 border-dashed border-ivory-300 flex flex-wrap items-start content-start gap-2 transition"></div>
+      </section>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-ivory-200">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="checkOrderBtn" type="button" class="px-5 py-3 rounded-xl text-sm font-semibold bg-saffron-600 hover:bg-saffron-700 text-white shadow-sm transition">Check Order</button>
+          <button id="shuffleBtn" type="button" class="px-4 py-3 rounded-xl text-sm font-medium bg-ivory-100 hover:bg-ivory-200 text-maroon-900 border border-ivory-300 transition">Shuffle Words</button>
+          <button id="resetBtn" type="button" class="px-4 py-3 rounded-xl text-sm font-medium bg-ivory-100 hover:bg-ivory-200 text-maroon-900 border border-ivory-300 transition">Reset</button>
+          <button id="revealBtn" type="button" class="px-4 py-3 rounded-xl text-sm font-medium bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-500/30 transition">Reveal Answer</button>
+        </div>
+
+        <button id="meaningToggleBtn" type="button" aria-expanded="false" class="px-4 py-3 rounded-xl text-sm font-medium bg-forest-50 hover:bg-forest-100 text-forest-800 border border-forest-700/25 transition">
+          <span id="meaningToggleText">Show Telugu Meaning</span>
+        </button>
+      </div>
+
+      <div id="feedbackPanel" class="hidden mt-5 rounded-2xl p-4 sm:p-5 border transition" role="status" aria-live="polite"></div>
+
+      <div id="meaningPanel" class="hidden mt-5 rounded-2xl p-4 sm:p-5 bg-forest-50/90 border border-forest-700/25">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h3 id="meaningHeading" class="text-sm font-bold text-forest-800 telugu-text">తెలుగు తాత్పర్యము (Telugu Meaning)</h3>
+          <span id="meaningSlokaTag" class="text-xs font-semibold text-forest-700"></span>
+        </div>
+        <p id="teluguMeaningText" class="telugu-text text-base sm:text-lg text-indigoDeep-900 mb-3"></p>
+        <div class="pt-3 border-t border-forest-700/20">
+          <div class="text-xs font-semibold uppercase tracking-wider text-maroon-800/70 mb-1">Complete Reference Text</div>
+          <p id="referenceSlokaText" class="telugu-serif text-base sm:text-lg font-medium text-maroon-900"></p>
+        </div>
+      </div>
+      </div><!-- /assemblerModePanel -->
+
+      <!-- FILL-IN-THE-BLANK MATCH BY NUMBER MODE -->
+      <section id="matchModePanel" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-maroon-900">Match Each Śloka to Its Number</h3>
+            <p class="text-xs sm:text-sm text-indigoDeep-800/80">
+              Drag a śloka card into its numbered blank slot (or click a card, then click a slot). Use the <strong>From / To</strong> selector above to pick any range of ślokas (e.g., 1–5, 8–14, or All).
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white text-rose-900 border border-rose-300 cursor-pointer select-none shadow-sm">
+              <input id="matchHighlightMpToggle" type="checkbox" checked class="w-3.5 h-3.5 accent-rose-700 rounded" />
+              <span>Highlight Mahāprāṇas</span>
+            </label>
+            <span id="matchScoreBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-white text-maroon-900 border border-ivory-300 shadow-sm">Placed: 0 / 0</span>
+          </div>
+        </div>
+
+        <!-- Match Controls -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="matchCheckBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-saffron-600 hover:bg-saffron-700 text-white shadow-sm transition">Check Matches</button>
+          <button id="matchShuffleBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-ivory-100 hover:bg-ivory-200 text-maroon-900 border border-ivory-300 transition">Shuffle Bank</button>
+          <button id="matchResetBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-ivory-100 hover:bg-ivory-200 text-maroon-900 border border-ivory-300 transition">Reset</button>
+          <button id="matchRevealBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-500/30 transition">Reveal Answers</button>
+          <button id="matchStopBtn" type="button" disabled class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition disabled:bg-ivory-200 disabled:text-indigoDeep-800/45 disabled:cursor-not-allowed disabled:shadow-none">■ Stop Audio</button>
+        </div>
+
+        <div id="matchFeedbackPanel" class="hidden rounded-2xl p-4 border text-sm font-semibold"></div>
+
+        <!-- Two-Column Match Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+          <!-- Jumbled Śloka Bank -->
+          <div class="rounded-2xl p-4 bg-ivory-100 border border-ivory-300">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-maroon-900">Śloka Bank</h4>
+              <span id="matchRemainingLabel" class="text-xs font-semibold text-maroon-800/75">0 remaining</span>
+            </div>
+            <div id="matchBankZone" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Numbered Blank Slots -->
+          <div class="rounded-2xl p-4 bg-ivory-50 border border-ivory-300">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-maroon-900">Numbered Blank Slots</h4>
+              <span class="text-xs text-indigoDeep-800/65">Drop matching śloka</span>
+            </div>
+            <div id="matchSlotsZone" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-6 text-center text-xs text-maroon-800/65">
+      Tip: Use <strong>Repeat (1×–20×)</strong> to loop any line, speaker introduction, salutation, or full śloka with your teacher recording.
+    </footer>
+  </div>
+
+  <script>
+    // Embedded teacher recording (plain_chapter-6.mp3 compressed mono 40kbps, 12:32)
+    const TEACHER_AUDIO_SRC = "./audio.mp3";
+
+    const AUDIO_TIMESTAMPS = {
+  "opening": {
+    "l1Start": 1.04,
+    "l1End": 6.58,
+    "l2Start": 7.02,
+    "l2End": 13.62
+  },
+  "colophon": {
+    "l1Start": 729.69,
+    "l1End": 737.67,
+    "l2Start": 738.01,
+    "l2End": 751.79
+  },
+  "slokas": {
+    "1": {
+      "l1Start": 14.07,
+      "l1End": 24.87,
+      "l2Start": 25.23,
+      "l2End": 32.28
+    },
+    "2": {
+      "l1Start": 32.76,
+      "l1End": 40.19,
+      "l2Start": 40.69,
+      "l2End": 47.57
+    },
+    "3": {
+      "l1Start": 48.09,
+      "l1End": 55.24,
+      "l2Start": 55.69,
+      "l2End": 62.78
+    },
+    "4": {
+      "l1Start": 63.19,
+      "l1End": 70.22,
+      "l2Start": 70.57,
+      "l2End": 78.29
+    },
+    "5": {
+      "l1Start": 78.69,
+      "l1End": 86.1,
+      "l2Start": 86.53,
+      "l2End": 94.7
+    },
+    "6": {
+      "l1Start": 95.19,
+      "l1End": 103.32,
+      "l2Start": 103.72,
+      "l2End": 111.16
+    },
+    "7": {
+      "l1Start": 111.74,
+      "l1End": 118.98,
+      "l2Start": 119.36,
+      "l2End": 126.86
+    },
+    "8": {
+      "l1Start": 127.38,
+      "l1End": 134.8,
+      "l2Start": 135.37,
+      "l2End": 142.4
+    },
+    "9": {
+      "l1Start": 142.93,
+      "l1End": 149.0,
+      "l2Start": 149.47,
+      "l2End": 155.61
+    },
+    "10": {
+      "l1Start": 156.07,
+      "l1End": 162.96,
+      "l2Start": 163.44,
+      "l2End": 170.31
+    },
+    "11": {
+      "l1Start": 170.79,
+      "l1End": 178.01,
+      "l2Start": 178.44,
+      "l2End": 185.25
+    },
+    "12": {
+      "l1Start": 185.77,
+      "l1End": 192.6,
+      "l2Start": 193.06,
+      "l2End": 199.79
+    },
+    "13": {
+      "l1Start": 200.17,
+      "l1End": 207.12,
+      "l2Start": 207.55,
+      "l2End": 215.16
+    },
+    "14": {
+      "l1Start": 215.9,
+      "l1End": 223.44,
+      "l2Start": 223.9,
+      "l2End": 230.74
+    },
+    "15": {
+      "l1Start": 231.24,
+      "l1End": 238.61,
+      "l2Start": 239.03,
+      "l2End": 245.82
+    },
+    "16": {
+      "l1Start": 246.32,
+      "l1End": 253.61,
+      "l2Start": 254.05,
+      "l2End": 260.7
+    },
+    "17": {
+      "l1Start": 261.83,
+      "l1End": 268.12,
+      "l2Start": 268.56,
+      "l2End": 275.49
+    },
+    "18": {
+      "l1Start": 275.91,
+      "l1End": 282.64,
+      "l2Start": 283.04,
+      "l2End": 290.3
+    },
+    "19": {
+      "l1Start": 290.7,
+      "l1End": 298.24,
+      "l2Start": 298.65,
+      "l2End": 305.44
+    },
+    "20": {
+      "l1Start": 305.98,
+      "l1End": 312.39,
+      "l2Start": 312.77,
+      "l2End": 319.92
+    },
+    "21": {
+      "l1Start": 320.41,
+      "l1End": 327.37,
+      "l2Start": 327.85,
+      "l2End": 333.81
+    },
+    "22": {
+      "l1Start": 334.31,
+      "l1End": 341.62,
+      "l2Start": 342.11,
+      "l2End": 348.6
+    },
+    "23": {
+      "l1Start": 349.08,
+      "l1End": 355.36,
+      "l2Start": 355.9,
+      "l2End": 363.38
+    },
+    "24": {
+      "l1Start": 364.12,
+      "l1End": 372.01,
+      "l2Start": 372.46,
+      "l2End": 378.74
+    },
+    "25": {
+      "l1Start": 379.19,
+      "l1End": 385.85,
+      "l2Start": 386.35,
+      "l2End": 392.56
+    },
+    "26": {
+      "l1Start": 392.93,
+      "l1End": 398.9,
+      "l2Start": 399.29,
+      "l2End": 405.86
+    },
+    "27": {
+      "l1Start": 406.35,
+      "l1End": 412.49,
+      "l2Start": 412.83,
+      "l2End": 418.83
+    },
+    "28": {
+      "l1Start": 419.29,
+      "l1End": 426.8,
+      "l2Start": 427.22,
+      "l2End": 433.82
+    },
+    "29": {
+      "l1Start": 434.15,
+      "l1End": 441.03,
+      "l2Start": 441.57,
+      "l2End": 448.55
+    },
+    "30": {
+      "l1Start": 449.06,
+      "l1End": 455.85,
+      "l2Start": 456.41,
+      "l2End": 462.83
+    },
+    "31": {
+      "l1Start": 463.44,
+      "l1End": 470.56,
+      "l2Start": 470.95,
+      "l2End": 477.65
+    },
+    "32": {
+      "l1Start": 478.07,
+      "l1End": 484.75,
+      "l2Start": 485.18,
+      "l2End": 491.69
+    },
+    "33": {
+      "l1Start": 492.12,
+      "l1End": 502.19,
+      "l2Start": 502.67,
+      "l2End": 510.33
+    },
+    "34": {
+      "l1Start": 511.05,
+      "l1End": 517.04,
+      "l2Start": 517.46,
+      "l2End": 524.46
+    },
+    "35": {
+      "l1Start": 524.98,
+      "l1End": 535.03,
+      "l2Start": 535.4,
+      "l2End": 543.28
+    },
+    "36": {
+      "l1Start": 543.71,
+      "l1End": 550.5,
+      "l2Start": 550.96,
+      "l2End": 558.28
+    },
+    "37": {
+      "l1Start": 558.74,
+      "l1End": 568.3,
+      "l2Start": 569.23,
+      "l2End": 575.49
+    },
+    "38": {
+      "l1Start": 576.01,
+      "l1End": 582.91,
+      "l2Start": 583.47,
+      "l2End": 590.34
+    },
+    "39": {
+      "l1Start": 591.07,
+      "l1End": 598.42,
+      "l2Start": 599.16,
+      "l2End": 606.45
+    },
+    "40": {
+      "l1Start": 606.93,
+      "l1End": 617.08,
+      "l2Start": 617.46,
+      "l2End": 623.65
+    },
+    "41": {
+      "l1Start": 624.22,
+      "l1End": 631.66,
+      "l2Start": 632.09,
+      "l2End": 639.74
+    },
+    "42": {
+      "l1Start": 640.3,
+      "l1End": 646.83,
+      "l2Start": 647.2,
+      "l2End": 653.79
+    },
+    "43": {
+      "l1Start": 654.25,
+      "l1End": 661.02,
+      "l2Start": 661.44,
+      "l2End": 667.87
+    },
+    "44": {
+      "l1Start": 668.38,
+      "l1End": 675.75,
+      "l2Start": 676.23,
+      "l2End": 683.08
+    },
+    "45": {
+      "l1Start": 683.61,
+      "l1End": 691.11,
+      "l2Start": 691.6,
+      "l2End": 698.12
+    },
+    "46": {
+      "l1Start": 698.75,
+      "l1End": 705.88,
+      "l2Start": 706.41,
+      "l2End": 714.1
+    },
+    "47": {
+      "l1Start": 714.61,
+      "l1End": 721.52,
+      "l2Start": 721.88,
+      "l2End": 729.16
+    }
+  },
+  "speakers": {
+    "1": {
+      "start": 14.07,
+      "end": 17.32,
+      "label": "శ్రీ భగవానువాచ"
+    },
+    "33": {
+      "start": 492.12,
+      "end": 494.26,
+      "label": "అర్జున ఉవాచ"
+    },
+    "35": {
+      "start": 524.98,
+      "end": 528.28,
+      "label": "శ్రీ భగవానువాచ"
+    },
+    "37": {
+      "start": 558.74,
+      "end": 560.93,
+      "label": "అర్జున ఉవాచ"
+    },
+    "40": {
+      "start": 606.93,
+      "end": 610.07,
+      "label": "శ్రీ భగవానువాచ"
+    }
+  }
+};
+
+    const PADA_TIMESTAMPS = {
+  "1": {
+    "p1": [
+      14.07,
+      21.07
+    ],
+    "p2": [
+      21.51,
+      24.87
+    ],
+    "p3": [
+      25.23,
+      28.71
+    ],
+    "p4": [
+      29.11,
+      32.28
+    ]
+  },
+  "2": {
+    "p1": [
+      32.76,
+      36.51
+    ],
+    "p2": [
+      36.97,
+      40.19
+    ],
+    "p3": [
+      40.69,
+      44.17
+    ],
+    "p4": [
+      44.62,
+      47.57
+    ]
+  },
+  "3": {
+    "p1": [
+      48.09,
+      51.8
+    ],
+    "p2": [
+      52.28,
+      55.24
+    ],
+    "p3": [
+      55.69,
+      59.46
+    ],
+    "p4": [
+      59.86,
+      62.78
+    ]
+  },
+  "4": {
+    "p1": [
+      63.19,
+      66.91
+    ],
+    "p2": [
+      67.37,
+      70.22
+    ],
+    "p3": [
+      70.57,
+      74.06
+    ],
+    "p4": [
+      74.45,
+      78.29
+    ]
+  },
+  "5": {
+    "p1": [
+      78.69,
+      82.46
+    ],
+    "p2": [
+      82.9,
+      86.1
+    ],
+    "p3": [
+      86.53,
+      90.72
+    ],
+    "p4": [
+      91.22,
+      94.7
+    ]
+  },
+  "6": {
+    "p1": [
+      95.19,
+      98.96
+    ],
+    "p2": [
+      99.41,
+      103.32
+    ],
+    "p3": [
+      103.72,
+      107.08
+    ],
+    "p4": [
+      107.47,
+      111.16
+    ]
+  },
+  "7": {
+    "p1": [
+      111.74,
+      115.36
+    ],
+    "p2": [
+      115.77,
+      118.98
+    ],
+    "p3": [
+      119.36,
+      123.03
+    ],
+    "p4": [
+      123.5,
+      126.86
+    ]
+  },
+  "8": {
+    "p1": [
+      127.38,
+      131.08
+    ],
+    "p2": [
+      131.5,
+      134.8
+    ],
+    "p3": [
+      135.37,
+      138.77
+    ],
+    "p4": [
+      139.09,
+      142.4
+    ]
+  },
+  "9": {
+    "p1": [
+      142.93,
+      145.97
+    ],
+    "p2": [
+      145.97,
+      149.0
+    ],
+    "p3": [
+      149.47,
+      152.27
+    ],
+    "p4": [
+      152.66,
+      155.61
+    ]
+  },
+  "10": {
+    "p1": [
+      156.07,
+      159.35
+    ],
+    "p2": [
+      159.76,
+      162.96
+    ],
+    "p3": [
+      163.44,
+      167.11
+    ],
+    "p4": [
+      167.49,
+      170.31
+    ]
+  },
+  "11": {
+    "p1": [
+      170.79,
+      174.65
+    ],
+    "p2": [
+      175.03,
+      178.01
+    ],
+    "p3": [
+      178.44,
+      181.81
+    ],
+    "p4": [
+      182.23,
+      185.25
+    ]
+  },
+  "12": {
+    "p1": [
+      185.77,
+      189.41
+    ],
+    "p2": [
+      189.81,
+      192.6
+    ],
+    "p3": [
+      193.06,
+      196.27
+    ],
+    "p4": [
+      196.77,
+      199.79
+    ]
+  },
+  "13": {
+    "p1": [
+      200.17,
+      203.78
+    ],
+    "p2": [
+      204.21,
+      207.12
+    ],
+    "p3": [
+      207.55,
+      211.46
+    ],
+    "p4": [
+      212.07,
+      215.16
+    ]
+  },
+  "14": {
+    "p1": [
+      215.9,
+      219.74
+    ],
+    "p2": [
+      220.17,
+      223.44
+    ],
+    "p3": [
+      223.9,
+      227.19
+    ],
+    "p4": [
+      227.61,
+      230.74
+    ]
+  },
+  "15": {
+    "p1": [
+      231.24,
+      235.08
+    ],
+    "p2": [
+      235.5,
+      238.61
+    ],
+    "p3": [
+      239.03,
+      242.41
+    ],
+    "p4": [
+      242.81,
+      245.82
+    ]
+  },
+  "16": {
+    "p1": [
+      246.32,
+      250.03
+    ],
+    "p2": [
+      250.46,
+      253.61
+    ],
+    "p3": [
+      254.05,
+      257.12
+    ],
+    "p4": [
+      257.58,
+      260.7
+    ]
+  },
+  "17": {
+    "p1": [
+      261.83,
+      264.8
+    ],
+    "p2": [
+      265.21,
+      268.12
+    ],
+    "p3": [
+      268.56,
+      271.85
+    ],
+    "p4": [
+      272.29,
+      275.49
+    ]
+  },
+  "18": {
+    "p1": [
+      275.91,
+      278.94
+    ],
+    "p2": [
+      279.39,
+      282.64
+    ],
+    "p3": [
+      283.04,
+      286.59
+    ],
+    "p4": [
+      287.11,
+      290.3
+    ]
+  },
+  "19": {
+    "p1": [
+      290.7,
+      294.57
+    ],
+    "p2": [
+      295.0,
+      298.24
+    ],
+    "p3": [
+      298.65,
+      301.6
+    ],
+    "p4": [
+      302.05,
+      305.44
+    ]
+  },
+  "20": {
+    "p1": [
+      305.98,
+      309.02
+    ],
+    "p2": [
+      309.34,
+      312.39
+    ],
+    "p3": [
+      312.77,
+      316.56
+    ],
+    "p4": [
+      316.97,
+      319.92
+    ]
+  },
+  "21": {
+    "p1": [
+      320.41,
+      323.77
+    ],
+    "p2": [
+      324.16,
+      327.37
+    ],
+    "p3": [
+      327.85,
+      330.67
+    ],
+    "p4": [
+      331.01,
+      333.81
+    ]
+  },
+  "22": {
+    "p1": [
+      334.31,
+      337.98
+    ],
+    "p2": [
+      338.4,
+      341.62
+    ],
+    "p3": [
+      342.11,
+      345.35
+    ],
+    "p4": [
+      345.78,
+      348.6
+    ]
+  },
+  "23": {
+    "p1": [
+      349.08,
+      352.22
+    ],
+    "p2": [
+      352.22,
+      355.36
+    ],
+    "p3": [
+      355.9,
+      359.33
+    ],
+    "p4": [
+      359.82,
+      363.38
+    ]
+  },
+  "24": {
+    "p1": [
+      364.12,
+      367.79
+    ],
+    "p2": [
+      368.22,
+      372.01
+    ],
+    "p3": [
+      372.46,
+      375.7
+    ],
+    "p4": [
+      376.09,
+      378.74
+    ]
+  },
+  "25": {
+    "p1": [
+      379.19,
+      382.27
+    ],
+    "p2": [
+      382.66,
+      385.85
+    ],
+    "p3": [
+      386.35,
+      389.51
+    ],
+    "p4": [
+      389.94,
+      392.56
+    ]
+  },
+  "26": {
+    "p1": [
+      392.93,
+      395.85
+    ],
+    "p2": [
+      396.25,
+      398.9
+    ],
+    "p3": [
+      399.29,
+      402.41
+    ],
+    "p4": [
+      402.8,
+      405.86
+    ]
+  },
+  "27": {
+    "p1": [
+      406.35,
+      409.41
+    ],
+    "p2": [
+      409.78,
+      412.49
+    ],
+    "p3": [
+      412.83,
+      415.57
+    ],
+    "p4": [
+      415.96,
+      418.83
+    ]
+  },
+  "28": {
+    "p1": [
+      419.29,
+      423.39
+    ],
+    "p2": [
+      423.74,
+      426.8
+    ],
+    "p3": [
+      427.22,
+      430.37
+    ],
+    "p4": [
+      430.74,
+      433.82
+    ]
+  },
+  "29": {
+    "p1": [
+      434.15,
+      437.74
+    ],
+    "p2": [
+      438.11,
+      441.03
+    ],
+    "p3": [
+      441.57,
+      445.28
+    ],
+    "p4": [
+      445.64,
+      448.55
+    ]
+  },
+  "30": {
+    "p1": [
+      449.06,
+      452.69
+    ],
+    "p2": [
+      453.09,
+      455.85
+    ],
+    "p3": [
+      456.41,
+      459.7
+    ],
+    "p4": [
+      460.14,
+      462.83
+    ]
+  },
+  "31": {
+    "p1": [
+      463.44,
+      466.89
+    ],
+    "p2": [
+      467.2,
+      470.56
+    ],
+    "p3": [
+      470.95,
+      474.14
+    ],
+    "p4": [
+      474.51,
+      477.65
+    ]
+  },
+  "32": {
+    "p1": [
+      478.07,
+      481.71
+    ],
+    "p2": [
+      482.07,
+      484.75
+    ],
+    "p3": [
+      485.18,
+      488.16
+    ],
+    "p4": [
+      488.52,
+      491.69
+    ]
+  },
+  "33": {
+    "p1": [
+      492.12,
+      498.99
+    ],
+    "p2": [
+      499.35,
+      502.19
+    ],
+    "p3": [
+      502.67,
+      506.13
+    ],
+    "p4": [
+      506.73,
+      510.33
+    ]
+  },
+  "34": {
+    "p1": [
+      511.05,
+      514.03
+    ],
+    "p2": [
+      514.43,
+      517.04
+    ],
+    "p3": [
+      517.46,
+      520.92
+    ],
+    "p4": [
+      521.38,
+      524.46
+    ]
+  },
+  "35": {
+    "p1": [
+      524.98,
+      531.74
+    ],
+    "p2": [
+      532.1,
+      535.03
+    ],
+    "p3": [
+      535.4,
+      539.17
+    ],
+    "p4": [
+      539.61,
+      543.28
+    ]
+  },
+  "36": {
+    "p1": [
+      543.71,
+      547.13
+    ],
+    "p2": [
+      547.57,
+      550.5
+    ],
+    "p3": [
+      550.96,
+      554.12
+    ],
+    "p4": [
+      555.0,
+      558.28
+    ]
+  },
+  "37": {
+    "p1": [
+      558.74,
+      564.64
+    ],
+    "p2": [
+      565.1,
+      568.3
+    ],
+    "p3": [
+      569.23,
+      572.31
+    ],
+    "p4": [
+      572.73,
+      575.49
+    ]
+  },
+  "38": {
+    "p1": [
+      576.01,
+      579.61
+    ],
+    "p2": [
+      580.1,
+      582.91
+    ],
+    "p3": [
+      583.47,
+      586.75
+    ],
+    "p4": [
+      587.19,
+      590.34
+    ]
+  },
+  "39": {
+    "p1": [
+      591.07,
+      594.63
+    ],
+    "p2": [
+      595.15,
+      598.42
+    ],
+    "p3": [
+      599.16,
+      602.77
+    ],
+    "p4": [
+      603.22,
+      606.45
+    ]
+  },
+  "40": {
+    "p1": [
+      606.93,
+      613.74
+    ],
+    "p2": [
+      614.17,
+      617.08
+    ],
+    "p3": [
+      617.46,
+      620.54
+    ],
+    "p4": [
+      620.96,
+      623.65
+    ]
+  },
+  "41": {
+    "p1": [
+      624.22,
+      627.54
+    ],
+    "p2": [
+      627.93,
+      631.66
+    ],
+    "p3": [
+      632.09,
+      635.88
+    ],
+    "p4": [
+      636.33,
+      639.74
+    ]
+  },
+  "42": {
+    "p1": [
+      640.3,
+      643.66
+    ],
+    "p2": [
+      644.02,
+      646.83
+    ],
+    "p3": [
+      647.2,
+      649.97
+    ],
+    "p4": [
+      650.36,
+      653.79
+    ]
+  },
+  "43": {
+    "p1": [
+      654.25,
+      657.51
+    ],
+    "p2": [
+      657.9,
+      661.02
+    ],
+    "p3": [
+      661.44,
+      664.53
+    ],
+    "p4": [
+      664.95,
+      667.87
+    ]
+  },
+  "44": {
+    "p1": [
+      668.38,
+      672.3
+    ],
+    "p2": [
+      672.79,
+      675.75
+    ],
+    "p3": [
+      676.23,
+      679.19
+    ],
+    "p4": [
+      679.64,
+      683.08
+    ]
+  },
+  "45": {
+    "p1": [
+      683.61,
+      686.9
+    ],
+    "p2": [
+      687.39,
+      691.11
+    ],
+    "p3": [
+      691.6,
+      694.88
+    ],
+    "p4": [
+      695.36,
+      698.12
+    ]
+  },
+  "46": {
+    "p1": [
+      698.75,
+      702.22
+    ],
+    "p2": [
+      702.59,
+      705.88
+    ],
+    "p3": [
+      706.41,
+      709.97
+    ],
+    "p4": [
+      710.53,
+      714.1
+    ]
+  },
+  "47": {
+    "p1": [
+      714.61,
+      717.82
+    ],
+    "p2": [
+      718.19,
+      721.52
+    ],
+    "p3": [
+      721.88,
+      725.78
+    ],
+    "p4": [
+      726.13,
+      729.16
+    ]
+  }
+};
+
+    const ENGLISH_DATA = {
+  "opening": {
+    "line1Text": "Ōm Śrī Paramātmanē Namaḥ",
+    "line2Text": "Atha Ṣaṣṭhō'dhyāyaḥ Ātma-Saṁyama-Yōgaḥ",
+    "shortLabel": "Opening: Ōm Śrī Paramātmanē Namaḥ",
+    "theme": "Opening Salutation • Start of Chapter 6",
+    "meaning": "Salutations to the Supreme Self. Now begins the sixth chapter, Ātma-Saṁyama-Yōgaḥ (the Yoga of Self-Control / Meditation)."
+  },
+  "colophon": {
+    "line1Text": "Ōm tatsaditi śrīmadbhagavadgītāsu upaniṣatsu",
+    "line2Text": "brahmavidyāyāṁ yōgaśāstrē śrīkṛṣṇārjuna-saṁvādē ātma-saṁyama-yōgō nāma ṣaṣṭhō'dhyāyaḥ",
+    "shortLabel": "Colophon: Ōm tatsaditi...",
+    "theme": "Ending Salutation • Chapter Colophon",
+    "meaning": "Om Tat Sat. Thus ends the sixth chapter entitled Ātma-Saṁyama-Yōgaḥ in the dialogue between Śrī Kṛṣṇa and Arjuna in the Upaniṣads of Śrīmad Bhagavad Gītā, the scripture of Yoga and knowledge of Brahman."
+  },
+  "slokas": {
+    "1": {
+      "line1Text": "śrī bhagavānuvāca anāśritaḥ karmaphalaṁ kāryaṁ karma karōti yaḥ",
+      "line2Text": "sa sannyāsī ca yōgī ca na niragnirna cākriyaḥ",
+      "theme": "True Renunciant & Yogi Acts Without Attachment",
+      "meaning": "The Blessed Lord said: One who performs obligatory duty without depending on the fruits of action is a true sannyāsī and yogī — not one who merely abandons sacred fires or actions."
+    },
+    "2": {
+      "line1Text": "yaṁ sannyāsamiti prāhuḥ yōgaṁ taṁ viddhi pāṇḍava",
+      "line2Text": "na hyasannyastasaṅkalpaḥ yōgī bhavati kaścana",
+      "theme": "Renunciation and Yoga Are One",
+      "meaning": "Know that what is called sannyāsa is indeed yoga, O Pāṇḍava; no one becomes a yogī without renouncing selfish desires and plans (saṅkalpa)."
+    },
+    "3": {
+      "line1Text": "ārurukṣōrmunēryōgaṁ karma kāraṇamucyatē",
+      "line2Text": "yōgārūḍhasya tasyaiva śamaḥ kāraṇamucyatē",
+      "theme": "Action vs. Stillness on the Path of Yoga",
+      "meaning": "For a sage wishing to ascend to yoga, selfless action is the means; for one already established in yoga, serenity (śama) is the means."
+    },
+    "4": {
+      "line1Text": "yadā hi nēndriyārthēṣu na karmasvanuṣajjatē",
+      "line2Text": "sarvasaṅkalpasannyāsī yōgārūḍhastadōcyatē",
+      "theme": "Mark of One Established in Yoga",
+      "meaning": "When a person has no attachment to sense objects or to actions and has renounced all selfish desires, one is said to be established in yoga."
+    },
+    "5": {
+      "line1Text": "uddharēdātmanā''tmānaṁ nātmānamavasādayēt",
+      "line2Text": "ātmaiva hyātmanō bandhuḥ ātmaiva ripurātmanaḥ",
+      "theme": "Lift Yourself by Your Own Mind",
+      "meaning": "Elevate yourself by your own mind; do not degrade yourself. The mind alone is the friend of the self, and the mind alone is the enemy of the self."
+    },
+    "6": {
+      "line1Text": "bandhurātmā''tmanastasya yēnātmaivātmanā jitaḥ",
+      "line2Text": "anātmanastu śatrutvē vartētātmaiva śatruvat",
+      "theme": "Conquered Mind as Friend",
+      "meaning": "For one who has conquered the mind by oneself, the mind is a true friend; for one who has not, the mind acts like an enemy."
+    },
+    "7": {
+      "line1Text": "jitātmanaḥ praśāntasya paramātmā samāhitaḥ",
+      "line2Text": "śītōṣṇasukhaduḥkhēṣu tathā mānāpamānayōḥ",
+      "theme": "Abiding Equanimity in the Self-Mastered",
+      "meaning": "For the serene, self-mastered person, the Supreme Self remains steadfast amid heat and cold, pleasure and pain, honor and dishonor."
+    },
+    "8": {
+      "line1Text": "jñānavijñānatṛptātmā kūṭasthō vijitēndriyaḥ",
+      "line2Text": "yukta ityucyatē yōgī samalōṣṭāśmakāñcanaḥ",
+      "theme": "Equal Vision Toward Clod, Stone, and Gold",
+      "meaning": "Content with knowledge and direct realization, unshaken, with senses conquered, the yogī who views a clod, a stone, and gold alike is called steadfast (yukta)."
+    },
+    "9": {
+      "line1Text": "suhṛnmitrāryudāsīnamadhyasthadvēṣyabandhuṣu",
+      "line2Text": "sādhuṣvapi ca pāpēṣu samabuddhirviśiṣyatē",
+      "theme": "Equal-Mindedness Toward All Beings",
+      "meaning": "One who holds an equal attitude toward well-wishers, friends, foes, neutrals, mediators, the hateful, relatives, saints, and sinners alike excels."
+    },
+    "10": {
+      "line1Text": "yōgī yuñjīta satataṁ ātmānaṁ rahasi sthitaḥ",
+      "line2Text": "ēkākī yatacittātmā nirāśīraparigrahaḥ",
+      "theme": "Constant Practice in Solitude",
+      "meaning": "Remaining in solitude, alone, with body and mind controlled, free from craving and possessiveness, the yogī should constantly unite the mind with the Self."
+    },
+    "11": {
+      "line1Text": "śucau dēśē pratiṣṭhāpya sthiramāsanamātmanaḥ",
+      "line2Text": "nātyucchritaṁ nātinīcaṁ cailājinakuśōttaram",
+      "theme": "Preparing the Seat for Meditation",
+      "meaning": "In a clean place, set up a firm seat—neither too high nor too low—covered with cloth, deerskin, and kuśa grass."
+    },
+    "12": {
+      "line1Text": "tatraikāgraṁ manaḥ kṛtvā yatacittēndriyakriyaḥ",
+      "line2Text": "upaviśyāsanē yuñjyāt yōgamātmaviśuddhayē",
+      "theme": "Focusing the Mind for Self-Purification",
+      "meaning": "Seated there, making the mind one-pointed and restraining the activities of thought and senses, practice yoga for the purification of the self."
+    },
+    "13": {
+      "line1Text": "samaṁ kāyaśirōgrīvaṁ dhārayannacalaṁ sthiraḥ",
+      "line2Text": "samprēkṣya nāsikāgraṁ svaṁ diśaścānavalōkayan",
+      "theme": "Steady Posture and Gaze",
+      "meaning": "Holding the body, head, and neck straight and motionless, steady, gaze calmly at the tip of the nose without looking around."
+    },
+    "14": {
+      "line1Text": "praśāntātmā vigatabhīḥ brahmacārivratē sthitaḥ",
+      "line2Text": "manaḥ saṁyamya maccittaḥ yukta āsīta matparaḥ",
+      "theme": "Fixing the Mind on the Supreme",
+      "meaning": "Serene, fearless, firm in the vow of self-discipline, with mind controlled and absorbed in Me, let the yogī sit meditating on Me as the highest goal."
+    },
+    "15": {
+      "line1Text": "yuñjannēvaṁ sadā''tmānaṁ yōgī niyatamānasaḥ",
+      "line2Text": "śāntiṁ nirvāṇaparamāṁ matsaṁsthāmadhigacchati",
+      "theme": "Attaining Supreme Peace",
+      "meaning": "Thus constantly keeping the mind absorbed in the Self, the disciplined yogī attains the supreme peace culminating in liberation abiding in Me."
+    },
+    "16": {
+      "line1Text": "nātyaśnatastu yōgō'sti na caikāntamanaśnataḥ",
+      "line2Text": "na cāti svapnaśīlasya jāgratō naiva cārjuna",
+      "theme": "Avoid Extremes in Eating and Sleeping",
+      "meaning": "Yoga is not for one who eats too much or eats nothing at all, nor for one who sleeps too much or stays awake too long, O Arjuna."
+    },
+    "17": {
+      "line1Text": "yuktāhāravihārasya yuktacēṣṭasya karmasu",
+      "line2Text": "yuktasvapnāvabōdhasya yōgō bhavati duḥkhahā",
+      "theme": "Moderation Destroys All Sorrow",
+      "meaning": "For one who is temperate in food and recreation, balanced in action, and moderate in sleep and waking, yoga becomes the destroyer of sorrow."
+    },
+    "18": {
+      "line1Text": "yadā viniyataṁ cittaṁ ātmanyēvāvatiṣṭhatē",
+      "line2Text": "niḥspṛhaḥ sarvakāmēbhyaḥ yukta ityucyatē tadā",
+      "theme": "Steady in the Self, Free from Desires",
+      "meaning": "When the thoroughly disciplined mind rests steadily in the Self alone, free from longing for all desires, one is said to be steadfast in yoga."
+    },
+    "19": {
+      "line1Text": "yathā dīpō nivātasthaḥ nēṅgatē sōpamā smṛtā",
+      "line2Text": "yōginō yatacittasya yuñjatō yōgamātmanaḥ",
+      "theme": "Simile of the Lamp in a Windless Place",
+      "meaning": "As a lamp in a windless place does not flicker — such is the simile given for a disciplined yogī practicing union with the Self."
+    },
+    "20": {
+      "line1Text": "yatrōparamatē cittaṁ niruddhaṁ yōgasēvayā",
+      "line2Text": "yatra caivātmanā''tmānaṁ paśyannātmani tuṣyati",
+      "theme": "Contentment Within the Self",
+      "meaning": "Where the mind, restrained through yoga, becomes quiet and finds delight within the Self by seeing the Self through the self..."
+    },
+    "21": {
+      "line1Text": "sukhamātyantikaṁ yattat buddhigrāhyamatīndriyam",
+      "line2Text": "vētti yatra na caivāyaṁ sthitaścalati tattvataḥ",
+      "theme": "Boundless Bliss Beyond the Senses",
+      "meaning": "...where one knows that infinite joy grasped by the intellect beyond the senses, and, established therein, never swerves from truth..."
+    },
+    "22": {
+      "line1Text": "yaṁ labdhvā cāparaṁ lābhaṁ manyatē nādhikaṁ tataḥ",
+      "line2Text": "yasmin sthitō na duḥkhēna guruṇāpi vicālyatē",
+      "theme": "Unshaken Even by Heavy Sorrow",
+      "meaning": "...gaining which one considers no other gain greater, and established in which one is not shaken even by the heaviest sorrow..."
+    },
+    "23": {
+      "line1Text": "taṁ vidyāt duḥkhasaṁyōgaviyōgaṁ yōgasañjñitam",
+      "line2Text": "sa niścayēna yōktavyaḥ yōgō'nirviṇṇacētasā",
+      "theme": "Yoga: Severance from Contact with Sorrow",
+      "meaning": "...know that severance from union with sorrow to be yoga. Practice this yoga with firm determination and an undismayed mind."
+    },
+    "24": {
+      "line1Text": "saṅkalpaprabhavān kāmān tyaktvā sarvānaśēṣataḥ",
+      "line2Text": "manasaivēndriyagrāmaṁ viniyamya samantataḥ",
+      "theme": "Renouncing All Desires Born of Thought",
+      "meaning": "Completely abandoning all desires born of mental fancy, and restraining all the senses on every side by the mind alone..."
+    },
+    "25": {
+      "line1Text": "śanaiḥ śanairuparamēt buddhyā dhṛtigṛhītayā",
+      "line2Text": "ātmasaṁsthaṁ manaḥ kṛtvā na kiñcidapi cintayēt",
+      "theme": "Gradual Stillness Through Firm Intellect",
+      "meaning": "...little by little attain quietude through the intellect held in firmness; fixing the mind in the Self, think of nothing else."
+    },
+    "26": {
+      "line1Text": "yatō yatō niścarati manaścañcalamasthiram",
+      "line2Text": "tatastatō niyamyaitat ātmanyēva vaśaṁ nayēt",
+      "theme": "Bringing Back the Wandering Mind",
+      "meaning": "Wherever the restless, unsteady mind wanders away, restrain it from there and bring it back under the control of the Self alone."
+    },
+    "27": {
+      "line1Text": "praśāntamanasaṁ hyēnaṁ yōginaṁ sukhamuttamam",
+      "line2Text": "upaiti śāntarajasaṁ brahmabhūtamakalmaṣam",
+      "theme": "Supreme Bliss Comes to the Serene Yogi",
+      "meaning": "Supreme happiness indeed comes to this yogī whose mind is peaceful, whose restlessness (rajas) is stilled, who is spotless and one with Brahman."
+    },
+    "28": {
+      "line1Text": "yuñjannēvaṁ sadā''tmānaṁ yōgī vigatakalmaṣaḥ",
+      "line2Text": "sukhēna brahmasaṁsparśaṁ atyantaṁ sukhamaśnutē",
+      "theme": "Infinite Joy of Contact with Brahman",
+      "meaning": "Thus constantly keeping the mind harmonized, the yogī freed from impurity effortlessly enjoys the infinite bliss of contact with Brahman."
+    },
+    "29": {
+      "line1Text": "sarvabhūtasthamātmānaṁ sarvabhūtāni cātmani",
+      "line2Text": "īkṣatē yōgayuktātmā sarvatra samadarśanaḥ",
+      "theme": "Seeing the Self in All Beings",
+      "meaning": "Harmonized in yoga and seeing equally everywhere, the yogī beholds the Self in all beings and all beings in the Self."
+    },
+    "30": {
+      "line1Text": "yō māṁ paśyati sarvatra sarvaṁ ca mayi paśyati",
+      "line2Text": "tasyāhaṁ na praṇaśyāmi sa ca mē na praṇaśyati",
+      "theme": "Never Lost to One Another",
+      "meaning": "One who sees Me everywhere and sees everything in Me is never lost to Me, nor am I ever lost to that person."
+    },
+    "31": {
+      "line1Text": "sarvabhūtasthitaṁ yō māṁ bhajatyēkatvamāsthitaḥ",
+      "line2Text": "sarvathā vartamānō'pi sa yōgī mayi vartatē",
+      "theme": "Dwelling in Me in Every State",
+      "meaning": "Established in unity, the yogī who worships Me abiding in all beings dwells in Me, no matter how they live or act."
+    },
+    "32": {
+      "line1Text": "ātmaupamyēna sarvatra samaṁ paśyati yō'rjuna",
+      "line2Text": "sukhaṁ vā yadi vā duḥkhaṁ sa yōgī paramō mataḥ",
+      "theme": "The Highest Yogi",
+      "meaning": "One who, by comparison with one's own self, sees equality everywhere — in pleasure and in pain — is regarded as the highest yogī, O Arjuna."
+    },
+    "33": {
+      "line1Text": "arjuna uvāca yō'yaṁ yōgastvayā prōktaḥ sāmyēna madhusūdana",
+      "line2Text": "ētasyāhaṁ na paśyāmi cañcalatvāt sthitiṁ sthirām",
+      "theme": "Arjuna Questions the Mind's Steadiness",
+      "meaning": "Arjuna said: O Madhusūdana, because of the mind's restlessness, I do not see how this yoga of equanimity that You taught can remain steady."
+    },
+    "34": {
+      "line1Text": "cañcalaṁ hi manaḥ kṛṣṇa pramāthi balavaddṛḍham",
+      "line2Text": "tasyāhaṁ nigrahaṁ manyē vāyōriva suduṣkaram",
+      "theme": "Controlling the Mind Seems Like Controlling the Wind",
+      "meaning": "The mind is indeed restless, turbulent, strong, and stubborn, O Kṛṣṇa; I think curbing it is as difficult as curbing the wind."
+    },
+    "35": {
+      "line1Text": "śrī bhagavānuvāca asaṁśayaṁ mahābāhō manō durnigrahaṁ calam",
+      "line2Text": "abhyāsēna tu kauntēya vairāgyēṇa ca gṛhyatē",
+      "theme": "Practice and Dispassion Master the Mind",
+      "meaning": "The Blessed Lord said: Undoubtedly, O mighty-armed Arjuna, the mind is restless and hard to curb; yet it is brought under control through steady practice (abhyāsa) and dispassion (vairāgya)."
+    },
+    "36": {
+      "line1Text": "asaṁyatātmanā yōgaḥ duṣprāpa iti mē matiḥ",
+      "line2Text": "vaśyātmanā tu yatatā śakyō'vāptumupāyataḥ",
+      "theme": "Attainable Through Right Means",
+      "meaning": "Yoga is hard to attain for one who lacks self-control; but for the striving, self-controlled person, it can be reached through proper means."
+    },
+    "37": {
+      "line1Text": "arjuna uvāca ayatiḥ śraddhayōpētaḥ yōgāccalitamānasaḥ",
+      "line2Text": "aprāpya yōgasaṁsiddhiṁ kāṁ gatiṁ kṛṣṇa gacchati",
+      "theme": "Arjuna Asks About the Unsuccessful Yogi",
+      "meaning": "Arjuna said: What fate awaits one who has faith yet lacks full control, whose mind slips from yoga without attaining perfection, O Kṛṣṇa?"
+    },
+    "38": {
+      "line1Text": "kaccinnōbhayavibhraṣṭaḥ chinnābhramiva naśyati",
+      "line2Text": "apratiṣṭhō mahābāhō vimūḍhō brahmaṇaḥ pathi",
+      "theme": "Does Such a Person Perish Like a Scattered Cloud?",
+      "meaning": "Fallen from both paths, without support, deluded on the path to Brahman, does one perish like a torn cloud, O mighty-armed Lord?"
+    },
+    "39": {
+      "line1Text": "ētanmē saṁśayaṁ kṛṣṇa chēttumarhasyaśēṣataḥ",
+      "line2Text": "tvadanyaḥ saṁśayasyāsya chēttā na hyupapadyatē",
+      "theme": "Only You Can Dispel This Doubt",
+      "meaning": "Please dispel this doubt of mine completely, O Kṛṣṇa; none other than You can possibly remove it."
+    },
+    "40": {
+      "line1Text": "śrī bhagavānuvāca pārtha naivēha nāmutra vināśastasya vidyatē",
+      "line2Text": "na hi kalyāṇakṛt kaścit durgatiṁ tāta gacchati",
+      "theme": "No One Who Does Good Meets an Evil End",
+      "meaning": "The Blessed Lord said: O Pārtha, neither in this world nor the next is there destruction for such a person; no one who strives for good ever meets an evil fate."
+    },
+    "41": {
+      "line1Text": "prāpya puṇyakṛtāṁ lōkān uṣitvā śāśvatīḥ samāḥ",
+      "line2Text": "śucīnāṁ śrīmatāṁ gēhē yōgabhraṣṭō'bhijāyatē",
+      "theme": "Rebirth of the Fallen Yogi",
+      "meaning": "Having attained the worlds of the virtuous and dwelt there for countless years, one who slipped from yoga is reborn in the home of the pure and prosperous."
+    },
+    "42": {
+      "line1Text": "athavā yōgināmēva kulē bhavati dhīmatām",
+      "line2Text": "ētaddhi durlabhataraṁ lōkē janma yadīdṛśam",
+      "theme": "A Rare Birth Among Wise Yogis",
+      "meaning": "Or else such a one is born into a family of wise yogīs — a birth that is exceedingly rare to attain in this world."
+    },
+    "43": {
+      "line1Text": "tatra taṁ buddhisaṁyōgaṁ labhatē paurvadēhikam",
+      "line2Text": "yatatē ca tatō bhūyaḥ saṁsiddhau kurunandana",
+      "theme": "Regaining Past Wisdom and Striving Further",
+      "meaning": "There one regains the wisdom acquired in the previous life and strives even more earnestly toward perfection, O Kurunandana."
+    },
+    "44": {
+      "line1Text": "pūrvābhyāsēna tēnaiva hriyatē hyavaśō'pi saḥ",
+      "line2Text": "jijñāsurapi yōgasya śabdabrahmātivartatē",
+      "theme": "Drawn Forward by Prior Practice",
+      "meaning": "Carried forward irresistibly by that very prior practice, even an inquirer after yoga rises beyond the ritualistic words of scripture."
+    },
+    "45": {
+      "line1Text": "prayatnādyatamānastu yōgī saṁśuddhakilbiṣaḥ",
+      "line2Text": "anēkajanmasaṁsiddhaḥ tatō yāti parāṁ gatim",
+      "theme": "Perfected Over Many Lives",
+      "meaning": "Striving diligently, cleansed of impurities, and perfected through many births, the yogī finally attains the supreme goal."
+    },
+    "46": {
+      "line1Text": "tapasvibhyō'dhikō yōgī jñānibhyō'pi matō'dhikaḥ",
+      "line2Text": "karmibhyaścādhikō yōgī tasmādyōgī bhavārjuna",
+      "theme": "Be a Yogi, O Arjuna",
+      "meaning": "The yogī is deemed superior to ascetics, superior even to scholars, and superior to ritualists; therefore, be a yogī, O Arjuna."
+    },
+    "47": {
+      "line1Text": "yōgināmapi sarvēṣāṁ madgatēnāntarātmanā",
+      "line2Text": "śraddhāvān bhajatē yō māṁ sa mē yuktatamō mataḥ",
+      "theme": "The Devoted Yogi Is Supreme",
+      "meaning": "And among all yogīs, the one who worships Me with faith and an inner self absorbed in Me is considered by Me to be the most steadfast."
+    }
+  }
+};
+
+    const CHAPTER_SLOKAS = [
+  {
+    "number": 1,
+    "theme": "నిష్కామ కర్మ చేసేవాడే నిజమైన సన్న్యాసి మరియు యోగి",
+    "line1Text": "శ్రీ భగవానువాచ అనాశ్రితః కర్మఫలం కార్యం కర్మ కరోతి యః",
+    "line2Text": "స సన్న్యాసీ చ యోగీ చ న నిరగ్నిర్న చాక్రియః",
+    "meaning": "శ్రీ భగవానుడు చెప్పెను: కర్మఫలమును ఆశించక చేయదగిన కర్మను చేసేవాడే నిజమైన సన్న్యాసి మరియు యోగి; కేవలం అగ్నిని (యజ్ఞాదులను) లేదా కర్మలను విడిచినవాడు కాదు."
+  },
+  {
+    "number": 2,
+    "theme": "సన్న్యాసము మరియు యోగము ఒకటే",
+    "line1Text": "యం సన్న్యాసమితి ప్రాహుః యోగం తం విద్ధి పాణ్డవ",
+    "line2Text": "న హ్యసన్న్యస్తసఙ్కల్పః యోగీ భవతి కశ్చన",
+    "meaning": "ఓ అర్జునా! ఏది సన్న్యాసమని చెప్తారో దానినే యోగమని తెలుసుకో. సంకల్పాలను (ఫలాశను) త్యజించనివాడు ఎవరూ యోగి కాలేడు."
+  },
+  {
+    "number": 3,
+    "theme": "యోగారోహణములో కర్మ మరియు శమముల పాత్ర",
+    "line1Text": "ఆరురుక్షోర్మునేర్యోగం కర్మ కారణముచ్యతే",
+    "line2Text": "యోగారూఢస్య తస్యైవ శమః కారణముచ్యతే",
+    "meaning": "యోగాన్ని అధిరోహించాలనుకునే మునికి నిష్కామ కర్మయే సాధనము; యోగారూఢుడైన ఆ మునికి మనఃశాంతి (శమము) సాధనము."
+  },
+  {
+    "number": 4,
+    "theme": "యోగారూఢుని లక్షణము",
+    "line1Text": "యదా హి నేన్ద్రియార్థేషు న కర్మస్వనుషజ్జతే",
+    "line2Text": "సర్వసఙ్కల్పసన్న్యాసీ యోగారూఢస్తదోచ్యతే",
+    "meaning": "ఎప్పుడైతే ఇంద్రియ విషయాల పట్ల గానీ కర్మల పట్ల గానీ ఆసక్తి లేకుండా ఉంటాడో, అప్పుడు సర్వసంకల్పాలను త్యజించిన ఆ మనిషి యోగారూఢుడని చెప్పబడుతాడు."
+  },
+  {
+    "number": 5,
+    "theme": "తన్ను తాను ఉద్ధరించుకోవాలి",
+    "line1Text": "ఉద్ధరేదాత్మనాత్మానం నాత్మానమవసాదయేత్",
+    "line2Text": "ఆత్మైవ హ్యాత్మనో బన్ధుః ఆత్మైవ రిపురాత్మనః",
+    "meaning": "మనస్సు ద్వారా తనను తాను ఉద్ధరించుకోవాలి; తనను తాను దిగజార్చుకోకూడదు. ఎందుకంటే మనస్సే తనకు బంధువు, మనస్సే తనకు శత్రువు."
+  },
+  {
+    "number": 6,
+    "theme": "జయించిన మనస్సే మిత్రుడు",
+    "line1Text": "బన్ధురాత్మాత్మనస్తస్య యేనాత్మైవాత్మనా జితః",
+    "line2Text": "అనాత్మనస్తు శత్రుత్వే వర్తేతాత్మైవ శత్రువత్",
+    "meaning": "ఎవరు తన మనస్సును తానే జయిస్తారో వారికి ఆ మనస్సే మిత్రుడు. మనస్సును జయించలేనివారికి అది శత్రువులాగే ప్రవర్తిస్తుంది."
+  },
+  {
+    "number": 7,
+    "theme": "జితాత్మునిలో పరమాత్మ సమస్థితి",
+    "line1Text": "జితాత్మనః ప్రశాన్తస్య పరమాత్మా సమాహితః",
+    "line2Text": "శీతోష్ణసుఖదుఃఖేషు తథా మానాపమానయోః",
+    "meaning": "మనస్సును జయించి ప్రశాంతంగా ఉన్నవానికి చలి-వేడి, సుఖ-దుఃఖాలు, మాన-అపమానాలలోనూ పరమాత్మ సమంగా నిలిచి ఉంటాడు."
+  },
+  {
+    "number": 8,
+    "theme": "సమదృష్టి గల యుక్తుడైన యోగి",
+    "line1Text": "జ్ఞానవిజ్ఞానతృప్తాత్మా కూటస్థో విజితేన్ద్రియః",
+    "line2Text": "యుక్త ఇత్యుచ్యతే యోగీ సమలోష్టాశ్మకాఞ్చనః",
+    "meaning": "జ్ఞానవిజ్ఞానాలతో తృప్తిచెంది, నిర్వికారుడై, ఇంద్రియాలను జయించి, మట్టిగడ్డను, రాయిని, బంగారాన్ని సమానంగా చూసే యోగి యుక్తుడని చెప్పబడుతాడు."
+  },
+  {
+    "number": 9,
+    "theme": "అందరిపట్ల సమబుద్ధి శ్రేష్ఠము",
+    "line1Text": "సుహృన్మిత్రార్యుదాసీనమధ్యస్థద్వేష్యబన్ధుషు",
+    "line2Text": "సాధుష్వపి చ పాపేషు సమబుద్ధిర్విశిష్యతే",
+    "meaning": "శ్రేయోభిలాషులు, మిత్రులు, శత్రువులు, తటస్థులు, మధ్యవర్తులు, ద్వేషించేవారు, బంధువులు, సజ్జనులు మరియు పాపులపట్ల కూడా సమబుద్ధి గలవాడు శ్రేష్ఠుడు."
+  },
+  {
+    "number": 10,
+    "theme": "ఏకాంత ధ్యాన అభ్యాసము",
+    "line1Text": "యోగీ యుఞ్జీత సతతం ఆత్మానం రహసి స్థితః",
+    "line2Text": "ఏకాకీ యతచిత్తాత్మా నిరాశీరపరిగ్రహః",
+    "meaning": "ఆశలు లేకుండా, పరిగ్రహములు లేకుండా, మనస్సును నియంత్రించుకుని, యోగి ఏకాంత ప్రదేశంలో ఒంటరిగా నిరంతరం ధ్యానాభ్యాసం చేయాలి."
+  },
+  {
+    "number": 11,
+    "theme": "ధ్యాన ఆసనము ఎలా ఉండాలి?",
+    "line1Text": "శుచౌ దేశే ప్రతిష్ఠాప్య స్థిరమాసనమాత్మనః",
+    "line2Text": "నాత్యుచ్ఛ్రితం నాతినీచం చైలాజినకుశోత్తరమ్",
+    "meaning": "పవిత్రమైన ప్రదేశంలో మరీ ఎత్తుగా గానీ, మరీ పల్లంగా గానీ కాకుండా, దర్భలు, జింకచర్మం, వస్త్రం పరచి స్థిరమైన ఆసనాన్ని ఏర్పాటు చేసుకోవాలి."
+  },
+  {
+    "number": 12,
+    "theme": "మనస్సును ఏకాగ్రం చేసి ధ్యానం చేయడం",
+    "line1Text": "తత్రైకాగ్రం మనః కృత్వా యతచిత్తేన్ద్రియక్రియః",
+    "line2Text": "ఉపవిశ్యాసనే యుఞ్జ్యాత్ యోగమాత్మవిశుద్ధయే",
+    "meaning": "ఆ ఆసనంపై కూర్చుని, చిత్తేంద్రియ వ్యాపారాలను నిగ్రహించి, మనస్సును ఏకాగ్రం చేసి ఆత్మశుద్ధి కోసం యోగాభ్యాసం చేయాలి."
+  },
+  {
+    "number": 13,
+    "theme": "శరీర భంగిమ మరియు దృష్టి స్థిరత్వం",
+    "line1Text": "సమం కాయశిరోగ్రీవం ధారయన్నచలం స్థిరః",
+    "line2Text": "సమ్ప్రేక్ష్య నాసికాగ్రం స్వం దిశశ్చానవలోకయన్",
+    "meaning": "శరీరం, తల, మెడను నిటారుగా, కదలకుండా స్థిరంగా ఉంచి, దిక్కులు చూడకుండా తన నాసికాగ్రాన్ని (ముక్కుకొనను) ఏకాగ్రంగా చూడాలి."
+  },
+  {
+    "number": 14,
+    "theme": "మనస్సును పరమాత్మపై నిలపడం",
+    "line1Text": "ప్రశాన్తాత్మా విగతభీః బ్రహ్మచారివ్రతే స్థితః",
+    "line2Text": "మనః సంయమ్య మచ్చిత్తః యుక్త ఆసీత మత్పరః",
+    "meaning": "ప్రశాంతమైన మనస్సుతో, భయరహితుడై, బ్రహ్మచర్య వ్రతంలో నిలిచి, మనస్సును నియంత్రించి నా యందే చిత్తముంచి, నన్నే పరమలక్ష్యంగా భావించి ధ్యానం చేయాలి."
+  },
+  {
+    "number": 15,
+    "theme": "ధ్యానయోగం యొక్క పరమ ఫలితం",
+    "line1Text": "యుఞ్జన్నేవం సదాత్మానం యోగీ నియతమానసః",
+    "line2Text": "శాన్తిం నిర్వాణపరమాం మత్సంస్థామధిగచ్ఛతి",
+    "meaning": "ఇలా నియతమైన మనస్సుతో ఎల్లప్పుడూ తనను తాను యోగంలో నిలిపే యోగి నాయందే ఉండే పరమ మోక్షరూప శాంతిని పొందుతాడు."
+  },
+  {
+    "number": 16,
+    "theme": "అతి భోజన-నిద్రలు యోగానికి తగవు",
+    "line1Text": "నాత్యశ్నతస్తు యోగోఽస్తి న చైకాన్తమనశ్నతః",
+    "line2Text": "న చాతి స్వప్నశీలస్య జాగ్రతో నైవ చార్జున",
+    "meaning": "ఓ అర్జునా! అతిగా తినేవాడికి గానీ, అసలు తిననివాడికి గానీ, అతిగా నిద్రపోయేవాడికి గానీ, ఎప్పుడూ మేల్కొని ఉండేవాడికి గానీ యోగసిద్ధి లభించదు."
+  },
+  {
+    "number": 17,
+    "theme": "యుక్తమైన జీవనశైలి దుఃఖాన్ని నాశనం చేస్తుంది",
+    "line1Text": "యుక్తాహారవిహారస్య యుక్తచేష్టస్య కర్మసు",
+    "line2Text": "యుక్తస్వప్నావబోధస్య యోగో భవతి దుఃఖహా",
+    "meaning": "మితమైన ఆహారవిహారాలు, కర్మలలో తగిన ప్రయత్నం, మితమైన నిద్ర-మేలుకొలుపు గలవానికి యోగము సర్వ దుఃఖాలను నశింపజేస్తుంది."
+  },
+  {
+    "number": 18,
+    "theme": "నిష్కామ చిత్తంతో యుక్తుడవడం",
+    "line1Text": "యదా వినియతం చిత్తం ఆత్మన్యేవావతిష్ఠతే",
+    "line2Text": "నిఃస్పృహః సర్వకామేభ్యః యుక్త ఇత్యుచ్యతే తదా",
+    "meaning": "ఎప్పుడైతే పూర్తిగా నియంత్రించబడిన చిత్తం ఆత్మయందే స్థిరంగా నిలుస్తుందో, సమస్త కోరికల నుండి విముక్తుడైన ఆ మనిషి అప్పుడు యుక్తుడని చెప్పబడుతాడు."
+  },
+  {
+    "number": 19,
+    "theme": "నివాతస్థ దీపం ఉపమానము",
+    "line1Text": "యథా దీపో నివాతస్థః నేఙ్గతే సోపమా స్మృతా",
+    "line2Text": "యోగినో యతచిత్తస్య యుఞ్జతో యోగమాత్మనః",
+    "meaning": "గాలి లేని ప్రదేశంలో ఉన్న దీపం ఎలా కదలకుండా వెలుగుతుందో, ఆత్మయోగాన్ని అభ్యసించే సంయతచిత్తుడైన యోగి మనస్సు కూడా అలాగే నిశ్చలంగా ఉంటుంది."
+  },
+  {
+    "number": 20,
+    "theme": "ఆత్మలోనే సంతృప్తిని పొందడం",
+    "line1Text": "యత్రోపరమతే చిత్తం నిరుద్ధం యోగసేవయా",
+    "line2Text": "యత్ర చైవాత్మనాత్మానం పశ్యన్నాత్మని తుష్యతి",
+    "meaning": "యోగాభ్యాసం వల్ల నిరోధించబడిన చిత్తం ఎక్కడ ఉపరమిస్తుందో, ఎక్కడ ఆత్మచే ఆత్మను దర్శిస్తూ ఆత్మలోనే సంతృప్తి చెందుతుందో..."
+  },
+  {
+    "number": 21,
+    "theme": "అతీంద్రియమైన పరమ ఆనందం",
+    "line1Text": "సుఖమాత్యన్తికం యత్తత్ బుద్ధిగ్రాహ్యమతీన్ద్రియమ్",
+    "line2Text": "వేత్తి యత్ర న చైవాయం స్థితశ్చలతి తత్త్వతః",
+    "meaning": "...ఇంద్రియాలకు అతీతమై, బుద్ధిచే మాత్రమే గ్రహింపబడే అత్యంతిక సుఖాన్ని ఎక్కడ అనుభవించి, ఆ స్థితి నుండి చలించడో..."
+  },
+  {
+    "number": 22,
+    "theme": "గొప్ప దుఃఖమైనా చలింపజేయలేని స్థితి",
+    "line1Text": "యం లబ్ధ్వా చాపరం లాభం మన్యతే నాధికం తతః",
+    "line2Text": "యస్మిన్ స్థితో న దుఃఖేన గురుణాపి విచాల్యతే",
+    "meaning": "...ఏ స్థితిని పొందిన తర్వాత దానికంటే గొప్ప లాభం మరొకటి లేదని భావిస్తాడో, ఎంత గొప్ప దుఃఖం వచ్చినా చలించడో..."
+  },
+  {
+    "number": 23,
+    "theme": "దుఃఖసంయోగ వియోగమే యోగము",
+    "line1Text": "తం విద్యాత్ దుఃఖసంయోగవియోగం యోగసంజ్ఞితమ్",
+    "line2Text": "స నిశ్చయేన యోక్తవ్యః యోగోఽనిర్విణ్ణచేతసా",
+    "meaning": "...దుఃఖంతో గల సంయోగాన్ని విడదీసే ఆ స్థితినే యోగమని తెలుసుకోవాలి. విసుగు చెందని మనస్సుతో, దృఢనిశ్చయంతో ఆ యోగాన్ని అభ్యసించాలి."
+  },
+  {
+    "number": 24,
+    "theme": "సంకల్పజన్మ కోరికలను పూర్తిగా వదలడం",
+    "line1Text": "సఙ్కల్పప్రభవాన్ కామాన్ త్యక్త్వా సర్వానశేషతః",
+    "line2Text": "మనసైవేన్ద్రియగ్రామం వినియమ్య సమన్తతః",
+    "meaning": "సంకల్పాల వల్ల పుట్టే సమస్త కోరికలనూ శేషం లేకుండా విడిచిపెట్టి, మనస్సుతోనే ఇంద్రియ సముదాయాన్ని అన్ని వైపుల నుండి నియంత్రించి..."
+  },
+  {
+    "number": 25,
+    "theme": "మెల్లమెల్లగా మనస్సును ఆత్మలో నిలపడం",
+    "line1Text": "శనైః శనైరుపరమేత్ బుద్ధ్యా ధృతిగృహీతయా",
+    "line2Text": "ఆత్మసంస్థం మనః కృత్వా న కిఞ్చిదపి చిన్తయేత్",
+    "meaning": "...ధైర్యంతో కూడిన బుద్ధిచేత మెల్లమెల్లగా విరమింపజేసి, మనస్సును ఆత్మయందే స్థిరపరిచి, మరేదీ ఆలోచించకుండా ఉండాలి."
+  },
+  {
+    "number": 26,
+    "theme": "చంచల మనస్సును మరల్చుకుంటూ ఉండాలి",
+    "line1Text": "యతో యతో నిశ్చరతి మనశ్చఞ్చలమస్థిరమ్",
+    "line2Text": "తతస్తతో నియమ్యైతత్ ఆత్మన్యేవ వశం నయేత్",
+    "meaning": "చంచలమైన, అస్థిరమైన మనస్సు ఎక్కడెక్కడికి పరుగెత్తుతుందో, అక్కడికక్కడి నుండి దాన్ని నియంత్రించి ఆత్మవశం చేయాలి."
+  },
+  {
+    "number": 27,
+    "theme": "కల్మషరహితుడైన యోగికి ఉత్తమ సుఖం",
+    "line1Text": "ప్రశాన్తమనసం హ్యేనం యోగినం సుఖముత్తమమ్",
+    "line2Text": "ఉపైతి శాన్తరజసం బ్రహ్మభూతమకల్మషమ్",
+    "meaning": "ప్రశాంతమైన మనస్సు కలిగి, రజోగుణం శాంతించి, పాపరహితుడై బ్రహ్మభూతుడైన ఈ యోగిని పరమోత్తమ సుఖం దానంతట అదే చేరుతుంది."
+  },
+  {
+    "number": 28,
+    "theme": "బ్రహ్మసంస్పర్శ ద్వారా అపార ఆనందం",
+    "line1Text": "యుఞ్జన్నేవం సదాత్మానం యోగీ విగతకల్మషః",
+    "line2Text": "సుఖేన బ్రహ్మసంస్పర్శం అత్యన్తం సుఖమశ్నుతే",
+    "meaning": "ఇలా ఎల్లప్పుడూ తనను తాను యోగంలో నిలిపే పాపరహితుడైన యోగి సులభంగా బ్రహ్మసంస్పర్శ అనే అత్యంతిక ఆనందాన్ని అనుభవిస్తాడు."
+  },
+  {
+    "number": 29,
+    "theme": "సర్వభూతాలలో ఆత్మను దర్శించడం",
+    "line1Text": "సర్వభూతస్థమాత్మానం సర్వభూతాని చాత్మని",
+    "line2Text": "ఈక్షతే యోగయుక్తాత్మా సర్వత్ర సమదర్శనః",
+    "meaning": "యోగయుక్తాత్ముడై, అంతటా సమదృష్టి గలవాడు సమస్త ప్రాణులలోనూ ఆత్మను, ఆత్మలో సమస్త ప్రాణులనూ దర్శిస్తాడు."
+  },
+  {
+    "number": 30,
+    "theme": "భగవంతునిలో అంతటా, అంతటిలో భగవంతుని దర్శనం",
+    "line1Text": "యో మాం పశ్యతి సర్వత్ర సర్వం చ మయి పశ్యతి",
+    "line2Text": "తస్యాహం న ప్రణశ్యామి స చ మే న ప్రణశ్యతి",
+    "meaning": "ఎవరు నన్ను అంతటా చూస్తారో, అంతటినీ నాయందే చూస్తారో, వారికి నేను దూరం కాను మరియు వారు నాకు దూరం కారు."
+  },
+  {
+    "number": 31,
+    "theme": "ఏకత్వ భావంతో భజించే యోగి నాయందే ఉంటాడు",
+    "line1Text": "సర్వభూతస్థితం యో మాం భజత్యేకత్వమాస్థితః",
+    "line2Text": "సర్వథా వర్తమానోఽపి స యోగీ మయి వర్తతే",
+    "meaning": "ఏకత్వ భావంలో నిలిచి, సమస్త భూతాలలో ఉన్న నన్ను ఎవరు భజిస్తారో, ఆ యోగి ఎలాంటి స్థితిలో ఉన్నప్పటికీ నాయందే నివసిస్తాడు."
+  },
+  {
+    "number": 32,
+    "theme": "పరమోత్తమ యోగి లక్షణము",
+    "line1Text": "ఆత్మౌపమ్యేన సర్వత్ర సమం పశ్యతి యోఽర్జున",
+    "line2Text": "సుఖం వా యది వా దుఃఖం స యోగీ పరమో మతః",
+    "meaning": "ఓ అర్జునా! తనతో పోల్చి సుఖదుఃఖాలలో అందరినీ సమానంగా చూసేవాడే పరమోత్తమమైన యోగి అని నా అభిప్రాయం."
+  },
+  {
+    "number": 33,
+    "theme": "అర్జునుని సందేహం: మనస్సు చంచలమైనది",
+    "line1Text": "అర్జున ఉవాచ యోఽయం యోగస్త్వయా ప్రోక్తః సామ్యేన మధుసూదన",
+    "line2Text": "ఏతస్యాహం న పశ్యామి చఞ్చలత్వాత్ స్థితిం స్థిరామ్",
+    "meaning": "అర్జునుడు పలికెను: ఓ మధుసూదనా! నీవు చెప్పిన ఈ సమత్వ యోగము మనస్సు యొక్క చంచలత్వం వల్ల స్థిరంగా నిలుస్తుందని నాకు కనిపించడం లేదు."
+  },
+  {
+    "number": 34,
+    "theme": "మనస్సును నిగ్రహించడం గాలిని బంధించడం అంత కష్టం",
+    "line1Text": "చఞ్చలం హి మనః కృష్ణ ప్రమాథి బలవద్దృఢమ్",
+    "line2Text": "తస్యాహం నిగ్రహం మన్యే వాయోరివ సుదుష్కరమ్",
+    "meaning": "ఓ కృష్ణా! మనస్సు చంచలమైనది, కలతపెట్టేది, బలమైనది, దృఢమైనది. దాన్ని నిగ్రహించడం గాలిని అరికట్టడం కంటే కష్టమని నేను భావిస్తున్నాను."
+  },
+  {
+    "number": 35,
+    "theme": "అభ్యాస వైరాగ్యాలతో మనస్సును వశం చేసుకోవచ్చు",
+    "line1Text": "శ్రీ భగవానువాచ అసంశయం మహాబాహో మనో దుర్నిగ్రహం చలమ్",
+    "line2Text": "అభ్యాసేన తు కౌన్తేయ వైరాగ్యేణ చ గృహ్యతే",
+    "meaning": "శ్రీ భగవానుడు చెప్పెను: ఓ మహాబాహో! సందేహం లేదు, మనస్సు చంచలమైనది మరియు నిగ్రహించడానికి కష్టమే; కానీ ఓ కౌంతేయా! అభ్యాసం మరియు వైరాగ్యాల ద్వారా దాన్ని నియంత్రించవచ్చు."
+  },
+  {
+    "number": 36,
+    "theme": "మనస్సును జయించినవాడికే యోగం సాధ్యం",
+    "line1Text": "అసంయతాత్మనా యోగః దుష్ప్రాప ఇతి మే మతిః",
+    "line2Text": "వశ్యాత్మనా తు యతతా శక్యోఽవాప్తుముపాయతః",
+    "meaning": "మనస్సును నియంత్రించుకోలేనివానికి యోగం లభించడం కష్టమే. కానీ మనస్సును వశంలో ఉంచుకుని సరైన ఉపాయంతో ప్రయత్నించేవానికి అది సాధ్యమవుతుంది."
+  },
+  {
+    "number": 37,
+    "theme": "అర్జునుని ప్రశ్న: యోగభ్రష్టుని గతి ఏమిటి?",
+    "line1Text": "అర్జున ఉవాచ అయతిః శ్రద్ధయోపేతః యోగాచ్చలితమానసః",
+    "line2Text": "అప్రాప్య యోగసంసిద్ధిం కాం గతిం కృష్ణ గచ్ఛతి",
+    "meaning": "అర్జునుడు పలికెను: ఓ కృష్ణా! శ్రద్ధ ఉన్నా ప్రయత్నలోపం వల్ల యోగం నుండి మనస్సు చలించి, యోగసిద్ధిని పొందనివాడు ఏ గతిని పొందుతాడు?"
+  },
+  {
+    "number": 38,
+    "theme": "రెంటికీ చెడ్డవాడిగా నశిస్తాడా?",
+    "line1Text": "కచ్చిన్నోభయవిభ్రష్టః ఛిన్నాభ్రమివ నశ్యతి",
+    "line2Text": "అప్రతిష్ఠో మహాబాహో విమూఢో బ్రహ్మణః పథి",
+    "meaning": "ఓ మహాబాహో! బ్రహ్మమార్గంలో మోహపడి, ఆధారం కోల్పోయి, రెంటికీ చెడ్డవాడై, చెల్లాచెదురైన మేఘంలా నశించిపోతాడా?"
+  },
+  {
+    "number": 39,
+    "theme": "నా సందేహాన్ని నీవే తీర్చగలవు",
+    "line1Text": "ఏతన్మే సంశయం కృష్ణ ఛేత్తుమర్హస్యశేషతః",
+    "line2Text": "త్వదన్యః సంశయస్యాస్య ఛేత్తా న హ్యుపపద్యతే",
+    "meaning": "ఓ కృష్ణా! నా ఈ సందేహాన్ని పూర్తిగా తొలగించుము; నీకంటే మరెవరూ ఈ సందేహాన్ని నివారించలేరు."
+  },
+  {
+    "number": 40,
+    "theme": "మంచి పని చేసేవానికి ఎన్నడూ దుర్గతి లేదు",
+    "line1Text": "శ్రీ భగవానువాచ పార్థ నైవేహ నాముత్ర వినాశస్తస్య విద్యతే",
+    "line2Text": "న హి కల్యాణకృత్ కశ్చిత్ దుర్గతిం తాత గచ్ఛతి",
+    "meaning": "శ్రీ భగవానుడు చెప్పెను: ఓ పార్థా! అటువంటి వానికి ఈ లోకంలో గానీ, పరలోకంలో గానీ వినాశం లేదు. ఎందుకంటే శుభకర్మ చేసేవాడెవడూ దుర్గతిని పొందడు."
+  },
+  {
+    "number": 41,
+    "theme": "యోగభ్రష్టుని పుణ్యలోక నివాసం మరియు పునర్జన్మ",
+    "line1Text": "ప్రాప్య పుణ్యకృతాం లోకాన్ ఉషిత్వా శాశ్వతీః సమాః",
+    "line2Text": "శుచీనాం శ్రీమతాం గేహే యోగభ్రష్టోఽభిజాయతే",
+    "meaning": "యోగభ్రష్టుడు పుణ్యాత్ముల లోకాలను పొంది, అనేక సంవత్సరాలు అక్కడ నివసించి, ఆ తర్వాత పవిత్రమైన శ్రీమంతుల ఇంట జన్మిస్తాడు."
+  },
+  {
+    "number": 42,
+    "theme": "జ్ఞానులైన యోగుల కులంలో దుర్లభ జన్మ",
+    "line1Text": "అథవా యోగినామేవ కులే భవతి ధీమతామ్",
+    "line2Text": "ఏతద్ధి దుర్లభతరం లోకే జన్మ యదీదృశమ్",
+    "meaning": "లేదా బుద్ధిమంతులైన యోగుల కులంలోనే జన్మిస్తాడు; ఇటువంటి జన్మ ఈ లోకంలో అత్యంత దుర్లభమైనది."
+  },
+  {
+    "number": 43,
+    "theme": "పూర్వజన్మ బుద్ధియోగంతో మరింత ప్రయత్నం",
+    "line1Text": "తత్ర తం బుద్ధిసంయోగం లభతే పౌర్వదేహికమ్",
+    "line2Text": "యతతే చ తతో భూయః సంసిద్ధౌ కురునన్దన",
+    "meaning": "ఓ కురునందనా! అక్కడ పూర్వజన్మలోని బుద్ధిసంయోగాన్ని పొంది, మోక్షసిద్ధి కోసం మరింతగా ప్రయత్నిస్తాడు."
+  },
+  {
+    "number": 44,
+    "theme": "యోగ జిజ్ఞాసువు వేదకర్మఫలాన్ని అధిగమిస్తాడు",
+    "line1Text": "పూర్వాభ్యాసేన తేనైవ హ్రియతే హ్యవశోఽపి సః",
+    "line2Text": "జిజ్ఞాసురపి యోగస్య శబ్దబ్రహ్మాతివర్తతే",
+    "meaning": "ఆ పూర్వజన్మ అభ్యాసం వల్లే అతడు తన ప్రమేయం లేకుండానే యోగం వైపు ఆకర్షితుడవుతాడు. యోగాన్ని తెలుసుకోవాలనే జిజ్ఞాస గలవాడు కూడా వేదకర్మఫలాలను అధిగమిస్తాడు."
+  },
+  {
+    "number": 45,
+    "theme": "అనేక జన్మల సాధనతో పరమగతి",
+    "line1Text": "ప్రయత్నాద్యతమానస్తు యోగీ సంశుద్ధకిల్బిషః",
+    "line2Text": "అనేకజన్మసంసిద్ధః తతో యాతి పరాం గతిమ్",
+    "meaning": "మరిన్ని ప్రయత్నాలతో సాధన చేసే యోగి పాపాల నుండి పూర్తిగా శుద్ధుడై, అనేక జన్మలలో సిద్ధి పొంది పరమగతిని చేరతాడు."
+  },
+  {
+    "number": 46,
+    "theme": "యోగి అందరికంటే శ్రేష్ఠుడు — నీవు యోగివి కా",
+    "line1Text": "తపస్విభ్యోఽధికో యోగీ జ్ఞానిభ్యోఽపి మతోఽధికః",
+    "line2Text": "కర్మిభ్యశ్చాధికో యోగీ తస్మాద్యోగీ భవార్జున",
+    "meaning": "తపస్వుల కంటే, జ్ఞానుల కంటే, కర్మికుల కంటే యోగి శ్రేష్ఠుడు అని నా అభిప్రాయం. కాబట్టి ఓ అర్జునా! నీవు యోగివి కా."
+  },
+  {
+    "number": 47,
+    "theme": "భక్తితో నన్ను భజించే యోగియే అత్యుత్తముడు",
+    "line1Text": "యోగినామపి సర్వేషాం మద్గతేనాన్తరాత్మనా",
+    "line2Text": "శ్రద్ధావాన్ భజతే యో మాం స మే యుక్తతమో మతః",
+    "meaning": "సమస్త యోగులలోనూ తన అంతరాత్మను నాయందే నిలిపి, శ్రద్ధతో నన్ను భజించేవాడే అత్యుత్తమ యోగి అని నా నిశ్చితాభిప్రాయం."
+  }
+];
+
+    const OPENING_ITEM = {
+      id: 'opening',
+      kind: 'opening',
+      number: 0,
+      label: 'Opening Salutation',
+      shortLabel: 'Opening: ఓం శ్రీ పరమాత్మనే నమః',
+      theme: 'ప్రారంభ వందనము • అధ్యాయ ప్రారంభము',
+      speaker: null,
+      line1Label: 'Line 1 (వందనము)',
+      line2Label: 'Line 2 (అధ్యాయ నామము)',
+      line1Text: 'ఓం శ్రీ పరమాత్మనే నమః',
+      line2Text: 'అథ షష్ఠోఽధ్యాయః ఆత్మసంయమయోగః',
+      meaning: 'పరమాత్మకు నమస్కారము. ఇక ఆరవ అధ్యాయమైన ఆత్మసంయమయోగము ప్రారంభమవుతోంది.',
+      audio: AUDIO_TIMESTAMPS.opening,
+    };
+
+    const COLOPHON_ITEM = {
+      id: 'colophon',
+      kind: 'colophon',
+      number: 48,
+      label: 'Ending Salutation (Colophon)',
+      shortLabel: 'Colophon: ఓం తత్సదితి...',
+      theme: 'ముగింపు • పుష్పికా వాక్యము (Colophon)',
+      speaker: null,
+      line1Label: 'Line 1 (మొదటి భాగము)',
+      line2Label: 'Line 2 (రెండవ భాగము)',
+      line1Text: 'ఓం తత్సదితి శ్రీమద్భగవద్గీతాసు ఉపనిషత్సు',
+      line2Text: 'బ్రహ్మవిద్యాయాం యోగశాస్త్రే శ్రీకృష్ణార్జునసంవాదే ఆత్మసంయమయోగో నామ షష్ఠోఽధ్యాయః',
+      meaning: 'ఓం తత్ సత్. ఉపనిషత్తుల సారమై, బ్రహ్మవిద్య మరియు యోగశాస్త్రమయిన శ్రీమద్భగవద్గీతలో శ్రీకృష్ణార్జున సంవాదమైన ఆత్మసంయమయోగము అను ఆరవ అధ్యాయము సమాప్తము.',
+      audio: AUDIO_TIMESTAMPS.colophon,
+    };
+
+    const ALL_ITEMS = [
+      OPENING_ITEM,
+      ...CHAPTER_SLOKAS.map((s) => {
+        const ts = AUDIO_TIMESTAMPS.slokas[s.number];
+        const speaker = null;
+        return {
+          ...s,
+          id: `sloka-${s.number}`,
+          kind: 'sloka',
+          label: `Śloka ${s.number}`,
+          shortLabel: `Śloka ${s.number}: ${s.line1Text.trim().split(/\s+/)[0] || ''}`,
+          speaker,
+          line1Label: 'Line 1 (ప్రథమ పాదము)',
+          line2Label: 'Line 2 (ద్వితీయ పాదము)',
+          audio: ts,
+        };
+      }),
+      COLOPHON_ITEM,
+    ].map((item) => {
+      const en = item.kind === 'opening'
+        ? ENGLISH_DATA.opening
+        : item.kind === 'colophon'
+          ? ENGLISH_DATA.colophon
+          : ENGLISH_DATA.slokas[item.number];
+      const speakerEn = item.speaker
+        ? (item.speaker.text.includes('అర్జున') ? ENGLISH_DATA.speakers.arjuna : ENGLISH_DATA.speakers.bhagavan)
+        : null;
+      return {
+        ...item,
+        line1TextTe: item.line1Text,
+        line2TextTe: item.line2Text,
+        line1Te: item.line1Text.trim().split(/\s+/),
+        line2Te: item.line2Text.trim().split(/\s+/),
+        fullTextTe: `${item.line1Text} | ${item.line2Text}`,
+        themeTe: item.theme,
+        meaningTe: item.meaning,
+        shortLabelTe: item.shortLabel,
+        speakerTe: item.speaker ? item.speaker.text : null,
+        line1LabelTe: item.line1Label,
+        line2LabelTe: item.line2Label,
+        line1TextEn: en.line1Text,
+        line2TextEn: en.line2Text,
+        line1En: en.line1Text.trim().split(/\s+/),
+        line2En: en.line2Text.trim().split(/\s+/),
+        fullTextEn: `${en.line1Text} | ${en.line2Text}`,
+        themeEn: en.theme,
+        meaningEn: en.meaning,
+        shortLabelEn: item.kind === 'sloka'
+          ? `Śloka ${item.number}: ${en.line1Text.trim().split(/\s+/)[0] || ''}`
+          : en.shortLabel,
+        speakerEn,
+        line1LabelEn: item.kind === 'opening'
+          ? 'Line 1 (Salutation)'
+          : item.kind === 'colophon'
+            ? 'Line 1 (Part 1)'
+            : 'Line 1 (First Half)',
+        line2LabelEn: item.kind === 'opening'
+          ? 'Line 2 (Chapter Title)'
+          : item.kind === 'colophon'
+            ? 'Line 2 (Part 2)'
+            : 'Line 2 (Second Half)',
+        // Dynamic default fields synced with Telugu initially
+        line1: item.line1Text.trim().split(/\s+/),
+        line2: item.line2Text.trim().split(/\s+/),
+        fullText: `${item.line1Text} | ${item.line2Text}`,
+      };
+    });
+
+    function getItemLangView(item) {
+      const isEn = state.language === 'en';
+      return {
+        isEn,
+        line1: isEn ? item.line1En : item.line1Te,
+        line2: isEn ? item.line2En : item.line2Te,
+        line1Text: isEn ? item.line1TextEn : item.line1TextTe,
+        line2Text: isEn ? item.line2TextEn : item.line2TextTe,
+        fullText: isEn ? item.fullTextEn : item.fullTextTe,
+        theme: isEn ? item.themeEn : item.themeTe,
+        meaning: isEn ? item.meaningEn : item.meaningTe,
+        shortLabel: isEn ? item.shortLabelEn : item.shortLabelTe,
+        speakerText: isEn ? item.speakerEn : item.speakerTe,
+        line1Label: isEn ? item.line1LabelEn : item.line1LabelTe,
+        line2Label: isEn ? item.line2LabelEn : item.line2LabelTe,
+      };
+    }
+
+    function syncActiveItemWordsForLanguage() {
+      ALL_ITEMS.forEach((item) => {
+        const view = getItemLangView(item);
+        item.line1 = view.line1;
+        item.line2 = view.line2;
+        item.fullText = view.fullText;
+      });
+    }
+
+    function switchLanguage(nextLang) {
+      if (state.language === nextLang) return;
+      state.language = nextLang;
+      document.documentElement.lang = nextLang;
+      syncActiveItemWordsForLanguage();
+      // Keep per-language tile states separated cleanly if word counts differ, otherwise map in place
+      ALL_ITEMS.forEach((item) => {
+        const sState = state.perItem[item.id];
+        if (!sState) return;
+        const l1Match = item.line1Te.length === item.line1En.length;
+        const l2Match = item.line2Te.length === item.line2En.length;
+        if (l1Match && l2Match) {
+          item.line1.forEach((word, idx) => {
+            const tile = sState.tilesById[`${item.id}-L1-${idx}`];
+            if (tile) tile.text = word;
+          });
+          item.line2.forEach((word, idx) => {
+            const tile = sState.tilesById[`${item.id}-L2-${idx}`];
+            if (tile) tile.text = word;
+          });
+        } else {
+          // Rebuild tiles for the new language while preserving completion badge
+          const wasCompleted = sState.completed;
+          const wasMeaningOpen = sState.meaningOpen;
+          const fresh = createInitialItemState(item);
+          fresh.completed = wasCompleted;
+          fresh.meaningOpen = wasMeaningOpen;
+          state.perItem[item.id] = fresh;
+        }
+      });
+      renderAll();
+    }
+
+    function renderLanguageButtons() {
+      const isEn = state.language === 'en';
+      el.langTeBtn.setAttribute('aria-pressed', String(!isEn));
+      el.langEnBtn.setAttribute('aria-pressed', String(isEn));
+      el.langTeBtn.className = !isEn
+        ? 'lang-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-saffron-600 text-white shadow-sm'
+        : 'lang-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-maroon-900 hover:bg-ivory-200';
+      el.langEnBtn.className = isEn
+        ? 'lang-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-saffron-600 text-white shadow-sm'
+        : 'lang-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-maroon-900 hover:bg-ivory-200';
+    }
+
+    const RANGE_MAP = {
+      all: [0, 30],
+      '1-10': [1, 10],
+      '11-20': [11, 20],
+      '21-29': [21, 29],
+    };
+
+    const state = {
+      appMode: 'assemble', // 'learn' | 'assemble' | 'match'
+      learnLayout: 'quarters', // 'whole' | 'halves' | 'quarters'
+      language: 'te', // 'te' | 'en'
+      highlightMahapranas: true,
+      rangeIncludeAll: true,
+      rangeFrom: 1,
+      rangeTo: 29,
+      bankMode: 'combined',
+      match: {
+        rangeKey: null,
+        bankNumbers: [],
+        slots: {}, // targetNum -> placedSlokaNum | null
+        selectedNum: null,
+        checked: false,
+        draggedNum: null,
+      },
+      activeRange: 'all',
+      isShuffledOrder: false,
+      displayOrder: ALL_ITEMS.map((_, idx) => idx),
+      currentPosition: 0,
+      perItem: {},
+      draggedItem: null,
+    };
+
+    const el = {
+      teacherAudioEl: document.getElementById('teacherAudioEl'),
+      completedTracker: document.getElementById('completedTracker'),
+      overallProgressBar: document.getElementById('overallProgressBar'),
+      progressCounter: document.getElementById('progressCounter'),
+      appModeLearnBtn: document.getElementById('appModeLearnBtn'),
+      appModeAssembleBtn: document.getElementById('appModeAssembleBtn'),
+      appModeMatchBtn: document.getElementById('appModeMatchBtn'),
+      bankModeToggleGroup: document.getElementById('bankModeToggleGroup'),
+      singleItemNavBar: document.getElementById('singleItemNavBar'),
+      mahapranaHeaderBadge: document.getElementById('mahapranaHeaderBadge'),
+      learningModePanel: document.getElementById('learningModePanel'),
+      assemblerModePanel: document.getElementById('assemblerModePanel'),
+      matchModePanel: document.getElementById('matchModePanel'),
+      rangeAllBtn: document.getElementById('rangeAllBtn'),
+      rangeFromInput: document.getElementById('rangeFromInput'),
+      rangeToInput: document.getElementById('rangeToInput'),
+      rangeApplyBtn: document.getElementById('rangeApplyBtn'),
+      learnLayoutWholeBtn: document.getElementById('learnLayoutWholeBtn'),
+      learnLayoutHalvesBtn: document.getElementById('learnLayoutHalvesBtn'),
+      learnLayoutQuartersBtn: document.getElementById('learnLayoutQuartersBtn'),
+      learnWholeView: document.getElementById('learnWholeView'),
+      wholeSlokaBox: document.getElementById('wholeSlokaBox'),
+      wholeSlokaTime: document.getElementById('wholeSlokaTime'),
+      wholeSlokaText: document.getElementById('wholeSlokaText'),
+      learnHalvesView: document.getElementById('learnHalvesView'),
+      halfBox1: document.getElementById('halfBox1'),
+      halfBox2: document.getElementById('halfBox2'),
+      halfLabel1: document.getElementById('halfLabel1'),
+      halfLabel2: document.getElementById('halfLabel2'),
+      halfTime1: document.getElementById('halfTime1'),
+      halfTime2: document.getElementById('halfTime2'),
+      halfText1: document.getElementById('halfText1'),
+      halfText2: document.getElementById('halfText2'),
+      learnQuartersView: document.getElementById('learnQuartersView'),
+      matchHighlightMpToggle: document.getElementById('matchHighlightMpToggle'),
+      autoPlayToggleWrapper: document.getElementById('autoPlayToggleWrapper'),
+      assemblerRepeatControls: document.getElementById('assemblerRepeatControls'),
+      repQ1DecBtn: document.getElementById('repQ1DecBtn'),
+      repQ1Input: document.getElementById('repQ1Input'),
+      repQ1IncBtn: document.getElementById('repQ1IncBtn'),
+      repQ2DecBtn: document.getElementById('repQ2DecBtn'),
+      repQ2Input: document.getElementById('repQ2Input'),
+      repQ2IncBtn: document.getElementById('repQ2IncBtn'),
+      repQ3DecBtn: document.getElementById('repQ3DecBtn'),
+      repQ3Input: document.getElementById('repQ3Input'),
+      repQ3IncBtn: document.getElementById('repQ3IncBtn'),
+      repQ4DecBtn: document.getElementById('repQ4DecBtn'),
+      repQ4Input: document.getElementById('repQ4Input'),
+      repQ4IncBtn: document.getElementById('repQ4IncBtn'),
+      repH1DecBtn: document.getElementById('repH1DecBtn'),
+      repH1Input: document.getElementById('repH1Input'),
+      repH1IncBtn: document.getElementById('repH1IncBtn'),
+      repH2DecBtn: document.getElementById('repH2DecBtn'),
+      repH2Input: document.getElementById('repH2Input'),
+      repH2IncBtn: document.getElementById('repH2IncBtn'),
+      repFDecBtn: document.getElementById('repFDecBtn'),
+      repFInput: document.getElementById('repFInput'),
+      repFIncBtn: document.getElementById('repFIncBtn'),
+      learnRateSlider: document.getElementById('learnRateSlider'),
+      learnRateLabel: document.getElementById('learnRateLabel'),
+      learnMahapranaTitle: document.getElementById('learnMahapranaTitle'),
+      learnMahapranaCountPill: document.getElementById('learnMahapranaCountPill'),
+      highlightMahapranaToggle: document.getElementById('highlightMahapranaToggle'),
+      highlightMahapranaLabel: document.getElementById('highlightMahapranaLabel'),
+      learnMahapranaChips: document.getElementById('learnMahapranaChips'),
+      learnPlayQ1Btn: document.getElementById('learnPlayQ1Btn'),
+      learnPlayQ2Btn: document.getElementById('learnPlayQ2Btn'),
+      learnPlayQ3Btn: document.getElementById('learnPlayQ3Btn'),
+      learnPlayQ4Btn: document.getElementById('learnPlayQ4Btn'),
+      learnPlayH1Btn: document.getElementById('learnPlayH1Btn'),
+      learnPlayH2Btn: document.getElementById('learnPlayH2Btn'),
+      learnPlayFullBtn: document.getElementById('learnPlayFullBtn'),
+      learnStopBtn: document.getElementById('learnStopBtn'),
+      learnStatusPill: document.getElementById('learnStatusPill'),
+      matchStopBtn: document.getElementById('matchStopBtn'),
+      mobileStickyBar: document.getElementById('mobileStickyBar'),
+      mobileStickyStatus: document.getElementById('mobileStickyStatus'),
+      mobileStickyStopBtn: document.getElementById('mobileStickyStopBtn'),
+      wholeProgBar: document.getElementById('wholeProgBar'),
+      halfProgBar1: document.getElementById('halfProgBar1'),
+      halfProgBar2: document.getElementById('halfProgBar2'),
+      padaProgBars: [
+        document.getElementById('padaProgBar1'),
+        document.getElementById('padaProgBar2'),
+        document.getElementById('padaProgBar3'),
+        document.getElementById('padaProgBar4'),
+      ],
+      padaBoxes: [
+        document.getElementById('padaBox1'),
+        document.getElementById('padaBox2'),
+        document.getElementById('padaBox3'),
+        document.getElementById('padaBox4'),
+      ],
+      padaTimes: [
+        document.getElementById('padaTime1'),
+        document.getElementById('padaTime2'),
+        document.getElementById('padaTime3'),
+        document.getElementById('padaTime4'),
+      ],
+      padaTexts: [
+        document.getElementById('padaText1'),
+        document.getElementById('padaText2'),
+        document.getElementById('padaText3'),
+        document.getElementById('padaText4'),
+      ],
+      learnMeaningHeading: document.getElementById('learnMeaningHeading'),
+      learnMeaningTag: document.getElementById('learnMeaningTag'),
+      learnMeaningText: document.getElementById('learnMeaningText'),
+      matchScoreBadge: document.getElementById('matchScoreBadge'),
+      matchCheckBtn: document.getElementById('matchCheckBtn'),
+      matchShuffleBtn: document.getElementById('matchShuffleBtn'),
+      matchResetBtn: document.getElementById('matchResetBtn'),
+      matchRevealBtn: document.getElementById('matchRevealBtn'),
+      matchFeedbackPanel: document.getElementById('matchFeedbackPanel'),
+      matchRemainingLabel: document.getElementById('matchRemainingLabel'),
+      matchBankZone: document.getElementById('matchBankZone'),
+      matchSlotsZone: document.getElementById('matchSlotsZone'),
+      langTeBtn: document.getElementById('langTeBtn'),
+      langEnBtn: document.getElementById('langEnBtn'),
+      meaningHeading: document.getElementById('meaningHeading'),
+      modeCombinedBtn: document.getElementById('modeCombinedBtn'),
+      modeSeparateBtn: document.getElementById('modeSeparateBtn'),
+      rangeTabs: document.querySelectorAll('.range-tab'),
+      prevBtn: document.getElementById('prevBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      slokaSelect: document.getElementById('slokaSelect'),
+      orderToggleBtn: document.getElementById('orderToggleBtn'),
+      orderModeBadge: document.getElementById('orderModeBadge'),
+      orderModeText: document.getElementById('orderModeText'),
+      slokaNumberLabel: document.getElementById('slokaNumberLabel'),
+      slokaThemeLabel: document.getElementById('slokaThemeLabel'),
+      masteryStatusBadge: document.getElementById('masteryStatusBadge'),
+      autoSingToggle: document.getElementById('autoSingToggle'),
+      playLine1Btn: document.getElementById('playLine1Btn'),
+      playLine2Btn: document.getElementById('playLine2Btn'),
+      playFullBtn: document.getElementById('playFullBtn'),
+      playFullBtnLabel: document.getElementById('playFullBtnLabel'),
+      line1TimeTag: document.getElementById('line1TimeTag'),
+      line2TimeTag: document.getElementById('line2TimeTag'),
+      stopAudioBtn: document.getElementById('stopAudioBtn'),
+      playbackStatusPill: document.getElementById('playbackStatusPill'),
+      repeatDecBtn: document.getElementById('repeatDecBtn'),
+      repeatIncBtn: document.getElementById('repeatIncBtn'),
+      repeatCountInput: document.getElementById('repeatCountInput'),
+      repeatSlider: document.getElementById('repeatSlider'),
+      repeatLabel: document.getElementById('repeatLabel'),
+      quickOpeningBtn: document.getElementById('quickOpeningBtn'),
+      quickColophonBtn: document.getElementById('quickColophonBtn'),
+      rateSlider: document.getElementById('rateSlider'),
+      rateValueLabel: document.getElementById('rateValueLabel'),
+      activeLineBanner: document.getElementById('activeLineBanner'),
+      activeLineLabel: document.getElementById('activeLineLabel'),
+      targetLine1Btn: document.getElementById('targetLine1Btn'),
+      targetLine2Btn: document.getElementById('targetLine2Btn'),
+      line1Card: document.getElementById('line1Card'),
+      line1Heading: document.getElementById('line1Heading'),
+      line1ActivePill: document.getElementById('line1ActivePill'),
+      line1Badge: document.getElementById('line1Badge'),
+      cardPlayLine1Btn: document.getElementById('cardPlayLine1Btn'),
+      checkLine1Btn: document.getElementById('checkLine1Btn'),
+      assembledLine1Zone: document.getElementById('assembledLine1Zone'),
+      assembledLine1Placeholder: document.getElementById('assembledLine1Placeholder'),
+      separateBank1Wrapper: document.getElementById('separateBank1Wrapper'),
+      bankLine1Zone: document.getElementById('bankLine1Zone'),
+      remainingLine1Label: document.getElementById('remainingLine1Label'),
+      line2Card: document.getElementById('line2Card'),
+      line2Heading: document.getElementById('line2Heading'),
+      line2ActivePill: document.getElementById('line2ActivePill'),
+      line2Badge: document.getElementById('line2Badge'),
+      cardPlayLine2Btn: document.getElementById('cardPlayLine2Btn'),
+      checkLine2Btn: document.getElementById('checkLine2Btn'),
+      assembledLine2Zone: document.getElementById('assembledLine2Zone'),
+      assembledLine2Placeholder: document.getElementById('assembledLine2Placeholder'),
+      separateBank2Wrapper: document.getElementById('separateBank2Wrapper'),
+      bankLine2Zone: document.getElementById('bankLine2Zone'),
+      remainingLine2Label: document.getElementById('remainingLine2Label'),
+      combinedBankWrapper: document.getElementById('combinedBankWrapper'),
+      combinedBankZone: document.getElementById('combinedBankZone'),
+      remainingCombinedLabel: document.getElementById('remainingCombinedLabel'),
+      checkOrderBtn: document.getElementById('checkOrderBtn'),
+      shuffleBtn: document.getElementById('shuffleBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      revealBtn: document.getElementById('revealBtn'),
+      meaningToggleBtn: document.getElementById('meaningToggleBtn'),
+      meaningToggleText: document.getElementById('meaningToggleText'),
+      feedbackPanel: document.getElementById('feedbackPanel'),
+      meaningPanel: document.getElementById('meaningPanel'),
+      meaningSlokaTag: document.getElementById('meaningSlokaTag'),
+      teluguMeaningText: document.getElementById('teluguMeaningText'),
+      referenceSlokaText: document.getElementById('referenceSlokaText'),
+    };
+
+    // Bind embedded teacher recording directly — NO other audio source
+    el.teacherAudioEl.src = TEACHER_AUDIO_SRC;
+
+    const audioEngine = {
+      playing: false,
+      rafId: null,
+      pauseTimerId: null,
+      currentRep: 0,
+      totalReps: 1,
+      activeLabel: '',
+      runToken: 0,
+    };
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = sec - m * 60;
+      return `${m}:${s < 10 ? '0' : ''}${s.toFixed(1)}`;
+    }
+
+    function getRepeatCount() {
+      const val = parseInt(el.repeatCountInput.value, 10);
+      if (Number.isNaN(val)) return 1;
+      return Math.max(1, Math.min(20, val));
+    }
+
+    function setRepeatCount(n) {
+      const clamped = Math.max(1, Math.min(20, parseInt(n, 10) || 1));
+      el.repeatCountInput.value = String(clamped);
+      el.repeatSlider.value = String(clamped);
+      el.repeatLabel.textContent = `${clamped}×`;
+    }
+
+    function updateAudioUi() {
+      const playing = audioEngine.playing;
+      el.stopAudioBtn.disabled = !playing;
+      if (el.learnStopBtn) el.learnStopBtn.disabled = !playing;
+      if (el.matchStopBtn) el.matchStopBtn.disabled = !playing;
+
+      const msg = playing
+        ? (audioEngine.totalReps > 1
+            ? `${audioEngine.activeLabel} • Rep ${audioEngine.currentRep} / ${audioEngine.totalReps}`
+            : `${audioEngine.activeLabel} • Playing`)
+        : '';
+
+      if (playing) {
+        el.playbackStatusPill.classList.remove('hidden');
+        el.playbackStatusPill.textContent = msg;
+        if (el.learnStatusPill) {
+          el.learnStatusPill.classList.remove('hidden');
+          el.learnStatusPill.textContent = msg;
+        }
+      } else {
+        el.playbackStatusPill.classList.add('hidden');
+        el.playbackStatusPill.textContent = '';
+        if (el.learnStatusPill) {
+          el.learnStatusPill.classList.add('hidden');
+          el.learnStatusPill.textContent = '';
+        }
+      }
+      if (el.mobileStickyBar) {
+        el.mobileStickyBar.classList.toggle('hidden', !playing);
+        if (el.mobileStickyStatus) el.mobileStickyStatus.textContent = msg || 'Playing…';
+      }
+    }
+
+    function stopTeacherAudio() {
+      audioEngine.runToken += 1;
+      audioEngine.playing = false;
+      if (audioEngine.rafId) {
+        cancelAnimationFrame(audioEngine.rafId);
+        audioEngine.rafId = null;
+      }
+      if (audioEngine.pauseTimerId) {
+        clearTimeout(audioEngine.pauseTimerId);
+        audioEngine.pauseTimerId = null;
+      }
+      try { el.teacherAudioEl.pause(); } catch (_) {}
+      clearPadaHighlights();
+      updateAudioUi();
+    }
+
+    function clearPadaHighlights() {
+      if (el.padaBoxes) el.padaBoxes.forEach((b) => b && b.classList.remove('pada-playing'));
+      if (el.padaProgBars) el.padaProgBars.forEach((pb) => pb && (pb.style.width = '0%'));
+      if (el.halfBox1) el.halfBox1.classList.remove('pada-playing');
+      if (el.halfBox2) el.halfBox2.classList.remove('pada-playing');
+      if (el.halfProgBar1) el.halfProgBar1.style.width = '0%';
+      if (el.halfProgBar2) el.halfProgBar2.style.width = '0%';
+      if (el.wholeSlokaBox) el.wholeSlokaBox.classList.remove('pada-playing');
+      if (el.wholeProgBar) el.wholeProgBar.style.width = '0%';
+      document.querySelectorAll('.sync-word-active').forEach((sp) => sp.classList.remove('sync-word-active'));
+    }
+
+    function highlightWordAtFraction(containerEl, frac) {
+      if (!containerEl) return;
+      const words = containerEl.querySelectorAll('.sync-word');
+      if (!words.length) return;
+      const clamped = Math.max(0, Math.min(0.999, frac));
+      const targetIdx = Math.floor(clamped * words.length);
+      words.forEach((w, i) => w.classList.toggle('sync-word-active', i === targetIdx));
+    }
+
+    function updatePadaHighlightForTime(curTime, item) {
+      if (!item || state.appMode !== 'learn') return;
+      const ts = item.audio;
+      if (state.learnLayout === 'whole') {
+        const dur = Math.max(0.1, ts.l2End - ts.l1Start);
+        const frac = (curTime - ts.l1Start) / dur;
+        const active = curTime >= ts.l1Start - 0.15 && curTime <= ts.l2End + 0.15;
+        el.wholeSlokaBox.classList.toggle('pada-playing', active);
+        el.wholeProgBar.style.width = active ? `${Math.max(0, Math.min(100, frac * 100)).toFixed(1)}%` : '0%';
+        if (active) highlightWordAtFraction(el.wholeSlokaText, frac);
+        return;
+      }
+      if (state.learnLayout === 'halves') {
+        const inH1 = curTime >= ts.l1Start - 0.15 && curTime < ts.l2Start - 0.05;
+        const inH2 = curTime >= ts.l2Start - 0.05 && curTime <= ts.l2End + 0.15;
+        el.halfBox1.classList.toggle('pada-playing', inH1);
+        el.halfBox2.classList.toggle('pada-playing', inH2);
+        const f1 = (curTime - ts.l1Start) / Math.max(0.1, ts.l1End - ts.l1Start);
+        const f2 = (curTime - ts.l2Start) / Math.max(0.1, ts.l2End - ts.l2Start);
+        el.halfProgBar1.style.width = inH1 ? `${Math.max(0, Math.min(100, f1 * 100)).toFixed(1)}%` : '0%';
+        el.halfProgBar2.style.width = inH2 ? `${Math.max(0, Math.min(100, f2 * 100)).toFixed(1)}%` : '0%';
+        el.halfText1.querySelectorAll('.sync-word').forEach((w) => w.classList.remove('sync-word-active'));
+        el.halfText2.querySelectorAll('.sync-word').forEach((w) => w.classList.remove('sync-word-active'));
+        if (inH1) highlightWordAtFraction(el.halfText1, f1);
+        if (inH2) highlightWordAtFraction(el.halfText2, f2);
+        return;
+      }
+      const p = getItemPadaTimings(item);
+      if (!p) return;
+      // Gap-tolerant: keep current quarter active through the brief breath pause until the next quarter starts
+      let activeIdx = -1;
+      for (let i = 0; i < p.length; i++) {
+        const start = p[i][0] - (i === 0 ? 0.15 : 0.05);
+        const nextStart = i < p.length - 1 ? p[i + 1][0] - 0.05 : p[i][1] + 0.15;
+        if (curTime >= start && curTime <= nextStart) { activeIdx = i; break; }
+      }
+      el.padaBoxes.forEach((box, idx) => {
+        if (!box) return;
+        const isAct = idx === activeIdx;
+        box.classList.toggle('pada-playing', isAct);
+        const [s, e] = p[idx];
+        const frac = (curTime - s) / Math.max(0.1, e - s);
+        if (el.padaProgBars[idx]) {
+          el.padaProgBars[idx].style.width = isAct ? `${Math.max(0, Math.min(100, frac * 100)).toFixed(1)}%` : '0%';
+        }
+        el.padaTexts[idx].querySelectorAll('.sync-word').forEach((w) => w.classList.remove('sync-word-active'));
+        if (isAct) highlightWordAtFraction(el.padaTexts[idx], frac);
+      });
+    }
+
+    function playTeacherSegment(startSec, endSec, label, reps = getRepeatCount()) {
+      stopTeacherAudio();
+      const token = audioEngine.runToken;
+      const totalReps = Math.max(1, Math.min(20, reps || 1));
+      audioEngine.playing = true;
+      audioEngine.totalReps = totalReps;
+      audioEngine.currentRep = 1;
+      audioEngine.activeLabel = label;
+      updateAudioUi();
+
+      // Prime audio element immediately inside user gesture so subsequent mobile repeats work on iOS/Android
+      try {
+        if (el.teacherAudioEl.readyState === 0) {
+          el.teacherAudioEl.load();
+        }
+      } catch (_) {}
+
+      const startOneRep = () => {
+        if (token !== audioEngine.runToken) return;
+        const audio = el.teacherAudioEl;
+        audio.playbackRate = parseFloat(el.rateSlider.value) || 1.0;
+
+        const beginWatch = () => {
+          if (token !== audioEngine.runToken) return;
+          updatePadaHighlightForTime(startSec + 0.05, getCurrentItem());
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => { if (token === audioEngine.runToken) stopTeacherAudio(); });
+          }
+          const checkEnd = () => {
+            if (token !== audioEngine.runToken) return;
+            if (audio.currentTime >= endSec - 0.03 || audio.ended) {
+              audio.pause();
+              if (audioEngine.currentRep < audioEngine.totalReps) {
+                audioEngine.currentRep += 1;
+                updateAudioUi();
+                audioEngine.pauseTimerId = setTimeout(startOneRep, 550);
+              } else {
+                stopTeacherAudio();
+              }
+              return;
+            }
+            updatePadaHighlightForTime(audio.currentTime, getCurrentItem());
+            audioEngine.rafId = requestAnimationFrame(checkEnd);
+          };
+          audioEngine.rafId = requestAnimationFrame(checkEnd);
+        };
+
+        if (Math.abs(audio.currentTime - startSec) > 0.08) {
+          const onSeeked = () => {
+            audio.removeEventListener('seeked', onSeeked);
+            beginWatch();
+          };
+          audio.addEventListener('seeked', onSeeked, { once: true });
+          try {
+            audio.currentTime = Math.max(0, startSec);
+          } catch (_) {
+            audio.removeEventListener('seeked', onSeeked);
+            beginWatch();
+          }
+        } else {
+          beginWatch();
+        }
+      };
+
+      startOneRep();
+    }
+
+    function playItemPart(part, item = getCurrentItem(), repsOverride = null) {
+      const reps = repsOverride !== null ? repsOverride : getRepeatCount();
+      const ts = item.audio;
+      if (!ts) return;
+      if (part === 'line1') {
+        playTeacherSegment(ts.l1Start, ts.l1End, `${item.label} Line 1`, reps);
+      } else if (part === 'line2') {
+        playTeacherSegment(ts.l2Start, ts.l2End, `${item.label} Line 2`, reps);
+      } else if (part === 'speaker' && item.speaker) {
+        playTeacherSegment(item.speaker.start, item.speaker.end, item.speaker.text, reps);
+      } else if (part === 'full') {
+        const start = item.speaker && item.speaker.hasClip ? item.speaker.start : ts.l1Start;
+        const label = item.speaker && item.speaker.hasClip ? `${item.speaker.text} + ${item.label}` : `${item.label} Full`;
+        playTeacherSegment(start, ts.l2End, label, reps);
+      }
+    }
+
+    function shuffleArray(arr, avoidSameAs = null) {
+      const copy = [...arr];
+      if (copy.length <= 1) return copy;
+      for (let attempt = 0; attempt < 6; attempt++) {
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        if (!avoidSameAs || !copy.every((v, i) => v === avoidSameAs[i])) break;
+      }
+      return copy;
+    }
+
+    function createInitialItemState(item) {
+      const tilesById = {};
+      const line1Ids = [];
+      const line2Ids = [];
+
+      item.line1.forEach((word, idx) => {
+        const id = `${item.id}-L1-${idx}`;
+        tilesById[id] = { id, text: word, lineOrigin: 1, correctIndex: idx };
+        line1Ids.push(id);
+      });
+      item.line2.forEach((word, idx) => {
+        const id = `${item.id}-L2-${idx}`;
+        tilesById[id] = { id, text: word, lineOrigin: 2, correctIndex: idx };
+        line2Ids.push(id);
+      });
+
+      const allIds = [...line1Ids, ...line2Ids];
+      return {
+        tilesById,
+        assembled1Ids: [],
+        assembled2Ids: [],
+        combinedBankIds: shuffleArray(allIds, allIds),
+        bank1Ids: shuffleArray(line1Ids, line1Ids),
+        bank2Ids: shuffleArray(line2Ids, line2Ids),
+        activeLine: 1,
+        line1Check: null,
+        line2Check: null,
+        line1Completed: false,
+        line2Completed: false,
+        completed: false,
+        meaningOpen: false,
+        feedback: null,
+      };
+    }
+
+    function getItemState(item) {
+      if (!state.perItem[item.id]) {
+        state.perItem[item.id] = createInitialItemState(item);
+      }
+      return state.perItem[item.id];
+    }
+
+    function getCurrentItem() {
+      return ALL_ITEMS[state.displayOrder[state.currentPosition]];
+    }
+
+    function getCompletedCount() {
+      return ALL_ITEMS.reduce((acc, item) => {
+        const st = state.perItem[item.id];
+        return acc + (st && st.completed ? 1 : 0);
+      }, 0);
+    }
+
+    function getActiveRangeBounds() {
+      if (state.rangeIncludeAll) return [0, 30];
+      const lo = Math.max(1, Math.min(29, parseInt(state.rangeFrom, 10) || 1));
+      const hi = Math.max(lo, Math.min(29, parseInt(state.rangeTo, 10) || 29));
+      return [lo, hi];
+    }
+
+    function getActiveRangeKey() {
+      return state.rangeIncludeAll ? 'all' : `${state.rangeFrom}-${state.rangeTo}`;
+    }
+
+    function updateRangeDisplayOrder(preserveId = null) {
+      const [minNum, maxNum] = getActiveRangeBounds();
+      const baseIndices = ALL_ITEMS
+        .map((item, idx) => ({ num: item.number, idx }))
+        .filter((x) => x.num >= minNum && x.num <= maxNum)
+        .map((x) => x.idx);
+
+      state.displayOrder = state.isShuffledOrder ? shuffleArray(baseIndices) : baseIndices;
+      if (preserveId !== null) {
+        const found = state.displayOrder.findIndex((idx) => ALL_ITEMS[idx].id === preserveId);
+        state.currentPosition = found >= 0 ? found : 0;
+      } else {
+        state.currentPosition = 0;
+      }
+    }
+
+    function switchBankMode(nextMode) {
+      if (state.bankMode === nextMode) return;
+      state.bankMode = nextMode;
+      Object.values(state.perItem).forEach((sState) => {
+        const placedSet = new Set([...sState.assembled1Ids, ...sState.assembled2Ids]);
+        const unplacedL1 = [];
+        const unplacedL2 = [];
+        Object.values(sState.tilesById).forEach((t) => {
+          if (!placedSet.has(t.id)) {
+            if (t.lineOrigin === 1) unplacedL1.push(t.id);
+            else unplacedL2.push(t.id);
+          }
+        });
+        sState.combinedBankIds = shuffleArray([...unplacedL1, ...unplacedL2]);
+        sState.bank1Ids = shuffleArray(unplacedL1);
+        sState.bank2Ids = shuffleArray(unplacedL2);
+      });
+      renderAll();
+    }
+
+    function removeIdFromAllContainers(sState, tileId) {
+      ['assembled1Ids', 'assembled2Ids', 'combinedBankIds', 'bank1Ids', 'bank2Ids'].forEach((key) => {
+        const idx = sState[key].indexOf(tileId);
+        if (idx !== -1) sState[key].splice(idx, 1);
+      });
+    }
+
+    function getContainerArray(sState, zoneName) {
+      if (zoneName === 'assembled1') return sState.assembled1Ids;
+      if (zoneName === 'assembled2') return sState.assembled2Ids;
+      if (zoneName === 'combinedBank') return sState.combinedBankIds;
+      if (zoneName === 'bank1') return sState.bank1Ids;
+      if (zoneName === 'bank2') return sState.bank2Ids;
+      return null;
+    }
+
+    function moveTileToZone(tileId, toZoneName, toIndex = null) {
+      const item = getCurrentItem();
+      const sState = getItemState(item);
+      if (!sState.tilesById[tileId]) return;
+      const targetArr = getContainerArray(sState, toZoneName);
+      if (!targetArr) return;
+
+      const prevIndex = targetArr.indexOf(tileId);
+      removeIdFromAllContainers(sState, tileId);
+
+      if (toIndex === null || toIndex === undefined) {
+        targetArr.push(tileId);
+      } else {
+        let clamped = Math.max(0, Math.min(toIndex, targetArr.length));
+        if (prevIndex !== -1 && prevIndex < clamped) clamped = Math.max(0, clamped - 1);
+        targetArr.splice(clamped, 0, tileId);
+      }
+
+      sState.line1Check = null;
+      sState.line2Check = null;
+      sState.feedback = null;
+
+      if (toZoneName === 'assembled1' && sState.assembled1Ids.length === item.line1.length) {
+        checkLine(1, true);
+        return;
+      }
+      if (toZoneName === 'assembled2' && sState.assembled2Ids.length === item.line2.length) {
+        checkLine(2, true);
+        return;
+      }
+      renderWorkspace();
+    }
+
+    function handleTileClick(tileId, currentZone) {
+      const item = getCurrentItem();
+      const sState = getItemState(item);
+      const tile = sState.tilesById[tileId];
+      if (!tile) return;
+
+      if (currentZone === 'combinedBank') {
+        moveTileToZone(tileId, sState.activeLine === 1 ? 'assembled1' : 'assembled2');
+      } else if (currentZone === 'bank1') {
+        moveTileToZone(tileId, 'assembled1');
+      } else if (currentZone === 'bank2') {
+        moveTileToZone(tileId, 'assembled2');
+      } else if (currentZone === 'assembled1' || currentZone === 'assembled2') {
+        if (state.bankMode === 'combined') {
+          moveTileToZone(tileId, 'combinedBank');
+        } else {
+          moveTileToZone(tileId, tile.lineOrigin === 1 ? 'bank1' : 'bank2');
+        }
+      }
+    }
+
+    function checkLine(lineNum, allowAutoPlay = true) {
+      const item = getCurrentItem();
+      const sState = getItemState(item);
+      const expected = lineNum === 1 ? item.line1 : item.line2;
+      const placedIds = lineNum === 1 ? sState.assembled1Ids : sState.assembled2Ids;
+      const wasCompleted = lineNum === 1 ? sState.line1Completed : sState.line2Completed;
+
+      let correct = 0;
+      expected.forEach((word, idx) => {
+        const tid = placedIds[idx];
+        const placedWord = tid ? sState.tilesById[tid]?.text : '';
+        if (placedWord === word) correct += 1;
+      });
+
+      const isExact = placedIds.length === expected.length && correct === expected.length;
+      const checkObj = { isExact, correct, total: expected.length };
+
+      if (lineNum === 1) {
+        sState.line1Check = checkObj;
+        sState.line1Completed = isExact;
+        if (isExact && state.bankMode === 'combined' && !sState.line2Completed) {
+          sState.activeLine = 2;
+        }
+      } else {
+        sState.line2Check = checkObj;
+        sState.line2Completed = isExact;
+      }
+
+      if (sState.line1Completed && sState.line2Completed) {
+        sState.completed = true;
+      }
+
+      if (isExact && allowAutoPlay && el.autoSingToggle.checked && !wasCompleted) {
+        playItemPart(lineNum === 1 ? 'line1' : 'line2', item, getRepeatCount());
+      }
+
+      renderAll();
+    }
+
+    function handleCheckOrder() {
+      const item = getCurrentItem();
+      const sState = getItemState(item);
+      checkLine(1, true);
+      checkLine(2, !sState.line1Completed);
+
+      const c1 = sState.line1Check?.correct || 0;
+      const c2 = sState.line2Check?.correct || 0;
+      const total = item.line1.length + item.line2.length;
+
+      if (sState.line1Completed && sState.line2Completed) {
+        sState.feedback = { isExact: true, message: `Excellent! All ${total} words of ${item.label} are in the exact sequence.` };
+      } else {
+        sState.feedback = { isExact: false, message: `${c1 + c2} of ${total} positions match ${item.label} (Line 1: ${c1}/${item.line1.length}, Line 2: ${c2}/${item.line2.length}). Green tiles are correct; red tiles need repositioning.` };
+      }
+      renderFeedbackPanel(item, sState);
+    }
+
+    function handleShuffleWords() {
+      const sState = getItemState(getCurrentItem());
+      if (state.bankMode === 'combined') {
+        sState.combinedBankIds = shuffleArray(sState.combinedBankIds, sState.combinedBankIds);
+      } else {
+        sState.bank1Ids = shuffleArray(sState.bank1Ids, sState.bank1Ids);
+        sState.bank2Ids = shuffleArray(sState.bank2Ids, sState.bank2Ids);
+      }
+      renderWorkspace();
+    }
+
+    function handleReset() {
+      const item = getCurrentItem();
+      const prevMeaningOpen = getItemState(item).meaningOpen;
+      const fresh = createInitialItemState(item);
+      fresh.meaningOpen = prevMeaningOpen;
+      state.perItem[item.id] = fresh;
+      renderAll();
+    }
+
+    function handleRevealAnswer() {
+      const item = getCurrentItem();
+      const sState = getItemState(item);
+      sState.assembled1Ids = item.line1.map((_, idx) => `${item.id}-L1-${idx}`);
+      sState.assembled2Ids = item.line2.map((_, idx) => `${item.id}-L2-${idx}`);
+      sState.combinedBankIds = [];
+      sState.bank1Ids = [];
+      sState.bank2Ids = [];
+      sState.line1Check = { isExact: true, correct: item.line1.length, total: item.line1.length, revealed: true };
+      sState.line2Check = { isExact: true, correct: item.line2.length, total: item.line2.length, revealed: true };
+      sState.line1Completed = true;
+      sState.line2Completed = true;
+      sState.feedback = { isExact: true, revealed: true, message: `Complete answer revealed for ${item.label}.` };
+      renderAll();
+    }
+
+    function createTileEl(tile, zoneName, index, item, sState) {
+      const btn = document.createElement('div');
+      btn.draggable = true;
+      btn.dataset.tileId = tile.id;
+      btn.dataset.zone = zoneName;
+      btn.dataset.index = String(index);
+      btn.setAttribute('role', 'button');
+      btn.setAttribute('tabindex', '0');
+
+      let statusStyle = 'bg-white border-ivory-300 text-indigoDeep-900';
+      if (zoneName === 'assembled1' && sState.line1Check) {
+        statusStyle = tile.text === item.line1[index]
+          ? 'bg-emerald-50 border-emerald-600 ring-2 ring-emerald-500/35 text-emerald-950'
+          : 'bg-rose-50 border-rose-500 ring-2 ring-rose-500/35 text-rose-950';
+      } else if (zoneName === 'assembled2' && sState.line2Check) {
+        statusStyle = tile.text === item.line2[index]
+          ? 'bg-emerald-50 border-emerald-600 ring-2 ring-emerald-500/35 text-emerald-950'
+          : 'bg-rose-50 border-rose-500 ring-2 ring-rose-500/35 text-rose-950';
+      }
+
+      btn.className = ['tile-card telugu-text inline-flex items-center px-3.5 py-2 rounded-xl text-base sm:text-lg font-medium border shadow-sm cursor-pointer', statusStyle].join(' ');
+      btn.textContent = tile.text;
+
+      btn.addEventListener('click', () => handleTileClick(tile.id, zoneName));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleTileClick(tile.id, zoneName); }
+      });
+      btn.addEventListener('dragstart', (e) => {
+        state.draggedItem = { tileId: tile.id, fromZone: zoneName };
+        btn.classList.add('dragging-tile');
+        if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', tile.id); }
+      });
+      btn.addEventListener('dragend', () => {
+        btn.classList.remove('dragging-tile');
+        state.draggedItem = null;
+        clearDropHighlights();
+      });
+      btn.addEventListener('dragover', (e) => { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = 'move'; });
+      btn.addEventListener('drop', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!state.draggedItem) return;
+        const { tileId } = state.draggedItem;
+        if (state.bankMode === 'separate' && (zoneName === 'bank1' || zoneName === 'bank2')) {
+          const origin = sState.tilesById[tileId]?.lineOrigin;
+          if ((zoneName === 'bank1' && origin !== 1) || (zoneName === 'bank2' && origin !== 2)) return;
+        }
+        moveTileToZone(tileId, zoneName, index);
+        state.draggedItem = null;
+        clearDropHighlights();
+      });
+      return btn;
+    }
+
+    function clearDropHighlights() {
+      [el.assembledLine1Zone, el.assembledLine2Zone, el.combinedBankZone, el.bankLine1Zone, el.bankLine2Zone].forEach((z) => {
+        if (z) z.classList.remove('drop-zone-active');
+      });
+    }
+
+    function setupDropZones() {
+      [
+        { el: el.assembledLine1Zone, name: 'assembled1' },
+        { el: el.assembledLine2Zone, name: 'assembled2' },
+        { el: el.combinedBankZone, name: 'combinedBank' },
+        { el: el.bankLine1Zone, name: 'bank1' },
+        { el: el.bankLine2Zone, name: 'bank2' },
+      ].forEach(({ el: zoneEl, name }) => {
+        zoneEl.addEventListener('dragover', (e) => { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = 'move'; zoneEl.classList.add('drop-zone-active'); });
+        zoneEl.addEventListener('dragleave', (e) => { if (!zoneEl.contains(e.relatedTarget)) zoneEl.classList.remove('drop-zone-active'); });
+        zoneEl.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zoneEl.classList.remove('drop-zone-active');
+          if (!state.draggedItem) return;
+          const sState = getItemState(getCurrentItem());
+          const tileId = state.draggedItem.tileId;
+          if (state.bankMode === 'separate' && (name === 'bank1' || name === 'bank2')) {
+            const origin = sState.tilesById[tileId]?.lineOrigin;
+            if ((name === 'bank1' && origin !== 1) || (name === 'bank2' && origin !== 2)) return;
+          }
+          moveTileToZone(tileId, name, null);
+          state.draggedItem = null;
+        });
+      });
+    }
+
+    function renderModeButtons() {
+      const isCombined = state.bankMode === 'combined';
+      el.modeCombinedBtn.setAttribute('aria-pressed', String(isCombined));
+      el.modeSeparateBtn.setAttribute('aria-pressed', String(!isCombined));
+      el.modeCombinedBtn.className = isCombined
+        ? 'mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-maroon-800 text-white shadow-sm'
+        : 'mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-maroon-900 hover:bg-ivory-200';
+      el.modeSeparateBtn.className = !isCombined
+        ? 'mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-maroon-800 text-white shadow-sm'
+        : 'mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-maroon-900 hover:bg-ivory-200';
+    }
+
+    function renderRangeTabs() {
+      const isAll = state.rangeIncludeAll;
+      el.rangeAllBtn.className = isAll
+        ? 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-saffron-600 text-white shadow-sm'
+        : 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-maroon-900 border border-ivory-300 hover:bg-ivory-200';
+      el.rangeFromInput.value = String(state.rangeFrom);
+      el.rangeToInput.value = String(state.rangeTo);
+    }
+
+    function renderProgress() {
+      const completed = getCompletedCount();
+      const total = ALL_ITEMS.length;
+      el.completedTracker.textContent = `Completed: ${completed} / ${total}`;
+      el.overallProgressBar.style.width = `${Math.round((completed / total) * 100)}%`;
+      el.progressCounter.textContent = `Item ${state.currentPosition + 1} of ${state.displayOrder.length}`;
+      el.prevBtn.disabled = state.currentPosition <= 0;
+      el.nextBtn.disabled = state.currentPosition >= state.displayOrder.length - 1;
+      el.orderToggleBtn.setAttribute('aria-pressed', String(state.isShuffledOrder));
+      el.orderModeText.textContent = state.isShuffledOrder ? 'Order: Shuffled' : 'Order: Sequential';
+      el.orderModeBadge.className = state.isShuffledOrder
+        ? 'w-2.5 h-2.5 rounded-full bg-saffron-600'
+        : 'w-2.5 h-2.5 rounded-full bg-forest-700';
+    }
+
+    function renderDropdown() {
+      const current = getCurrentItem();
+      el.slokaSelect.innerHTML = '';
+      ALL_ITEMS.forEach((item) => {
+        const opt = document.createElement('option');
+        opt.value = item.id;
+        const done = state.perItem[item.id]?.completed ? '✓ ' : '';
+        opt.textContent = `${done}${getItemLangView(item).shortLabel}`;
+        if (item.id === current.id) opt.selected = true;
+        el.slokaSelect.appendChild(opt);
+      });
+    }
+
+    function renderFeedbackPanel(item, sState) {
+      if (!sState.feedback) {
+        el.feedbackPanel.classList.add('hidden');
+        el.feedbackPanel.innerHTML = '';
+        return;
+      }
+      el.feedbackPanel.classList.remove('hidden');
+      if (sState.feedback.isExact) {
+        el.feedbackPanel.className = 'mt-5 rounded-2xl p-4 sm:p-5 border bg-forest-50 border-forest-700/30';
+        el.feedbackPanel.innerHTML = `
+          <p class="text-sm font-bold text-forest-800 mb-1.5">${sState.feedback.message}</p>
+          <p class="telugu-serif text-base sm:text-lg text-maroon-900">${item.fullText}</p>
+        `;
+      } else {
+        el.feedbackPanel.className = 'mt-5 rounded-2xl p-4 sm:p-5 border bg-rose-50 border-rose-400/40';
+        el.feedbackPanel.innerHTML = `<p class="text-sm font-bold text-rose-900">${sState.feedback.message}</p>`;
+      }
+    }
+
+    function renderMeaningPanel(item, sState) {
+      const view = getItemLangView(item);
+      el.meaningToggleBtn.setAttribute('aria-expanded', String(sState.meaningOpen));
+      const labelWord = view.isEn ? 'English' : 'Telugu';
+      el.meaningToggleText.textContent = sState.meaningOpen ? `Hide ${labelWord} Meaning` : `Show ${labelWord} Meaning`;
+      el.meaningPanel.classList.toggle('hidden', !sState.meaningOpen);
+      if (sState.meaningOpen) {
+        el.meaningHeading.textContent = view.isEn ? 'English Meaning' : 'తెలుగు తాత్పర్యము (Telugu Meaning)';
+        el.meaningSlokaTag.textContent = view.isEn ? `${item.label} • Chapter 6` : `${item.label} • అధ్యాయము 6`;
+        el.teluguMeaningText.textContent = view.meaning;
+        el.referenceSlokaText.textContent = view.fullText;
+      }
+    }
+
+    function renderWorkspace() {
+      const item = getCurrentItem();
+      const sState = getItemState(item);
+      const isCombined = state.bankMode === 'combined';
+
+      const view = getItemLangView(item);
+      el.slokaNumberLabel.textContent = `${item.label} • Chapter 6`;
+      el.slokaThemeLabel.textContent = view.theme;
+      el.line1Heading.textContent = view.line1Label;
+      el.line2Heading.textContent = view.line2Label;
+
+      el.line1TimeTag.textContent = `(${formatTime(item.audio.l1Start)}–${formatTime(item.audio.l1End)})`;
+      el.line2TimeTag.textContent = `(${formatTime(item.audio.l2Start)}–${formatTime(item.audio.l2End)})`;
+      el.playFullBtnLabel.textContent = item.speaker && item.speaker.hasClip ? 'Play Speaker + Full' : 'Play Full';
+
+      if (sState.completed) {
+        el.masteryStatusBadge.classList.remove('hidden');
+        el.masteryStatusBadge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-forest-100 text-forest-800 border border-forest-700/25';
+        el.masteryStatusBadge.textContent = '✓ Completed';
+      } else {
+        el.masteryStatusBadge.classList.add('hidden');
+      }
+
+      el.activeLineBanner.classList.toggle('hidden', !isCombined);
+      el.combinedBankWrapper.classList.toggle('hidden', !isCombined);
+      el.separateBank1Wrapper.classList.toggle('hidden', isCombined);
+      el.separateBank2Wrapper.classList.toggle('hidden', isCombined);
+
+      el.activeLineLabel.textContent = sState.activeLine === 1 ? view.line1Label : view.line2Label;
+      el.line1ActivePill.classList.toggle('hidden', !(isCombined && sState.activeLine === 1));
+      el.line2ActivePill.classList.toggle('hidden', !(isCombined && sState.activeLine === 2));
+
+      el.targetLine1Btn.className = sState.activeLine === 1
+        ? 'px-2.5 py-1 rounded-lg text-xs font-semibold transition border bg-saffron-600 text-white border-saffron-600'
+        : 'px-2.5 py-1 rounded-lg text-xs font-semibold transition border bg-white text-maroon-900 border-ivory-300';
+      el.targetLine2Btn.className = sState.activeLine === 2
+        ? 'px-2.5 py-1 rounded-lg text-xs font-semibold transition border bg-saffron-600 text-white border-saffron-600'
+        : 'px-2.5 py-1 rounded-lg text-xs font-semibold transition border bg-white text-maroon-900 border-ivory-300';
+
+      el.line1Card.className = ['rounded-2xl p-4 sm:p-5 border-2 transition', sState.line1Completed ? 'bg-forest-50/70 border-forest-700/35' : 'bg-ivory-50 border-ivory-200', isCombined && sState.activeLine === 1 ? 'active-line-ring' : ''].join(' ');
+      el.line2Card.className = ['rounded-2xl p-4 sm:p-5 border-2 transition', sState.line2Completed ? 'bg-forest-50/70 border-forest-700/35' : 'bg-ivory-50 border-ivory-200', isCombined && sState.activeLine === 2 ? 'active-line-ring' : ''].join(' ');
+
+      el.line1Badge.classList.toggle('hidden', !sState.line1Completed);
+      if (sState.line1Completed) { el.line1Badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-forest-100 text-forest-800'; el.line1Badge.textContent = '✓ Correct'; }
+      el.line2Badge.classList.toggle('hidden', !sState.line2Completed);
+      if (sState.line2Completed) { el.line2Badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-forest-100 text-forest-800'; el.line2Badge.textContent = '✓ Correct'; }
+
+      el.assembledLine1Zone.innerHTML = '';
+      if (sState.assembled1Ids.length === 0) {
+        el.assembledLine1Zone.appendChild(el.assembledLine1Placeholder);
+        el.assembledLine1Placeholder.classList.remove('hidden');
+      } else {
+        el.assembledLine1Placeholder.classList.add('hidden');
+        sState.assembled1Ids.forEach((tid, idx) => {
+          const tile = sState.tilesById[tid];
+          if (tile) el.assembledLine1Zone.appendChild(createTileEl(tile, 'assembled1', idx, item, sState));
+        });
+      }
+
+      el.assembledLine2Zone.innerHTML = '';
+      if (sState.assembled2Ids.length === 0) {
+        el.assembledLine2Zone.appendChild(el.assembledLine2Placeholder);
+        el.assembledLine2Placeholder.classList.remove('hidden');
+      } else {
+        el.assembledLine2Placeholder.classList.add('hidden');
+        sState.assembled2Ids.forEach((tid, idx) => {
+          const tile = sState.tilesById[tid];
+          if (tile) el.assembledLine2Zone.appendChild(createTileEl(tile, 'assembled2', idx, item, sState));
+        });
+      }
+
+      el.combinedBankZone.innerHTML = '';
+      sState.combinedBankIds.forEach((tid, idx) => {
+        const tile = sState.tilesById[tid];
+        if (tile) el.combinedBankZone.appendChild(createTileEl(tile, 'combinedBank', idx, item, sState));
+      });
+      el.remainingCombinedLabel.textContent = `${sState.combinedBankIds.length} remaining`;
+
+      el.bankLine1Zone.innerHTML = '';
+      sState.bank1Ids.forEach((tid, idx) => {
+        const tile = sState.tilesById[tid];
+        if (tile) el.bankLine1Zone.appendChild(createTileEl(tile, 'bank1', idx, item, sState));
+      });
+      el.remainingLine1Label.textContent = `${sState.bank1Ids.length} remaining`;
+
+      el.bankLine2Zone.innerHTML = '';
+      sState.bank2Ids.forEach((tid, idx) => {
+        const tile = sState.tilesById[tid];
+        if (tile) el.bankLine2Zone.appendChild(createTileEl(tile, 'bank2', idx, item, sState));
+      });
+      el.remainingLine2Label.textContent = `${sState.bank2Ids.length} remaining`;
+
+      renderFeedbackPanel(item, sState);
+      renderMeaningPanel(item, sState);
+    }
+
+
+    // ── MAHĀPRĀṆA (Aspirated Consonant) DETECTOR & HIGHLIGHTER ──
+    const TE_MAHAPRANA_CHARS = ['ఖ', 'ఘ', 'ఛ', 'ఝ', 'ఠ', 'ఢ', 'థ', 'ధ', 'ఫ', 'భ'];
+    const TE_MAHAPRANA_REGEX = /([ఖఘఛఝఠఢథధఫభ](?:\u0C4D[\u0C15-\u0C39])?[\u0C3E-\u0C4C\u0C01-\u0C03]?)/g;
+    const EN_MAHAPRANA_REGEX = /(kh|gh|ch|jh|ṭh|ḍh|th|dh|ph|bh)/gi;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function analyzeMahapranas(text, lang) {
+      const counts = {};
+      let total = 0;
+      if (lang === 'te') {
+        for (const ch of text) {
+          if (TE_MAHAPRANA_CHARS.includes(ch)) {
+            counts[ch] = (counts[ch] || 0) + 1;
+            total += 1;
+          }
+        }
+      } else {
+        const matches = text.match(EN_MAHAPRANA_REGEX) || [];
+        matches.forEach((m) => {
+          const key = m.toLowerCase();
+          counts[key] = (counts[key] || 0) + 1;
+          total += 1;
+        });
+      }
+      return { total, counts };
+    }
+
+    function highlightMahapranasHtml(text, lang) {
+      if (!state.highlightMahapranas) return escapeHtml(text);
+      const safe = escapeHtml(text);
+      if (lang === 'te') {
+        return safe.replace(/([ఖఘఛఝఠఢథధఫభ])/g, '<mark class="mahaprana-mark">$1</mark>');
+      }
+      return safe.replace(/(kh|gh|ch|jh|ṭh|ḍh|th|dh|ph|bh)/gi, '<mark class="mahaprana-mark">$1</mark>');
+    }
+
+
+    function renderSyncedWordsHtml(text, lang) {
+      return text.trim().split(/\s+/).filter(Boolean)
+        .map((w) => `<span class="sync-word">${highlightMahapranasHtml(w, lang)}</span>`)
+        .join(' ');
+    }
+
+    // ── QUARTER-ŚLOKA (PĀDA) TIMINGS & TEXT SPLITTING ──
+    function splitWordsInHalf(words) {
+      if (words.length <= 1) return [words.join(' '), ''];
+      const mid = Math.ceil(words.length / 2);
+      return [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
+    }
+
+    function getItemPadaTimings(item) {
+      if (!item) return null;
+      if (item.kind === 'sloka' && PADA_TIMESTAMPS[String(item.number)]) {
+        const p = PADA_TIMESTAMPS[String(item.number)];
+        return [p.p1, p.p2, p.p3, p.p4];
+      }
+      // For Opening & Colophon, split Line 1 and Line 2 durations evenly for Q1/Q2 and Q3/Q4
+      const ts = item.audio;
+      const m1 = (ts.l1Start + ts.l1End) / 2;
+      const m2 = (ts.l2Start + ts.l2End) / 2;
+      return [[ts.l1Start, m1], [m1, ts.l1End], [ts.l2Start, m2], [m2, ts.l2End]];
+    }
+
+    function getItemQuarterTexts(item) {
+      const view = getItemLangView(item);
+      // For Śloka 1 & 2, keep speaker intro inside Q1 cleanly!
+      if (item.kind === 'sloka' && item.number === 1) {
+        const w1 = view.line1;
+        const speaker = w1.slice(0, 2).join(' ');
+        const rest = w1.slice(2);
+        const [q1b, q2] = splitWordsInHalf(rest);
+        const [q3, q4] = splitWordsInHalf(view.line2);
+        return [`${speaker} ${q1b}`, q2, q3, q4];
+      }
+      if (item.kind === 'sloka' && item.number === 2) {
+        const w1 = view.line1;
+        const speaker = w1.slice(0, 2).join(' ');
+        const rest = w1.slice(2);
+        const [q1b, q2] = splitWordsInHalf(rest);
+        const [q3, q4] = splitWordsInHalf(view.line2);
+        return [`${speaker} ${q1b}`, q2, q3, q4];
+      }
+      const [q1, q2] = splitWordsInHalf(view.line1);
+      const [q3, q4] = splitWordsInHalf(view.line2);
+      return [q1, q2, q3, q4];
+    }
+
+    function renderMahapranaBadge(item) {
+      const view = getItemLangView(item);
+      const fullStr = `${view.line1Text} ${view.line2Text}`;
+      const info = analyzeMahapranas(fullStr, state.language);
+      el.mahapranaHeaderBadge.textContent =
+        state.language === 'en'
+          ? `Mahāprāṇas: ${info.total}`
+          : `మహాప్రాణాలు: ${info.total}`;
+      return info;
+    }
+
+    function renderLearningMode(item) {
+      const view = getItemLangView(item);
+      const info = renderMahapranaBadge(item);
+      el.learnMahapranaTitle.textContent =
+        state.language === 'en'
+          ? 'Mahāprāṇa (Aspirated) Letters in This Verse'
+          : 'ఈ శ్లోకంలోని మహాప్రాణ అక్షరాలు';
+      el.learnMahapranaCountPill.textContent = String(info.total);
+      el.highlightMahapranaLabel.textContent =
+        state.language === 'en' ? 'Highlight Mahāprāṇas' : 'మహాప్రాణాలను హైలైట్ చేయండి';
+      el.highlightMahapranaToggle.checked = state.highlightMahapranas;
+
+      el.learnMahapranaChips.innerHTML = '';
+      const entries = Object.entries(info.counts).sort((a, b) => b[1] - a[1]);
+      if (entries.length === 0) {
+        el.learnMahapranaChips.innerHTML = `<span class="text-xs text-rose-900/70 italic">${state.language === 'en' ? 'No mahāprāṇa letters in this item.' : 'ఈ భాగంలో మహాప్రాణ అక్షరాలు లేవు.'}</span>`;
+      } else {
+        entries.forEach(([ch, cnt]) => {
+          const chip = document.createElement('span');
+          chip.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-sm font-bold bg-white text-rose-900 border border-rose-300 shadow-sm telugu-text';
+          chip.innerHTML = `<span>${escapeHtml(ch)}</span><span class="text-[11px] font-semibold text-rose-700/80">×${cnt}</span>`;
+          el.learnMahapranaChips.appendChild(chip);
+        });
+      }
+
+      const quarters = getItemQuarterTexts(item);
+      const pTimings = getItemPadaTimings(item);
+      quarters.forEach((qt, idx) => {
+        el.padaTexts[idx].innerHTML = renderSyncedWordsHtml(qt, state.language);
+        el.padaTimes[idx].textContent = pTimings ? `${formatTime(pTimings[idx][0])}–${formatTime(pTimings[idx][1])}` : '';
+      });
+
+      el.learnMeaningHeading.textContent =
+        state.language === 'en' ? 'English Meaning' : 'తెలుగు తాత్పర్యము (Telugu Meaning)';
+      el.learnMeaningTag.textContent =
+        state.language === 'en' ? `${item.label} • Chapter 6` : `${item.label} • అధ్యాయము 6`;
+      el.learnMeaningText.textContent = view.meaning;
+
+      // Update layout switcher active state
+      const setLBtn = (btn, active) => {
+        btn.setAttribute('aria-pressed', String(active));
+        btn.className = active
+          ? 'learn-layout-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-saffron-600 text-white shadow-sm'
+          : 'learn-layout-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-maroon-900 hover:bg-ivory-200';
+      };
+      setLBtn(el.learnLayoutWholeBtn, state.learnLayout === 'whole');
+      setLBtn(el.learnLayoutHalvesBtn, state.learnLayout === 'halves');
+      setLBtn(el.learnLayoutQuartersBtn, state.learnLayout === 'quarters');
+
+      el.learnWholeView.classList.toggle('hidden', state.learnLayout !== 'whole');
+      el.learnHalvesView.classList.toggle('hidden', state.learnLayout !== 'halves');
+      el.learnQuartersView.classList.toggle('hidden', state.learnLayout !== 'quarters');
+
+      // Populate Whole Śloka view
+      el.wholeSlokaText.innerHTML = `${renderSyncedWordsHtml(view.line1Text, state.language)}<br/>${renderSyncedWordsHtml(view.line2Text, state.language)}`;
+      el.wholeSlokaTime.textContent = `${formatTime(item.audio.l1Start)}–${formatTime(item.audio.l2End)}`;
+
+      // Populate 2 Halves view
+      el.halfLabel1.textContent = `${view.line1Label} (½ Śloka)`;
+      el.halfLabel2.textContent = `${view.line2Label} (½ Śloka)`;
+      el.halfTime1.textContent = `${formatTime(item.audio.l1Start)}–${formatTime(item.audio.l1End)}`;
+      el.halfTime2.textContent = `${formatTime(item.audio.l2Start)}–${formatTime(item.audio.l2End)}`;
+      el.halfText1.innerHTML = renderSyncedWordsHtml(view.line1Text, state.language);
+      el.halfText2.innerHTML = renderSyncedWordsHtml(view.line2Text, state.language);
+    }
+
+    function clampRepeat(val) {
+      const n = parseInt(val, 10);
+      if (Number.isNaN(n)) return 1;
+      return Math.max(1, Math.min(20, n));
+    }
+    function getQRepeat(qIdx) {
+      const inputs = [el.repQ1Input, el.repQ2Input, el.repQ3Input, el.repQ4Input];
+      return clampRepeat(inputs[qIdx] ? inputs[qIdx].value : 3);
+    }
+    function getH1Repeat() { return clampRepeat(el.repH1Input ? el.repH1Input.value : 2); }
+    function getH2Repeat() { return clampRepeat(el.repH2Input ? el.repH2Input.value : 2); }
+    function getFullRepeat() { return clampRepeat(el.repFInput ? el.repFInput.value : 1); }
+
+    function playLearningQuarter(qIdx) {
+      const item = getCurrentItem();
+      const pTimings = getItemPadaTimings(item);
+      if (!pTimings || !pTimings[qIdx]) return;
+      const [s, e] = pTimings[qIdx];
+      playTeacherSegment(s, e, `${item.label} Q${qIdx + 1}`, getQRepeat(qIdx));
+    }
+
+    // ── FILL-IN-THE-BLANK MATCH BY NUMBER MODE ──
+    function getMatchNumbersForRange() {
+      const [minNum, maxNum] = getActiveRangeBounds();
+      const lo = Math.max(1, minNum);
+      const hi = Math.min(29, maxNum);
+      const nums = [];
+      for (let n = lo; n <= hi; n++) nums.push(n);
+      return nums;
+    }
+
+    function initMatchForRange(forceReset = false) {
+      const nums = getMatchNumbersForRange();
+      const key = getActiveRangeKey();
+      if (!forceReset && state.match.rangeKey === key && state.match.bankNumbers.length + Object.values(state.match.slots).filter(Boolean).length === nums.length) {
+        return;
+      }
+      state.match.rangeKey = key;
+      state.match.bankNumbers = shuffleArray(nums, nums);
+      state.match.slots = {};
+      nums.forEach((n) => { state.match.slots[n] = null; });
+      state.match.selectedNum = null;
+      state.match.checked = false;
+      state.match.draggedNum = null;
+    }
+
+    function placeMatchCard(slokaNum, targetSlotNum) {
+      if (!slokaNum || !targetSlotNum) return;
+      // Remove slokaNum from bank or any previous slot
+      const bankIdx = state.match.bankNumbers.indexOf(slokaNum);
+      if (bankIdx !== -1) state.match.bankNumbers.splice(bankIdx, 1);
+      Object.keys(state.match.slots).forEach((k) => {
+        if (state.match.slots[k] === slokaNum) state.match.slots[k] = null;
+      });
+      // If target slot already holds another card, send that card back to the bank
+      const existing = state.match.slots[targetSlotNum];
+      if (existing && existing !== slokaNum) {
+        state.match.bankNumbers.push(existing);
+      }
+      state.match.slots[targetSlotNum] = slokaNum;
+      state.match.selectedNum = null;
+      state.match.checked = false;
+      renderMatchMode();
+    }
+
+    function returnMatchCardToBank(slokaNum) {
+      Object.keys(state.match.slots).forEach((k) => {
+        if (state.match.slots[k] === slokaNum) state.match.slots[k] = null;
+      });
+      if (!state.match.bankNumbers.includes(slokaNum)) {
+        state.match.bankNumbers.push(slokaNum);
+      }
+      state.match.selectedNum = null;
+      state.match.checked = false;
+      renderMatchMode();
+    }
+
+    function renderMatchMode() {
+      initMatchForRange(false);
+      const nums = getMatchNumbersForRange();
+      const placedCount = nums.filter((n) => state.match.slots[n] !== null).length;
+      const correctCount = nums.filter((n) => state.match.slots[n] === n).length;
+
+      el.matchScoreBadge.textContent = state.match.checked
+        ? `Matched: ${correctCount} / ${nums.length}`
+        : `Placed: ${placedCount} / ${nums.length}`;
+      el.matchRemainingLabel.textContent = `${state.match.bankNumbers.length} remaining`;
+      if (el.matchHighlightMpToggle) el.matchHighlightMpToggle.checked = state.highlightMahapranas;
+
+      if (state.match.checked) {
+        el.matchFeedbackPanel.classList.remove('hidden');
+        if (correctCount === nums.length) {
+          el.matchFeedbackPanel.className = 'rounded-2xl p-4 border text-sm font-bold bg-forest-50 border-forest-700/30 text-forest-800';
+          el.matchFeedbackPanel.textContent = `Excellent! All ${nums.length} ślokas match their exact numbers!`;
+        } else {
+          el.matchFeedbackPanel.className = 'rounded-2xl p-4 border text-sm font-bold bg-rose-50 border-rose-400/40 text-rose-900';
+          el.matchFeedbackPanel.textContent = `${correctCount} of ${nums.length} ślokas are in the right numbered slot. Green slots match; red slots need moving.`;
+        }
+      } else {
+        el.matchFeedbackPanel.classList.add('hidden');
+      }
+
+      const itemByNum = (n) => ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === n);
+
+      // Render Bank
+      el.matchBankZone.innerHTML = '';
+      if (state.match.bankNumbers.length === 0) {
+        el.matchBankZone.innerHTML = `<p class="text-center py-8 text-xs text-indigoDeep-800/50">All ślokas placed! Click <strong>Check Matches</strong> above.</p>`;
+      } else {
+        state.match.bankNumbers.forEach((sNum) => {
+          const item = itemByNum(sNum);
+          if (!item) return;
+          const view = getItemLangView(item);
+          const card = document.createElement('div');
+          card.draggable = true;
+          card.dataset.slokaNum = String(sNum);
+          const isSelected = state.match.selectedNum === sNum;
+          card.className = [
+            'p-3 rounded-xl bg-white border-2 shadow-sm cursor-pointer transition hover:border-saffron-500/60',
+            isSelected ? 'match-selected' : 'border-ivory-300',
+          ].join(' ');
+          const previewText = `${view.line1Text} / ${view.line2Text}`;
+          const mp = analyzeMahapranas(previewText, state.language);
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <p class="telugu-serif text-sm sm:text-base font-medium text-maroon-900 leading-relaxed flex-1">${highlightMahapranasHtml(view.line1Text, state.language)}<br/>${highlightMahapranasHtml(view.line2Text, state.language)}</p>
+              <button type="button" class="match-listen-btn shrink-0 px-2 py-1 rounded-lg text-[11px] font-bold bg-saffron-50 hover:bg-saffron-100 text-maroon-800 border border-saffron-500/30" title="Listen to teacher audio">▶</button>
+            </div>
+            <div class="mt-1.5 flex items-center justify-between text-[11px] text-rose-800/80 font-semibold">
+              <span>${state.language === 'en' ? `Mahāprāṇas: ${mp.total}` : `మహాప్రాణాలు: ${mp.total}`}</span>
+              <span class="text-indigoDeep-800/50">${isSelected ? 'Selected — click a numbered slot' : 'Drag or tap to select'}</span>
+            </div>
+          `;
+          card.querySelector('.match-listen-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            playItemPart('full', item, 1);
+          });
+          card.addEventListener('click', () => {
+            state.match.selectedNum = state.match.selectedNum === sNum ? null : sNum;
+            renderMatchMode();
+          });
+          card.addEventListener('dragstart', (e) => {
+            state.match.draggedNum = sNum;
+            card.classList.add('dragging-tile');
+            if (e.dataTransfer) e.dataTransfer.setData('text/plain', String(sNum));
+          });
+          card.addEventListener('dragend', () => {
+            card.classList.remove('dragging-tile');
+            state.match.draggedNum = null;
+          });
+          el.matchBankZone.appendChild(card);
+        });
+      }
+
+      // Render Numbered Blank Slots
+      el.matchSlotsZone.innerHTML = '';
+      nums.forEach((slotNum) => {
+        const placedNum = state.match.slots[slotNum];
+        const slotItem = itemByNum(placedNum);
+        const slot = document.createElement('div');
+        let borderStyle = 'border-ivory-300 bg-white';
+        if (state.match.checked && placedNum !== null) {
+          borderStyle = placedNum === slotNum
+            ? 'border-emerald-600 bg-emerald-50 ring-2 ring-emerald-500/30'
+            : 'border-rose-500 bg-rose-50 ring-2 ring-rose-500/30';
+        } else if (state.match.selectedNum !== null && placedNum === null) {
+          borderStyle = 'border-saffron-500/60 bg-saffron-50/40 border-dashed';
+        }
+
+        slot.className = `rounded-xl p-3 border-2 transition ${borderStyle}`;
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between gap-2 mb-1.5';
+        const badgeText = state.match.checked && placedNum !== null
+          ? (placedNum === slotNum ? '✓ Correct' : `✗ That's Śloka ${placedNum}`)
+          : '';
+        header.innerHTML = `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-maroon-800 text-white">Śloka ${slotNum}</span>
+          ${badgeText ? `<span class="text-xs font-bold ${placedNum === slotNum ? 'text-emerald-800' : 'text-rose-800'}">${badgeText}</span>` : ''}
+        `;
+        slot.appendChild(header);
+
+        if (slotItem) {
+          const view = getItemLangView(slotItem);
+          const placedDiv = document.createElement('div');
+          placedDiv.draggable = true;
+          placedDiv.className = 'flex items-start justify-between gap-2 cursor-pointer';
+          placedDiv.innerHTML = `
+            <p class="telugu-serif text-sm font-medium text-maroon-900 leading-relaxed flex-1">${escapeHtml(view.line1Text)}<br/>${escapeHtml(view.line2Text)}</p>
+            <button type="button" class="remove-match-btn shrink-0 px-2 py-1 rounded-lg text-[11px] font-bold bg-white/90 hover:bg-rose-100 text-rose-800 border border-rose-300" title="Return to bank">✕</button>
+          `;
+          placedDiv.querySelector('.remove-match-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            returnMatchCardToBank(placedNum);
+          });
+          placedDiv.addEventListener('dragstart', (e) => {
+            state.match.draggedNum = placedNum;
+            if (e.dataTransfer) e.dataTransfer.setData('text/plain', String(placedNum));
+          });
+          slot.appendChild(placedDiv);
+        } else {
+          const emptyP = document.createElement('p');
+          emptyP.className = 'py-2 text-xs text-indigoDeep-800/45 text-center border border-dashed border-ivory-300 rounded-lg cursor-pointer';
+          emptyP.textContent = state.match.selectedNum !== null ? 'Tap here to place selected śloka' : 'Blank — drag or tap a śloka here';
+          slot.appendChild(emptyP);
+        }
+
+        slot.addEventListener('click', () => {
+          if (state.match.selectedNum !== null) {
+            placeMatchCard(state.match.selectedNum, slotNum);
+          }
+        });
+        slot.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          slot.classList.add('match-slot-hover');
+        });
+        slot.addEventListener('dragleave', () => slot.classList.remove('match-slot-hover'));
+        slot.addEventListener('drop', (e) => {
+          e.preventDefault();
+          slot.classList.remove('match-slot-hover');
+          const num = state.match.draggedNum || Number(e.dataTransfer.getData('text/plain'));
+          if (num) placeMatchCard(num, slotNum);
+          state.match.draggedNum = null;
+        });
+
+        el.matchSlotsZone.appendChild(slot);
+      });
+    }
+
+    function renderAppModeTabs() {
+      const m = state.appMode;
+      const setBtn = (btn, active) => {
+        btn.setAttribute('aria-selected', String(active));
+        btn.className = active
+          ? 'app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition bg-maroon-800 text-white shadow-sm'
+          : 'app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition text-maroon-900 hover:bg-ivory-100';
+      };
+      setBtn(el.appModeLearnBtn, m === 'learn');
+      setBtn(el.appModeAssembleBtn, m === 'assemble');
+      setBtn(el.appModeMatchBtn, m === 'match');
+
+      el.learningModePanel.classList.toggle('hidden', m !== 'learn');
+      el.assemblerModePanel.classList.toggle('hidden', m !== 'assemble');
+      el.matchModePanel.classList.toggle('hidden', m !== 'match');
+      el.bankModeToggleGroup.classList.toggle('hidden', m !== 'assemble');
+      el.singleItemNavBar.classList.toggle('hidden', m === 'match');
+      el.mahapranaHeaderBadge.classList.toggle('hidden', m === 'match');
+      // Hide single-item audio bar when in Match-by-Number mode (each card has its own Listen button!)
+      const audioSection = document.querySelector('section[aria-label="Teacher recording audio controls"]');
+      if (audioSection) audioSection.classList.toggle('hidden', m !== 'assemble');
+      const headerWrap = el.slokaNumberLabel.closest('div.pb-4');
+      if (headerWrap) headerWrap.classList.toggle('hidden', m === 'match');
+      if (el.autoPlayToggleWrapper) el.autoPlayToggleWrapper.classList.toggle('hidden', m !== 'assemble');
+      if (el.assemblerRepeatControls) el.assemblerRepeatControls.classList.toggle('hidden', m !== 'assemble');
+    }
+
+    function switchAppMode(nextMode) {
+      if (state.appMode === nextMode) return;
+      stopTeacherAudio();
+      state.appMode = nextMode;
+      renderAll();
+    }
+
+    function renderAll() {
+      renderAppModeTabs();
+      renderLanguageButtons();
+      renderModeButtons();
+      renderRangeTabs();
+      renderProgress();
+      renderDropdown();
+      const curItem = getCurrentItem();
+      renderMahapranaBadge(curItem);
+      if (state.appMode === 'learn') {
+        renderLearningMode(curItem);
+      } else if (state.appMode === 'assemble') {
+        renderWorkspace();
+      } else if (state.appMode === 'match') {
+        renderMatchMode();
+      }
+    }
+
+    // Listeners
+    el.langTeBtn.addEventListener('click', () => switchLanguage('te'));
+    el.langEnBtn.addEventListener('click', () => switchLanguage('en'));
+    el.modeCombinedBtn.addEventListener('click', () => switchBankMode('combined'));
+    el.modeSeparateBtn.addEventListener('click', () => switchBankMode('separate'));
+    el.targetLine1Btn.addEventListener('click', () => { getItemState(getCurrentItem()).activeLine = 1; renderWorkspace(); });
+    el.targetLine2Btn.addEventListener('click', () => { getItemState(getCurrentItem()).activeLine = 2; renderWorkspace(); });
+
+    function applyCustomRange() {
+      let lo = parseInt(el.rangeFromInput.value, 10);
+      let hi = parseInt(el.rangeToInput.value, 10);
+      if (Number.isNaN(lo)) lo = 1;
+      if (Number.isNaN(hi)) hi = 29;
+      lo = Math.max(1, Math.min(29, lo));
+      hi = Math.max(1, Math.min(29, hi));
+      if (lo > hi) { const tmp = lo; lo = hi; hi = tmp; }
+      stopTeacherAudio();
+      state.rangeIncludeAll = false;
+      state.rangeFrom = lo;
+      state.rangeTo = hi;
+      updateRangeDisplayOrder(null);
+      initMatchForRange(true);
+      renderAll();
+    }
+
+    el.rangeAllBtn.addEventListener('click', () => {
+      stopTeacherAudio();
+      state.rangeIncludeAll = true;
+      state.rangeFrom = 1;
+      state.rangeTo = 29;
+      updateRangeDisplayOrder(null);
+      initMatchForRange(true);
+      renderAll();
+    });
+    el.rangeApplyBtn.addEventListener('click', applyCustomRange);
+    el.rangeFromInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') applyCustomRange(); });
+    el.rangeToInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') applyCustomRange(); });
+
+    el.learnLayoutWholeBtn.addEventListener('click', () => { state.learnLayout = 'whole'; renderLearningMode(getCurrentItem()); });
+    el.learnLayoutHalvesBtn.addEventListener('click', () => { state.learnLayout = 'halves'; renderLearningMode(getCurrentItem()); });
+    el.learnLayoutQuartersBtn.addEventListener('click', () => { state.learnLayout = 'quarters'; renderLearningMode(getCurrentItem()); });
+
+    el.wholeSlokaBox.addEventListener('click', () => playItemPart('full', getCurrentItem(), getFullRepeat()));
+    el.halfBox1.addEventListener('click', () => playItemPart('line1', getCurrentItem(), getH1Repeat()));
+    el.halfBox2.addEventListener('click', () => playItemPart('line2', getCurrentItem(), getH2Repeat()));
+
+    el.matchHighlightMpToggle.addEventListener('change', (e) => {
+      state.highlightMahapranas = e.target.checked;
+      renderMatchMode();
+      if (el.highlightMahapranaToggle) el.highlightMahapranaToggle.checked = state.highlightMahapranas;
+    });
+
+    el.slokaSelect.addEventListener('change', (e) => {
+      stopTeacherAudio();
+      const targetId = e.target.value;
+      const pos = state.displayOrder.findIndex((idx) => ALL_ITEMS[idx].id === targetId);
+      if (pos >= 0) {
+        state.currentPosition = pos;
+      } else {
+        state.rangeIncludeAll = true;
+        state.rangeFrom = 1;
+        state.rangeTo = 29;
+        updateRangeDisplayOrder(targetId);
+      }
+      renderAll();
+    });
+
+    el.prevBtn.addEventListener('click', () => { if (state.currentPosition > 0) { stopTeacherAudio(); state.currentPosition -= 1; renderAll(); } });
+    el.nextBtn.addEventListener('click', () => { if (state.currentPosition < state.displayOrder.length - 1) { stopTeacherAudio(); state.currentPosition += 1; renderAll(); } });
+
+    el.orderToggleBtn.addEventListener('click', () => {
+      const curId = getCurrentItem().id;
+      state.isShuffledOrder = !state.isShuffledOrder;
+      updateRangeDisplayOrder(curId);
+      renderAll();
+    });
+
+    el.checkLine1Btn.addEventListener('click', () => checkLine(1, true));
+    el.checkLine2Btn.addEventListener('click', () => checkLine(2, true));
+    el.checkOrderBtn.addEventListener('click', handleCheckOrder);
+    el.shuffleBtn.addEventListener('click', handleShuffleWords);
+    el.resetBtn.addEventListener('click', handleReset);
+    el.revealBtn.addEventListener('click', handleRevealAnswer);
+
+    el.meaningToggleBtn.addEventListener('click', () => {
+      const sState = getItemState(getCurrentItem());
+      sState.meaningOpen = !sState.meaningOpen;
+      renderMeaningPanel(getCurrentItem(), sState);
+    });
+
+    el.playLine1Btn.addEventListener('click', () => playItemPart('line1', getCurrentItem(), state.appMode === 'learn' ? getH1Repeat() : getRepeatCount()));
+    el.playLine2Btn.addEventListener('click', () => playItemPart('line2', getCurrentItem(), state.appMode === 'learn' ? getH2Repeat() : getRepeatCount()));
+    el.playFullBtn.addEventListener('click', () => playItemPart('full', getCurrentItem(), state.appMode === 'learn' ? getFullRepeat() : getRepeatCount()));
+    el.cardPlayLine1Btn.addEventListener('click', () => playItemPart('line1'));
+    el.cardPlayLine2Btn.addEventListener('click', () => playItemPart('line2'));
+    el.stopAudioBtn.addEventListener('click', stopTeacherAudio);
+
+    el.quickOpeningBtn.addEventListener('click', () => {
+      playTeacherSegment(AUDIO_TIMESTAMPS.opening.l1Start, AUDIO_TIMESTAMPS.opening.l2End, 'Opening Salutation', getRepeatCount());
+    });
+    el.quickColophonBtn.addEventListener('click', () => {
+      playTeacherSegment(AUDIO_TIMESTAMPS.colophon.l1Start, AUDIO_TIMESTAMPS.colophon.l2End, 'Ending Salutation (Colophon)', getRepeatCount());
+    });
+
+    el.repeatDecBtn.addEventListener('click', () => setRepeatCount(getRepeatCount() - 1));
+    el.repeatIncBtn.addEventListener('click', () => setRepeatCount(getRepeatCount() + 1));
+    el.repeatSlider.addEventListener('input', (e) => setRepeatCount(e.target.value));
+    el.repeatCountInput.addEventListener('change', (e) => setRepeatCount(e.target.value));
+
+    el.rateSlider.addEventListener('input', () => {
+      const rate = parseFloat(el.rateSlider.value) || 1.0;
+      el.rateValueLabel.textContent = `${rate.toFixed(2)}x`;
+      el.teacherAudioEl.playbackRate = rate;
+      if (el.learnRateSlider) { el.learnRateSlider.value = String(rate); el.learnRateLabel.textContent = `${rate.toFixed(2)}x`; }
+    });
+
+
+    // App Mode Switcher listeners
+    el.appModeLearnBtn.addEventListener('click', () => switchAppMode('learn'));
+    el.appModeAssembleBtn.addEventListener('click', () => switchAppMode('assemble'));
+    el.appModeMatchBtn.addEventListener('click', () => switchAppMode('match'));
+
+    // Learning Mode listeners
+    el.highlightMahapranaToggle.addEventListener('change', (e) => {
+      state.highlightMahapranas = e.target.checked;
+      renderLearningMode(getCurrentItem());
+    });
+    el.learnPlayQ1Btn.addEventListener('click', () => playLearningQuarter(0));
+    el.learnPlayQ2Btn.addEventListener('click', () => playLearningQuarter(1));
+    el.learnPlayQ3Btn.addEventListener('click', () => playLearningQuarter(2));
+    el.learnPlayQ4Btn.addEventListener('click', () => playLearningQuarter(3));
+    el.learnPlayH1Btn.addEventListener('click', () => playItemPart('line1', getCurrentItem(), getH1Repeat()));
+    el.learnPlayH2Btn.addEventListener('click', () => playItemPart('line2', getCurrentItem(), getH2Repeat()));
+    el.learnPlayFullBtn.addEventListener('click', () => playItemPart('full', getCurrentItem(), getFullRepeat()));
+    el.padaBoxes.forEach((box, idx) => {
+      if (!box) return;
+      box.addEventListener('click', () => playLearningQuarter(idx));
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playLearningQuarter(idx); }
+      });
+    });
+
+    // Match by Number listeners
+    el.matchCheckBtn.addEventListener('click', () => {
+      state.match.checked = true;
+      renderMatchMode();
+    });
+    el.matchShuffleBtn.addEventListener('click', () => {
+      state.match.bankNumbers = shuffleArray(state.match.bankNumbers, state.match.bankNumbers);
+      renderMatchMode();
+    });
+    el.matchResetBtn.addEventListener('click', () => {
+      initMatchForRange(true);
+      renderMatchMode();
+    });
+    el.matchRevealBtn.addEventListener('click', () => {
+      const nums = getMatchNumbersForRange();
+      state.match.bankNumbers = [];
+      nums.forEach((n) => { state.match.slots[n] = n; });
+      state.match.checked = true;
+      renderMatchMode();
+    });
+
+
+    // Learning Mode ¼ / ½ / Full repeat controls
+    function wireRepeatStepper(decBtn, inputEl, incBtn) {
+      decBtn.addEventListener('click', () => { inputEl.value = String(clampRepeat(parseInt(inputEl.value, 10) - 1)); });
+      incBtn.addEventListener('click', () => { inputEl.value = String(clampRepeat(parseInt(inputEl.value, 10) + 1)); });
+      inputEl.addEventListener('change', () => { inputEl.value = String(clampRepeat(inputEl.value)); });
+    }
+    wireRepeatStepper(el.repQ1DecBtn, el.repQ1Input, el.repQ1IncBtn);
+    wireRepeatStepper(el.repQ2DecBtn, el.repQ2Input, el.repQ2IncBtn);
+    wireRepeatStepper(el.repQ3DecBtn, el.repQ3Input, el.repQ3IncBtn);
+    wireRepeatStepper(el.repQ4DecBtn, el.repQ4Input, el.repQ4IncBtn);
+    wireRepeatStepper(el.repH1DecBtn, el.repH1Input, el.repH1IncBtn);
+    wireRepeatStepper(el.repH2DecBtn, el.repH2Input, el.repH2IncBtn);
+    wireRepeatStepper(el.repFDecBtn, el.repFInput, el.repFIncBtn);
+    el.learnRateSlider.addEventListener('input', () => {
+      const rate = parseFloat(el.learnRateSlider.value) || 1.0;
+      el.learnRateLabel.textContent = `${rate.toFixed(2)}x`;
+      el.rateSlider.value = String(rate);
+      el.rateValueLabel.textContent = `${rate.toFixed(2)}x`;
+      el.teacherAudioEl.playbackRate = rate;
+    });
+
+
+    el.learnStopBtn.addEventListener('click', stopTeacherAudio);
+    el.matchStopBtn.addEventListener('click', stopTeacherAudio);
+    el.teacherAudioEl.addEventListener('timeupdate', () => {
+      if (audioEngine.playing) updatePadaHighlightForTime(el.teacherAudioEl.currentTime, getCurrentItem());
+    });
+
+    if (el.mobileStickyStopBtn) el.mobileStickyStopBtn.addEventListener('click', stopTeacherAudio);
+
+    // Boot
+    setupDropZones();
+    renderAll();
+  </script>
+  <!-- Sticky Mobile Audio Bar (appears while teacher audio plays) -->
+  <div id="mobileStickyBar" class="hidden fixed bottom-0 inset-x-0 z-50 bg-maroon-900/95 backdrop-blur text-white px-4 pt-3 pb-3 shadow-2xl border-t border-saffron-500/40 sm:hidden">
+    <div class="flex items-center justify-between gap-3 max-w-lg mx-auto">
+      <div class="min-w-0">
+        <div class="text-[10px] uppercase tracking-wider text-saffron-100/80 font-semibold">Teacher Audio Playing</div>
+        <div id="mobileStickyStatus" class="text-xs font-bold truncate">Playing…</div>
+      </div>
+      <button id="mobileStickyStopBtn" type="button" class="shrink-0 px-4 py-2 rounded-xl text-xs font-extrabold bg-rose-600 active:bg-rose-700 text-white shadow">
+        ■ Stop
+      </button>
+    </div>
+  </div>
+</body>
+</html>
