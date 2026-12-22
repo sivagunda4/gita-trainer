@@ -717,7 +717,17 @@
             <button id="multiLoadRandBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-saffron-100 border border-saffron-500/40 text-maroon-900 hover:bg-saffron-500/20 transition">🎲 Random Set</button>
             <button id="multiNextSetBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-maroon-900 hover:bg-ivory-50 transition">Next Set →</button>
             <div class="sm:ml-auto flex flex-wrap items-center gap-1.5">
-              <button id="multiShuffleBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-indigoDeep-900 hover:bg-ivory-50 transition">⇄ Shuffle Pool</button>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9">
+              <span>Listen:</span>
+              <select id="multiRepeatSelect" aria-label="Multi-Sloka repeat count" class="bg-transparent font-bold text-maroon-900 focus:outline-none">
+                <option value="1">1×</option>
+                <option value="2">2×</option>
+                <option value="3">3×</option>
+                <option value="4">4×</option>
+                <option value="5">5×</option>
+              </select>
+            </label>
+            <button id="multiShuffleBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-indigoDeep-900 hover:bg-ivory-50 transition">⇄ Shuffle Pool</button>
               <button id="multiClearBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-indigoDeep-900 hover:bg-ivory-50 transition">↺ Clear</button>
               <button id="multiRevealBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-saffron-500/40 text-saffron-700 hover:bg-saffron-50 transition">👁 Reveal</button>
               <button id="multiCheckBtn" type="button" class="px-4 h-9 rounded-xl text-xs font-bold bg-maroon-800 text-white hover:bg-maroon-900 shadow-sm transition">✓ Check All</button>
@@ -3727,6 +3737,7 @@
       checked: false,
       dragTileId: null,
       dragFromNum: null,
+      repeatCount: 1,
     };
 
     function getMultiEls() {
@@ -3965,10 +3976,14 @@
         const playBtn = document.createElement('button');
         playBtn.type = 'button';
         playBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-100 text-maroon-900 border border-saffron-500/40 hover:bg-saffron-500/20 transition';
-        playBtn.textContent = '▶ Listen';
+        playBtn.textContent = (multiState.repeatCount > 1) ? `▶ Listen (${multiState.repeatCount}×)` : '▶ Listen';
         playBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          playTeacherSegment('full', item, 1);
+          const ts = item.audio || AUDIO_TIMESTAMPS.slokas[String(num)];
+          if (ts) {
+            const reps = Math.max(1, Math.min(5, multiState.repeatCount || 1));
+            playTeacherSegment(ts.l1Start, ts.l2End, `Śloka ${num}`, reps);
+          }
         });
         const stopBtn = document.createElement('button');
         stopBtn.type = 'button';
@@ -4051,6 +4066,14 @@
         const maxStart = Math.max(1, getMultiMaxNum() - multiState.count + 1);
         loadMultiConsecutive(nextStart > maxStart ? 1 : nextStart);
       });
+      const repSel = document.getElementById('multiRepeatSelect');
+      if (repSel) {
+        repSel.value = String(multiState.repeatCount || 1);
+        repSel.addEventListener('change', () => {
+          multiState.repeatCount = Math.max(1, Math.min(5, parseInt(repSel.value, 10) || 1));
+          renderMultiMode();
+        });
+      }
       mEl.shuffleBtn.addEventListener('click', () => {
         multiState.poolOrder = shuffleArr(multiState.poolOrder);
         renderMultiMode();
