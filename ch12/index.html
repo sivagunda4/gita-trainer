@@ -366,6 +366,11 @@
             </label>
             <button id="pratipadStartSeqBtn" type="button" class="px-4 h-9 rounded-xl text-xs font-bold bg-maroon-800 text-white hover:bg-maroon-900 shadow-sm transition">▶ Play Range Sequence</button>
             <button id="pratipadPlayOneBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-saffron-600 text-white hover:bg-saffron-700 transition">▶ This Śloka</button>
+            <button id="pratipadReadOnlyBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-forest-100 text-forest-800 border border-forest-700/30 hover:bg-forest-50 transition">🔊 Read Meanings</button>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9 cursor-pointer select-none">
+              <input id="pratipadReadAloudChk" type="checkbox" checked class="accent-maroon-800 w-3.5 h-3.5" />
+              <span>Read Pratipadārtham &amp; Meaning</span>
+            </label>
             <button id="pratipadStopBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-200 text-maroon-900 hover:bg-ivory-300 transition">■ Stop</button>
           </div>
         </div>
@@ -6012,6 +6017,14 @@
     function stopRangeSequence() {
       seqEngine.active = false;
       seqEngine.runToken += 1;
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+      try {
+        document.querySelectorAll('#pratipadTableBody tr').forEach((tr) => tr.classList.remove('bg-saffron-100', 'ring-2', 'ring-saffron-500'));
+        const mTxt = document.getElementById('pratipadMeaningText');
+        if (mTxt && mTxt.closest('div')) mTxt.closest('div').classList.remove('ring-2', 'ring-saffron-500', 'bg-saffron-50');
+      } catch (_) {}
       if (seqEngine.pauseTimer) { clearTimeout(seqEngine.pauseTimer); seqEngine.pauseTimer = null; }
       if (seqEngine.rafId) { cancelAnimationFrame(seqEngine.rafId); seqEngine.rafId = null; }
       const pill = document.getElementById('pratipadStatusPill');
@@ -6090,6 +6103,104 @@
       pEl.nextBtn.disabled = num >= maxN;
       pEl.prevBtn.classList.toggle('opacity-40', num <= 1);
       pEl.nextBtn.classList.toggle('opacity-40', num >= maxN);
+    }
+
+    
+    // ── Pratipadārtham & Meaning Read-Aloud Engine ──
+    function pickClearVoice(langCode) {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const isTe = langCode.toLowerCase().startsWith('te');
+      const prefix = isTe ? 'te' : 'en';
+      const matching = voices.filter((v) => (v.lang || '').toLowerCase().startsWith(prefix));
+      if (!matching.length) return null;
+      if (isTe) {
+        return matching.find((v) => /google|natural|neural|shruti|mohan/i.test(v.name)) || matching[0];
+      }
+      return matching.find((v) => /google|natural|neural|samantha|aria|jenny/i.test(v.name)) || matching[0];
+    }
+
+    function speakPratipadPromise(text, langCode, token) {
+      return new Promise((resolve) => {
+        if (!seqEngine.active || token !== seqEngine.runToken || !text || !('speechSynthesis' in window)) {
+          return resolve(false);
+        }
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = langCode;
+        const v = pickClearVoice(langCode);
+        if (v) utter.voice = v;
+        const isTe = langCode.toLowerCase().startsWith('te');
+        utter.rate = isTe ? 0.80 : 0.88;
+        utter.pitch = 1.0;
+        let finished = false;
+        const done = (ok) => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(guard);
+          resolve(ok);
+        };
+        const guard = setTimeout(() => done(false), Math.max(8000, text.length * 180));
+        utter.onend = () => done(true);
+        utter.onerror = () => done(false);
+        try {
+          window.speechSynthesis.speak(utter);
+        } catch (_) {
+          done(false);
+        }
+      });
+    }
+
+    function waitSeqPause(ms, token) {
+      return new Promise((resolve) => {
+        if (!seqEngine.active || token !== seqEngine.runToken) return resolve(false);
+        seqEngine.pauseTimer = setTimeout(() => resolve(seqEngine.active && token === seqEngine.runToken), ms);
+      });
+    }
+
+    function highlightPratipadRow(rowIdx) {
+      const pEl = getPratipadEls();
+      if (!pEl.tbody) return;
+      pEl.tbody.querySelectorAll('tr').forEach((tr, i) => {
+        const active = i === rowIdx;
+        tr.classList.toggle('bg-saffron-100', active);
+        tr.classList.toggle('ring-2', active);
+        tr.classList.toggle('ring-saffron-500', active);
+        if (active) {
+          try { tr.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+        }
+      });
+    }
+
+    async function readPratipadAndMeaningForSloka(num, token) {
+      const pEl = getPratipadEls();
+      const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === num);
+      if (!item) return;
+      const view = getItemLangView(item);
+      const isEn = state.language === 'en';
+      const langCode = isEn ? 'en-US' : 'te-IN';
+      const entries = (typeof PRATIPADARTHA_DATA !== 'undefined' && PRATIPADARTHA_DATA[String(num)]) || [];
+
+      for (let i = 0; i < entries.length; i++) {
+        if (!seqEngine.active || token !== seqEngine.runToken) return;
+        const [wTe, wEn, mTe, mEn] = entries[i];
+        const word = isEn ? wEn : wTe;
+        const meaning = isEn ? mEn : mTe;
+        highlightPratipadRow(i);
+        if (pEl.status) pEl.status.textContent = `Śloka ${num} • ${word}`;
+        await speakPratipadPromise(`${word} — ${meaning}`, langCode, token);
+        if (!(await waitSeqPause(350, token))) return;
+      }
+      highlightPratipadRow(-1);
+
+      if (view.meaning && seqEngine.active && token === seqEngine.runToken) {
+        const mBox = pEl.meaningText ? pEl.meaningText.closest('div') : null;
+        if (mBox) mBox.classList.add('ring-2', 'ring-saffron-500', 'bg-saffron-50');
+        if (pEl.status) pEl.status.textContent = `Śloka ${num} • ${isEn ? 'Full Meaning' : 'తాత్పర్యము'}`;
+        await speakPratipadPromise(view.meaning, langCode, token);
+        if (mBox) mBox.classList.remove('ring-2', 'ring-saffron-500', 'bg-saffron-50');
+        await waitSeqPause(450, token);
+      }
     }
 
     function playSlokaRangeSequence(mode, nums, repsPerSloka) {
@@ -6245,6 +6356,21 @@
 
     bindPratipadEvents();
     renderAll();
+
+  
+    const _readOnlyBtn = document.getElementById('pratipadReadOnlyBtn');
+    if (_readOnlyBtn) {
+      _readOnlyBtn.addEventListener('click', () => {
+        stopTeacherAudio();
+        stopRangeSequence();
+        const token = seqEngine.runToken;
+        seqEngine.active = true;
+        seqEngine.mode = 'pratipad';
+        readPratipadAndMeaningForSloka(pratipadState.currentNum || 1, token).then(() => {
+          if (seqEngine.active && token === seqEngine.runToken) stopRangeSequence();
+        });
+      });
+    }
 
   </script>
   <!-- Sticky Mobile Audio Bar (appears while teacher audio plays) -->
