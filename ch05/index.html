@@ -168,7 +168,7 @@
 
     <!-- Primary App Mode Switcher: Learning Mode | Sloka Assembler | Fill-in-the-Blank Match -->
     <nav aria-label="Study mode switcher" class="mb-4">
-      <div class="grid grid-cols-3 gap-1.5 bg-white p-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="tablist">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-white p-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="tablist">
         <button id="appModeLearnBtn" type="button" data-app-mode="learn" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
           <span>📖</span><span>Learning Mode</span>
         </button>
@@ -177,6 +177,9 @@
         </button>
         <button id="appModeMatchBtn" type="button" data-app-mode="match" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
           <span>🔢</span><span>Match by Number</span>
+        </button>
+        <button id="appModeMultiBtn" type="button" data-app-mode="multi" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
+          <span>📚</span><span>Multi-Sloka</span>
         </button>
       </div>
     </nav>
@@ -685,6 +688,58 @@
             <div id="matchSlotsZone" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
           </div>
         </div>
+      </section>
+    
+      <!-- ================= MULTI-SLOKA ASSEMBLER MODE ================= -->
+      <section id="multiModePanel" class="hidden space-y-5">
+        <div class="bg-ivory-100/80 border border-ivory-300 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-maroon-900">Multi-Sloka Assembler</h2>
+              <p class="text-xs text-indigoDeep-800/75">Choose 1 to 5 ślokas and assemble all of them from one single shared collection of words.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-bold uppercase tracking-wide text-maroon-800/75 mr-1">Ślokas:</span>
+              <button type="button" data-multi-count="1" class="multi-count-btn min-w-[38px] h-9 px-2.5 rounded-xl text-sm font-bold border transition">1</button>
+              <button type="button" data-multi-count="2" class="multi-count-btn min-w-[38px] h-9 px-2.5 rounded-xl text-sm font-bold border transition">2</button>
+              <button type="button" data-multi-count="3" class="multi-count-btn min-w-[38px] h-9 px-2.5 rounded-xl text-sm font-bold border transition">3</button>
+              <button type="button" data-multi-count="4" class="multi-count-btn min-w-[38px] h-9 px-2.5 rounded-xl text-sm font-bold border transition">4</button>
+              <button type="button" data-multi-count="5" class="multi-count-btn min-w-[38px] h-9 px-2.5 rounded-xl text-sm font-bold border transition">5</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-ivory-300/70">
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900">
+              <span>Start #:</span>
+              <input id="multiStartInput" type="number" min="1" max="47" value="1" class="w-16 h-9 px-2 rounded-xl border border-ivory-300 bg-white text-center text-sm font-bold text-maroon-900 focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+            </label>
+            <button id="multiLoadSeqBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-maroon-900 hover:bg-ivory-50 transition">Load Consecutive</button>
+            <button id="multiLoadRandBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-saffron-100 border border-saffron-500/40 text-maroon-900 hover:bg-saffron-500/20 transition">🎲 Random Set</button>
+            <button id="multiNextSetBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-maroon-900 hover:bg-ivory-50 transition">Next Set →</button>
+            <div class="sm:ml-auto flex flex-wrap items-center gap-1.5">
+              <button id="multiShuffleBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-indigoDeep-900 hover:bg-ivory-50 transition">⇄ Shuffle Pool</button>
+              <button id="multiClearBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-indigoDeep-900 hover:bg-ivory-50 transition">↺ Clear</button>
+              <button id="multiRevealBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-saffron-500/40 text-saffron-700 hover:bg-saffron-50 transition">👁 Reveal</button>
+              <button id="multiCheckBtn" type="button" class="px-4 h-9 rounded-xl text-xs font-bold bg-maroon-800 text-white hover:bg-maroon-900 shadow-sm transition">✓ Check All</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="multiFeedbackPanel" class="hidden rounded-2xl p-3.5 text-sm font-semibold border"></div>
+
+        <!-- Shared Single Word Pool -->
+        <div class="bg-white border-2 border-saffron-500/35 rounded-2xl p-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-maroon-800">
+              Shared Word Bank (<span id="multiPoolRemaining">0</span> remaining)
+            </h3>
+            <span class="text-xs text-indigoDeep-800/70">Tap a word to add it to the highlighted śloka, or drag it onto any card</span>
+          </div>
+          <div id="multiWordBank" class="flex flex-wrap gap-2 min-h-[56px] p-2.5 rounded-xl bg-ivory-50 border border-dashed border-ivory-300"></div>
+        </div>
+
+        <!-- Selected Sloka Assembly Slots -->
+        <div id="multiSlotsContainer" class="space-y-3.5"></div>
       </section>
     </main>
 
@@ -1983,6 +2038,9 @@
           state.perItem[item.id] = fresh;
         }
       });
+      if (typeof multiState !== 'undefined' && multiState.slokaNums.length > 0) {
+        initMultiSet(multiState.slokaNums);
+      }
       renderAll();
     }
 
@@ -3411,18 +3469,22 @@
       setBtn(el.appModeLearnBtn, m === 'learn');
       setBtn(el.appModeAssembleBtn, m === 'assemble');
       setBtn(el.appModeMatchBtn, m === 'match');
+      const multiBtn = document.getElementById('appModeMultiBtn');
+      if (multiBtn) setBtn(multiBtn, m === 'multi');
+      const multiPanel = document.getElementById('multiModePanel');
+      if (multiPanel) multiPanel.classList.toggle('hidden', m !== 'multi');
 
       el.learningModePanel.classList.toggle('hidden', m !== 'learn');
       el.assemblerModePanel.classList.toggle('hidden', m !== 'assemble');
       el.matchModePanel.classList.toggle('hidden', m !== 'match');
       el.bankModeToggleGroup.classList.toggle('hidden', m !== 'assemble');
-      el.singleItemNavBar.classList.toggle('hidden', m === 'match');
-      el.mahapranaHeaderBadge.classList.toggle('hidden', m === 'match');
-      // Hide single-item audio bar when in Match-by-Number mode (each card has its own Listen button!)
+      el.singleItemNavBar.classList.toggle('hidden', m === 'match' || m === 'multi');
+      el.mahapranaHeaderBadge.classList.toggle('hidden', m === 'match' || m === 'multi');
+      // Hide single-item audio bar when in Match-by-Number or Multi-Sloka mode
       const audioSection = document.querySelector('section[aria-label="Teacher recording audio controls"]');
       if (audioSection) audioSection.classList.toggle('hidden', m !== 'assemble');
       const headerWrap = el.slokaNumberLabel.closest('div.pb-4');
-      if (headerWrap) headerWrap.classList.toggle('hidden', m === 'match');
+      if (headerWrap) headerWrap.classList.toggle('hidden', m === 'match' || m === 'multi');
       if (el.autoPlayToggleWrapper) el.autoPlayToggleWrapper.classList.toggle('hidden', m !== 'assemble');
       if (el.assemblerRepeatControls) el.assemblerRepeatControls.classList.toggle('hidden', m !== 'assemble');
     }
@@ -3449,6 +3511,8 @@
         renderWorkspace();
       } else if (state.appMode === 'match') {
         renderMatchMode();
+      } else if (state.appMode === 'multi') {
+        if (typeof renderMultiMode === 'function') renderMultiMode();
       }
     }
 
@@ -3464,9 +3528,10 @@
       let lo = parseInt(el.rangeFromInput.value, 10);
       let hi = parseInt(el.rangeToInput.value, 10);
       if (Number.isNaN(lo)) lo = 1;
-      if (Number.isNaN(hi)) hi = 29;
-      lo = Math.max(1, Math.min(29, lo));
-      hi = Math.max(1, Math.min(29, hi));
+      const maxSloka = CHAPTER_SLOKAS.length;
+      if (Number.isNaN(hi)) hi = maxSloka;
+      lo = Math.max(1, Math.min(maxSloka, lo));
+      hi = Math.max(1, Math.min(maxSloka, hi));
       if (lo > hi) { const tmp = lo; lo = hi; hi = tmp; }
       stopTeacherAudio();
       state.rangeIncludeAll = false;
@@ -3649,6 +3714,394 @@
     // Boot
     setupDropZones();
     renderAll();
+  
+    // ================= MULTI-SLOKA ASSEMBLER STATE & LOGIC =================
+    const multiState = {
+      count: 2,
+      startNum: 1,
+      slokaNums: [],
+      activeNum: null,
+      tilesById: {},
+      poolOrder: [],
+      placedByNum: {},
+      checked: false,
+      dragTileId: null,
+      dragFromNum: null,
+    };
+
+    function getMultiEls() {
+      return {
+        panel: document.getElementById('multiModePanel'),
+        btn: document.getElementById('appModeMultiBtn'),
+        startInput: document.getElementById('multiStartInput'),
+        loadSeqBtn: document.getElementById('multiLoadSeqBtn'),
+        loadRandBtn: document.getElementById('multiLoadRandBtn'),
+        nextSetBtn: document.getElementById('multiNextSetBtn'),
+        shuffleBtn: document.getElementById('multiShuffleBtn'),
+        clearBtn: document.getElementById('multiClearBtn'),
+        revealBtn: document.getElementById('multiRevealBtn'),
+        checkBtn: document.getElementById('multiCheckBtn'),
+        feedback: document.getElementById('multiFeedbackPanel'),
+        poolRemaining: document.getElementById('multiPoolRemaining'),
+        wordBank: document.getElementById('multiWordBank'),
+        slots: document.getElementById('multiSlotsContainer'),
+      };
+    }
+
+    function getMultiMaxNum() {
+      return CHAPTER_SLOKAS.length;
+    }
+
+    function getMultiWordsForSloka(num) {
+      const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === num);
+      if (!item) return [];
+      const view = getItemLangView(item);
+      const t1 = (view.line1Text || '').trim().split(/\s+/).filter(Boolean);
+      const t2 = (view.line2Text || '').trim().split(/\s+/).filter(Boolean);
+      return t1.concat(t2);
+    }
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+
+    function initMultiSet(nums) {
+      const maxN = getMultiMaxNum();
+      const clean = nums.map((n) => Math.max(1, Math.min(maxN, n)));
+      multiState.slokaNums = clean;
+      multiState.startNum = clean[0] || 1;
+      multiState.activeNum = clean[0] || null;
+      multiState.tilesById = {};
+      multiState.placedByNum = {};
+      multiState.checked = false;
+      const allIds = [];
+
+      clean.forEach((num) => {
+        multiState.placedByNum[num] = [];
+        const words = getMultiWordsForSloka(num);
+        words.forEach((w, idx) => {
+          const id = `M-${num}-${idx}`;
+          multiState.tilesById[id] = { id, text: w, ownerNum: num, wordIdx: idx };
+          allIds.push(id);
+        });
+      });
+      multiState.poolOrder = shuffleArr(allIds);
+      const mEl = getMultiEls();
+      if (mEl.startInput) {
+        mEl.startInput.max = String(maxN);
+        mEl.startInput.value = String(multiState.startNum);
+      }
+      if (mEl.feedback) {
+        mEl.feedback.classList.add('hidden');
+        mEl.feedback.textContent = '';
+      }
+      renderMultiMode();
+    }
+
+    function loadMultiConsecutive(startOverride = null) {
+      const maxN = getMultiMaxNum();
+      const mEl = getMultiEls();
+      let start = startOverride !== null ? startOverride : parseInt(mEl.startInput.value, 10);
+      if (Number.isNaN(start)) start = 1;
+      start = Math.max(1, Math.min(maxN - multiState.count + 1, start));
+      const nums = [];
+      for (let i = 0; i < multiState.count; i++) nums.push(start + i);
+      initMultiSet(nums);
+    }
+
+    function loadMultiRandom() {
+      const bounds = getActiveRangeBounds();
+      const avail = [];
+      for (let n = bounds.start; n <= bounds.end; n++) avail.push(n);
+      const pickFrom = avail.length >= multiState.count ? avail : Array.from({ length: getMultiMaxNum() }, (_, i) => i + 1);
+      const chosen = shuffleArr(pickFrom).slice(0, multiState.count).sort((a, b) => a - b);
+      initMultiSet(chosen);
+    }
+
+    function placeMultiTile(tileId, targetNum, fromNum = null) {
+      if (!multiState.tilesById[tileId] || !multiState.placedByNum[targetNum]) return;
+      multiState.checked = false;
+      if (fromNum === null) {
+        multiState.poolOrder = multiState.poolOrder.filter((id) => id !== tileId);
+      } else if (multiState.placedByNum[fromNum]) {
+        multiState.placedByNum[fromNum] = multiState.placedByNum[fromNum].filter((id) => id !== tileId);
+      }
+      if (!multiState.placedByNum[targetNum].includes(tileId)) {
+        multiState.placedByNum[targetNum].push(tileId);
+      }
+      multiState.activeNum = targetNum;
+      const mEl = getMultiEls();
+      if (mEl.feedback) mEl.feedback.classList.add('hidden');
+      renderMultiMode();
+    }
+
+    function removeMultiTile(tileId, fromNum) {
+      if (!multiState.placedByNum[fromNum]) return;
+      multiState.checked = false;
+      multiState.placedByNum[fromNum] = multiState.placedByNum[fromNum].filter((id) => id !== tileId);
+      if (!multiState.poolOrder.includes(tileId)) multiState.poolOrder.push(tileId);
+      const mEl = getMultiEls();
+      if (mEl.feedback) mEl.feedback.classList.add('hidden');
+      renderMultiMode();
+    }
+
+    function renderMultiMode() {
+      const mEl = getMultiEls();
+      if (!mEl.panel) return;
+      if (multiState.slokaNums.length === 0) {
+        loadMultiConsecutive(1);
+        return;
+      }
+
+      // Highlight selected count buttons (1..5)
+      document.querySelectorAll('.multi-count-btn').forEach((btn) => {
+        const c = parseInt(btn.getAttribute('data-multi-count'), 10);
+        const active = c === multiState.count;
+        btn.className = active
+          ? 'multi-count-btn min-w-[38px] h-9 px-2.5 rounded-xl text-sm font-bold border transition bg-maroon-800 text-white border-maroon-800 shadow-sm'
+          : 'multi-count-btn min-w-[38px] h-9 px-2.5 rounded-xl text-sm font-bold border transition bg-white text-maroon-900 border-ivory-300 hover:bg-ivory-50';
+      });
+
+      // Render shared word pool
+      mEl.poolRemaining.textContent = String(multiState.poolOrder.length);
+      mEl.wordBank.innerHTML = '';
+      if (multiState.poolOrder.length === 0) {
+        const empty = document.createElement('span');
+        empty.className = 'text-xs font-medium text-forest-800 py-2 px-1';
+        empty.textContent = 'All words placed! Click "Check All" to verify.';
+        mEl.wordBank.appendChild(empty);
+      } else {
+        multiState.poolOrder.forEach((tileId) => {
+          const tile = multiState.tilesById[tileId];
+          if (!tile) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.draggable = true;
+          btn.textContent = tile.text;
+          btn.className = 'tile-card min-h-[42px] px-3 py-1.5 rounded-xl bg-ivory-50 border border-ivory-300 text-sm sm:text-[15px] font-semibold text-indigoDeep-900 hover:border-saffron-500 hover:bg-saffron-50 shadow-sm transition cursor-pointer';
+          btn.addEventListener('click', () => {
+            if (multiState.activeNum !== null) {
+              placeMultiTile(tileId, multiState.activeNum, null);
+            }
+          });
+          btn.addEventListener('dragstart', (e) => {
+            multiState.dragTileId = tileId;
+            multiState.dragFromNum = null;
+            e.dataTransfer.setData('text/plain', tileId);
+          });
+          mEl.wordBank.appendChild(btn);
+        });
+      }
+
+      // Drop back into word bank
+      mEl.wordBank.ondragover = (e) => e.preventDefault();
+      mEl.wordBank.ondrop = (e) => {
+        e.preventDefault();
+        if (multiState.dragTileId && multiState.dragFromNum !== null) {
+          removeMultiTile(multiState.dragTileId, multiState.dragFromNum);
+        }
+        multiState.dragTileId = null;
+        multiState.dragFromNum = null;
+      };
+
+      // Render each sloka assembly card
+      mEl.slots.innerHTML = '';
+      multiState.slokaNums.forEach((num) => {
+        const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === num);
+        if (!item) return;
+        const view = getItemLangView(item);
+        const targetWords = getMultiWordsForSloka(num);
+        const placedIds = multiState.placedByNum[num] || [];
+        const isActive = multiState.activeNum === num;
+        const isExact = multiState.checked && placedIds.length === targetWords.length && placedIds.every((tid, idx) => (multiState.tilesById[tid]?.text || '') === targetWords[idx]);
+
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl p-4 border-2 transition cursor-pointer ' + (
+          multiState.checked
+            ? (isExact ? 'bg-forest-50 border-forest-700/60' : 'bg-white border-rose-400/70')
+            : (isActive ? 'bg-white border-saffron-600 shadow-md ring-2 ring-saffron-500/20' : 'bg-white border-ivory-300 hover:border-saffron-500/50')
+        );
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          multiState.activeNum = num;
+          renderMultiMode();
+        });
+        card.addEventListener('dragover', (e) => e.preventDefault());
+        card.addEventListener('drop', (e) => {
+          e.preventDefault();
+          if (multiState.dragTileId) {
+            placeMultiTile(multiState.dragTileId, num, multiState.dragFromNum);
+          }
+          multiState.dragTileId = null;
+          multiState.dragFromNum = null;
+        });
+
+        const hdr = document.createElement('div');
+        hdr.className = 'flex flex-wrap items-center justify-between gap-2 mb-2.5';
+        const left = document.createElement('div');
+        left.className = 'flex flex-wrap items-center gap-2';
+        const numBadge = document.createElement('span');
+        numBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold ' + (isActive ? 'bg-saffron-600 text-white' : 'bg-maroon-800 text-white');
+        numBadge.textContent = `Śloka ${num}`;
+        const countBadge = document.createElement('span');
+        countBadge.className = 'text-xs font-semibold text-indigoDeep-800/70';
+        countBadge.textContent = `${placedIds.length} / ${targetWords.length} words`;
+        left.appendChild(numBadge);
+        left.appendChild(countBadge);
+        if (isActive && !multiState.checked) {
+          const actTag = document.createElement('span');
+          actTag.className = 'text-[11px] font-bold text-saffron-700';
+          actTag.textContent = '• Tap target';
+          left.appendChild(actTag);
+        }
+
+        const right = document.createElement('div');
+        right.className = 'flex items-center gap-1.5';
+        const playBtn = document.createElement('button');
+        playBtn.type = 'button';
+        playBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-100 text-maroon-900 border border-saffron-500/40 hover:bg-saffron-500/20 transition';
+        playBtn.textContent = '▶ Listen';
+        playBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playTeacherSegment('full', item, 1);
+        });
+        const stopBtn = document.createElement('button');
+        stopBtn.type = 'button';
+        stopBtn.className = 'px-2 py-1 rounded-lg text-xs font-bold bg-ivory-200 text-maroon-900 hover:bg-ivory-300 transition';
+        stopBtn.textContent = '■';
+        stopBtn.title = 'Stop audio';
+        stopBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          stopTeacherAudio();
+        });
+        right.appendChild(playBtn);
+        right.appendChild(stopBtn);
+        hdr.appendChild(left);
+        hdr.appendChild(right);
+        card.appendChild(hdr);
+
+        if (view.theme) {
+          const themeP = document.createElement('p');
+          themeP.className = 'text-xs text-maroon-800/75 mb-2';
+          themeP.textContent = view.theme;
+          card.appendChild(themeP);
+        }
+
+        const tray = document.createElement('div');
+        tray.className = 'flex flex-wrap gap-2 min-h-[48px] p-2.5 rounded-xl bg-ivory-50/90 border border-dashed border-ivory-300';
+        if (placedIds.length === 0) {
+          const ph = document.createElement('span');
+          ph.className = 'text-xs text-indigoDeep-800/50 py-1.5 px-1';
+          ph.textContent = 'Tap or drop words here in order...';
+          tray.appendChild(ph);
+        } else {
+          placedIds.forEach((tileId, idx) => {
+            const tile = multiState.tilesById[tileId];
+            if (!tile) return;
+            const correctWord = targetWords[idx];
+            const isMatch = multiState.checked && tile.text === correctWord;
+            const isWrong = multiState.checked && tile.text !== correctWord;
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.draggable = true;
+            chip.textContent = tile.text;
+            chip.title = 'Tap to return to shared word bank';
+            chip.className = 'tile-card min-h-[42px] px-3 py-1.5 rounded-xl text-sm sm:text-[15px] font-semibold border transition cursor-pointer ' + (
+              isMatch
+                ? 'bg-forest-100 border-forest-700 text-forest-800'
+                : isWrong
+                  ? 'bg-rose-50 border-rose-500 text-rose-800'
+                  : 'bg-white border-saffron-500/50 text-maroon-900 hover:bg-saffron-50'
+            );
+            chip.addEventListener('click', (e) => {
+              e.stopPropagation();
+              removeMultiTile(tileId, num);
+            });
+            chip.addEventListener('dragstart', (e) => {
+              multiState.dragTileId = tileId;
+              multiState.dragFromNum = num;
+              e.dataTransfer.setData('text/plain', tileId);
+            });
+            tray.appendChild(chip);
+          });
+        }
+        card.appendChild(tray);
+        mEl.slots.appendChild(card);
+      });
+    }
+
+    function bindMultiEvents() {
+      const mEl = getMultiEls();
+      if (!mEl.panel) return;
+      document.querySelectorAll('.multi-count-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          multiState.count = parseInt(btn.getAttribute('data-multi-count'), 10) || 2;
+          loadMultiConsecutive(multiState.startNum);
+        });
+      });
+      mEl.loadSeqBtn.addEventListener('click', () => loadMultiConsecutive());
+      mEl.loadRandBtn.addEventListener('click', () => loadMultiRandom());
+      mEl.nextSetBtn.addEventListener('click', () => {
+        const nextStart = multiState.startNum + multiState.count;
+        const maxStart = Math.max(1, getMultiMaxNum() - multiState.count + 1);
+        loadMultiConsecutive(nextStart > maxStart ? 1 : nextStart);
+      });
+      mEl.shuffleBtn.addEventListener('click', () => {
+        multiState.poolOrder = shuffleArr(multiState.poolOrder);
+        renderMultiMode();
+      });
+      mEl.clearBtn.addEventListener('click', () => {
+        initMultiSet(multiState.slokaNums);
+      });
+      mEl.revealBtn.addEventListener('click', () => {
+        multiState.poolOrder = [];
+        multiState.slokaNums.forEach((num) => {
+          const words = getMultiWordsForSloka(num);
+          multiState.placedByNum[num] = words.map((_, idx) => `M-${num}-${idx}`);
+        });
+        multiState.checked = true;
+        renderMultiMode();
+        mEl.feedback.classList.remove('hidden');
+        mEl.feedback.className = 'rounded-2xl p-3.5 text-sm font-semibold border bg-saffron-50 border-saffron-500/40 text-maroon-900';
+        mEl.feedback.textContent = `Solution revealed for Ślokas ${multiState.slokaNums.join(', ')}. Click "Clear" to try again.`;
+      });
+      mEl.checkBtn.addEventListener('click', () => {
+        multiState.checked = true;
+        let exactCount = 0;
+        let correctWords = 0;
+        let totalWords = 0;
+        multiState.slokaNums.forEach((num) => {
+          const targetWords = getMultiWordsForSloka(num);
+          const placed = multiState.placedByNum[num] || [];
+          totalWords += targetWords.length;
+          let allRight = placed.length === targetWords.length;
+          targetWords.forEach((w, idx) => {
+            const p = placed[idx] ? multiState.tilesById[placed[idx]]?.text : null;
+            if (p === w) correctWords++;
+            else allRight = false;
+          });
+          if (allRight) exactCount++;
+        });
+        renderMultiMode();
+        mEl.feedback.classList.remove('hidden');
+        const allPerfect = exactCount === multiState.slokaNums.length;
+        mEl.feedback.className = allPerfect
+          ? 'rounded-2xl p-3.5 text-sm font-semibold border bg-forest-50 border-forest-700/50 text-forest-800'
+          : 'rounded-2xl p-3.5 text-sm font-semibold border bg-saffron-50 border-saffron-500/50 text-maroon-900';
+        mEl.feedback.textContent = allPerfect
+          ? `All ${exactCount} śloka(s) exact! (${correctWords}/${totalWords} words correct)`
+          : `${exactCount} / ${multiState.slokaNums.length} ślokas exact • ${correctWords} / ${totalWords} words in the right spot.`;
+      });
+      if (mEl.btn) mEl.btn.addEventListener('click', () => switchAppMode('multi'));
+    }
+
+    bindMultiEvents();
+
   </script>
   <!-- Sticky Mobile Audio Bar (appears while teacher audio plays) -->
   <div id="mobileStickyBar" class="hidden fixed bottom-0 inset-x-0 z-50 bg-maroon-900/95 backdrop-blur text-white px-4 pt-3 pb-3 shadow-2xl border-t border-saffron-500/40 sm:hidden">
