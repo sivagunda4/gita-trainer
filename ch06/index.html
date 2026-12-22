@@ -4528,9 +4528,8 @@
 
     if (el.mobileStickyStopBtn) el.mobileStickyStopBtn.addEventListener('click', stopTeacherAudio);
 
-    // Boot
+    // Boot (initial render runs at bottom after all mode modules & event bindings initialize)
     setupDropZones();
-    renderAll();
   
     // ================= MULTI-SLOKA ASSEMBLER STATE & LOGIC =================
     const multiState = {
@@ -5385,6 +5384,7 @@
     }
 
     bindPratipadEvents();
+    renderAll();
 
   </script>
   <!-- Sticky Mobile Audio Bar (appears while teacher audio plays) -->
