@@ -743,7 +743,7 @@
             <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-maroon-800">
               Shared Word Bank (<span id="multiPoolRemaining">0</span> remaining)
             </h3>
-            <span class="text-xs text-indigoDeep-800/70">Tap a word to add it to the highlighted śloka, or drag it onto any card</span>
+            <span class="text-xs text-indigoDeep-800/70">Tap a word to add it, tap two placed words to swap, drag to reorder, or tap × to return</span>
           </div>
           <div id="multiWordBank" class="flex flex-wrap gap-2 min-h-[56px] p-2.5 rounded-xl bg-ivory-50 border border-dashed border-ivory-300"></div>
         </div>
@@ -4413,9 +4413,13 @@
       tilesById: {},
       poolOrder: [],
       placedByNum: {},
+      correctByNum: {},
+      wrongByNum: {},
       checked: false,
       dragTileId: null,
       dragFromNum: null,
+      selectedTileId: null,
+      selectedFromNum: null,
       repeatCount: 1,
     };
 
@@ -4468,7 +4472,11 @@
       multiState.activeNum = clean[0] || null;
       multiState.tilesById = {};
       multiState.placedByNum = {};
+      multiState.correctByNum = {};
+      multiState.wrongByNum = {};
       multiState.checked = false;
+      multiState.selectedTileId = null;
+      multiState.selectedFromNum = null;
       const allIds = [];
 
       clean.forEach((num) => {
@@ -4525,18 +4533,125 @@
         multiState.placedByNum[targetNum].push(tileId);
       }
       multiState.activeNum = targetNum;
+      if (fromNum !== null && fromNum !== targetNum) {
+        delete multiState.correctByNum[fromNum];
+        delete multiState.wrongByNum[fromNum];
+      }
+      delete multiState.correctByNum[targetNum];
+      delete multiState.wrongByNum[targetNum];
+
+      const targetWords = getMultiWordsForSloka(targetNum);
+      const placedIds = multiState.placedByNum[targetNum] || [];
+      let justCompletedCorrectly = false;
+      if (targetWords.length > 0 && placedIds.length === targetWords.length) {
+        const allMatch = placedIds.every((tid, idx) => (multiState.tilesById[tid]?.text || '') === targetWords[idx]);
+        if (allMatch) {
+          multiState.correctByNum[targetNum] = true;
+          justCompletedCorrectly = true;
+        } else {
+          multiState.wrongByNum[targetNum] = true;
+        }
+      }
+
       const mEl = getMultiEls();
       if (mEl.feedback) mEl.feedback.classList.add('hidden');
       renderMultiMode();
+
+      if (justCompletedCorrectly) {
+        const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === targetNum);
+        const ts = (item && item.audio) || AUDIO_TIMESTAMPS.slokas[String(targetNum)];
+        if (ts) {
+          const reps = Math.max(1, Math.min(5, multiState.repeatCount || 1));
+          playTeacherSegment(ts.l1Start, ts.l2End, `Śloka ${targetNum}`, reps);
+        }
+      }
     }
 
     function removeMultiTile(tileId, fromNum) {
       if (!multiState.placedByNum[fromNum]) return;
       multiState.checked = false;
+      delete multiState.correctByNum[fromNum];
+      delete multiState.wrongByNum[fromNum];
       multiState.placedByNum[fromNum] = multiState.placedByNum[fromNum].filter((id) => id !== tileId);
       if (!multiState.poolOrder.includes(tileId)) multiState.poolOrder.push(tileId);
       const mEl = getMultiEls();
       if (mEl.feedback) mEl.feedback.classList.add('hidden');
+      renderMultiMode();
+    }
+
+        function evaluateMultiCard(num, autoPlay = true) {
+      delete multiState.correctByNum[num];
+      delete multiState.wrongByNum[num];
+      const targetWords = getMultiWordsForSloka(num);
+      const placedIds = multiState.placedByNum[num] || [];
+      let justCompletedCorrectly = false;
+      if (targetWords.length > 0 && placedIds.length === targetWords.length) {
+        const allMatch = placedIds.every((tid, idx) => (multiState.tilesById[tid]?.text || '') === targetWords[idx]);
+        if (allMatch) {
+          multiState.correctByNum[num] = true;
+          justCompletedCorrectly = true;
+        } else {
+          multiState.wrongByNum[num] = true;
+        }
+      }
+      if (autoPlay && justCompletedCorrectly) {
+        const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === num);
+        const ts = (item && item.audio) || AUDIO_TIMESTAMPS.slokas[String(num)];
+        if (ts) {
+          const reps = Math.max(1, Math.min(5, multiState.repeatCount || 1));
+          playTeacherSegment(ts.l1Start, ts.l2End, `Śloka ${num}`, reps);
+        }
+      }
+    }
+
+    function swapMultiTiles(idA, numA, idB, numB) {
+      const arrA = multiState.placedByNum[numA];
+      const arrB = multiState.placedByNum[numB];
+      if (!arrA || !arrB) return;
+      const idxA = arrA.indexOf(idA);
+      const idxB = arrB.indexOf(idB);
+      if (idxA === -1 || idxB === -1) return;
+      multiState.checked = false;
+      arrA[idxA] = idB;
+      arrB[idxB] = idA;
+      multiState.selectedTileId = null;
+      multiState.selectedFromNum = null;
+      const mEl = getMultiEls();
+      if (mEl.feedback) mEl.feedback.classList.add('hidden');
+      const changedNums = numA === numB ? [numA] : [numA, numB];
+      // Evaluate first without autoplay, then autoplay first newly-correct card
+      let played = false;
+      changedNums.forEach((n) => {
+        const wasCorrect = Boolean(multiState.correctByNum[n]);
+        evaluateMultiCard(n, !played && !wasCorrect);
+        if (!wasCorrect && multiState.correctByNum[n]) played = true;
+      });
+      renderMultiMode();
+    }
+
+    function moveMultiTileToIndex(tileId, fromNum, targetNum, targetIdx) {
+      const arrT = multiState.placedByNum[targetNum];
+      if (!arrT || !multiState.tilesById[tileId]) return;
+      multiState.checked = false;
+      if (fromNum === null) {
+        multiState.poolOrder = multiState.poolOrder.filter((id) => id !== tileId);
+      } else if (multiState.placedByNum[fromNum]) {
+        const arrF = multiState.placedByNum[fromNum];
+        const oldIdx = arrF.indexOf(tileId);
+        if (oldIdx !== -1) {
+          arrF.splice(oldIdx, 1);
+          if (fromNum === targetNum && oldIdx < targetIdx) targetIdx -= 1;
+        }
+      }
+      arrT.splice(Math.max(0, Math.min(arrT.length, targetIdx)), 0, tileId);
+      multiState.activeNum = targetNum;
+      multiState.selectedTileId = null;
+      multiState.selectedFromNum = null;
+      const mEl = getMultiEls();
+      if (mEl.feedback) mEl.feedback.classList.add('hidden');
+      if (fromNum !== null && fromNum !== targetNum) evaluateMultiCard(fromNum, false);
+      const wasCorrect = Boolean(multiState.correctByNum[targetNum]);
+      evaluateMultiCard(targetNum, !wasCorrect);
       renderMultiMode();
     }
 
@@ -4608,16 +4723,25 @@
         const targetWords = getMultiWordsForSloka(num);
         const placedIds = multiState.placedByNum[num] || [];
         const isActive = multiState.activeNum === num;
-        const isExact = multiState.checked && placedIds.length === targetWords.length && placedIds.every((tid, idx) => (multiState.tilesById[tid]?.text || '') === targetWords[idx]);
+        const isExact = Boolean(multiState.correctByNum[num]) || (multiState.checked && placedIds.length === targetWords.length && placedIds.every((tid, idx) => (multiState.tilesById[tid]?.text || '') === targetWords[idx]));
+        const isCardWrong = Boolean(multiState.wrongByNum[num]) || (multiState.checked && !isExact);
 
         const card = document.createElement('div');
         card.className = 'rounded-2xl p-4 border-2 transition cursor-pointer ' + (
-          multiState.checked
-            ? (isExact ? 'bg-forest-50 border-forest-700/60' : 'bg-white border-rose-400/70')
-            : (isActive ? 'bg-white border-saffron-600 shadow-md ring-2 ring-saffron-500/20' : 'bg-white border-ivory-300 hover:border-saffron-500/50')
+          isExact
+            ? 'bg-forest-50 border-forest-700/70 shadow-sm'
+            : isCardWrong
+              ? 'bg-rose-50/40 border-rose-400/80'
+              : (isActive ? 'bg-white border-saffron-600 shadow-md ring-2 ring-saffron-500/20' : 'bg-white border-ivory-300 hover:border-saffron-500/50')
         );
         card.addEventListener('click', (e) => {
           if (e.target.closest('button')) return;
+          if (multiState.selectedTileId && multiState.selectedFromNum !== null && multiState.selectedFromNum !== num) {
+            placeMultiTile(multiState.selectedTileId, num, multiState.selectedFromNum);
+            multiState.selectedTileId = null;
+            multiState.selectedFromNum = null;
+            return;
+          }
           multiState.activeNum = num;
           renderMultiMode();
         });
@@ -4643,7 +4767,17 @@
         countBadge.textContent = `${placedIds.length} / ${targetWords.length} words`;
         left.appendChild(numBadge);
         left.appendChild(countBadge);
-        if (isActive && !multiState.checked) {
+        if (isExact) {
+          const okTag = document.createElement('span');
+          okTag.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-forest-100 text-forest-800 border border-forest-700/30';
+          okTag.textContent = '✓ Correct';
+          left.appendChild(okTag);
+        } else if (isCardWrong && !multiState.checked) {
+          const warnTag = document.createElement('span');
+          warnTag.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-400/40';
+          warnTag.textContent = 'Check word order';
+          left.appendChild(warnTag);
+        } else if (isActive && !multiState.checked) {
           const actTag = document.createElement('span');
           actTag.className = 'text-[11px] font-bold text-saffron-700';
           actTag.textContent = '• Tap target';
@@ -4698,30 +4832,85 @@
             const tile = multiState.tilesById[tileId];
             if (!tile) return;
             const correctWord = targetWords[idx];
-            const isMatch = multiState.checked && tile.text === correctWord;
-            const isWrong = multiState.checked && tile.text !== correctWord;
-            const chip = document.createElement('button');
-            chip.type = 'button';
-            chip.draggable = true;
-            chip.textContent = tile.text;
-            chip.title = 'Tap to return to shared word bank';
-            chip.className = 'tile-card min-h-[42px] px-3 py-1.5 rounded-xl text-sm sm:text-[15px] font-semibold border transition cursor-pointer ' + (
-              isMatch
-                ? 'bg-forest-100 border-forest-700 text-forest-800'
-                : isWrong
-                  ? 'bg-rose-50 border-rose-500 text-rose-800'
-                  : 'bg-white border-saffron-500/50 text-maroon-900 hover:bg-saffron-50'
+            const showCheck = multiState.checked || isExact || isCardWrong;
+            const isMatch = showCheck && tile.text === correctWord;
+            const isWrong = showCheck && tile.text !== correctWord;
+            const isSelected = multiState.selectedTileId === tileId;
+            const wrap = document.createElement('div');
+            wrap.draggable = true;
+            wrap.className = 'tile-card inline-flex items-center gap-1 min-h-[42px] pl-3 pr-1.5 py-1 rounded-xl text-sm sm:text-[15px] font-semibold border transition cursor-grab active:cursor-grabbing select-none ' + (
+              isSelected
+                ? 'bg-saffron-100 border-saffron-600 text-maroon-900 ring-2 ring-saffron-500 shadow-sm'
+                : isMatch
+                  ? 'bg-forest-100 border-forest-700 text-forest-800'
+                  : isWrong
+                    ? 'bg-rose-50 border-rose-500 text-rose-800'
+                    : 'bg-white border-saffron-500/50 text-maroon-900 hover:bg-saffron-50'
             );
-            chip.addEventListener('click', (e) => {
+            wrap.title = 'Drag to move, tap to select/swap, or tap × to return';
+
+            const txtSpan = document.createElement('span');
+            txtSpan.textContent = tile.text;
+            txtSpan.className = 'cursor-pointer';
+
+            const xBtn = document.createElement('button');
+            xBtn.type = 'button';
+            xBtn.textContent = '×';
+            xBtn.setAttribute('aria-label', 'Return word to bank');
+            xBtn.className = 'w-6 h-6 inline-flex items-center justify-center rounded-lg text-xs font-bold text-maroon-800/60 hover:bg-maroon-800/10 hover:text-maroon-900 transition';
+            xBtn.addEventListener('click', (e) => {
               e.stopPropagation();
+              if (multiState.selectedTileId === tileId) {
+                multiState.selectedTileId = null;
+                multiState.selectedFromNum = null;
+              }
               removeMultiTile(tileId, num);
             });
-            chip.addEventListener('dragstart', (e) => {
+
+            wrap.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (e.target === xBtn) return;
+              if (!multiState.selectedTileId) {
+                multiState.selectedTileId = tileId;
+                multiState.selectedFromNum = num;
+                multiState.activeNum = num;
+                renderMultiMode();
+              } else if (multiState.selectedTileId === tileId) {
+                multiState.selectedTileId = null;
+                multiState.selectedFromNum = null;
+                renderMultiMode();
+              } else {
+                swapMultiTiles(multiState.selectedTileId, multiState.selectedFromNum, tileId, num);
+              }
+            });
+
+            wrap.addEventListener('dragstart', (e) => {
               multiState.dragTileId = tileId;
               multiState.dragFromNum = num;
               e.dataTransfer.setData('text/plain', tileId);
             });
-            tray.appendChild(chip);
+            wrap.addEventListener('dragover', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              wrap.classList.add('ring-2', 'ring-maroon-700/50');
+            });
+            wrap.addEventListener('dragleave', () => {
+              wrap.classList.remove('ring-2', 'ring-maroon-700/50');
+            });
+            wrap.addEventListener('drop', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              wrap.classList.remove('ring-2', 'ring-maroon-700/50');
+              if (multiState.dragTileId && multiState.dragTileId !== tileId) {
+                moveMultiTileToIndex(multiState.dragTileId, multiState.dragFromNum, num, idx);
+              }
+              multiState.dragTileId = null;
+              multiState.dragFromNum = null;
+            });
+
+            wrap.appendChild(txtSpan);
+            wrap.appendChild(xBtn);
+            tray.appendChild(wrap);
           });
         }
         card.appendChild(tray);
