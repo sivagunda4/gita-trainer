@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#55141f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gita Trainer" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <title>Śrīmad Bhagavad Gītā — Sloka Assembly Trainer</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,6 +51,14 @@
       <p class="mt-2 text-sm sm:text-base text-indigoDeep-800/80 max-w-2xl">
         Practice chanting and memorizing Bhagavad Gītā verses word by word in <strong>తెలుగు</strong> or <strong>English (IAST)</strong> with synchronized teacher recordings and 1–20× repeat controls.
       </p>
+      <div id="pwaInstallRow" class="mt-4 flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+        <button id="pwaInstallBtn" type="button" class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-maroon-800 text-ivory-50 hover:bg-maroon-900 shadow-sm transition">
+          <span>Install App</span>
+        </button>
+        <p id="iosInstallHint" class="hidden text-xs text-maroon-800/80 bg-saffron-100/80 border border-saffron-500/30 rounded-xl px-3 py-1.5">
+          On iPhone/iPad: tap <strong>Share</strong> → <strong>Add to Home Screen</strong> to install offline.
+        </p>
+      </div>
     </header>
 
     <main>
@@ -91,5 +106,45 @@
       Built for multi-chapter study • Open any available chapter above to begin.
     </footer>
   </div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    const installBtn = document.getElementById('pwaInstallBtn');
+    const iosHint = document.getElementById('iosInstallHint');
+    let deferredPrompt = null;
+
+    if (!isStandalone && isIOS && iosHint) {
+      iosHint.classList.remove('hidden');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (!isStandalone && installBtn) {
+        installBtn.classList.remove('hidden');
+        if (iosHint) iosHint.classList.add('hidden');
+      }
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.classList.add('hidden');
+      });
+    }
+
+    window.addEventListener('appinstalled', () => {
+      if (installBtn) installBtn.classList.add('hidden');
+      if (iosHint) iosHint.classList.add('hidden');
+    });
+  </script>
 </body>
 </html>

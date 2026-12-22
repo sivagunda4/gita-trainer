@@ -2,7 +2,14 @@
 <html lang="te">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#55141f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gita Trainer" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
   <title>Bhagavad Gita Chapter 5 (Karma Sannyasa Yoga) — Sloka Assembly Trainer</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -98,10 +105,35 @@
       border-color: #c25914 !important;
       background-color: rgba(255, 237, 208, 0.55) !important;
     }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    button, select, input { touch-action: manipulation; }
+    @media (max-width: 639px) {
+      .tile-card {
+        padding: 0.55rem 0.75rem !important;
+        font-size: 0.95rem !important;
+        min-height: 42px;
+      }
+      .pada-box p {
+        font-size: 1.15rem !important;
+        line-height: 1.85 !important;
+      }
+      #wholeSlokaText {
+        font-size: 1.25rem !important;
+        line-height: 1.9 !important;
+      }
+      #matchBankZone, #matchSlotsZone {
+        max-height: none !important;
+        overflow-y: visible !important;
+      }
+    }
+    #mobileStickyBar {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
   </style>
 </head>
 <body class="min-h-screen bg-ivory-50 text-indigoDeep-900 antialiased">
-  <audio id="teacherAudioEl" preload="auto" class="hidden"></audio>
+  <audio id="teacherAudioEl" preload="metadata" playsinline webkit-playsinline class="hidden"></audio>
 
   <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
     <!-- Top Header & Progress -->
@@ -140,14 +172,14 @@
 
     <!-- Primary App Mode Switcher: Learning Mode | Sloka Assembler | Fill-in-the-Blank Match -->
     <nav aria-label="Study mode switcher" class="mb-4">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-white p-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="tablist">
-        <button id="appModeLearnBtn" type="button" data-app-mode="learn" role="tab" aria-selected="false" class="app-mode-btn flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+      <div class="grid grid-cols-3 gap-1.5 bg-white p-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="tablist">
+        <button id="appModeLearnBtn" type="button" data-app-mode="learn" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
           <span>📖</span><span>Learning Mode</span>
         </button>
-        <button id="appModeAssembleBtn" type="button" data-app-mode="assemble" role="tab" aria-selected="true" class="app-mode-btn flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+        <button id="appModeAssembleBtn" type="button" data-app-mode="assemble" role="tab" aria-selected="true" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
           <span>🧩</span><span>Sloka Assembler</span>
         </button>
-        <button id="appModeMatchBtn" type="button" data-app-mode="match" role="tab" aria-selected="false" class="app-mode-btn flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+        <button id="appModeMatchBtn" type="button" data-app-mode="match" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
           <span>🔢</span><span>Match by Number</span>
         </button>
       </div>
@@ -325,10 +357,10 @@
         <!-- Unified Sync Play + Individual Repeat Controls (1–20× per Quarter, Half, or Full) -->
         <div class="rounded-2xl p-3.5 sm:p-4 bg-gradient-to-r from-saffron-50 to-ivory-100 border border-saffron-500/30 space-y-3">
           <!-- Row 1: 4 Quarters (Q1–Q4) each with independent Play & Repeat -->
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-maroon-800/75 w-full sm:w-16 shrink-0">Quarters</span>
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+            <span class="col-span-2 text-[11px] font-bold uppercase tracking-wider text-maroon-800/75 sm:w-16 shrink-0">Quarters</span>
 
-            <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-saffron-500/30 shadow-sm">
+            <div class="flex sm:inline-flex items-center justify-between gap-1 bg-white p-1 rounded-xl border border-saffron-500/30 shadow-sm">
               <button id="learnPlayQ1Btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-50 hover:bg-saffron-100 text-maroon-900 transition">▶ Q1</button>
               <button id="repQ1DecBtn" type="button" aria-label="Decrease Q1 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
               <input id="repQ1Input" type="number" min="1" max="20" value="3" aria-label="Q1 repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
@@ -336,7 +368,7 @@
               <span class="text-[11px] font-semibold text-indigoDeep-800/65 pr-1">×</span>
             </div>
 
-            <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-saffron-500/30 shadow-sm">
+            <div class="flex sm:inline-flex items-center justify-between gap-1 bg-white p-1 rounded-xl border border-saffron-500/30 shadow-sm">
               <button id="learnPlayQ2Btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-50 hover:bg-saffron-100 text-maroon-900 transition">▶ Q2</button>
               <button id="repQ2DecBtn" type="button" aria-label="Decrease Q2 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
               <input id="repQ2Input" type="number" min="1" max="20" value="3" aria-label="Q2 repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
@@ -344,7 +376,7 @@
               <span class="text-[11px] font-semibold text-indigoDeep-800/65 pr-1">×</span>
             </div>
 
-            <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-saffron-500/30 shadow-sm">
+            <div class="flex sm:inline-flex items-center justify-between gap-1 bg-white p-1 rounded-xl border border-saffron-500/30 shadow-sm">
               <button id="learnPlayQ3Btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-50 hover:bg-saffron-100 text-maroon-900 transition">▶ Q3</button>
               <button id="repQ3DecBtn" type="button" aria-label="Decrease Q3 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
               <input id="repQ3Input" type="number" min="1" max="20" value="3" aria-label="Q3 repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
@@ -352,7 +384,7 @@
               <span class="text-[11px] font-semibold text-indigoDeep-800/65 pr-1">×</span>
             </div>
 
-            <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-saffron-500/30 shadow-sm">
+            <div class="flex sm:inline-flex items-center justify-between gap-1 bg-white p-1 rounded-xl border border-saffron-500/30 shadow-sm">
               <button id="learnPlayQ4Btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-50 hover:bg-saffron-100 text-maroon-900 transition">▶ Q4</button>
               <button id="repQ4DecBtn" type="button" aria-label="Decrease Q4 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
               <input id="repQ4Input" type="number" min="1" max="20" value="3" aria-label="Q4 repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
@@ -362,10 +394,10 @@
           </div>
 
           <!-- Row 2: 2 Halves (½ Line 1, ½ Line 2) each with independent Play & Repeat -->
-          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-saffron-500/15">
+          <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 pt-2 border-t border-saffron-500/15">
             <span class="text-[11px] font-bold uppercase tracking-wider text-maroon-800/75 w-full sm:w-16 shrink-0">Halves</span>
 
-            <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-saffron-500/35 shadow-sm">
+            <div class="flex sm:inline-flex items-center justify-between gap-1 bg-white p-1 rounded-xl border border-saffron-500/35 shadow-sm">
               <button id="learnPlayH1Btn" type="button" class="px-3 py-1 rounded-lg text-xs font-bold bg-saffron-100 hover:bg-saffron-200 text-maroon-900 transition">▶ ½ Line 1</button>
               <button id="repH1DecBtn" type="button" aria-label="Decrease Line 1 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
               <input id="repH1Input" type="number" min="1" max="20" value="2" aria-label="Line 1 repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
@@ -373,7 +405,7 @@
               <span class="text-[11px] font-semibold text-indigoDeep-800/65 pr-1">×</span>
             </div>
 
-            <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-saffron-500/35 shadow-sm">
+            <div class="flex sm:inline-flex items-center justify-between gap-1 bg-white p-1 rounded-xl border border-saffron-500/35 shadow-sm">
               <button id="learnPlayH2Btn" type="button" class="px-3 py-1 rounded-lg text-xs font-bold bg-saffron-100 hover:bg-saffron-200 text-maroon-900 transition">▶ ½ Line 2</button>
               <button id="repH2DecBtn" type="button" aria-label="Decrease Line 2 repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
               <input id="repH2Input" type="number" min="1" max="20" value="2" aria-label="Line 2 repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
@@ -2078,6 +2110,9 @@
       learnStopBtn: document.getElementById('learnStopBtn'),
       learnStatusPill: document.getElementById('learnStatusPill'),
       matchStopBtn: document.getElementById('matchStopBtn'),
+      mobileStickyBar: document.getElementById('mobileStickyBar'),
+      mobileStickyStatus: document.getElementById('mobileStickyStatus'),
+      mobileStickyStopBtn: document.getElementById('mobileStickyStopBtn'),
       wholeProgBar: document.getElementById('wholeProgBar'),
       halfProgBar1: document.getElementById('halfProgBar1'),
       halfProgBar2: document.getElementById('halfProgBar2'),
@@ -2252,6 +2287,10 @@
           el.learnStatusPill.textContent = '';
         }
       }
+      if (el.mobileStickyBar) {
+        el.mobileStickyBar.classList.toggle('hidden', !playing);
+        if (el.mobileStickyStatus) el.mobileStickyStatus.textContent = msg || 'Playing…';
+      }
     }
 
     function stopTeacherAudio() {
@@ -2350,6 +2389,13 @@
       audioEngine.currentRep = 1;
       audioEngine.activeLabel = label;
       updateAudioUi();
+
+      // Prime audio element immediately inside user gesture so subsequent mobile repeats work on iOS/Android
+      try {
+        if (el.teacherAudioEl.readyState === 0) {
+          el.teacherAudioEl.load();
+        }
+      } catch (_) {}
 
       const startOneRep = () => {
         if (token !== audioEngine.runToken) return;
@@ -3363,8 +3409,8 @@
       const setBtn = (btn, active) => {
         btn.setAttribute('aria-selected', String(active));
         btn.className = active
-          ? 'app-mode-btn flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-maroon-800 text-white shadow-sm'
-          : 'app-mode-btn flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-maroon-900 hover:bg-ivory-100';
+          ? 'app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition bg-maroon-800 text-white shadow-sm'
+          : 'app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition text-maroon-900 hover:bg-ivory-100';
       };
       setBtn(el.appModeLearnBtn, m === 'learn');
       setBtn(el.appModeAssembleBtn, m === 'assemble');
@@ -3602,9 +3648,30 @@
       if (audioEngine.playing) updatePadaHighlightForTime(el.teacherAudioEl.currentTime, getCurrentItem());
     });
 
+    if (el.mobileStickyStopBtn) el.mobileStickyStopBtn.addEventListener('click', stopTeacherAudio);
+
     // Boot
     setupDropZones();
     renderAll();
+  </script>
+  <!-- Sticky Mobile Audio Bar (appears while teacher audio plays) -->
+  <div id="mobileStickyBar" class="hidden fixed bottom-0 inset-x-0 z-50 bg-maroon-900/95 backdrop-blur text-white px-4 pt-3 pb-3 shadow-2xl border-t border-saffron-500/40 sm:hidden">
+    <div class="flex items-center justify-between gap-3 max-w-lg mx-auto">
+      <div class="min-w-0">
+        <div class="text-[10px] uppercase tracking-wider text-saffron-100/80 font-semibold">Teacher Audio Playing</div>
+        <div id="mobileStickyStatus" class="text-xs font-bold truncate">Playing…</div>
+      </div>
+      <button id="mobileStickyStopBtn" type="button" class="shrink-0 px-4 py-2 rounded-xl text-xs font-extrabold bg-rose-600 active:bg-rose-700 text-white shadow">
+        ■ Stop
+      </button>
+    </div>
+  </div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
