@@ -168,7 +168,7 @@
 
     <!-- Primary App Mode Switcher: Learning Mode | Sloka Assembler | Fill-in-the-Blank Match -->
     <nav aria-label="Study mode switcher" class="mb-4">
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 bg-white p-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="tablist">
+      <div class="grid grid-cols-2 sm:grid-cols-7 gap-1.5 bg-white p-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="tablist">
         <button id="appModePratipadBtn" type="button" data-app-mode="pratipad" role="tab" aria-selected="true" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
           <span>📜</span><span>1. Pratipadārtham</span>
         </button>
@@ -183,6 +183,12 @@
         </button>
         <button id="appModeMatchBtn" type="button" data-app-mode="match" role="tab" aria-selected="false" class="app-mode-btn col-span-2 sm:col-span-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
           <span>🔢</span><span>5. Order by #</span>
+        </button>
+        <button id="appModeQuizBtn" type="button" data-app-mode="quiz" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+          <span>🎲</span><span>6. Random Quiz</span>
+        </button>
+        <button id="appModeFillBtn" type="button" data-app-mode="fill" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+          <span>🧩</span><span>7. Fill Pādas</span>
         </button>
       </div>
     </nav>
@@ -787,6 +793,78 @@
             </div>
             <div id="matchSlotsZone" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
           </div>
+        </div>
+      </section>
+
+      <!-- RANDOM SLOKA IDENTIFICATION QUIZ -->
+      <section id="quizModePanel" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-maroon-900">Find the Śloka</h3>
+            <p class="text-xs sm:text-sm text-indigoDeep-800/80">Drag the matching verse into the answer area, or tap a verse and then tap the answer area.</p>
+          </div>
+          <button id="quizNewQuestionBtn" type="button" disabled class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-saffron-600 hover:bg-saffron-700 text-white shadow-sm transition disabled:opacity-50 disabled:cursor-not-allowed">Next Question</button>
+        </div>
+
+        <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300">
+          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From śloka #
+            <input id="quizRangeFromInput" type="number" min="1" max="47" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold text-maroon-900" />
+          </label>
+          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To śloka #
+            <input id="quizRangeToInput" type="number" min="1" max="47" value="47" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold text-maroon-900" />
+          </label>
+          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions
+            <input id="quizQuestionCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold text-maroon-900" />
+          </label>
+          <button id="quizStartBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-maroon-800 hover:bg-maroon-900 text-white transition">Start Quiz</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.3fr)_minmax(280px,0.7fr)] gap-5 items-start">
+          <div>
+            <h4 id="quizPrompt" class="mb-3 text-lg sm:text-xl font-bold text-maroon-900"></h4>
+            <div id="quizOptionsZone" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+          <div>
+            <h4 class="mb-3 text-xs font-bold uppercase tracking-wider text-maroon-900">Your Answer</h4>
+            <div id="quizAnswerZone" role="button" tabindex="0" aria-label="Drop the matching śloka here" class="min-h-[180px] rounded-2xl p-4 bg-white border-2 border-dashed border-ivory-300 flex items-center justify-center text-center text-sm text-indigoDeep-800/65 transition">
+              Drop or tap the matching śloka here
+            </div>
+            <p id="quizFeedback" aria-live="polite" class="mt-3 min-h-6 text-sm font-semibold"></p>
+            <button id="quizReplayBtn" type="button" class="hidden mt-2 px-4 py-2 rounded-xl text-sm font-semibold bg-white text-maroon-900 border border-ivory-300 hover:bg-ivory-100 transition">▶ Play Again</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FILL THREE MISSING PĀDAS MODE -->
+      <section id="fillModePanel" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-maroon-900">Complete the Śloka</h3>
+            <p class="text-xs sm:text-sm text-indigoDeep-800/80">One quarter is filled in. Drag the other three into their correct places, or tap a quarter and a slot.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="fillReplayBtn" type="button" disabled class="px-3 py-2.5 rounded-xl text-sm font-semibold bg-white text-maroon-900 border border-ivory-300 hover:bg-ivory-100 transition disabled:opacity-50 disabled:cursor-not-allowed">▶ Sing</button>
+            <button id="fillNewPuzzleBtn" type="button" disabled class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-saffron-600 hover:bg-saffron-700 text-white shadow-sm transition disabled:opacity-50 disabled:cursor-not-allowed">Next Puzzle</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300">
+          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From śloka #
+            <input id="fillRangeFromInput" type="number" min="1" max="47" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold text-maroon-900" />
+          </label>
+          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To śloka #
+            <input id="fillRangeToInput" type="number" min="1" max="47" value="47" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold text-maroon-900" />
+          </label>
+          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions
+            <input id="fillQuestionCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold text-maroon-900" />
+          </label>
+          <button id="fillStartBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-maroon-800 hover:bg-maroon-900 text-white transition">Start Puzzles</button>
+        </div>
+        <h4 id="fillPrompt" class="text-lg sm:text-xl font-bold text-maroon-900"></h4>
+        <div id="fillSlotsZone" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <p id="fillFeedback" aria-live="polite" class="min-h-6 text-sm font-semibold"></p>
+        <div>
+          <h4 class="mb-2 text-xs font-bold uppercase tracking-wider text-maroon-900">Quarter Bank</h4>
+          <div id="fillBankZone" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
         </div>
       </section>
     
@@ -4272,6 +4350,370 @@
       });
     }
 
+    const randomQuizSlokaNumbers = ALL_ITEMS.filter((item) => item.kind === 'sloka').map((item) => item.number);
+    const randomQuizState = {
+      targetNum: null, optionNums: [], selectedNum: null, draggedNum: null, solved: false, feedback: '',
+      rangeFrom: Math.min(...randomQuizSlokaNumbers), rangeTo: Math.max(...randomQuizSlokaNumbers),
+      questionTotal: 10, questionNumber: 1, questionsCompleted: 0, targetPool: [], finished: false,
+    };
+
+    function getRandomQuizCandidates() {
+      return ALL_ITEMS.filter((item) => item.kind === 'sloka' && item.number >= randomQuizState.rangeFrom && item.number <= randomQuizState.rangeTo);
+    }
+
+    function createRandomQuizQuestion() {
+      const candidates = getRandomQuizCandidates();
+      if (candidates.length < 4) {
+        randomQuizState.targetNum = null;
+        randomQuizState.optionNums = [];
+        randomQuizState.feedback = 'Choose a range containing at least four ślokas.';
+        return;
+      }
+      if (randomQuizState.targetPool.length === 0) randomQuizState.targetPool = shuffleArray(candidates.map((item) => item.number));
+      const targetNum = randomQuizState.targetPool.pop();
+      const distractors = shuffleArray(candidates.filter((item) => item.number !== targetNum)).slice(0, 3).map((item) => item.number);
+      randomQuizState.targetNum = targetNum;
+      randomQuizState.optionNums = shuffleArray([targetNum, ...distractors]);
+      randomQuizState.selectedNum = null;
+      randomQuizState.draggedNum = null;
+      randomQuizState.solved = false;
+      randomQuizState.feedback = '';
+    }
+
+    function startRandomQuiz() {
+      const from = Number(document.getElementById('quizRangeFromInput').value);
+      const to = Number(document.getElementById('quizRangeToInput').value);
+      const questionTotal = Number(document.getElementById('quizQuestionCountInput').value);
+      const minNum = Math.min(...randomQuizSlokaNumbers);
+      const maxNum = Math.max(...randomQuizSlokaNumbers);
+      if (!Number.isInteger(from) || !Number.isInteger(to) || from < minNum || to > maxNum || from > to) {
+        randomQuizState.feedback = `Enter a valid verse range from ${minNum} to ${maxNum}.`;
+        renderRandomQuiz();
+        return;
+      }
+      if (!Number.isInteger(questionTotal) || questionTotal < 1 || questionTotal > 100) {
+        randomQuizState.feedback = 'Choose between 1 and 100 questions.';
+        renderRandomQuiz();
+        return;
+      }
+      randomQuizState.rangeFrom = from;
+      randomQuizState.rangeTo = to;
+      randomQuizState.questionTotal = questionTotal;
+      randomQuizState.questionNumber = 1;
+      randomQuizState.questionsCompleted = 0;
+      randomQuizState.targetPool = [];
+      randomQuizState.finished = false;
+      randomQuizState.solved = false;
+      randomQuizState.feedback = '';
+      createRandomQuizQuestion();
+      renderRandomQuiz();
+    }
+
+    function advanceRandomQuiz() {
+      if (!randomQuizState.solved || randomQuizState.finished) return;
+      randomQuizState.questionNumber = randomQuizState.questionsCompleted + 1;
+      createRandomQuizQuestion();
+      renderRandomQuiz();
+    }
+
+    function answerRandomQuiz(num) {
+      if (randomQuizState.solved) return;
+      randomQuizState.selectedNum = null;
+      if (num === randomQuizState.targetNum) {
+        randomQuizState.solved = true;
+        randomQuizState.questionsCompleted = randomQuizState.questionNumber;
+        randomQuizState.finished = randomQuizState.questionsCompleted >= randomQuizState.questionTotal;
+        randomQuizState.feedback = randomQuizState.finished
+          ? `Quiz complete! ${randomQuizState.questionTotal} ${randomQuizState.questionTotal === 1 ? 'question' : 'questions'} answered. Singing Śloka ${num}.`
+          : `Correct! Singing Śloka ${num}.`;
+        renderRandomQuiz();
+        const item = ALL_ITEMS.find((entry) => entry.kind === 'sloka' && entry.number === num);
+        if (item) playItemPart('full', item, 1);
+      } else {
+        randomQuizState.feedback = 'Not quite. Choose another verse.';
+        renderRandomQuiz();
+      }
+    }
+
+    function renderRandomQuiz() {
+      if (randomQuizState.targetNum === null) createRandomQuizQuestion();
+      const prompt = document.getElementById('quizPrompt');
+      const optionsZone = document.getElementById('quizOptionsZone');
+      const answerZone = document.getElementById('quizAnswerZone');
+      const feedback = document.getElementById('quizFeedback');
+      const replayBtn = document.getElementById('quizReplayBtn');
+      if (!prompt || !optionsZone || !answerZone || !feedback || !replayBtn) return;
+
+      prompt.textContent = randomQuizState.targetNum === null
+        ? 'Set a valid range and start the quiz.'
+        : state.language === 'te'
+          ? `ప్రశ్న ${randomQuizState.questionNumber} / ${randomQuizState.questionTotal} • శ్లోకము ${randomQuizState.targetNum} ఏది?`
+          : `Question ${randomQuizState.questionNumber} of ${randomQuizState.questionTotal}: Which verse is Śloka ${randomQuizState.targetNum}?`;
+      optionsZone.innerHTML = '';
+      randomQuizState.optionNums.forEach((num, index) => {
+        const item = ALL_ITEMS.find((entry) => entry.kind === 'sloka' && entry.number === num);
+        if (!item) return;
+        const view = getItemLangView(item);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.draggable = !randomQuizState.solved;
+        card.className = `text-left p-3.5 rounded-xl bg-white border-2 shadow-sm transition ${randomQuizState.selectedNum === num ? 'border-saffron-600 ring-2 ring-saffron-500/25' : 'border-ivory-300 hover:border-saffron-500/60'} ${randomQuizState.solved && num === randomQuizState.targetNum ? 'border-emerald-600 bg-emerald-50' : ''} ${randomQuizState.solved && num !== randomQuizState.targetNum ? 'opacity-55' : ''}`;
+        const label = document.createElement('span');
+        label.className = 'block mb-1 text-[11px] font-extrabold uppercase text-maroon-800/60';
+        label.textContent = `Option ${String.fromCharCode(65 + index)}`;
+        const verse = document.createElement('span');
+        verse.className = 'block whitespace-pre-line telugu-serif text-sm sm:text-base font-medium leading-relaxed text-maroon-900';
+        verse.textContent = `${view.line1Text}\n${view.line2Text}`;
+        card.append(label, verse);
+        card.addEventListener('click', () => {
+          if (randomQuizState.solved) return;
+          randomQuizState.selectedNum = num;
+          renderRandomQuiz();
+        });
+        card.addEventListener('dragstart', (event) => {
+          randomQuizState.draggedNum = num;
+          if (event.dataTransfer) event.dataTransfer.setData('text/plain', String(num));
+        });
+        card.addEventListener('dragend', () => { randomQuizState.draggedNum = null; });
+        optionsZone.appendChild(card);
+      });
+
+      answerZone.classList.toggle('border-emerald-600', randomQuizState.solved);
+      answerZone.classList.toggle('bg-emerald-50', randomQuizState.solved);
+      answerZone.innerHTML = '';
+      if (randomQuizState.solved) {
+        const item = ALL_ITEMS.find((entry) => entry.kind === 'sloka' && entry.number === randomQuizState.targetNum);
+        const view = item && getItemLangView(item);
+        const verse = document.createElement('p');
+        verse.className = 'whitespace-pre-line telugu-serif text-sm sm:text-base font-medium leading-relaxed text-maroon-900';
+        verse.textContent = view ? `${view.line1Text}\n${view.line2Text}` : `Śloka ${randomQuizState.targetNum}`;
+        answerZone.appendChild(verse);
+      } else {
+        answerZone.textContent = randomQuizState.selectedNum === null
+          ? 'Drop or tap the matching śloka here'
+          : 'Tap here to place the selected śloka';
+      }
+      feedback.textContent = randomQuizState.feedback;
+      feedback.className = `mt-3 min-h-6 text-sm font-semibold ${randomQuizState.solved ? 'text-emerald-800' : 'text-rose-800'}`;
+      replayBtn.classList.toggle('hidden', !randomQuizState.solved);
+      const nextBtn = document.getElementById('quizNewQuestionBtn');
+      nextBtn.disabled = !randomQuizState.solved || randomQuizState.finished;
+      nextBtn.textContent = randomQuizState.finished ? 'Quiz Complete' : 'Next Question';
+
+      answerZone.ondragover = (event) => { event.preventDefault(); answerZone.classList.add('drop-zone-active'); };
+      answerZone.ondragleave = () => answerZone.classList.remove('drop-zone-active');
+      answerZone.ondrop = (event) => {
+        event.preventDefault();
+        answerZone.classList.remove('drop-zone-active');
+        const num = randomQuizState.draggedNum || Number(event.dataTransfer.getData('text/plain'));
+        if (num) answerRandomQuiz(num);
+        randomQuizState.draggedNum = null;
+      };
+      answerZone.onclick = () => {
+        if (randomQuizState.selectedNum !== null) answerRandomQuiz(randomQuizState.selectedNum);
+      };
+      answerZone.onkeydown = (event) => {
+        if ((event.key === 'Enter' || event.key === ' ') && randomQuizState.selectedNum !== null) {
+          event.preventDefault();
+          answerRandomQuiz(randomQuizState.selectedNum);
+        }
+      };
+    }
+
+    const fillPadasNumbers = ALL_ITEMS.filter((item) => item.kind === 'sloka').map((item) => item.number);
+    const fillPadasState = {
+      slokaNum: null, givenIndex: null, placements: [], bankPadas: [], selectedPada: null, draggedPada: null, solved: false, feedback: '',
+      rangeFrom: Math.min(...fillPadasNumbers), rangeTo: Math.max(...fillPadasNumbers),
+      questionTotal: 10, questionNumber: 1, questionsCompleted: 0, targetPool: [], finished: false,
+    };
+
+    function createFillPadasPuzzle() {
+      const candidates = ALL_ITEMS.filter((item) => item.kind === 'sloka' && item.number >= fillPadasState.rangeFrom && item.number <= fillPadasState.rangeTo);
+      if (candidates.length === 0) return;
+      if (fillPadasState.targetPool.length === 0) fillPadasState.targetPool = shuffleArray(candidates.map((item) => item.number));
+      const nextNum = fillPadasState.targetPool.pop();
+      const item = candidates.find((candidate) => candidate.number === nextNum);
+      if (!item) return;
+      fillPadasState.slokaNum = item.number;
+      fillPadasState.givenIndex = Math.floor(Math.random() * 4);
+      fillPadasState.placements = [null, null, null, null];
+      fillPadasState.placements[fillPadasState.givenIndex] = fillPadasState.givenIndex;
+      fillPadasState.bankPadas = shuffleArray([0, 1, 2, 3].filter((index) => index !== fillPadasState.givenIndex));
+      fillPadasState.selectedPada = null;
+      fillPadasState.draggedPada = null;
+      fillPadasState.solved = false;
+      fillPadasState.feedback = '';
+    }
+
+    function startFillPadasSession() {
+      const from = Number(document.getElementById('fillRangeFromInput').value);
+      const to = Number(document.getElementById('fillRangeToInput').value);
+      const questionTotal = Number(document.getElementById('fillQuestionCountInput').value);
+      const minNum = Math.min(...fillPadasNumbers);
+      const maxNum = Math.max(...fillPadasNumbers);
+      if (!Number.isInteger(from) || !Number.isInteger(to) || from < minNum || to > maxNum || from > to) {
+        fillPadasState.feedback = `Enter a valid verse range from ${minNum} to ${maxNum}.`;
+        renderFillPadasMode();
+        return;
+      }
+      if (!Number.isInteger(questionTotal) || questionTotal < 1 || questionTotal > 100) {
+        fillPadasState.feedback = 'Choose between 1 and 100 questions.';
+        renderFillPadasMode();
+        return;
+      }
+      fillPadasState.rangeFrom = from;
+      fillPadasState.rangeTo = to;
+      fillPadasState.questionTotal = questionTotal;
+      fillPadasState.questionNumber = 1;
+      fillPadasState.questionsCompleted = 0;
+      fillPadasState.targetPool = [];
+      fillPadasState.finished = false;
+      createFillPadasPuzzle();
+      renderFillPadasMode();
+    }
+
+    function advanceFillPadasSession() {
+      if (!fillPadasState.solved || fillPadasState.finished) return;
+      fillPadasState.questionNumber = fillPadasState.questionsCompleted + 1;
+      createFillPadasPuzzle();
+      renderFillPadasMode();
+    }
+
+    function placeFillPada(padaIndex, slotIndex) {
+      if (fillPadasState.solved || slotIndex === fillPadasState.givenIndex || !Number.isInteger(padaIndex)) return;
+      const oldSlot = fillPadasState.placements.indexOf(padaIndex);
+      if (oldSlot === slotIndex) return;
+      if (oldSlot >= 0) fillPadasState.placements[oldSlot] = null;
+      const displacedPada = fillPadasState.placements[slotIndex];
+      if (displacedPada !== null) fillPadasState.bankPadas.push(displacedPada);
+      fillPadasState.placements[slotIndex] = padaIndex;
+      fillPadasState.bankPadas = fillPadasState.bankPadas.filter((index) => index !== padaIndex);
+      fillPadasState.selectedPada = null;
+      const allPlaced = fillPadasState.placements.every((index) => index !== null);
+      const correct = fillPadasState.placements.every((index, slot) => index === slot);
+      if (correct) {
+        fillPadasState.solved = true;
+        fillPadasState.questionsCompleted = fillPadasState.questionNumber;
+        fillPadasState.finished = fillPadasState.questionsCompleted >= fillPadasState.questionTotal;
+        fillPadasState.feedback = fillPadasState.finished
+          ? `Session complete! ${fillPadasState.questionTotal} ${fillPadasState.questionTotal === 1 ? 'puzzle' : 'puzzles'} finished. Singing the complete śloka.`
+          : 'Correct! Singing the complete śloka.';
+      } else {
+        fillPadasState.feedback = allPlaced ? 'All quarters placed. Some are out of order.' : '';
+      }
+      renderFillPadasMode();
+      if (correct) {
+        const item = ALL_ITEMS.find((entry) => entry.kind === 'sloka' && entry.number === fillPadasState.slokaNum);
+        if (item) playItemPart('full', item, 1);
+      }
+    }
+
+    function renderFillPadasMode() {
+      if (fillPadasState.slokaNum === null) createFillPadasPuzzle();
+      const item = ALL_ITEMS.find((entry) => entry.kind === 'sloka' && entry.number === fillPadasState.slokaNum);
+      if (!item) return;
+      const padas = getItemQuarterTexts(item);
+      const prompt = document.getElementById('fillPrompt');
+      const slotsZone = document.getElementById('fillSlotsZone');
+      const bankZone = document.getElementById('fillBankZone');
+      const feedback = document.getElementById('fillFeedback');
+      const replayBtn = document.getElementById('fillReplayBtn');
+      prompt.textContent = state.language === 'te'
+        ? `ప్రశ్న ${fillPadasState.questionNumber} / ${fillPadasState.questionTotal} • శ్లోకాన్ని పూర్తిచేయండి.`
+        : `Question ${fillPadasState.questionNumber} of ${fillPadasState.questionTotal}: Arrange the pādas to complete the verse.`;
+      const allPlaced = fillPadasState.placements.every((index) => index !== null);
+      slotsZone.innerHTML = '';
+      fillPadasState.placements.forEach((padaIndex, slotIndex) => {
+        const slot = document.createElement('div');
+        const isGiven = slotIndex === fillPadasState.givenIndex;
+        const isCorrect = padaIndex === slotIndex;
+        slot.className = `min-h-[108px] rounded-xl p-3.5 border-2 transition ${isGiven ? 'border-forest-700/40 bg-forest-50' : fillPadasState.solved ? 'border-emerald-600 bg-emerald-50' : allPlaced && !isCorrect ? 'border-rose-400 bg-rose-50' : padaIndex !== null && isCorrect ? 'border-emerald-500/60 bg-emerald-50/60' : 'border-dashed border-ivory-300 bg-white'} ${!isGiven && !fillPadasState.solved ? 'cursor-pointer' : ''}`;
+        slot.setAttribute('role', 'button');
+        slot.tabIndex = 0;
+        slot.setAttribute('aria-label', `Quarter ${slotIndex + 1}${padaIndex === null ? ', empty' : ''}`);
+        const heading = document.createElement('div');
+        heading.className = 'mb-1.5 text-[11px] font-bold uppercase tracking-wider text-maroon-800/65';
+        heading.textContent = `Quarter ${slotIndex + 1}${isGiven ? ' • Given' : ''}`;
+        slot.appendChild(heading);
+        if (padaIndex !== null) {
+          const text = document.createElement('p');
+          text.className = 'whitespace-pre-line telugu-serif text-base sm:text-lg font-semibold leading-relaxed text-maroon-900';
+          text.textContent = padas[padaIndex];
+          if (!isGiven && !fillPadasState.solved) {
+            text.draggable = true;
+            text.addEventListener('dragstart', (event) => {
+              fillPadasState.draggedPada = padaIndex;
+              if (event.dataTransfer) event.dataTransfer.setData('text/plain', String(padaIndex));
+            });
+            text.addEventListener('dragend', () => { fillPadasState.draggedPada = null; });
+          }
+          slot.appendChild(text);
+        } else {
+          const empty = document.createElement('p');
+          empty.className = 'flex min-h-[48px] items-center justify-center rounded-lg border border-dashed border-ivory-300 text-center text-xs text-indigoDeep-800/55';
+          empty.textContent = fillPadasState.selectedPada === null ? 'Drop a quarter here' : 'Tap to place selected quarter';
+          slot.appendChild(empty);
+        }
+        slot.addEventListener('click', () => {
+          if (isGiven || fillPadasState.solved) return;
+          if (fillPadasState.selectedPada !== null) placeFillPada(fillPadasState.selectedPada, slotIndex);
+          else if (padaIndex !== null) {
+            fillPadasState.placements[slotIndex] = null;
+            if (!fillPadasState.bankPadas.includes(padaIndex)) fillPadasState.bankPadas.push(padaIndex);
+            fillPadasState.feedback = '';
+            renderFillPadasMode();
+          }
+        });
+        slot.addEventListener('dragover', (event) => { event.preventDefault(); slot.classList.add('drop-zone-active'); });
+        slot.addEventListener('dragleave', () => slot.classList.remove('drop-zone-active'));
+        slot.addEventListener('drop', (event) => {
+          event.preventDefault();
+          slot.classList.remove('drop-zone-active');
+          const padaIndex = fillPadasState.draggedPada ?? Number(event.dataTransfer.getData('text/plain'));
+          if (Number.isInteger(padaIndex)) placeFillPada(padaIndex, slotIndex);
+          fillPadasState.draggedPada = null;
+        });
+        slot.addEventListener('keydown', (event) => {
+          if ((event.key === 'Enter' || event.key === ' ') && fillPadasState.selectedPada !== null) {
+            event.preventDefault();
+            placeFillPada(fillPadasState.selectedPada, slotIndex);
+          }
+        });
+        slotsZone.appendChild(slot);
+      });
+
+      bankZone.innerHTML = '';
+      fillPadasState.bankPadas.forEach((padaIndex, optionIndex) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.draggable = !fillPadasState.solved;
+        card.className = `min-h-[108px] text-left rounded-xl p-3.5 border-2 bg-white shadow-sm transition ${fillPadasState.selectedPada === padaIndex ? 'border-saffron-600 ring-2 ring-saffron-500/25' : 'border-ivory-300 hover:border-saffron-500/60'}`;
+        const label = document.createElement('span');
+        label.className = 'block mb-1.5 text-[11px] font-bold uppercase tracking-wider text-maroon-800/55';
+        label.textContent = `Piece ${optionIndex + 1}`;
+        const text = document.createElement('span');
+        text.className = 'block whitespace-pre-line telugu-serif text-base sm:text-lg font-semibold leading-relaxed text-maroon-900';
+        text.textContent = padas[padaIndex];
+        card.append(label, text);
+        card.addEventListener('click', () => {
+          fillPadasState.selectedPada = fillPadasState.selectedPada === padaIndex ? null : padaIndex;
+          renderFillPadasMode();
+        });
+        card.addEventListener('dragstart', (event) => {
+          fillPadasState.draggedPada = padaIndex;
+          if (event.dataTransfer) event.dataTransfer.setData('text/plain', String(padaIndex));
+        });
+        card.addEventListener('dragend', () => { fillPadasState.draggedPada = null; });
+        bankZone.appendChild(card);
+      });
+      feedback.textContent = fillPadasState.feedback;
+      feedback.className = `min-h-6 text-sm font-semibold ${fillPadasState.solved ? 'text-emerald-800' : 'text-rose-800'}`;
+      replayBtn.disabled = !fillPadasState.solved;
+      const nextBtn = document.getElementById('fillNewPuzzleBtn');
+      nextBtn.disabled = !fillPadasState.solved || fillPadasState.finished;
+      nextBtn.textContent = fillPadasState.finished ? 'Session Complete' : 'Next Puzzle';
+    }
+
     function renderAppModeTabs() {
       const m = state.appMode;
       const setBtn = (btn, active) => {
@@ -4292,12 +4734,20 @@
       const multiPanel = document.getElementById('multiModePanel');
       if (multiPanel) multiPanel.classList.toggle('hidden', m !== 'multi');
       setBtn(el.appModeMatchBtn, m === 'match');
+      const quizBtn = document.getElementById('appModeQuizBtn');
+      if (quizBtn) setBtn(quizBtn, m === 'quiz');
+      const quizPanel = document.getElementById('quizModePanel');
+      if (quizPanel) quizPanel.classList.toggle('hidden', m !== 'quiz');
+      const fillBtn = document.getElementById('appModeFillBtn');
+      if (fillBtn) setBtn(fillBtn, m === 'fill');
+      const fillPanel = document.getElementById('fillModePanel');
+      if (fillPanel) fillPanel.classList.toggle('hidden', m !== 'fill');
 
       el.learningModePanel.classList.toggle('hidden', m !== 'learn');
       el.assemblerModePanel.classList.toggle('hidden', m !== 'assemble');
       el.matchModePanel.classList.toggle('hidden', m !== 'match');
       el.bankModeToggleGroup.classList.toggle('hidden', m !== 'assemble');
-      const hideSingleChrome = (m === 'pratipad' || m === 'match' || m === 'multi');
+      const hideSingleChrome = (m === 'pratipad' || m === 'match' || m === 'multi' || m === 'quiz' || m === 'fill');
       el.singleItemNavBar.classList.toggle('hidden', hideSingleChrome);
       el.mahapranaHeaderBadge.classList.toggle('hidden', hideSingleChrome);
       const audioSection = document.querySelector('section[aria-label="Teacher recording audio controls"]');
@@ -4333,6 +4783,10 @@
         renderWorkspace();
       } else if (state.appMode === 'match') {
         renderMatchMode();
+      } else if (state.appMode === 'quiz') {
+        renderRandomQuiz();
+      } else if (state.appMode === 'fill') {
+        renderFillPadasMode();
       } else if (state.appMode === 'multi') {
         if (typeof renderMultiMode === 'function') renderMultiMode();
       }
@@ -4474,6 +4928,32 @@
     el.appModeLearnBtn.addEventListener('click', () => switchAppMode('learn'));
     el.appModeAssembleBtn.addEventListener('click', () => switchAppMode('assemble'));
     el.appModeMatchBtn.addEventListener('click', () => switchAppMode('match'));
+    document.getElementById('appModeQuizBtn').addEventListener('click', () => switchAppMode('quiz'));
+    document.getElementById('appModeFillBtn').addEventListener('click', () => switchAppMode('fill'));
+    document.getElementById('fillNewPuzzleBtn').addEventListener('click', () => {
+      stopTeacherAudio();
+      advanceFillPadasSession();
+    });
+    document.getElementById('fillStartBtn').addEventListener('click', () => {
+      stopTeacherAudio();
+      startFillPadasSession();
+    });
+    document.getElementById('fillReplayBtn').addEventListener('click', () => {
+      const item = ALL_ITEMS.find((entry) => entry.kind === 'sloka' && entry.number === fillPadasState.slokaNum);
+      if (item) playItemPart('full', item, 1);
+    });
+    document.getElementById('quizNewQuestionBtn').addEventListener('click', () => {
+      stopTeacherAudio();
+      advanceRandomQuiz();
+    });
+    document.getElementById('quizStartBtn').addEventListener('click', () => {
+      stopTeacherAudio();
+      startRandomQuiz();
+    });
+    document.getElementById('quizReplayBtn').addEventListener('click', () => {
+      const item = ALL_ITEMS.find((entry) => entry.kind === 'sloka' && entry.number === randomQuizState.targetNum);
+      if (item) playItemPart('full', item, 1);
+    });
 
     // Learning Mode listeners
     el.highlightMahapranaToggle.addEventListener('change', (e) => {
