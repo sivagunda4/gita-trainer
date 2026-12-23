@@ -2965,10 +2965,54 @@
     }
 
     // ── QUARTER-ŚLOKA (PĀDA) TIMINGS & TEXT SPLITTING ──
-    function splitWordsInHalf(words) {
-      if (words.length <= 1) return [words.join(' '), ''];
-      const mid = Math.ceil(words.length / 2);
-      return [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
+    const quarterTextSegmenter = typeof Intl.Segmenter === 'function'
+      ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+      : null;
+
+    function countQuarterGraphemes(text) {
+      return quarterTextSegmenter
+        ? Array.from(quarterTextSegmenter.segment(text)).filter((part) => !/\s/u.test(part.segment)).length
+        : Array.from(text).filter((character) => !/\s/u.test(character)).length;
+    }
+
+    function splitTextAtBalancedGrapheme(text, leftPrefix = '') {
+      const graphemes = quarterTextSegmenter
+        ? Array.from(quarterTextSegmenter.segment(text), (part) => part.segment)
+        : Array.from(text);
+      let bestSplit = null;
+      for (let index = 1; index < graphemes.length; index += 1) {
+        const left = graphemes.slice(0, index).join('').trimEnd();
+        const right = graphemes.slice(index).join('').trimStart();
+        if (!left || !right) continue;
+        const difference = Math.abs(countQuarterGraphemes(`${leftPrefix}${left}`) - countQuarterGraphemes(right));
+        const wordBoundary = /\s/u.test(graphemes[index - 1]) || /\s/u.test(graphemes[index]);
+        if (!bestSplit || difference < bestSplit.difference || (difference === bestSplit.difference && wordBoundary && !bestSplit.wordBoundary)) {
+          bestSplit = { left, right, difference, wordBoundary };
+        }
+      }
+      return bestSplit ? [bestSplit.left, bestSplit.right] : [text.trim(), ''];
+    }
+
+    function splitWordsInHalf(words, leftPrefix = '') {
+      if (words.length > 1) {
+        let bestMid = 1;
+        let bestDifference = Infinity;
+        for (let mid = 1; mid < words.length; mid += 1) {
+          const leftLength = countQuarterGraphemes(leftPrefix) + countQuarterGraphemes(words.slice(0, mid).join(''));
+          const rightLength = countQuarterGraphemes(words.slice(mid).join(''));
+          const difference = Math.abs(leftLength - rightLength);
+          if (difference < bestDifference) {
+            bestMid = mid;
+            bestDifference = difference;
+          }
+        }
+        const left = words.slice(0, bestMid).join(' ');
+        const right = words.slice(bestMid).join(' ');
+        const totalLength = countQuarterGraphemes(`${leftPrefix}${left}${right}`);
+        if (bestDifference <= Math.max(2, totalLength * 0.1)) return [left, right];
+        return splitTextAtBalancedGrapheme(words.join(' '), leftPrefix);
+      }
+      return splitTextAtBalancedGrapheme(words[0] || '', leftPrefix);
     }
 
     function getItemPadaTimings(item) {
@@ -2991,7 +3035,7 @@
         const w1 = view.line1;
         const speaker = w1.slice(0, 2).join(' ');
         const rest = w1.slice(2);
-        const [q1b, q2] = splitWordsInHalf(rest);
+        const [q1b, q2] = splitWordsInHalf(rest, speaker);
         const [q3, q4] = splitWordsInHalf(view.line2);
         return [`${speaker} ${q1b}`, q2, q3, q4];
       }
@@ -2999,7 +3043,7 @@
         const w1 = view.line1;
         const speaker = w1.slice(0, 2).join(' ');
         const rest = w1.slice(2);
-        const [q1b, q2] = splitWordsInHalf(rest);
+        const [q1b, q2] = splitWordsInHalf(rest, speaker);
         const [q3, q4] = splitWordsInHalf(view.line2);
         return [`${speaker} ${q1b}`, q2, q3, q4];
       }
