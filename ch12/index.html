@@ -335,7 +335,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
               <h2 class="text-base sm:text-lg font-bold text-maroon-900">1. Pratipadārtham &amp; Meaning</h2>
-              <p class="text-xs text-indigoDeep-800/75">Study word-by-word meanings, repeat each śloka 1–10×, and auto-advance through your selected range.</p>
+              <p class="text-xs text-indigoDeep-800/75">Teacher recording chants each Sanskrit śloka (1–10×), then word-by-word meanings are highlighted & read aloud automatically.</p>
             </div>
             <span id="pratipadStatusPill" class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-white border border-ivory-300 text-maroon-900">Ready</span>
           </div>
@@ -1884,10 +1884,9 @@
     }
 
     const RANGE_MAP = {
-      all: [0, 30],
+      all: [0, 21],
       '1-10': [1, 10],
       '11-20': [11, 20],
-      '21-29': [21, 29],
     };
 
     const state = {
@@ -3402,6 +3401,13 @@
       updateRangeDisplayOrder(null);
       initMatchForRange(true);
       renderAll();
+      if (state.appMode === 'pratipad' && typeof window._autoStartPratipad === 'function') {
+        const pFrom = document.getElementById('pratipadFromInput');
+        const pTo = document.getElementById('pratipadToInput');
+        if (pFrom) pFrom.value = String(state.rangeFrom);
+        if (pTo) pTo.value = String(state.rangeTo);
+        window._autoStartPratipad(state.rangeFrom);
+      }
     }
 
     el.rangeAllBtn.addEventListener('click', () => {
@@ -3412,6 +3418,13 @@
       updateRangeDisplayOrder(null);
       initMatchForRange(true);
       renderAll();
+      if (state.appMode === 'pratipad' && typeof window._autoStartPratipad === 'function') {
+        const pFrom = document.getElementById('pratipadFromInput');
+        const pTo = document.getElementById('pratipadToInput');
+        if (pFrom) pFrom.value = '1';
+        if (pTo) pTo.value = String(CHAPTER_SLOKAS.length);
+        window._autoStartPratipad(1);
+      }
     });
     el.rangeApplyBtn.addEventListener('click', applyCustomRange);
     el.rangeFromInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') applyCustomRange(); });
@@ -6188,7 +6201,7 @@
         const meaning = isEn ? mEn : mTe;
         highlightPratipadRow(i);
         if (pEl.status) pEl.status.textContent = `Śloka ${num} • ${word}`;
-        await speakPratipadPromise(`${word} — ${meaning}`, langCode, token);
+        await speakPratipadPromise(meaning, langCode, token);
         if (!(await waitSeqPause(350, token))) return;
       }
       highlightPratipadRow(-1);
@@ -6305,18 +6318,50 @@
       if (!pEl.panel) return;
       const maxN = CHAPTER_SLOKAS.length;
       if (pEl.to) pEl.to.value = String(maxN);
+      const autoStartPratipad = (startNum = null) => {
+        let lo = Math.max(1, Math.min(maxN, parseInt(pEl.from.value, 10) || 1));
+        let hi = Math.max(1, Math.min(maxN, parseInt(pEl.to.value, 10) || maxN));
+        if (lo > hi) { const t = lo; lo = hi; hi = t; }
+        pEl.from.value = String(lo);
+        pEl.to.value = String(hi);
+        const startAt = startNum !== null ? Math.max(lo, Math.min(hi, startNum)) : lo;
+        const nums = [];
+        for (let n = startAt; n <= hi; n++) nums.push(n);
+        pratipadState.currentNum = startAt;
+        if (pEl.readChk) pEl.readChk.checked = true;
+        playSlokaRangeSequence('pratipad', nums, pratipadState.repeatCount);
+      };
+      window._autoStartPratipad = autoStartPratipad;
+
       if (pEl.repSel) {
         pEl.repSel.addEventListener('change', () => {
           pratipadState.repeatCount = Math.max(1, Math.min(10, parseInt(pEl.repSel.value, 10) || 1));
+          if (state.appMode === 'pratipad') autoStartPratipad(pratipadState.currentNum);
+        });
+      }
+      if (pEl.from) {
+        pEl.from.addEventListener('change', () => {
+          if (state.appMode === 'pratipad') autoStartPratipad();
+        });
+      }
+      if (pEl.to) {
+        pEl.to.addEventListener('change', () => {
+          if (state.appMode === 'pratipad') autoStartPratipad(pratipadState.currentNum);
         });
       }
       pEl.prevBtn.addEventListener('click', () => {
-        stopRangeSequence(); stopTeacherAudio();
-        if (pratipadState.currentNum > 1) { pratipadState.currentNum -= 1; renderPratipadMode(); }
+        if (pratipadState.currentNum > 1) {
+          pratipadState.currentNum -= 1;
+          renderPratipadMode();
+          autoStartPratipad(pratipadState.currentNum);
+        }
       });
       pEl.nextBtn.addEventListener('click', () => {
-        stopRangeSequence(); stopTeacherAudio();
-        if (pratipadState.currentNum < maxN) { pratipadState.currentNum += 1; renderPratipadMode(); }
+        if (pratipadState.currentNum < maxN) {
+          pratipadState.currentNum += 1;
+          renderPratipadMode();
+          autoStartPratipad(pratipadState.currentNum);
+        }
       });
       pEl.stopBtn.addEventListener('click', () => {
         stopRangeSequence(); stopTeacherAudio();
@@ -6336,7 +6381,13 @@
         playSlokaRangeSequence('pratipad', nums, pratipadState.repeatCount);
       });
       const pTabBtn = document.getElementById('appModePratipadBtn');
-      if (pTabBtn) pTabBtn.addEventListener('click', () => switchAppMode('pratipad'));
+      if (pTabBtn) pTabBtn.addEventListener('click', () => {
+        switchAppMode('pratipad');
+        const b = getActiveRangeBounds();
+        if (pEl.from) pEl.from.value = String(b.start);
+        if (pEl.to) pEl.to.value = String(b.end);
+        autoStartPratipad(b.start);
+      });
 
       const learnSeqBtn = document.getElementById('learnPlayRangeBtn');
       if (learnSeqBtn) {

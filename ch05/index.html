@@ -337,7 +337,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
               <h2 class="text-base sm:text-lg font-bold text-maroon-900">1. Pratipadārtham &amp; Meaning</h2>
-              <p class="text-xs text-indigoDeep-800/75">Study word-by-word meanings, repeat each śloka 1–10×, and auto-advance through your selected range.</p>
+              <p class="text-xs text-indigoDeep-800/75">Teacher recording chants each Sanskrit śloka (1–10×), then word-by-word meanings are highlighted & read aloud automatically.</p>
             </div>
             <span id="pratipadStatusPill" class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-white border border-ivory-300 text-maroon-900">Ready</span>
           </div>
@@ -1909,7 +1909,7 @@
         number: 18,
         theme: 'పండితుల సమదర్శనము',
         line1Text: 'విద్యావినయసమ్పన్నే బ్రాహ్మణే గవి హస్తిని',
-        line2Text: 'శుని చైవ శ్వపాకే చ పణ్డితాః సమదర్శినః',
+        line2Text: 'శుని చైవ శశ్వపాకే చ పణ్డితాః సమదర్శినః',
         meaning: 'విద్యావినయసంపన్నుడైన బ్రాహ్మణునియందు, ఆవుయందు, ఏనుగునందు, కుక్కయందు, శ్వపచునియందు పండితులు సమదృష్టి కలిగి ఉంటారు.'
       },
       {
@@ -3683,6 +3683,13 @@
       updateRangeDisplayOrder(null);
       initMatchForRange(true);
       renderAll();
+      if (state.appMode === 'pratipad' && typeof window._autoStartPratipad === 'function') {
+        const pFrom = document.getElementById('pratipadFromInput');
+        const pTo = document.getElementById('pratipadToInput');
+        if (pFrom) pFrom.value = String(state.rangeFrom);
+        if (pTo) pTo.value = String(state.rangeTo);
+        window._autoStartPratipad(state.rangeFrom);
+      }
     }
 
     el.rangeAllBtn.addEventListener('click', () => {
@@ -3693,6 +3700,13 @@
       updateRangeDisplayOrder(null);
       initMatchForRange(true);
       renderAll();
+      if (state.appMode === 'pratipad' && typeof window._autoStartPratipad === 'function') {
+        const pFrom = document.getElementById('pratipadFromInput');
+        const pTo = document.getElementById('pratipadToInput');
+        if (pFrom) pFrom.value = '1';
+        if (pTo) pTo.value = String(CHAPTER_SLOKAS.length);
+        window._autoStartPratipad(1);
+      }
     });
     el.rangeApplyBtn.addEventListener('click', applyCustomRange);
     el.rangeFromInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') applyCustomRange(); });
@@ -4455,20 +4469,1278 @@
       });
     }
   
-    const PRATIPADARTHA_DATA = {"1": [["అర్జున ఉవాచ", "arjuna uvāca", "అర్జునుడు పలికెను", "Arjuna said"], ["సన్న్యాసం కర్మణాం", "sannyāsaṁ karmaṇāṁ", "కర్మలను విడిచిపెట్టడాన్ని", "renunciation of actions"], ["పునర్యోగం చ", "punaryōgaṁ ca", "మరియు కర్మయోగాన్ని కూడా", "and again karma-yoga"], ["శంససి", "śaṁsasi", "ప్రశంసిస్తున్నావు", "You praise"], ["యచ్ఛ్రేయః ఏతయోః ఏకం", "yacchrēya ētayōrēkaṁ", "ఈ రెండింటిలో ఏది శ్రేయస్కరమో", "which one is better of these two"], ["తత్ మే బ్రూహి సునిశ్చితమ్", "tanmē brūhi suniścitam", "దానిని నాకు నిశ్చయంగా చెప్పుము", "tell me that decisively"]], "2": [["శ్రీ భగవానువాచ", "śrī bhagavānuvāca", "శ్రీ భగవానుడు చెప్పెను", "The Lord said"], ["సన్న్యాసః కర్మయోగశ్చ", "sannyāsaḥ karmayōgaśca", "సన్న్యాసము మరియు కర్మయోగము", "renunciation and karma-yoga"], ["నిశ్శ్రేయసకరౌ ఉభౌ", "niḥśrēyasakarāvubhau", "రెండూ మోక్షప్రదములే", "both lead to supreme good"], ["తయోస్తు కర్మసన్న్యాసాత్", "tayōstu karmasannyāsāt", "ఆ రెండింటిలో సన్న్యాసం కంటే", "of those two, than renunciation"], ["కర్మయోగో విశిష్యతే", "karmayōgō viśiṣyatē", "కర్మయోగము విశిష్టమైనది", "karma-yoga is superior"]], "3": [["జ్ఞేయః స నిత్యసన్న్యాసీ", "jñēyaḥ sa nityasannyāsī", "అతడే నిత్యసన్న్యాసిగా తెలియాలి", "know him as ever-renounced"], ["యో న ద్వేష్టి న కాఙ్క్షతి", "yō na dvēṣṭi na kāṅkṣati", "ఎవరు ద్వేషించరో ఆశించరో", "who neither hates nor desires"], ["నిర్ద్వన్ద్వో హి మహాబాహో", "nirdvandvō hi mahābāhō", "ద్వంద్వాల నుండి ముక్తుడు ఓ మహాబాహో", "free from dualities, O mighty-armed"], ["సుఖం బన్ధాత్ప్రముచ్యతే", "sukhaṁ bandhātpramucyatē", "సులభంగా బంధం నుండి ముక్తుడవుతాడు", "easily freed from bondage"]]};
-
-    // ================= 1. PRATIPADARTHAM + RANGE SEQUENCE ENGINE =================
-    const seqEngine = {
-      active: false,
-      runToken: 0,
-      mode: null, // 'pratipad' | 'learn'
-      nums: [],
-      idx: 0,
-      rep: 1,
-      repsPerSloka: 3,
-      pauseTimer: null,
-      rafId: null,
-    };
+    const PRATIPADARTHA_DATA = {
+  "1": [
+    [
+      "అర్జున ఉవాచ",
+      "arjuna uvāca",
+      "అర్జునుడు పలికెను",
+      "Arjuna said"
+    ],
+    [
+      "సన్న్యాసం",
+      "sannyāsaṁ",
+      "కర్మసన్న్యాసమును",
+      "renunciation of action"
+    ],
+    [
+      "కర్మణాం",
+      "karmaṇāṁ",
+      "కర్మల యొక్క",
+      "of actions"
+    ],
+    [
+      "కృష్ణ",
+      "kṛṣṇa",
+      "ఓ కృష్ణా",
+      "O Kṛṣṇa"
+    ],
+    [
+      "పునః",
+      "punaḥ",
+      "మరలా",
+      "again"
+    ],
+    [
+      "యోగం చ",
+      "yōgaṁ ca",
+      "కర్మయోగమును కూడా",
+      "and yoga of action"
+    ],
+    [
+      "శంససి",
+      "śaṁsasi",
+      "ప్రశంసిస్తున్నావు",
+      "You praise"
+    ],
+    [
+      "యత్ శ్రేయః",
+      "yat śrēyaḥ",
+      "ఏది శ్రేయస్కరమో",
+      "which is better"
+    ],
+    [
+      "ఏతయోః ఏకం",
+      "ētayōḥ ēkaṁ",
+      "ఈ రెండింటిలో ఒకటి",
+      "one of these two"
+    ],
+    [
+      "తత్ మే బ్రూహి",
+      "tat mē brūhi",
+      "దానిని నాకు చెప్పుము",
+      "tell me that"
+    ],
+    [
+      "సునిశ్చితమ్",
+      "suniścitam",
+      "నిశ్చయముగా",
+      "conclusively"
+    ]
+  ],
+  "2": [
+    [
+      "శ్రీ భగవానువాచ",
+      "śrī bhagavānuvāca",
+      "శ్రీ భగవానుడు చెప్పెను",
+      "The Blessed Lord said"
+    ],
+    [
+      "సన్న్యాసః",
+      "sannyāsaḥ",
+      "కర్మసన్న్యాసము",
+      "renunciation of action"
+    ],
+    [
+      "కర్మయోగశ్చ",
+      "karmayōgaśca",
+      "మరియు కర్మయోగము",
+      "and yoga of action"
+    ],
+    [
+      "నిశ్శ్రేయసకరౌ",
+      "niḥśrēyasakarau",
+      "మోక్షమును కలిగించేవి",
+      "leading to the highest good"
+    ],
+    [
+      "ఉభౌ",
+      "ubhau",
+      "రెండూ",
+      "both"
+    ],
+    [
+      "తయోస్తు",
+      "tayōstu",
+      "ఆ రెండింటిలో అయితే",
+      "but of those two"
+    ],
+    [
+      "కర్మసన్న్యాసాత్",
+      "karmasannyāsāt",
+      "కర్మసన్న్యాసము కంటే",
+      "than renunciation of action"
+    ],
+    [
+      "కర్మయోగః",
+      "karmayōgaḥ",
+      "కర్మయోగము",
+      "karma yoga"
+    ],
+    [
+      "విశిష్యతే",
+      "viśiṣyatē",
+      "శ్రేష్ఠమైనది",
+      "is superior"
+    ]
+  ],
+  "3": [
+    [
+      "జ్ఞేయః",
+      "jñēyaḥ",
+      "తెలుసుకోబడవలెను",
+      "should be known"
+    ],
+    [
+      "సః",
+      "saḥ",
+      "అతడు",
+      "he"
+    ],
+    [
+      "నిత్యసన్న్యాసీ",
+      "nityasannyāsī",
+      "నిత్యసన్న్యాసి",
+      "perpetual renunciant"
+    ],
+    [
+      "యః న ద్వేష్టి",
+      "yaḥ na dvēṣṭi",
+      "ఎవరు ద్వేషించరో",
+      "who neither hates"
+    ],
+    [
+      "న కాఙ్క్షతి",
+      "na kāṅkṣati",
+      "ఆశించరో",
+      "nor desires"
+    ],
+    [
+      "నిర్ద్వన్ద్వః హి",
+      "nirdvandvaḥ hi",
+      "ద్వంద్వరహితుడు కనుక",
+      "free from dualities indeed"
+    ],
+    [
+      "మహాబాహో",
+      "mahābāhō",
+      "ఓ మహాబాహో",
+      "O mighty-armed"
+    ],
+    [
+      "సుఖం",
+      "sukhaṁ",
+      "సులభముగా",
+      "easily"
+    ],
+    [
+      "బన్ధాత్",
+      "bandhāt",
+      "బంధము నుండి",
+      "from bondage"
+    ],
+    [
+      "ప్రముచ్యతే",
+      "pramucyatē",
+      "విముక్తుడవుతాడు",
+      "is freed"
+    ]
+  ],
+  "4": [
+    [
+      "సాఙ్ఖ్యయోగౌ",
+      "sāṅkhyayōgau",
+      "సాంఖ్యము మరియు యోగమును",
+      "Sāṅkhya and Yoga"
+    ],
+    [
+      "పృథక్",
+      "pṛthak",
+      "వేరువేరు అని",
+      "as distinct"
+    ],
+    [
+      "బాలాః",
+      "bālāḥ",
+      "అజ్ఞానులు",
+      "the immature"
+    ],
+    [
+      "ప్రవదన్తి",
+      "pravadanti",
+      "చెబుతారు",
+      "speak of"
+    ],
+    [
+      "న పణ్డితాః",
+      "na paṇḍitāḥ",
+      "పండితులు కాదు",
+      "not the wise"
+    ],
+    [
+      "ఏకమ్ అపి",
+      "ēkam api",
+      "ఒక్కదానియందైననూ",
+      "even in one"
+    ],
+    [
+      "ఆస్థితః సమ్యక్",
+      "āsthitaḥ samyak",
+      "చక్కగా నిలిచినవాడు",
+      "properly established"
+    ],
+    [
+      "ఉభయోః",
+      "ubhayōḥ",
+      "రెండింటి యొక్క",
+      "of both"
+    ],
+    [
+      "విన్దతే ఫలమ్",
+      "vindatē phalam",
+      "ఫలితమును పొందుతాడు",
+      "attains the fruit"
+    ]
+  ],
+  "5": [
+    [
+      "యత్",
+      "yat",
+      "ఏ",
+      "which"
+    ],
+    [
+      "సాఙ్ఖ్యైః",
+      "sāṅkhyaiḥ",
+      "సాంఖ్యయోగులచే",
+      "by the Sāṅkhyas"
+    ],
+    [
+      "ప్రాప్యతే స్థానం",
+      "prāpyatē sthānaṁ",
+      "స్థానము పొందబడుతుందో",
+      "state is attained"
+    ],
+    [
+      "తత్ యోగైరపి",
+      "tat yōgairapi",
+      "అది కర్మయోగులచే కూడా",
+      "that by karmayogīs also"
+    ],
+    [
+      "గమ్యతే",
+      "gamyatē",
+      "పొందబడుతుంది",
+      "is reached"
+    ],
+    [
+      "ఏకం సాఙ్ఖ్యం చ యోగం చ",
+      "ēkaṁ sāṅkhyaṁ ca yōgaṁ ca",
+      "సాంఖ్యయోగములను ఒకటిగా",
+      "Sāṅkhya and Yoga as one"
+    ],
+    [
+      "యః పశ్యతి",
+      "yaḥ paśyati",
+      "ఎవరు చూస్తారో",
+      "who sees"
+    ],
+    [
+      "సః పశ్యతి",
+      "saḥ paśyati",
+      "వాడే సరిగ్గా చూస్తున్నాడు",
+      "he truly sees"
+    ]
+  ],
+  "6": [
+    [
+      "సన్న్యాసస్తు",
+      "sannyāsastu",
+      "సన్న్యాసమైతే",
+      "but renunciation"
+    ],
+    [
+      "మహాబాహో",
+      "mahābāhō",
+      "ఓ మహాబాహో",
+      "O mighty-armed"
+    ],
+    [
+      "దుఃఖమ్ ఆప్తుమ్",
+      "duḥkham āptum",
+      "పొందుటకు కష్టము",
+      "hard to attain"
+    ],
+    [
+      "అయోగతః",
+      "ayōgataḥ",
+      "కర్మయోగము లేకుండా",
+      "without yoga of action"
+    ],
+    [
+      "యోగయుక్తః మునిః",
+      "yōgayuktaḥ muniḥ",
+      "యోగయుక్తుడైన ముని",
+      "the sage harmonized in yoga"
+    ],
+    [
+      "బ్రహ్మ",
+      "brahma",
+      "బ్రహ్మమును",
+      "Brahman"
+    ],
+    [
+      "నచిరేణ",
+      "nacirēṇa",
+      "త్వరలోనే",
+      "quickly"
+    ],
+    [
+      "అధిగచ్ఛతి",
+      "adhigacchati",
+      "పొందుతాడు",
+      "attains"
+    ]
+  ],
+  "7": [
+    [
+      "యోగయుక్తః",
+      "yōgayuktaḥ",
+      "కర్మయోగంతో కూడినవాడు",
+      "harmonized in yoga"
+    ],
+    [
+      "విశుద్ధాత్మా",
+      "viśuddhātmā",
+      "పవిత్రమైన మనస్సు కలవాడు",
+      "pure-hearted"
+    ],
+    [
+      "విజితాత్మా",
+      "vijitātmā",
+      "మనస్సును జయించినవాడు",
+      "self-controlled"
+    ],
+    [
+      "జితేన్ద్రియః",
+      "jitēndriyaḥ",
+      "ఇంద్రియాలను జయించినవాడు",
+      "master of senses"
+    ],
+    [
+      "సర్వభూతాత్మభూతాత్మా",
+      "sarvabhūtātmabhūtātmā",
+      "సర్వభూతములందు ఆత్మను చూసేవాడు",
+      "whose self is one with all beings"
+    ],
+    [
+      "కుర్వన్నపి",
+      "kurvannapi",
+      "కర్మలు చేస్తున్నా కూడా",
+      "even while acting"
+    ],
+    [
+      "న లిప్యతే",
+      "na lipyatē",
+      "అంటబడడు",
+      "is not tainted"
+    ]
+  ],
+  "8": [
+    [
+      "నైవ కిఞ్చిత్ కరోమి ఇతి",
+      "naiva kiñcit karōmi iti",
+      "నేను ఏమీ చేయడం లేదు అని",
+      "I do nothing at all"
+    ],
+    [
+      "యుక్తః మన్యేత",
+      "yuktō manyēta",
+      "యోగయుక్తుడు భావిస్తాడు",
+      "the yogī should think"
+    ],
+    [
+      "తత్త్వవిత్",
+      "tattvavit",
+      "తత్త్వజ్ఞాని",
+      "knower of truth"
+    ],
+    [
+      "పశ్యన్ శృణ్వన్",
+      "paśyan śṛṇvan",
+      "చూస్తూ వింటూ",
+      "seeing, hearing"
+    ],
+    [
+      "స్పృశన్ జిఘ్రన్",
+      "spṛśan jighran",
+      "తాకుతూ వాసన చూస్తూ",
+      "touching, smelling"
+    ],
+    [
+      "అశ్నన్ గచ్ఛన్",
+      "aśnan gacchan",
+      "తింటూ నడుస్తూ",
+      "eating, moving"
+    ],
+    [
+      "స్వపన్ శ్వసన్",
+      "svapan śvasan",
+      "నిద్రిస్తూ శ్వాసిస్తూ",
+      "sleeping, breathing"
+    ]
+  ],
+  "9": [
+    [
+      "ప్రలపన్",
+      "pralapan",
+      "మాట్లాడుతూ",
+      "speaking"
+    ],
+    [
+      "విసృజన్ గృహ్ణన్",
+      "visṛjan gṛhṇan",
+      "విడుస్తూ స్వీకరిస్తూ",
+      "releasing, grasping"
+    ],
+    [
+      "ఉన్మిషన్ నిమిషన్ అపి",
+      "unmiṣan nimiṣan api",
+      "కళ్లు తెరుస్తూ మూస్తూ కూడా",
+      "opening and closing the eyes"
+    ],
+    [
+      "ఇన్ద్రియాణి",
+      "indriyāṇi",
+      "ఇంద్రియములు",
+      "the senses"
+    ],
+    [
+      "ఇన్ద్రియార్థేషు",
+      "indriyārthēṣu",
+      "ఇంద్రియ విషయములలో",
+      "among sense objects"
+    ],
+    [
+      "వర్తన్త ఇతి",
+      "vartanta iti",
+      "వర్తిస్తున్నాయి అని",
+      "are operating"
+    ],
+    [
+      "ధారయన్",
+      "dhārayan",
+      "భావిస్తూ",
+      "holding in mind"
+    ]
+  ],
+  "10": [
+    [
+      "బ్రహ్మణి ఆధాయ",
+      "brahmaṇi ādhāya",
+      "పరమాత్మయందు అర్పించి",
+      "dedicating to Brahman"
+    ],
+    [
+      "కర్మాణి",
+      "karmāṇi",
+      "కర్మలను",
+      "actions"
+    ],
+    [
+      "సఙ్గం త్యక్త్వా",
+      "saṅgaṁ tyaktvā",
+      "ఆసక్తిని విడిచి",
+      "abandoning attachment"
+    ],
+    [
+      "కరోతి యః",
+      "karōti yaḥ",
+      "ఎవరు చేస్తారో",
+      "who acts"
+    ],
+    [
+      "లిప్యతే న సః పాపేన",
+      "lipyatē na saḥ pāpēna",
+      "అతడు పాపముచే అంటబడడు",
+      "is not tainted by sin"
+    ],
+    [
+      "పద్మపత్రమ్ ఇవ",
+      "padmapatram iva",
+      "తామరాకు వలె",
+      "like a lotus leaf"
+    ],
+    [
+      "అమ్భసా",
+      "ambhasā",
+      "నీటిచేత",
+      "by water"
+    ]
+  ],
+  "11": [
+    [
+      "కాయేన మనసా బుద్ధ్యా",
+      "kāyēna manasā buddhyā",
+      "శరీరము, మనస్సు, బుద్ధిచే",
+      "with body, mind, intellect"
+    ],
+    [
+      "కేవలైః ఇన్ద్రియైరపి",
+      "kēvalaiḥ indriyairapi",
+      "కేవల ఇంద్రియములచే కూడా",
+      "and even with pure senses"
+    ],
+    [
+      "యోగినః",
+      "yōginaḥ",
+      "కర్మయోగులు",
+      "yogīs"
+    ],
+    [
+      "కర్మ కుర్వన్తి",
+      "karma kurvanti",
+      "కర్మలను చేస్తారు",
+      "perform action"
+    ],
+    [
+      "సఙ్గం త్యక్త్వా",
+      "saṅgaṁ tyaktvā",
+      "ఆసక్తిని విడిచి",
+      "giving up attachment"
+    ],
+    [
+      "ఆత్మశుద్ధయే",
+      "ātmaśuddhayē",
+      "ఆత్మశుద్ధి కొరకు",
+      "for self-purification"
+    ]
+  ],
+  "12": [
+    [
+      "యుక్తః",
+      "yuktaḥ",
+      "కర్మయోగి",
+      "the steadfast yogī"
+    ],
+    [
+      "కర్మఫలం త్యక్త్వా",
+      "karmaphalaṁ tyaktvā",
+      "కర్మఫలమును త్యజించి",
+      "renouncing the fruit of action"
+    ],
+    [
+      "శాన్తిమ్ ఆప్నోతి",
+      "śāntim āpnōti",
+      "శాంతిని పొందుతాడు",
+      "attains peace"
+    ],
+    [
+      "నైష్ఠికీమ్",
+      "naiṣṭhikīm",
+      "నిశ్చలమైన (మోక్షరూప)",
+      "everlasting"
+    ],
+    [
+      "అయుక్తః",
+      "ayuktaḥ",
+      "యోగహీనుడు",
+      "the unsteady person"
+    ],
+    [
+      "కామకారేణ",
+      "kāmakārēṇa",
+      "కోరికల ప్రేరణతో",
+      "impelled by desire"
+    ],
+    [
+      "ఫలే సక్తః",
+      "phalē saktaḥ",
+      "ఫలమునందు ఆసక్తి చెంది",
+      "attached to the fruit"
+    ],
+    [
+      "నిబధ్యతే",
+      "nibadhyatē",
+      "బంధింపబడుతాడు",
+      "is bound"
+    ]
+  ],
+  "13": [
+    [
+      "సర్వకర్మాణి",
+      "sarvakarmāṇi",
+      "సమస్త కర్మలను",
+      "all actions"
+    ],
+    [
+      "మనసా సన్న్యస్య",
+      "manasā sannyasya",
+      "మనస్సుతో త్యజించి",
+      "renouncing mentally"
+    ],
+    [
+      "ఆస్తే సుఖం",
+      "āstē sukhaṁ",
+      "సుఖముగా ఉంటాడు",
+      "dwells happily"
+    ],
+    [
+      "వశీ",
+      "vaśī",
+      "జితేంద్రియుడు",
+      "self-controlled"
+    ],
+    [
+      "నవద్వారే పురే",
+      "navadvārē purē",
+      "తొమ్మిది ద్వారములు గల శరీరమనే పురములో",
+      "in the nine-gated city (body)"
+    ],
+    [
+      "దేహీ",
+      "dēhī",
+      "జీవాత్ముడు",
+      "the embodied soul"
+    ],
+    [
+      "నైవ కుర్వన్ న కారయన్",
+      "naiva kurvan na kārayan",
+      "చేయకుండా చేయించకుండా",
+      "neither acting nor causing action"
+    ]
+  ],
+  "14": [
+    [
+      "న కర్తృత్వం",
+      "na kartṛtvaṁ",
+      "కర్తృత్వమును కాదు",
+      "neither agency"
+    ],
+    [
+      "న కర్మాణి",
+      "na karmāṇi",
+      "కర్మలను కాదు",
+      "nor actions"
+    ],
+    [
+      "లోకస్య",
+      "lōkasya",
+      "లోకమునకు",
+      "of the world"
+    ],
+    [
+      "సృజతి ప్రభుః",
+      "sṛjati prabhuḥ",
+      "పరమాత్మ సృష్టిస్తాడు",
+      "the Lord creates"
+    ],
+    [
+      "న కర్మఫలసంయోగం",
+      "na karmaphalasaṁyōgaṁ",
+      "కర్మఫల సంయోగమును కాదు",
+      "nor union with fruits of action"
+    ],
+    [
+      "స్వభావస్తు",
+      "svabhāvastu",
+      "స్వభావమే (ప్రకృతియే)",
+      "nature alone"
+    ],
+    [
+      "ప్రవర్తతే",
+      "pravartatē",
+      "ప్రవర్తిస్తుంది",
+      "operates"
+    ]
+  ],
+  "15": [
+    [
+      "న ఆదత్తే",
+      "na ādattē",
+      "స్వీకరించడు",
+      "does not accept"
+    ],
+    [
+      "కస్యచిత్ పాపం",
+      "kasyacit pāpaṁ",
+      "ఎవరి పాపమునూ",
+      "anyone's sin"
+    ],
+    [
+      "న చైవ సుకృతం",
+      "na caiva sukṛtaṁ",
+      "మరియు పుణ్యమునూ కాదు",
+      "nor good deed"
+    ],
+    [
+      "విభుః",
+      "vibhuḥ",
+      "సర్వవ్యాపి అయిన పరమాత్మ",
+      "the all-pervading Lord"
+    ],
+    [
+      "అజ్ఞానేన ఆవృతం జ్ఞానం",
+      "ajñānēna āvṛtaṁ jñānaṁ",
+      "అజ్ఞానముచే కప్పబడిన జ్ఞానము",
+      "knowledge is veiled by ignorance"
+    ],
+    [
+      "తేన",
+      "tēna",
+      "దానిచేత",
+      "by that"
+    ],
+    [
+      "ముహ్యన్తి జన్తవః",
+      "muhyanti jantavaḥ",
+      "ప్రాణులు మోహింపబడుతున్నారు",
+      "beings are deluded"
+    ]
+  ],
+  "16": [
+    [
+      "జ్ఞానేన తు",
+      "jñānēna tu",
+      "జ్ఞానముచే అయితే",
+      "but by knowledge"
+    ],
+    [
+      "తత్ అజ్ఞానం",
+      "tat ajñānaṁ",
+      "ఆ అజ్ఞానము",
+      "that ignorance"
+    ],
+    [
+      "యేషాం నాశితమ్ ఆత్మనః",
+      "yēṣāṁ nāśitam ātmanaḥ",
+      "ఎవరి హృదయములో నశిస్తుందో",
+      "whose is destroyed within"
+    ],
+    [
+      "తేషాం",
+      "tēṣāṁ",
+      "వారికి",
+      "for them"
+    ],
+    [
+      "ఆదిత్యవత్ జ్ఞానం",
+      "ādityavat jñānaṁ",
+      "సూర్యుని వలె జ్ఞానము",
+      "knowledge like the sun"
+    ],
+    [
+      "ప్రకాశయతి",
+      "prakāśayati",
+      "ప్రకాశింపజేస్తుంది",
+      "illuminates"
+    ],
+    [
+      "తత్పరమ్",
+      "tatparam",
+      "ఆ పరమతత్త్వమును",
+      "that Supreme Reality"
+    ]
+  ],
+  "17": [
+    [
+      "తద్బుద్ధయః",
+      "tadbuddhayaḥ",
+      "ఆ పరమాత్మయందే బుద్ధి గలవారు",
+      "intellect fixed on That"
+    ],
+    [
+      "తదాత్మానః",
+      "tadātmānaḥ",
+      "అందులోనే మనస్సు గలవారు",
+      "self absorbed in That"
+    ],
+    [
+      "తన్నిష్ఠాః",
+      "tanniṣṭhāḥ",
+      "అందులోనే నిష్ఠ గలవారు",
+      "established in That"
+    ],
+    [
+      "తత్పరాయణాః",
+      "tatparāyaṇāḥ",
+      "ఆయననే పరమలక్ష్యంగా గలవారు",
+      "solely devoted to That"
+    ],
+    [
+      "గచ్ఛన్తి అపునరావృత్తిం",
+      "gacchanti apunarāvṛttiṁ",
+      "పునర్జన్మ రహిత గతిని పొందుతారు",
+      "attain non-return (liberation)"
+    ],
+    [
+      "జ్ఞాననిర్ధూతకల్మషాః",
+      "jñānanirdhūtakalmaṣāḥ",
+      "జ్ఞానముచే పాపములు కడుగుకున్నవారు",
+      "impurities washed away by knowledge"
+    ]
+  ],
+  "18": [
+    [
+      "విద్యావినయసమ్పన్నే",
+      "vidyāvinayasampannē",
+      "విద్య, వినయము కల",
+      "endowed with learning and humility"
+    ],
+    [
+      "బ్రాహ్మణే",
+      "brāhmaṇē",
+      "బ్రాహ్మణునియందు",
+      "in a brāhmaṇa"
+    ],
+    [
+      "గవి",
+      "gavi",
+      "గోవుయందు",
+      "in a cow"
+    ],
+    [
+      "హస్తిని",
+      "hastini",
+      "ఏనుగుయందు",
+      "in an elephant"
+    ],
+    [
+      "శుని చైవ",
+      "śuni caiva",
+      "కుక్కయందు మరియు",
+      "and in a dog"
+    ],
+    [
+      "శ్వపాకే చ",
+      "śvapākē ca",
+      "చండాలునియందు కూడా",
+      "and in an outcaste"
+    ],
+    [
+      "పణ్డితాః",
+      "paṇḍitāḥ",
+      "జ్ఞానులు",
+      "the wise"
+    ],
+    [
+      "సమదర్శినః",
+      "samadarśinaḥ",
+      "సమదృష్టి గలవారు",
+      "look with equal vision"
+    ]
+  ],
+  "19": [
+    [
+      "ఇహైవ",
+      "ihaiva",
+      "ఈ లోకములోనే (ఇక్కడే)",
+      "here itself (in this life)"
+    ],
+    [
+      "తైః జితః సర్గః",
+      "taiḥ jitaḥ sargaḥ",
+      "వారిచే సంసారము జయింపబడినది",
+      "rebirth/creation is conquered by them"
+    ],
+    [
+      "యేషాం సామ్యే",
+      "yēṣāṁ sāmyē",
+      "ఎవరి (మనస్సు) సమత్వమందు",
+      "whose (mind) in equanimity"
+    ],
+    [
+      "స్థితం మనః",
+      "sthitaṁ manaḥ",
+      "స్థిరముగా నిలిచి ఉన్నదో",
+      "rests steadily"
+    ],
+    [
+      "నిర్దోషం హి",
+      "nirdōṣaṁ hi",
+      "నిర్దోషమైనది కనుక",
+      "flawless indeed"
+    ],
+    [
+      "సమం బ్రహ్మ",
+      "samaṁ brahma",
+      "సమమైన బ్రహ్మము",
+      "equal Brahman"
+    ],
+    [
+      "తస్మాత్",
+      "tasmāt",
+      "అందువల్ల",
+      "therefore"
+    ],
+    [
+      "బ్రహ్మణి తే స్థితాః",
+      "brahmaṇi tē sthitāḥ",
+      "వారు బ్రహ్మమందే స్థితులై ఉన్నారు",
+      "they abide in Brahman"
+    ]
+  ],
+  "20": [
+    [
+      "న ప్రహృష్యేత్",
+      "na prahṛṣyēt",
+      "ఉప్పొంగకూడదు",
+      "should not rejoice excessively"
+    ],
+    [
+      "ప్రియం ప్రాప్య",
+      "priyaṁ prāpya",
+      "ప్రియమైనది పొంది",
+      "obtaining what is pleasant"
+    ],
+    [
+      "న ఉద్విజేత్",
+      "na udvijēt",
+      "కలత చెందకూడదు",
+      "should not be distressed"
+    ],
+    [
+      "ప్రాప్య చ అప్రియమ్",
+      "prāpya ca apriyam",
+      "అప్రియమైనది పొంది కూడా",
+      "obtaining the unpleasant"
+    ],
+    [
+      "స్థిరబుద్ధిః అసమ్మూఢః",
+      "sthirabuddhiḥ asammūḍhaḥ",
+      "స్థిరబుద్ధి, మోహరహితుడు",
+      "steady-minded, undeluded"
+    ],
+    [
+      "బ్రహ్మవిత్",
+      "brahmavit",
+      "బ్రహ్మజ్ఞాని",
+      "knower of Brahman"
+    ],
+    [
+      "బ్రహ్మణి స్థితః",
+      "brahmaṇi sthitaḥ",
+      "బ్రహ్మమందే నిలిచినవాడు",
+      "abiding in Brahman"
+    ]
+  ],
+  "21": [
+    [
+      "బాహ్యస్పర్శేషు",
+      "bāhyasparśēṣu",
+      "బాహ్య విషయములందు",
+      "to external sense contacts"
+    ],
+    [
+      "అసక్తాత్మా",
+      "asaktātmā",
+      "ఆసక్తి లేనివాడు",
+      "unattached"
+    ],
+    [
+      "విన్దతి ఆత్మని",
+      "vindati ātmani",
+      "ఆత్మయందే పొందుతాడు",
+      "finds within the Self"
+    ],
+    [
+      "యత్ సుఖమ్",
+      "yat sukham",
+      "ఏ ఆనందమును",
+      "that bliss"
+    ],
+    [
+      "సః బ్రహ్మయోగయుక్తాత్మా",
+      "saḥ brahmayōgayuktātmā",
+      "బ్రహ్మయోగమున నిలిచిన అతడు",
+      "united with Brahman"
+    ],
+    [
+      "సుఖమ్ అక్షయమ్",
+      "sukham akṣayam",
+      "నాశరహిత ఆనందమును",
+      "imperishable bliss"
+    ],
+    [
+      "అశ్నుతే",
+      "aśnutē",
+      "అనుభవిస్తాడు",
+      "enjoys"
+    ]
+  ],
+  "22": [
+    [
+      "యే హి సంస్పర్శజా భోగాః",
+      "yē hi saṁsparśajā bhōgāḥ",
+      "విషయసంయోగం వల్ల కలిగే భోగములు",
+      "pleasures born of sense contact"
+    ],
+    [
+      "దుఃఖయోనయః ఏవ తే",
+      "duḥkhayōnayaḥ ēva tē",
+      "అవి దుఃఖమునకు కారణములే",
+      "are wombs of sorrow only"
+    ],
+    [
+      "ఆద్యన్తవన్తః",
+      "ādyantavantaḥ",
+      "ఆది-అంతములు గలవి",
+      "having a beginning and end"
+    ],
+    [
+      "కౌన్తేయ",
+      "kauntēya",
+      "ఓ కుంతీపుత్రా",
+      "O son of Kuntī"
+    ],
+    [
+      "న తేషు రమతే బుధః",
+      "na tēṣu ramatē budhaḥ",
+      "జ్ఞాని వాటియందు రమించడు",
+      "the wise do not delight in them"
+    ]
+  ],
+  "23": [
+    [
+      "శక్నోతి ఇహైవ యః",
+      "śaknōti ihaiva yaḥ",
+      "ఎవరు ఇక్కడే సమర్థుడో",
+      "who is able right here"
+    ],
+    [
+      "సోఢుం",
+      "sōḍhuṁ",
+      "సహించుటకు",
+      "to withstand"
+    ],
+    [
+      "ప్రాక్ శరీరవిమోక్షణాత్",
+      "prāk śarīravimōkṣaṇāt",
+      "శరీరత్యాగానికి ముందే",
+      "before release from the body"
+    ],
+    [
+      "కామక్రోధోద్భవం వేగం",
+      "kāmakrōdhōdbhavaṁ vēgaṁ",
+      "కామక్రోధాల వేగాన్ని",
+      "the impulse of desire and anger"
+    ],
+    [
+      "సః యుక్తః",
+      "saḥ yuktaḥ",
+      "అతడే యోగి",
+      "he is steadfast"
+    ],
+    [
+      "సః సుఖీ నరః",
+      "saḥ sukhī naraḥ",
+      "అతడే సుఖియైన మనిషి",
+      "he is a happy person"
+    ]
+  ],
+  "24": [
+    [
+      "యః అన్తఃసుఖః",
+      "yaḥ antaḥsukhaḥ",
+      "ఎవరు లోపలే సుఖము గలవాడో",
+      "who finds joy within"
+    ],
+    [
+      "అన్తరారామః",
+      "antarārāmaḥ",
+      "లోపలే ఆనందించేవాడో",
+      "rejoicing within"
+    ],
+    [
+      "తథా అన్తర్జ్యోతిః ఏవ యః",
+      "tathā antarjyōtiḥ ēva yaḥ",
+      "అంతర్జ్యోతి గలవాడో",
+      "illuminated from within"
+    ],
+    [
+      "సః యోగీ",
+      "saḥ yōgī",
+      "ఆ యోగి",
+      "that yogī"
+    ],
+    [
+      "బ్రహ్మనిర్వాణం",
+      "brahmanirvāṇaṁ",
+      "బ్రహ్మనిర్వాణమును",
+      "liberation in Brahman"
+    ],
+    [
+      "బ్రహ్మభూతః అధిగచ్ఛతి",
+      "brahmabhūtaḥ adhigacchati",
+      "బ్రహ్మభూతుడై పొందుతాడు",
+      "becoming Brahman, attains"
+    ]
+  ],
+  "25": [
+    [
+      "లభన్తే బ్రహ్మనిర్వాణమ్",
+      "labhantē brahmanirvāṇam",
+      "బ్రహ్మనిర్వాణమును పొందుతారు",
+      "attain liberation in Brahman"
+    ],
+    [
+      "ఋషయః క్షీణకల్మషాః",
+      "ṛṣayaḥ kṣīṇakalmaṣāḥ",
+      "పాపములు నశించిన ఋషులు",
+      "sages freed from impurities"
+    ],
+    [
+      "ఛిన్నద్వైధాః",
+      "chinnadvaidhāḥ",
+      "సందేహాలు తొలగినవారు",
+      "whose doubts are dispelled"
+    ],
+    [
+      "యతాత్మానః",
+      "yatātmānaḥ",
+      "ఆత్మనిగ్రహం కలవారు",
+      "self-controlled"
+    ],
+    [
+      "సర్వభూతహితే రతాః",
+      "sarvabhūtahitē ratāḥ",
+      "సమస్త ప్రాణుల హితమున ఆసక్తి గలవారు",
+      "devoted to the welfare of all beings"
+    ]
+  ],
+  "26": [
+    [
+      "కామక్రోధవియుక్తానాం",
+      "kāmakrōdhaviyuktānāṁ",
+      "కామక్రోధరహితులైన",
+      "free from desire and anger"
+    ],
+    [
+      "యతీనాం",
+      "yatīnāṁ",
+      "యతులకు (సాధకులకు)",
+      "for strivers/ascetics"
+    ],
+    [
+      "యతచేతసామ్",
+      "yatacētasām",
+      "మనస్సును నిగ్రహించినవారికి",
+      "with controlled minds"
+    ],
+    [
+      "అభితః బ్రహ్మనిర్వాణం",
+      "abhitaḥ brahmanirvāṇaṁ",
+      "అన్నివేళలా బ్రహ్మనిర్వాణము",
+      "liberation in Brahman on all sides"
+    ],
+    [
+      "వర్తతే విదితాత్మనామ్",
+      "vartatē viditātmanām",
+      "ఆత్మజ్ఞానులకు అందుబాటులో ఉంటుంది",
+      "is near for those who know the Self"
+    ]
+  ],
+  "27": [
+    [
+      "స్పర్శాన్ కృత్వా బహిః బాహ్యాన్",
+      "sparśān kṛtvā bahiḥ bāhyān",
+      "బాహ్య విషయాలను బయటనే ఉంచి",
+      "shutting out external contacts"
+    ],
+    [
+      "చక్షుశ్చైవ అన్తరే భ్రువోః",
+      "cakṣuścaiva antarē bhruvōḥ",
+      "చూపును భ్రూమధ్యమున నిలిపి",
+      "fixing the gaze between the brows"
+    ],
+    [
+      "ప్రాణాపానౌ సమౌ కృత్వా",
+      "prāṇāpānau samau kṛtvā",
+      "ప్రాణాపాన వాయువులను సమం చేసి",
+      "equalizing prāṇa and apāna breaths"
+    ],
+    [
+      "నాసాభ్యన్తరచారిణౌ",
+      "nāsābhyantaracāriṇau",
+      "నాసిక లోపల సంచరించేవి",
+      "moving within the nostrils"
+    ]
+  ],
+  "28": [
+    [
+      "యతేన్ద్రియమనోబుద్ధిః",
+      "yatēndriyamanōbuddhiḥ",
+      "ఇంద్రియ-మనో-బుద్ధులను జయించినవాడు",
+      "with senses, mind, intellect controlled"
+    ],
+    [
+      "మునిః మోక్షపరాయణః",
+      "muniḥ mōkṣaparāyaṇaḥ",
+      "మోక్షాన్నే లక్ష్యంగా గల ముని",
+      "sage intent on liberation"
+    ],
+    [
+      "విగతేచ్ఛాభయక్రోధః",
+      "vigatēcchābhayakrōdhaḥ",
+      "కోరిక, భయం, క్రోధం లేనివాడు",
+      "free from desire, fear, anger"
+    ],
+    [
+      "యః సదా ముక్తః ఏవ సః",
+      "yaḥ sadā muktaḥ ēva saḥ",
+      "అతడు ఎల్లప్పుడూ ముక్తుడే",
+      "is ever liberated indeed"
+    ]
+  ],
+  "29": [
+    [
+      "భోక్తారం",
+      "bhōktāraṁ",
+      "భోక్తగా",
+      "the enjoyer"
+    ],
+    [
+      "యజ్ఞతపసాం",
+      "yajñatapasāṁ",
+      "యజ్ఞములకు, తపస్సులకు",
+      "of sacrifices and austerities"
+    ],
+    [
+      "సర్వలోకమహేశ్వరమ్",
+      "sarvalōkamahēśvaram",
+      "సర్వలోకములకు మహేశ్వరునిగా",
+      "great Lord of all worlds"
+    ],
+    [
+      "సుహృదం సర్వభూతానాం",
+      "suhṛdaṁ sarvabhūtānāṁ",
+      "సమస్త ప్రాణుల శ్రేయోభిలాషిగా",
+      "well-wisher of all beings"
+    ],
+    [
+      "జ్ఞాత్వా మాం",
+      "jñātvā māṁ",
+      "నన్ను తెలుసుకుని",
+      "knowing Me"
+    ],
+    [
+      "శాన్తిమ్ ఋచ్ఛతి",
+      "śāntim ṛcchati",
+      "శాంతిని పొందుతాడు",
+      "attains peace"
+    ]
+  ]
+};
 
     const pratipadState = {
       currentNum: 1,
@@ -4649,7 +5921,7 @@
         const meaning = isEn ? mEn : mTe;
         highlightPratipadRow(i);
         if (pEl.status) pEl.status.textContent = `Śloka ${num} • ${word}`;
-        await speakPratipadPromise(`${word} — ${meaning}`, langCode, token);
+        await speakPratipadPromise(meaning, langCode, token);
         if (!(await waitSeqPause(350, token))) return;
       }
       highlightPratipadRow(-1);
@@ -4766,18 +6038,50 @@
       if (!pEl.panel) return;
       const maxN = CHAPTER_SLOKAS.length;
       if (pEl.to) pEl.to.value = String(maxN);
+      const autoStartPratipad = (startNum = null) => {
+        let lo = Math.max(1, Math.min(maxN, parseInt(pEl.from.value, 10) || 1));
+        let hi = Math.max(1, Math.min(maxN, parseInt(pEl.to.value, 10) || maxN));
+        if (lo > hi) { const t = lo; lo = hi; hi = t; }
+        pEl.from.value = String(lo);
+        pEl.to.value = String(hi);
+        const startAt = startNum !== null ? Math.max(lo, Math.min(hi, startNum)) : lo;
+        const nums = [];
+        for (let n = startAt; n <= hi; n++) nums.push(n);
+        pratipadState.currentNum = startAt;
+        if (pEl.readChk) pEl.readChk.checked = true;
+        playSlokaRangeSequence('pratipad', nums, pratipadState.repeatCount);
+      };
+      window._autoStartPratipad = autoStartPratipad;
+
       if (pEl.repSel) {
         pEl.repSel.addEventListener('change', () => {
           pratipadState.repeatCount = Math.max(1, Math.min(10, parseInt(pEl.repSel.value, 10) || 1));
+          if (state.appMode === 'pratipad') autoStartPratipad(pratipadState.currentNum);
+        });
+      }
+      if (pEl.from) {
+        pEl.from.addEventListener('change', () => {
+          if (state.appMode === 'pratipad') autoStartPratipad();
+        });
+      }
+      if (pEl.to) {
+        pEl.to.addEventListener('change', () => {
+          if (state.appMode === 'pratipad') autoStartPratipad(pratipadState.currentNum);
         });
       }
       pEl.prevBtn.addEventListener('click', () => {
-        stopRangeSequence(); stopTeacherAudio();
-        if (pratipadState.currentNum > 1) { pratipadState.currentNum -= 1; renderPratipadMode(); }
+        if (pratipadState.currentNum > 1) {
+          pratipadState.currentNum -= 1;
+          renderPratipadMode();
+          autoStartPratipad(pratipadState.currentNum);
+        }
       });
       pEl.nextBtn.addEventListener('click', () => {
-        stopRangeSequence(); stopTeacherAudio();
-        if (pratipadState.currentNum < maxN) { pratipadState.currentNum += 1; renderPratipadMode(); }
+        if (pratipadState.currentNum < maxN) {
+          pratipadState.currentNum += 1;
+          renderPratipadMode();
+          autoStartPratipad(pratipadState.currentNum);
+        }
       });
       pEl.stopBtn.addEventListener('click', () => {
         stopRangeSequence(); stopTeacherAudio();
@@ -4797,7 +6101,13 @@
         playSlokaRangeSequence('pratipad', nums, pratipadState.repeatCount);
       });
       const pTabBtn = document.getElementById('appModePratipadBtn');
-      if (pTabBtn) pTabBtn.addEventListener('click', () => switchAppMode('pratipad'));
+      if (pTabBtn) pTabBtn.addEventListener('click', () => {
+        switchAppMode('pratipad');
+        const b = getActiveRangeBounds();
+        if (pEl.from) pEl.from.value = String(b.start);
+        if (pEl.to) pEl.to.value = String(b.end);
+        autoStartPratipad(b.start);
+      });
 
       const learnSeqBtn = document.getElementById('learnPlayRangeBtn');
       if (learnSeqBtn) {
