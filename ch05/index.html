@@ -5744,6 +5744,19 @@
   ]
 };
 
+    // ================= 1. PRATIPADARTHAM + RANGE SEQUENCE ENGINE =================
+    const seqEngine = {
+      active: false,
+      runToken: 0,
+      mode: null, // 'pratipad' | 'learn'
+      nums: [],
+      idx: 0,
+      rep: 1,
+      repsPerSloka: 3,
+      pauseTimer: null,
+      rafId: null,
+    };
+
     const pratipadState = {
       currentNum: 1,
       repeatCount: 3,
