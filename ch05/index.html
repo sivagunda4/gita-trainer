@@ -337,7 +337,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
               <h2 class="text-base sm:text-lg font-bold text-maroon-900">1. Pratipadārtham &amp; Meaning</h2>
-              <p class="text-xs text-indigoDeep-800/75">Teacher recording chants each Sanskrit śloka (1–10×), then word-by-word meanings are highlighted & read aloud automatically.</p>
+              <p class="text-xs text-indigoDeep-800/75">Each repeat (1–10×) plays the teacher śloka recording, then reads each Sanskrit word, its meaning, and the full meaning aloud.</p>
             </div>
             <span id="pratipadStatusPill" class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-white border border-ivory-300 text-maroon-900">Ready</span>
           </div>
@@ -2698,7 +2698,7 @@
     }
 
     function getActiveRangeBounds() {
-      if (state.rangeIncludeAll) return [0, 30];
+      if (state.rangeIncludeAll) return [0, CHAPTER_SLOKAS.length + 1];
       const maxS = CHAPTER_SLOKAS.length;
       const lo = Math.max(1, Math.min(maxS, parseInt(state.rangeFrom, 10) || 1));
       const hi = Math.max(lo, Math.min(maxS, parseInt(state.rangeTo, 10) || maxS));
@@ -3980,9 +3980,11 @@
     }
 
     function loadMultiRandom() {
-      const bounds = getActiveRangeBounds();
+      const [minNum, maxNum] = getActiveRangeBounds();
+      const lo = Math.max(1, minNum);
+      const hi = Math.min(getMultiMaxNum(), maxNum);
       const avail = [];
-      for (let n = bounds.start; n <= bounds.end; n++) avail.push(n);
+      for (let n = lo; n <= hi; n++) avail.push(n);
       const pickFrom = avail.length >= multiState.count ? avail : Array.from({ length: getMultiMaxNum() }, (_, i) => i + 1);
       const chosen = shuffleArr(pickFrom).slice(0, multiState.count).sort((a, b) => a - b);
       initMultiSet(chosen);
@@ -5774,6 +5776,7 @@
         repSel: document.getElementById('pratipadRepeatSelect'),
         startBtn: document.getElementById('pratipadStartSeqBtn'),
         oneBtn: document.getElementById('pratipadPlayOneBtn'),
+        readChk: document.getElementById('pratipadReadAloudChk'),
         stopBtn: document.getElementById('pratipadStopBtn'),
         prevBtn: document.getElementById('pratipadPrevBtn'),
         nextBtn: document.getElementById('pratipadNextBtn'),
@@ -5788,6 +5791,19 @@
         meaningText: document.getElementById('pratipadMeaningText'),
         verseBox: document.getElementById('pratipadVerseBox'),
       };
+    }
+
+    function setPratipadStatus(text, isConfirmed = false) {
+      const pEl = getPratipadEls();
+      if (!pEl.status) return;
+      pEl.status.textContent = text;
+      if (isConfirmed) {
+        pEl.status.classList.remove('bg-white', 'border-ivory-300', 'text-maroon-900');
+        pEl.status.classList.add('bg-forest-50', 'border-forest-700/35', 'text-forest-800');
+      } else {
+        pEl.status.classList.remove('bg-forest-50', 'border-forest-700/35', 'text-forest-800');
+        pEl.status.classList.add('bg-white', 'border-ivory-300', 'text-maroon-900');
+      }
     }
 
     function renderPratipadMode() {
@@ -5838,7 +5854,6 @@
       pEl.nextBtn.classList.toggle('opacity-40', num >= maxN);
     }
 
-    
     // ── Pratipadārtham & Meaning Read-Aloud Engine ──
     function pickClearVoice(langCode) {
       if (!('speechSynthesis' in window)) return null;
@@ -5905,6 +5920,112 @@
       });
     }
 
+        function playTeacherWordSlice(startSec, endSec, token) {
+      return new Promise((resolve) => {
+        if (!seqEngine.active || token !== seqEngine.runToken) return resolve(false);
+        const audio = el.teacherAudioEl;
+        if (!audio) return resolve(false);
+        const s = Math.max(0, startSec);
+        const e = Math.max(s + 0.35, endSec);
+        try {
+          if (audio.readyState === 0) audio.load();
+        } catch (_) {}
+        audio.playbackRate = parseFloat(el.rateSlider.value) || 1.0;
+
+        let finished = false;
+        let rafLocal = null;
+        const done = (ok) => {
+          if (finished) return;
+          finished = true;
+          if (rafLocal) { cancelAnimationFrame(rafLocal); rafLocal = null; }
+          clearTimeout(guard);
+          try { audio.pause(); } catch (_) {}
+          resolve(ok);
+        };
+        const guard = setTimeout(() => done(false), Math.max(2500, (e - s) * 2200 + 1200));
+
+        const beginWatch = () => {
+          if (!seqEngine.active || token !== seqEngine.runToken) return done(false);
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => done(false));
+          }
+          const tick = () => {
+            if (!seqEngine.active || token !== seqEngine.runToken) return done(false);
+            if (audio.currentTime >= e - 0.02 || audio.ended) {
+              return done(true);
+            }
+            rafLocal = requestAnimationFrame(tick);
+          };
+          rafLocal = requestAnimationFrame(tick);
+        };
+
+        if (Math.abs(audio.currentTime - s) > 0.06) {
+          const onSeeked = () => {
+            audio.removeEventListener('seeked', onSeeked);
+            beginWatch();
+          };
+          audio.addEventListener('seeked', onSeeked, { once: true });
+          try { audio.currentTime = s; } catch (_) { beginWatch(); }
+        } else {
+          beginWatch();
+        }
+      });
+    }
+
+    function getTeacherSliceForPratipadWord(num, wordText, entryIdx, totalEntries) {
+      const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === num);
+      const ts = (item && item.audio) || (AUDIO_TIMESTAMPS.slokas && AUDIO_TIMESTAMPS.slokas[String(num)]);
+      if (!ts) return null;
+      const pTs = (typeof PADA_TIMESTAMPS !== 'undefined' && PADA_TIMESTAMPS[String(num)]) || null;
+      // Skip speaker intro if present so word slicing maps cleanly over the verse body
+      let startBase = ts.l1Start;
+      if (AUDIO_TIMESTAMPS.speakers && AUDIO_TIMESTAMPS.speakers[String(num)]) {
+        startBase = Math.max(startBase, AUDIO_TIMESTAMPS.speakers[String(num)].end + 0.25);
+      }
+      const line1Start = startBase;
+      const line1End = ts.l1End;
+      const line2Start = ts.l2Start;
+      const line2End = ts.l2End;
+
+      // Estimate character-weighted position across all pratipadārtham entries
+      const entries = (typeof PRATIPADARTHA_DATA !== 'undefined' && PRATIPADARTHA_DATA[String(num)]) || [];
+      const weights = entries.map((r) => Math.max(2, ((r[0] || '') + '').replace(/\s+/g, '').length));
+      const totalW = weights.reduce((a, b) => a + b, 0) || totalEntries || 1;
+      const cumBefore = weights.slice(0, entryIdx).reduce((a, b) => a + b, 0);
+      const myW = weights[entryIdx] || 1;
+      const fracStart = cumBefore / totalW;
+      const fracEnd = (cumBefore + myW) / totalW;
+
+      const d1 = Math.max(0.5, line1End - line1Start);
+      const d2 = Math.max(0.5, line2End - line2Start);
+      const dTotal = d1 + d2;
+      const tStartOffset = fracStart * dTotal;
+      const tEndOffset = fracEnd * dTotal;
+
+      // Map offset cleanly onto Line 1 or Line 2 (avoiding the inter-line silence gap)
+      if (tStartOffset < d1 && tEndOffset <= d1 + 0.15) {
+        return {
+          start: Math.max(line1Start, line1Start + tStartOffset - 0.06),
+          end: Math.min(line1End, line1Start + Math.min(d1, tEndOffset) + 0.12),
+        };
+      } else if (tStartOffset >= d1 - 0.1) {
+        const s2 = Math.max(0, tStartOffset - d1);
+        const e2 = Math.max(s2 + 0.35, tEndOffset - d1);
+        return {
+          start: Math.max(line2Start, line2Start + s2 - 0.06),
+          end: Math.min(line2End, line2Start + Math.min(d2, e2) + 0.12),
+        };
+      }
+      // Straddling midpoint: align with p1/p2/p3/p4 bounds if available
+      if (pTs && pTs.p1 && pTs.p2 && pTs.p3 && pTs.p4) {
+        const qIdx = Math.min(3, Math.floor((fracStart + fracEnd) * 2));
+        const qPair = [pTs.p1, pTs.p2, pTs.p3, pTs.p4][qIdx];
+        if (qPair) return { start: qPair[0], end: qPair[1] };
+      }
+      return { start: line1Start, end: line1End };
+    }
+
     async function readPratipadAndMeaningForSloka(num, token) {
       const pEl = getPratipadEls();
       const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === num);
@@ -5920,16 +6041,21 @@
         const word = isEn ? wEn : wTe;
         const meaning = isEn ? mEn : mTe;
         highlightPratipadRow(i);
-        if (pEl.status) pEl.status.textContent = `Śloka ${num} • ${word}`;
+        setPratipadStatus(`Śloka ${num} • ${word}`);
+        const wordSlice = getTeacherSliceForPratipadWord(num, word, i, entries.length);
+        if (wordSlice) {
+          await playTeacherWordSlice(wordSlice.start, wordSlice.end, token);
+        }
+        if (!(await waitSeqPause(220, token))) return;
         await speakPratipadPromise(meaning, langCode, token);
-        if (!(await waitSeqPause(350, token))) return;
+        if (!(await waitSeqPause(320, token))) return;
       }
       highlightPratipadRow(-1);
 
       if (view.meaning && seqEngine.active && token === seqEngine.runToken) {
         const mBox = pEl.meaningText ? pEl.meaningText.closest('div') : null;
         if (mBox) mBox.classList.add('ring-2', 'ring-saffron-500', 'bg-saffron-50');
-        if (pEl.status) pEl.status.textContent = `Śloka ${num} • ${isEn ? 'Full Meaning' : 'తాత్పర్యము'}`;
+        setPratipadStatus(`Śloka ${num} • ${isEn ? 'Full Meaning' : 'తాత్పర్యము'}`);
         await speakPratipadPromise(view.meaning, langCode, token);
         if (mBox) mBox.classList.remove('ring-2', 'ring-saffron-500', 'bg-saffron-50');
         await waitSeqPause(450, token);
@@ -5964,7 +6090,7 @@
           pratipadState.currentNum = num;
           renderPratipadMode();
           const pEl = getPratipadEls();
-          if (pEl.status) pEl.status.textContent = `Śloka ${num} • Rep ${seqEngine.rep}/${seqEngine.repsPerSloka}`;
+          setPratipadStatus(`Śloka ${num} • Rep ${seqEngine.rep}/${seqEngine.repsPerSloka}`);
           if (pEl.verseBox) pEl.verseBox.classList.add('ring-2', 'ring-saffron-500', 'bg-saffron-50');
         } else if (mode === 'learn') {
           const itemIdx = ALL_ITEMS.findIndex((it) => it.kind === 'sloka' && it.number === num);
@@ -6010,21 +6136,36 @@
         }
       };
 
-      const advanceStep = () => {
+      const advanceStep = async () => {
         if (!seqEngine.active || token !== seqEngine.runToken) return;
+        const num = seqEngine.nums[seqEngine.idx];
+        const pEl = getPratipadEls();
+
+        // On every repetition in Pratipadārtham mode, read Sanskrit word + meaning + full meaning when checked!
+        if (mode === 'pratipad') {
+          if (pEl.verseBox) pEl.verseBox.classList.remove('ring-2', 'ring-saffron-500', 'bg-saffron-50');
+          if (pEl.readChk && pEl.readChk.checked) {
+            setPratipadStatus(`Śloka ${num} • Reading meanings (${seqEngine.rep}/${seqEngine.repsPerSloka})`);
+            await readPratipadAndMeaningForSloka(num, token);
+            if (!seqEngine.active || token !== seqEngine.runToken) return;
+          }
+        }
+
         if (seqEngine.rep < seqEngine.repsPerSloka) {
           seqEngine.rep += 1;
           seqEngine.pauseTimer = setTimeout(playStep, 550);
-        } else if (seqEngine.idx < seqEngine.nums.length - 1) {
+          return;
+        }
+
+        if (seqEngine.idx < seqEngine.nums.length - 1) {
           seqEngine.idx += 1;
           seqEngine.rep = 1;
-          seqEngine.pauseTimer = setTimeout(playStep, 900);
+          seqEngine.pauseTimer = setTimeout(playStep, 750);
         } else {
           const doneLabel = mode === 'pratipad' ? 'Sequence complete!' : 'Range complete!';
-          const pEl = getPratipadEls();
           if (mode === 'pratipad' && pEl.verseBox) pEl.verseBox.classList.remove('ring-2', 'ring-saffron-500', 'bg-saffron-50');
           stopRangeSequence();
-          if (mode === 'pratipad' && pEl.status) pEl.status.textContent = doneLabel;
+          if (mode === 'pratipad') setPratipadStatus(doneLabel, true);
           const lPill = document.getElementById('learnSeqStatus');
           if (mode === 'learn' && lPill) lPill.textContent = doneLabel;
         }
@@ -6038,49 +6179,123 @@
       if (!pEl.panel) return;
       const maxN = CHAPTER_SLOKAS.length;
       if (pEl.to) pEl.to.value = String(maxN);
-      const autoStartPratipad = (startNum = null) => {
+      if (pEl.repSel) {
+        pratipadState.repeatCount = Math.max(1, Math.min(10, parseInt(pEl.repSel.value, 10) || 3));
+      }
+
+      const getPratipadBounds = () => {
         let lo = Math.max(1, Math.min(maxN, parseInt(pEl.from.value, 10) || 1));
         let hi = Math.max(1, Math.min(maxN, parseInt(pEl.to.value, 10) || maxN));
         if (lo > hi) { const t = lo; lo = hi; hi = t; }
         pEl.from.value = String(lo);
         pEl.to.value = String(hi);
-        const startAt = startNum !== null ? Math.max(lo, Math.min(hi, startNum)) : lo;
+        return { lo, hi };
+      };
+
+      const loadPratipadSelection = (syncGlobal = true) => {
+        stopRangeSequence();
+        stopTeacherAudio();
+        const { lo, hi } = getPratipadBounds();
+        if (syncGlobal) {
+          state.rangeFrom = lo;
+          state.rangeTo = hi;
+          state.rangeIncludeAll = false;
+          if (el.rangeFromInput) el.rangeFromInput.value = String(lo);
+          if (el.rangeToInput) el.rangeToInput.value = String(hi);
+          updateRangeDisplayOrder(ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === lo)?.id ?? null);
+          renderDropdown();
+          renderRangeTabs();
+        }
+        pratipadState.currentNum = lo;
+        renderPratipadMode();
+        const count = hi - lo + 1;
+        setPratipadStatus(
+          count === 1 ? `✓ Loaded Śloka ${lo}` : `✓ Loaded Ślokas ${lo}–${hi} (${count} ślokas)`,
+          true
+        );
+      };
+
+      window._autoStartPratipad = (startNum = null) => {
+        const { lo, hi } = getPratipadBounds();
+        const startAt = (typeof startNum === 'number' && !Number.isNaN(startNum))
+          ? Math.max(lo, Math.min(hi, startNum))
+          : lo;
         const nums = [];
         for (let n = startAt; n <= hi; n++) nums.push(n);
         pratipadState.currentNum = startAt;
-        if (pEl.readChk) pEl.readChk.checked = true;
         playSlokaRangeSequence('pratipad', nums, pratipadState.repeatCount);
       };
-      window._autoStartPratipad = autoStartPratipad;
+
+      const syncPratipadBoundsSoft = () => {
+        const rawLo = parseInt(pEl.from.value, 10);
+        const rawHi = parseInt(pEl.to.value, 10);
+        if (!Number.isNaN(rawLo) && rawLo >= 1 && rawLo <= maxN && !Number.isNaN(rawHi) && rawHi >= 1 && rawHi <= maxN) {
+          const lo = Math.min(rawLo, rawHi);
+          const hi = Math.max(rawLo, rawHi);
+          state.rangeFrom = lo;
+          state.rangeTo = hi;
+          state.rangeIncludeAll = false;
+          if (el.rangeFromInput) el.rangeFromInput.value = String(lo);
+          if (el.rangeToInput) el.rangeToInput.value = String(hi);
+          pratipadState.currentNum = lo;
+          setPratipadStatus(lo === hi ? `Selected Śloka ${lo}` : `Selected Ślokas ${lo}–${hi} (${hi - lo + 1} ślokas)`, true);
+        }
+      };
+      if (pEl.from) {
+        pEl.from.addEventListener('input', syncPratipadBoundsSoft);
+        pEl.from.addEventListener('change', () => loadPratipadSelection(true));
+        pEl.from.addEventListener('keydown', (e) => { if (e.key === 'Enter') loadPratipadSelection(true); });
+      }
+      if (pEl.to) {
+        pEl.to.addEventListener('input', syncPratipadBoundsSoft);
+        pEl.to.addEventListener('change', () => loadPratipadSelection(true));
+        pEl.to.addEventListener('keydown', (e) => { if (e.key === 'Enter') loadPratipadSelection(true); });
+      }
+      const readOnlyBtn = document.getElementById('pratipadReadOnlyBtn');
+      if (readOnlyBtn) {
+        readOnlyBtn.addEventListener('click', async () => {
+          stopTeacherAudio();
+          stopRangeSequence();
+          const token = seqEngine.runToken;
+          seqEngine.active = true;
+          seqEngine.mode = 'pratipad';
+          const num = pratipadState.currentNum;
+          const reps = Math.max(1, Math.min(10, pratipadState.repeatCount || 1));
+          for (let r = 1; r <= reps; r++) {
+            if (!seqEngine.active || token !== seqEngine.runToken) return;
+            setPratipadStatus(`Śloka ${num} • Reading (${r}/${reps})`);
+            await readPratipadAndMeaningForSloka(num, token);
+            if (!seqEngine.active || token !== seqEngine.runToken) return;
+            if (r < reps) {
+              if (!(await waitSeqPause(500, token))) return;
+            }
+          }
+          stopRangeSequence();
+          setPratipadStatus('Done reading!', true);
+        });
+      }
 
       if (pEl.repSel) {
         pEl.repSel.addEventListener('change', () => {
           pratipadState.repeatCount = Math.max(1, Math.min(10, parseInt(pEl.repSel.value, 10) || 1));
-          if (state.appMode === 'pratipad') autoStartPratipad(pratipadState.currentNum);
+          setPratipadStatus(`Repeat set to ${pratipadState.repeatCount}×`, true);
         });
       }
-      if (pEl.from) {
-        pEl.from.addEventListener('change', () => {
-          if (state.appMode === 'pratipad') autoStartPratipad();
-        });
-      }
-      if (pEl.to) {
-        pEl.to.addEventListener('change', () => {
-          if (state.appMode === 'pratipad') autoStartPratipad(pratipadState.currentNum);
-        });
-      }
+
       pEl.prevBtn.addEventListener('click', () => {
         if (pratipadState.currentNum > 1) {
+          stopRangeSequence(); stopTeacherAudio();
           pratipadState.currentNum -= 1;
           renderPratipadMode();
-          autoStartPratipad(pratipadState.currentNum);
+          setPratipadStatus(`Showing Śloka ${pratipadState.currentNum}`, true);
         }
       });
       pEl.nextBtn.addEventListener('click', () => {
         if (pratipadState.currentNum < maxN) {
+          stopRangeSequence(); stopTeacherAudio();
           pratipadState.currentNum += 1;
           renderPratipadMode();
-          autoStartPratipad(pratipadState.currentNum);
+          setPratipadStatus(`Showing Śloka ${pratipadState.currentNum}`, true);
         }
       });
       pEl.stopBtn.addEventListener('click', () => {
@@ -6091,30 +6306,36 @@
         playSlokaRangeSequence('pratipad', [pratipadState.currentNum], pratipadState.repeatCount);
       });
       pEl.startBtn.addEventListener('click', () => {
-        let lo = Math.max(1, Math.min(maxN, parseInt(pEl.from.value, 10) || 1));
-        let hi = Math.max(1, Math.min(maxN, parseInt(pEl.to.value, 10) || maxN));
-        if (lo > hi) { const t = lo; lo = hi; hi = t; }
-        pEl.from.value = String(lo);
-        pEl.to.value = String(hi);
+        const { lo, hi } = getPratipadBounds();
         const nums = [];
         for (let n = lo; n <= hi; n++) nums.push(n);
         playSlokaRangeSequence('pratipad', nums, pratipadState.repeatCount);
       });
+
       const pTabBtn = document.getElementById('appModePratipadBtn');
       if (pTabBtn) pTabBtn.addEventListener('click', () => {
+        const [minNum, maxNum] = getActiveRangeBounds();
+        const lo = Math.max(1, minNum);
+        const hi = Math.min(maxN, maxNum);
+        if (pEl.from) pEl.from.value = String(lo);
+        if (pEl.to) pEl.to.value = String(hi);
+        pratipadState.currentNum = lo;
         switchAppMode('pratipad');
-        const b = getActiveRangeBounds();
-        if (pEl.from) pEl.from.value = String(b.start);
-        if (pEl.to) pEl.to.value = String(b.end);
-        autoStartPratipad(b.start);
+        const count = hi - lo + 1;
+        setPratipadStatus(
+          count === 1 ? `✓ Loaded Śloka ${lo}` : `✓ Loaded Ślokas ${lo}–${hi} (${count} ślokas)`,
+          true
+        );
       });
 
       const learnSeqBtn = document.getElementById('learnPlayRangeBtn');
       if (learnSeqBtn) {
         learnSeqBtn.addEventListener('click', () => {
-          const b = getActiveRangeBounds();
+          const [minNum, maxNum] = getActiveRangeBounds();
+          const lo = Math.max(1, minNum);
+          const hi = Math.min(CHAPTER_SLOKAS.length, maxNum);
           const nums = [];
-          for (let n = b.start; n <= b.end; n++) nums.push(n);
+          for (let n = lo; n <= hi; n++) nums.push(n);
           const reps = (typeof getFullRepeat === 'function') ? getFullRepeat() : 1;
           playSlokaRangeSequence('learn', nums, reps);
         });
@@ -6128,7 +6349,6 @@
     bindPratipadEvents();
     renderAll();
 
-  
     const _readOnlyBtn = document.getElementById('pratipadReadOnlyBtn');
     if (_readOnlyBtn) {
       _readOnlyBtn.addEventListener('click', () => {
