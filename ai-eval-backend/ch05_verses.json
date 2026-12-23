@@ -1,0 +1,192 @@
+[
+  {
+    "id": "opening",
+    "label": "Opening Salutation",
+    "start": 0.93,
+    "end": 14.99,
+    "text_iast": "Ōm Śrī Paramātmanē Namaḥ Atha Pañcamōdhyāyaḥ Karma-Sannyāsa-Yōgaḥ",
+    "text_te": "ఓం శ్రీ పరమాత్మనే నమః అథ పంచమోధ్యాయః కర్మసన్న్యాసయోగః"
+  },
+  {
+    "id": "sloka_1",
+    "label": "Śloka 1",
+    "start": 15.47,
+    "end": 34.62
+  },
+  {
+    "id": "sloka_2",
+    "label": "Śloka 2",
+    "start": 35.02,
+    "end": 54.15
+  },
+  {
+    "id": "sloka_3",
+    "label": "Śloka 3",
+    "start": 54.59,
+    "end": 70.61
+  },
+  {
+    "id": "sloka_4",
+    "label": "Śloka 4",
+    "start": 71.21,
+    "end": 87.09
+  },
+  {
+    "id": "sloka_5",
+    "label": "Śloka 5",
+    "start": 87.89,
+    "end": 103.61
+  },
+  {
+    "id": "sloka_6",
+    "label": "Śloka 6",
+    "start": 104.11,
+    "end": 119.03
+  },
+  {
+    "id": "sloka_7",
+    "label": "Śloka 7",
+    "start": 119.53,
+    "end": 135.25
+  },
+  {
+    "id": "sloka_8",
+    "label": "Śloka 8",
+    "start": 135.88,
+    "end": 151.83
+  },
+  {
+    "id": "sloka_9",
+    "label": "Śloka 9",
+    "start": 152.26,
+    "end": 166.42
+  },
+  {
+    "id": "sloka_10",
+    "label": "Śloka 10",
+    "start": 166.78,
+    "end": 182.15
+  },
+  {
+    "id": "sloka_11",
+    "label": "Śloka 11",
+    "start": 182.74,
+    "end": 197.94
+  },
+  {
+    "id": "sloka_12",
+    "label": "Śloka 12",
+    "start": 198.38,
+    "end": 213.68
+  },
+  {
+    "id": "sloka_13",
+    "label": "Śloka 13",
+    "start": 214.42,
+    "end": 229.37
+  },
+  {
+    "id": "sloka_14",
+    "label": "Śloka 14",
+    "start": 229.72,
+    "end": 243.74
+  },
+  {
+    "id": "sloka_15",
+    "label": "Śloka 15",
+    "start": 244.22,
+    "end": 259.3
+  },
+  {
+    "id": "sloka_16",
+    "label": "Śloka 16",
+    "start": 259.85,
+    "end": 275.76
+  },
+  {
+    "id": "sloka_17",
+    "label": "Śloka 17",
+    "start": 276.25,
+    "end": 292.6
+  },
+  {
+    "id": "sloka_18",
+    "label": "Śloka 18",
+    "start": 293.15,
+    "end": 307.71
+  },
+  {
+    "id": "sloka_19",
+    "label": "Śloka 19",
+    "start": 308.28,
+    "end": 325.11
+  },
+  {
+    "id": "sloka_20",
+    "label": "Śloka 20",
+    "start": 325.81,
+    "end": 341.26
+  },
+  {
+    "id": "sloka_21",
+    "label": "Śloka 21",
+    "start": 341.74,
+    "end": 356.5
+  },
+  {
+    "id": "sloka_22",
+    "label": "Śloka 22",
+    "start": 356.88,
+    "end": 371.96
+  },
+  {
+    "id": "sloka_23",
+    "label": "Śloka 23",
+    "start": 372.41,
+    "end": 388.14
+  },
+  {
+    "id": "sloka_24",
+    "label": "Śloka 24",
+    "start": 388.58,
+    "end": 404.24
+  },
+  {
+    "id": "sloka_25",
+    "label": "Śloka 25",
+    "start": 404.74,
+    "end": 420.62
+  },
+  {
+    "id": "sloka_26",
+    "label": "Śloka 26",
+    "start": 421.05,
+    "end": 436.27
+  },
+  {
+    "id": "sloka_27",
+    "label": "Śloka 27",
+    "start": 436.83,
+    "end": 454.22
+  },
+  {
+    "id": "sloka_28",
+    "label": "Śloka 28",
+    "start": 454.62,
+    "end": 469.95
+  },
+  {
+    "id": "sloka_29",
+    "label": "Śloka 29",
+    "start": 470.47,
+    "end": 484.74
+  },
+  {
+    "id": "colophon",
+    "label": "Colophon",
+    "start": 485.24,
+    "end": 508.55,
+    "text_iast": "Ōm tatsaditi śrīmadbhagavadgītāsu upaniṣatsu brahmavidyāyāṁ yōgaśāstrē śrīkṛṣṇārjuna-saṁvādē karma-sannyāsa-yōgō nāma pañcamō'dhyāyaḥ",
+    "text_te": "ఓం తత్సదితి శ్రీమద్భగవద్గీతాసు ఉపనిషత్సు బ్రహ్మవిద్యాయాం యోగశాస్త్రే శ్రీకృష్ణార్జునసంవాదే కర్మసన్న్యాసయోగో నామ పంచమోధ్యాయః"
+  }
+]

@@ -168,7 +168,7 @@
 
     <!-- Primary App Mode Switcher: Learning Mode | Sloka Assembler | Fill-in-the-Blank Match -->
     <nav aria-label="Study mode switcher" class="mb-4">
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 bg-white p-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="tablist">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 bg-white p-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="tablist">
         <button id="appModePratipadBtn" type="button" data-app-mode="pratipad" role="tab" aria-selected="true" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
           <span>📜</span><span>1. Pratipadārtham</span>
         </button>
@@ -181,8 +181,11 @@
         <button id="appModeMultiBtn" type="button" data-app-mode="multi" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
           <span>📚</span><span>4. Multi-Sloka</span>
         </button>
-        <button id="appModeMatchBtn" type="button" data-app-mode="match" role="tab" aria-selected="false" class="app-mode-btn col-span-2 sm:col-span-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+        <button id="appModeMatchBtn" type="button" data-app-mode="match" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
           <span>🔢</span><span>5. Order by #</span>
+        </button>
+        <button id="appModeEvalBtn" type="button" data-app-mode="eval" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+          <span>🎙️</span><span>6. AI Evaluate</span>
         </button>
       </div>
     </nav>
@@ -850,6 +853,107 @@
 
         <!-- Selected Sloka Assembly Slots -->
         <div id="multiSlotsContainer" class="space-y-3.5"></div>
+      </section>
+    
+      <!-- ================= 6. AI EVALUATION MODE (REFERENCE-BASED DTW) ================= -->
+      <section id="evalModePanel" class="hidden space-y-5">
+        <div class="bg-ivory-100/80 border border-ivory-300 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-base sm:text-lg font-bold text-maroon-900">AI Chanting Evaluation</h2>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-forest-100 text-forest-800 border border-forest-700/25">Reference-Based DTW</span>
+              </div>
+              <p class="text-xs text-indigoDeep-800/75 mt-0.5">Record the current śloka and compare your pronunciation (MFCC + DTW), rhythm (Chandas), and pitch melody (Svara) directly against your teacher's recording.</p>
+            </div>
+            <span id="evalEngineBadge" class="self-start sm:self-center px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-white border border-ivory-300 text-maroon-900">Engine: Browser DTW</span>
+          </div>
+
+          <!-- Verse Preview -->
+          <div class="bg-white border border-ivory-300 rounded-xl p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span id="evalVerseLabel" class="text-xs font-bold uppercase tracking-wider text-saffron-700">Śloka 1</span>
+              <div class="flex items-center gap-1.5">
+                <button id="evalPlayTeacherBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-bold bg-saffron-100 text-maroon-900 border border-saffron-500/40 hover:bg-saffron-500/20 transition">▶ Teacher</button>
+                <button id="evalStopAudioBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-ivory-200 text-maroon-900 hover:bg-ivory-300 transition">■ Stop</button>
+              </div>
+            </div>
+            <p id="evalLine1Text" class="telugu-serif text-base sm:text-lg font-semibold text-maroon-900 leading-relaxed"></p>
+            <p id="evalLine2Text" class="telugu-serif text-base sm:text-lg font-semibold text-maroon-900 leading-relaxed"></p>
+          </div>
+
+          <!-- Recorder Controls -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="evalRecordBtn" type="button" class="min-h-[42px] px-4 py-2 rounded-xl text-sm font-bold bg-maroon-800 text-white hover:bg-maroon-900 shadow-sm transition inline-flex items-center gap-2">
+              <span>🎙️</span><span>Start Recording</span>
+            </button>
+            <button id="evalStopRecBtn" type="button" class="hidden min-h-[42px] px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 shadow-sm transition inline-flex items-center gap-2">
+              <span>■</span><span>Stop Recording</span>
+            </button>
+            <button id="evalRunBtn" type="button" disabled class="min-h-[42px] px-4 py-2 rounded-xl text-sm font-bold bg-saffron-600 text-white hover:bg-saffron-700 disabled:opacity-40 disabled:cursor-not-allowed shadow-sm transition">
+              Analyze vs Teacher
+            </button>
+            <button id="evalPlayStudentBtn" type="button" disabled class="min-h-[42px] px-3 py-2 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-maroon-900 hover:bg-ivory-50 disabled:opacity-40 transition">
+              ▶ Your Recording
+            </button>
+            <button id="evalDownloadWavBtn" type="button" disabled class="min-h-[42px] px-3 py-2 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-indigoDeep-900 hover:bg-ivory-50 disabled:opacity-40 transition">
+              ↓ 16kHz WAV
+            </button>
+            <span id="evalStatusText" class="text-xs font-semibold text-indigoDeep-800/80 ml-auto">Ready to record</span>
+          </div>
+
+          <!-- Optional FastAPI CTC Backend -->
+          <details class="bg-white/70 border border-ivory-300 rounded-xl px-3.5 py-2 text-xs">
+            <summary class="cursor-pointer font-bold text-maroon-900 select-none">Advanced: Optional FastAPI CTC Forced-Alignment Backend</summary>
+            <div class="pt-2.5 pb-1 flex flex-col sm:flex-row gap-2">
+              <input id="evalBackendUrl" type="url" placeholder="e.g. http://localhost:8000 (leave blank for built-in browser DTW)" class="flex-1 h-9 px-3 rounded-lg border border-ivory-300 bg-white text-xs text-indigoDeep-900 focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+              <span class="text-[11px] text-indigoDeep-800/70 self-center">See <code class="font-mono">ai-eval-backend/</code> in the zip.</span>
+            </div>
+          </details>
+        </div>
+
+        <!-- Results Dashboard -->
+        <div id="evalResultsPanel" class="hidden space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="rounded-2xl p-3.5 bg-white border border-ivory-300 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-indigoDeep-800/65">Overall</div>
+              <div id="evalScoreOverall" class="text-2xl font-bold text-maroon-900 mt-0.5">—</div>
+            </div>
+            <div class="rounded-2xl p-3.5 bg-white border border-ivory-300 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-indigoDeep-800/65">Pronunciation (DTW)</div>
+              <div id="evalScorePron" class="text-2xl font-bold text-maroon-900 mt-0.5">—</div>
+            </div>
+            <div class="rounded-2xl p-3.5 bg-white border border-ivory-300 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-indigoDeep-800/65">Rhythm (Chandas)</div>
+              <div id="evalScoreRhythm" class="text-2xl font-bold text-maroon-900 mt-0.5">—</div>
+            </div>
+            <div class="rounded-2xl p-3.5 bg-white border border-ivory-300 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-indigoDeep-800/65">Melody (Svara)</div>
+              <div id="evalScoreSvara" class="text-2xl font-bold text-maroon-900 mt-0.5">—</div>
+            </div>
+          </div>
+
+          <!-- Normalized Pitch Contour Chart -->
+          <div class="bg-white border border-ivory-300 rounded-2xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-maroon-800">Normalized Pitch Contour (Svara • Z-scored Semitones)</h3>
+              <div class="flex items-center gap-3 text-[11px] font-semibold">
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-maroon-800"></span> Teacher</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-saffron-600"></span> You</span>
+              </div>
+            </div>
+            <canvas id="evalPitchCanvas" width="760" height="140" class="w-full h-[140px] rounded-xl bg-ivory-50 border border-ivory-200"></canvas>
+          </div>
+
+          <!-- Quarter-by-Quarter Feedback Cards -->
+          <div class="bg-white border border-ivory-300 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-maroon-800">Segment-by-Segment Comparison</h3>
+              <span class="text-[11px] text-indigoDeep-800/70">Compare teacher vs. your clip for any diverging quarter</span>
+            </div>
+            <div id="evalSegmentsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -3613,6 +3717,10 @@
       const multiPanel = document.getElementById('multiModePanel');
       if (multiPanel) multiPanel.classList.toggle('hidden', m !== 'multi');
       setBtn(el.appModeMatchBtn, m === 'match');
+      const evalBtn = document.getElementById('appModeEvalBtn');
+      if (evalBtn) setBtn(evalBtn, m === 'eval');
+      const evalPanel = document.getElementById('evalModePanel');
+      if (evalPanel) evalPanel.classList.toggle('hidden', m !== 'eval');
 
       el.learningModePanel.classList.toggle('hidden', m !== 'learn');
       el.assemblerModePanel.classList.toggle('hidden', m !== 'assemble');
@@ -3654,6 +3762,8 @@
         renderWorkspace();
       } else if (state.appMode === 'match') {
         renderMatchMode();
+      } else if (state.appMode === 'eval') {
+        if (typeof renderEvalMode === 'function') renderEvalMode(curItem);
       } else if (state.appMode === 'multi') {
         if (typeof renderMultiMode === 'function') renderMultiMode();
       }
@@ -6375,6 +6485,556 @@
         });
       });
     }
+
+  
+    // ================= 6. AI EVALUATION (BROWSER MFCC + DTW + PITCH) =================
+    const evalState = {
+      mediaRecorder: null,
+      chunks: [],
+      studentBlob: null,
+      studentWavBlob: null,
+      studentUrl: null,
+      studentAudioEl: null,
+      teacherDecodedCache: null,
+      teacherDecoding: null,
+      recTimer: null,
+      recStartMs: 0,
+      lastResult: null,
+    };
+
+    function getEvalEls() {
+      return {
+        panel: document.getElementById('evalModePanel'),
+        btn: document.getElementById('appModeEvalBtn'),
+        verseLabel: document.getElementById('evalVerseLabel'),
+        line1: document.getElementById('evalLine1Text'),
+        line2: document.getElementById('evalLine2Text'),
+        playTeacher: document.getElementById('evalPlayTeacherBtn'),
+        stopAudio: document.getElementById('evalStopAudioBtn'),
+        recBtn: document.getElementById('evalRecordBtn'),
+        stopRecBtn: document.getElementById('evalStopRecBtn'),
+        runBtn: document.getElementById('evalRunBtn'),
+        playStudent: document.getElementById('evalPlayStudentBtn'),
+        downloadWav: document.getElementById('evalDownloadWavBtn'),
+        status: document.getElementById('evalStatusText'),
+        backendUrl: document.getElementById('evalBackendUrl'),
+        engineBadge: document.getElementById('evalEngineBadge'),
+        results: document.getElementById('evalResultsPanel'),
+        scoreOverall: document.getElementById('evalScoreOverall'),
+        scorePron: document.getElementById('evalScorePron'),
+        scoreRhythm: document.getElementById('evalScoreRhythm'),
+        scoreSvara: document.getElementById('evalScoreSvara'),
+        pitchCanvas: document.getElementById('evalPitchCanvas'),
+        segmentsGrid: document.getElementById('evalSegmentsGrid'),
+      };
+    }
+
+    function renderEvalMode(item) {
+      const eEl = getEvalEls();
+      if (!eEl.panel || !item) return;
+      const view = getItemLangView(item);
+      eEl.verseLabel.textContent = item.label + (item.theme ? ` • ${view.theme}` : '');
+      eEl.line1.textContent = view.line1Text || '';
+      eEl.line2.textContent = view.line2Text || '';
+      eEl.engineBadge.textContent = (eEl.backendUrl.value || '').trim() ? 'Engine: FastAPI CTC' : 'Engine: Browser DTW';
+    }
+
+    // Minimal Radix-2 Cooley-Tukey FFT for browser MFCCs
+    function fftRadix2(re, im) {
+      const n = re.length;
+      for (let i = 1, j = 0; i < n; i++) {
+        let bit = n >> 1;
+        for (; j & bit; bit >>= 1) j ^= bit;
+        j ^= bit;
+        if (i < j) {
+          const tr = re[i]; re[i] = re[j]; re[j] = tr;
+          const ti = im[i]; im[i] = im[j]; im[j] = ti;
+        }
+      }
+      for (let len = 2; len <= n; len <<= 1) {
+        const ang = (-2 * Math.PI) / len;
+        const wlenRe = Math.cos(ang), wlenIm = Math.sin(ang);
+        for (let i = 0; i < n; i += len) {
+          let wRe = 1, wIm = 0;
+          for (let j = 0; j < len / 2; j++) {
+            const uRe = re[i + j], uIm = im[i + j];
+            const vRe = re[i + j + len / 2] * wRe - im[i + j + len / 2] * wIm;
+            const vIm = re[i + j + len / 2] * wIm + im[i + j + len / 2] * wRe;
+            re[i + j] = uRe + vRe; im[i + j] = uIm + vIm;
+            re[i + j + len / 2] = uRe - vRe; im[i + j + len / 2] = uIm - vIm;
+            const nextRe = wRe * wlenRe - wIm * wlenIm;
+            wIm = wRe * wlenIm + wIm * wlenRe;
+            wRe = nextRe;
+          }
+        }
+      }
+    }
+
+    function encodeWav16kMono(samples, sr = 16000) {
+      const buffer = new ArrayBuffer(44 + samples.length * 2);
+      const view = new DataView(buffer);
+      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + samples.length * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sr, true);
+      view.setUint32(28, sr * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, samples.length * 2, true);
+      let off = 44;
+      for (let i = 0; i < samples.length; i++, off += 2) {
+        const s = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+      }
+      return new Blob([buffer], { type: 'audio/wav' });
+    }
+
+    async function decodeTo16kMono(blobOrUrl) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      let arrBuf;
+      if (typeof blobOrUrl === 'string') {
+        const resp = await fetch(blobOrUrl);
+        arrBuf = await resp.arrayBuffer();
+      } else {
+        arrBuf = await blobOrUrl.arrayBuffer();
+      }
+      const ctx = new AudioCtx();
+      const decoded = await ctx.decodeAudioData(arrBuf);
+      const targetSr = 16000;
+      const outLen = Math.max(1, Math.ceil(decoded.duration * targetSr));
+      const offCtx = new OfflineAudioContext(1, outLen, targetSr);
+      const src = offCtx.createBufferSource();
+      src.buffer = decoded;
+      src.connect(offCtx.destination);
+      src.start(0);
+      const rendered = await offCtx.startRendering();
+      if (ctx.close) ctx.close().catch(() => {});
+      return rendered.getChannelData(0);
+    }
+
+    function trimSilence16k(samples, thr = 0.015) {
+      let s = 0, e = samples.length - 1;
+      while (s < e && Math.abs(samples[s]) < thr) s++;
+      while (e > s && Math.abs(samples[e]) < thr) e--;
+      const pad = 800; // 50ms
+      return samples.slice(Math.max(0, s - pad), Math.min(samples.length, e + pad));
+    }
+
+    function extractFeaturesJS(samples, sr = 16000) {
+      const fftSize = 512;
+      const hop = 320; // 20ms hop -> fast & smooth DTW in JS
+      const nMels = 24;
+      const nMfcc = 12;
+      const hzToMel = (hz) => 2595 * Math.log10(1 + hz / 700);
+      const melToHz = (m) => 700 * (Math.pow(10, m / 2595) - 1);
+      const melMin = hzToMel(80), melMax = hzToMel(sr / 2);
+      const melBins = Array.from({ length: nMels + 2 }, (_, i) => Math.floor(((fftSize + 1) * melToHz(melMin + (i * (melMax - melMin)) / (nMels + 1))) / sr));
+
+      const mfccs = [];
+      const f0Raw = [];
+      const win = new Float32Array(fftSize);
+      for (let i = 0; i < fftSize; i++) win[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (fftSize - 1));
+
+      for (let start = 0; start + fftSize <= samples.length; start += hop) {
+        const re = new Float32Array(fftSize);
+        const im = new Float32Array(fftSize);
+        let energy = 0;
+        for (let i = 0; i < fftSize; i++) {
+          const v = samples[start + i];
+          energy += v * v;
+          re[i] = v * win[i];
+        }
+        fftRadix2(re, im);
+        const mag = new Float32Array(fftSize / 2 + 1);
+        for (let k = 0; k < mag.length; k++) mag[k] = re[k] * re[k] + im[k] * im[k];
+
+        const melE = new Float32Array(nMels);
+        for (let m = 0; m < nMels; m++) {
+          const a = melBins[m], b = melBins[m + 1], c = melBins[m + 2];
+          let sum = 0;
+          for (let k = a; k < b; k++) if (b > a) sum += mag[k] * ((k - a) / (b - a));
+          for (let k = b; k < c; k++) if (c > b) sum += mag[k] * ((c - k) / (c - b));
+          melE[m] = Math.log(sum + 1e-6);
+        }
+        const coeff = new Float32Array(nMfcc);
+        for (let c = 1; c <= nMfcc; c++) {
+          let sum = 0;
+          for (let m = 0; m < nMels; m++) sum += melE[m] * Math.cos((Math.PI * c * (m + 0.5)) / nMels);
+          coeff[c - 1] = sum;
+        }
+        mfccs.push(coeff);
+
+        // Simple autocorrelation pitch (F0) on voiced frames
+        if (Math.sqrt(energy / fftSize) < 0.018) {
+          f0Raw.push(null);
+        } else {
+          const minLag = Math.floor(sr / 420);
+          const maxLag = Math.min(fftSize - 1, Math.floor(sr / 75));
+          let bestLag = -1, bestCorr = 0;
+          for (let lag = minLag; lag <= maxLag; lag++) {
+            let num = 0, d1 = 0, d2 = 0;
+            for (let i = 0; i < fftSize - lag; i++) {
+              const x = samples[start + i], y = samples[start + i + lag];
+              num += x * y; d1 += x * x; d2 += y * y;
+            }
+            const corr = num / (Math.sqrt(d1 * d2) + 1e-8);
+            if (corr > bestCorr) { bestCorr = corr; bestLag = lag; }
+          }
+          f0Raw.push(bestCorr > 0.45 && bestLag > 0 ? sr / bestLag : null);
+        }
+      }
+
+      // Normalize MFCCs per dimension (volume/mic invariance)
+      for (let d = 0; d < nMfcc; d++) {
+        let sum = 0;
+        for (let t = 0; t < mfccs.length; t++) sum += mfccs[t][d];
+        const mu = sum / Math.max(1, mfccs.length);
+        let vs = 0;
+        for (let t = 0; t < mfccs.length; t++) vs += (mfccs[t][d] - mu) ** 2;
+        const sd = Math.sqrt(vs / Math.max(1, mfccs.length)) + 1e-6;
+        for (let t = 0; t < mfccs.length; t++) mfccs[t][d] = (mfccs[t][d] - mu) / sd;
+      }
+
+      // Convert F0 to z-score normalized semitones (gender/octave invariance)
+      const stVals = f0Raw.filter((v) => v !== null).map((v) => 12 * Math.log2(v / 110));
+      const muSt = stVals.length ? stVals.reduce((a, b) => a + b, 0) / stVals.length : 0;
+      const sdSt = stVals.length ? Math.sqrt(stVals.reduce((a, b) => a + (b - muSt) ** 2, 0) / stVals.length) + 1e-6 : 1;
+      const f0Z = f0Raw.map((v) => (v === null ? null : (12 * Math.log2(v / 110) - muSt) / sdSt));
+
+      return { mfccs, f0Z, hopSec: hop / sr, duration: samples.length / sr };
+    }
+
+    function runDTW(sMfcc, tMfcc) {
+      const N = sMfcc.length, M = tMfcc.length;
+      const dist = (a, b) => {
+        let s = 0;
+        for (let i = 0; i < a.length; i++) { const d = a[i] - b[i]; s += d * d; }
+        return Math.sqrt(s);
+      };
+      const dp = Array.from({ length: N + 1 }, () => new Float32Array(M + 1).fill(Infinity));
+      dp[0][0] = 0;
+      for (let i = 1; i <= N; i++) {
+        for (let j = 1; j <= M; j++) {
+          const c = dist(sMfcc[i - 1], tMfcc[j - 1]);
+          dp[i][j] = c + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+        }
+      }
+      const path = [];
+      let i = N, j = M;
+      while (i > 0 && j > 0) {
+        path.push([i - 1, j - 1]);
+        const d1 = dp[i - 1][j - 1], d2 = dp[i - 1][j], d3 = dp[i][j - 1];
+        if (d1 <= d2 && d1 <= d3) { i--; j--; }
+        else if (d2 <= d3) { i--; }
+        else { j--; }
+      }
+      path.reverse();
+      return { meanDist: dp[N][M] / Math.max(1, path.length), path };
+    }
+
+    function drawPitchChart(canvas, tArr, sArr) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#fdfbf7';
+      ctx.fillRect(0, 0, W, H);
+
+      // Zero midline
+      ctx.strokeStyle = '#dfd0b5';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
+
+      const plot = (arr, color) => {
+        if (!arr || !arr.length) return;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i < arr.length; i++) {
+          const v = arr[i];
+          if (v === null || v === undefined || Number.isNaN(v)) { started = false; continue; }
+          const x = (i / Math.max(1, arr.length - 1)) * W;
+          const clamped = Math.max(-2.6, Math.min(2.6, v));
+          const y = H / 2 - (clamped / 2.6) * (H * 0.42);
+          if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      };
+      plot(tArr, '#55141f');
+      plot(sArr, '#c25914');
+    }
+
+    function scoreFromDist(d, scale) {
+      return Math.max(0, Math.min(100, Math.round(100 * Math.exp(-d / scale))));
+    }
+
+    function renderEvalResults(res, item) {
+      const eEl = getEvalEls();
+      evalState.lastResult = res;
+      eEl.results.classList.remove('hidden');
+      const colorClass = (n) => n >= 75 ? 'text-forest-800' : (n >= 55 ? 'text-saffron-700' : 'text-rose-700');
+      eEl.scoreOverall.textContent = `${res.overall}/100`;
+      eEl.scoreOverall.className = `text-2xl font-bold mt-0.5 ${colorClass(res.overall)}`;
+      eEl.scorePron.textContent = `${res.pronunciation}/100`;
+      eEl.scorePron.className = `text-2xl font-bold mt-0.5 ${colorClass(res.pronunciation)}`;
+      eEl.scoreRhythm.textContent = `${res.rhythm}/100`;
+      eEl.scoreRhythm.className = `text-2xl font-bold mt-0.5 ${colorClass(res.rhythm)}`;
+      eEl.scoreSvara.textContent = `${res.svara}/100`;
+      eEl.scoreSvara.className = `text-2xl font-bold mt-0.5 ${colorClass(res.svara)}`;
+
+      drawPitchChart(eEl.pitchCanvas, res.pitch_teacher || [], res.pitch_student || []);
+
+      eEl.segmentsGrid.innerHTML = '';
+      (res.segments || []).forEach((seg) => {
+        const card = document.createElement('div');
+        const cls = seg.status === 'good'
+          ? 'bg-forest-50 border-forest-700/50'
+          : seg.status === 'warn'
+            ? 'bg-saffron-50 border-saffron-500/60'
+            : 'bg-rose-50/70 border-rose-400';
+        card.className = `rounded-xl p-3 border-2 ${cls} space-y-1.5`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-maroon-900">${seg.label}</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/80 border border-ivory-300 ${colorClass(seg.overall)}">${seg.overall}/100</span>
+          </div>
+          ${seg.text ? `<p class="telugu-serif text-sm font-semibold text-maroon-900">${seg.text}</p>` : ''}
+          <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-indigoDeep-900">
+            <span>Pron: <strong>${seg.pronunciation}</strong></span>
+            <span>Rhythm: <strong>${seg.rhythm}</strong> (${seg.rhythm_note})</span>
+            <span>Svara: <strong>${seg.svara}</strong></span>
+          </div>
+          <div class="flex items-center gap-1.5 pt-1">
+            <button type="button" data-play-t class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-ivory-300 text-maroon-900 hover:bg-saffron-100 transition">▶ Teacher</button>
+            <button type="button" data-play-s class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-ivory-300 text-saffron-700 hover:bg-saffron-100 transition">▶ Yours</button>
+          </div>
+        `;
+        card.querySelector('[data-play-t]').addEventListener('click', () => {
+          const ts = item.audio || AUDIO_TIMESTAMPS.slokas[String(item.number)];
+          if (ts) playTeacherSegment(ts.l1Start + seg.teacher_start, Math.min(ts.l2End, ts.l1Start + seg.teacher_end), `${item.label} ${seg.label}`, 1);
+        });
+        card.querySelector('[data-play-s]').addEventListener('click', () => {
+          if (!evalState.studentUrl) return;
+          stopTeacherAudio();
+          if (evalState.studentAudioEl) evalState.studentAudioEl.pause();
+          const a = new Audio(evalState.studentUrl);
+          evalState.studentAudioEl = a;
+          a.currentTime = seg.student_start || 0;
+          a.play().catch(() => {});
+          const endAt = seg.student_end || 999;
+          const timer = setInterval(() => {
+            if (a.currentTime >= endAt || a.ended || a.paused) {
+              a.pause();
+              clearInterval(timer);
+            }
+          }, 50);
+        });
+        eEl.segmentsGrid.appendChild(card);
+      });
+    }
+
+    async function evaluateStudentBrowser(item) {
+      if (!evalState.teacherDecodedCache) {
+        if (!evalState.teacherDecoding) {
+          evalState.teacherDecoding = decodeTo16kMono(TEACHER_AUDIO_SRC);
+        }
+        evalState.teacherDecodedCache = await evalState.teacherDecoding;
+      }
+      const ts = item.audio || AUDIO_TIMESTAMPS.slokas[String(item.number)];
+      const sr = 16000;
+      const tSlice = evalState.teacherDecodedCache.slice(Math.floor(ts.l1Start * sr), Math.floor(ts.l2End * sr));
+      const sRaw = await decodeTo16kMono(evalState.studentBlob);
+      const sTrim = trimSilence16k(sRaw);
+      if (sTrim.length < sr * 0.4) throw new Error('Recording was too short or quiet. Please try speaking closer to the mic.');
+
+      const tFeat = extractFeaturesJS(tSlice, sr);
+      const sFeat = extractFeaturesJS(sTrim, sr);
+      const { meanDist, path } = runDTW(sFeat.mfccs, tFeat.mfccs);
+      const pronScore = scoreFromDist(meanDist, 4.8);
+
+      const nT = tFeat.mfccs.length, nS = sFeat.mfccs.length;
+      const padas = item.kind === 'sloka' ? getPadaTextsForItem(item) : [item.line1Text, '', item.line2Text, ''];
+      const segments = [];
+      for (let q = 0; q < 4; q++) {
+        const t0 = Math.floor((q * nT) / 4);
+        const t1 = Math.max(t0, Math.floor(((q + 1) * nT) / 4) - 1);
+        const pts = path.filter(([, ti]) => ti >= t0 && ti <= t1);
+        if (!pts.length) continue;
+        let sMin = Infinity, sMax = 0, dSum = 0, fSum = 0, fCnt = 0;
+        pts.forEach(([si, ti]) => {
+          if (si < sMin) sMin = si;
+          if (si > sMax) sMax = si;
+          let sq = 0;
+          for (let d = 0; d < sFeat.mfccs[si].length; d++) {
+            const diff = sFeat.mfccs[si][d] - tFeat.mfccs[ti][d];
+            sq += diff * diff;
+          }
+          dSum += Math.sqrt(sq);
+          const sf0 = sFeat.f0Z[si], tf0 = tFeat.f0Z[ti];
+          if (sf0 !== null && tf0 !== null) { fSum += Math.abs(sf0 - tf0); fCnt++; }
+        });
+        const qPron = scoreFromDist(dSum / pts.length, 4.8);
+        const tRatio = (t1 - t0 + 1) / Math.max(1, nT);
+        const sRatio = (sMax - sMin + 1) / Math.max(1, nS);
+        const rDiff = Math.abs(sRatio - tRatio);
+        const qRhythm = Math.max(0, Math.min(100, Math.round(100 * (1 - rDiff * 4.5))));
+        const rhythmNote = rDiff < 0.045 ? 'On pace' : (sRatio < tRatio ? 'Rushed' : 'Dragged');
+        const qSvara = scoreFromDist(fCnt ? fSum / fCnt : 1.1, 2.0);
+        const qOverall = Math.round(0.45 * qPron + 0.30 * qRhythm + 0.25 * qSvara);
+        segments.push({
+          label: `Q${q + 1}`,
+          text: padas[q] || '',
+          pronunciation: qPron,
+          rhythm: qRhythm,
+          rhythm_note: rhythmNote,
+          svara: qSvara,
+          overall: qOverall,
+          status: qOverall >= 75 ? 'good' : (qOverall >= 55 ? 'warn' : 'bad'),
+          teacher_start: t0 * tFeat.hopSec,
+          teacher_end: (t1 + 1) * tFeat.hopSec,
+          student_start: sMin * sFeat.hopSec,
+          student_end: (sMax + 1) * sFeat.hopSec,
+        });
+      }
+
+      const rhythmScore = segments.length ? Math.round(segments.reduce((a, b) => a + b.rhythm, 0) / segments.length) : 0;
+      const svaraScore = segments.length ? Math.round(segments.reduce((a, b) => a + b.svara, 0) / segments.length) : 0;
+      const overall = Math.round(0.45 * pronScore + 0.30 * rhythmScore + 0.25 * svaraScore);
+
+      // Resample pitch arrays to 80 points for clean overlay
+      const resample = (arr, k = 80) => Array.from({ length: k }, (_, idx) => arr[Math.floor((idx / k) * arr.length)] ?? null);
+      return {
+        engine: 'browser-dtw',
+        overall,
+        pronunciation: pronScore,
+        rhythm: rhythmScore,
+        svara: svaraScore,
+        segments,
+        pitch_teacher: resample(tFeat.f0Z, 80),
+        pitch_student: resample(sFeat.f0Z, 80),
+      };
+    }
+
+    function bindEvalEvents() {
+      const eEl = getEvalEls();
+      if (!eEl.panel) return;
+      if (eEl.btn) eEl.btn.addEventListener('click', () => switchAppMode('eval'));
+      eEl.backendUrl.addEventListener('input', () => {
+        eEl.engineBadge.textContent = (eEl.backendUrl.value || '').trim() ? 'Engine: FastAPI CTC' : 'Engine: Browser DTW';
+      });
+      eEl.playTeacher.addEventListener('click', () => {
+        const item = getCurrentItem();
+        const ts = item.audio || AUDIO_TIMESTAMPS.slokas[String(item.number)];
+        if (ts) playTeacherSegment(ts.l1Start, ts.l2End, item.label, 1);
+      });
+      eEl.stopAudio.addEventListener('click', () => {
+        stopTeacherAudio();
+        if (evalState.studentAudioEl) evalState.studentAudioEl.pause();
+      });
+      eEl.recBtn.addEventListener('click', async () => {
+        stopTeacherAudio();
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          eEl.status.textContent = 'Microphone access is not supported in this browser.';
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          evalState.chunks = [];
+          const rec = new MediaRecorder(stream);
+          evalState.mediaRecorder = rec;
+          rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) evalState.chunks.push(ev.data); };
+          rec.onstop = async () => {
+            stream.getTracks().forEach((tr) => tr.stop());
+            clearInterval(evalState.recTimer);
+            evalState.studentBlob = new Blob(evalState.chunks, { type: rec.mimeType || 'audio/webm' });
+            if (evalState.studentUrl) URL.revokeObjectURL(evalState.studentUrl);
+            evalState.studentUrl = URL.createObjectURL(evalState.studentBlob);
+            eEl.playStudent.disabled = false;
+            eEl.runBtn.disabled = false;
+            eEl.status.textContent = 'Converting to 16kHz mono WAV...';
+            try {
+              const s16 = await decodeTo16kMono(evalState.studentBlob);
+              evalState.studentWavBlob = encodeWav16kMono(trimSilence16k(s16), 16000);
+              eEl.downloadWav.disabled = false;
+              eEl.status.textContent = 'Recorded! Click "Analyze vs Teacher".';
+            } catch (_) {
+              eEl.status.textContent = 'Recorded! Ready to analyze.';
+            }
+            eEl.recBtn.classList.remove('hidden');
+            eEl.stopRecBtn.classList.add('hidden');
+          };
+          rec.start();
+          evalState.recStartMs = Date.now();
+          eEl.recBtn.classList.add('hidden');
+          eEl.stopRecBtn.classList.remove('hidden');
+          eEl.runBtn.disabled = true;
+          eEl.status.textContent = 'Recording... 0.0s';
+          evalState.recTimer = setInterval(() => {
+            const sec = ((Date.now() - evalState.recStartMs) / 1000).toFixed(1);
+            eEl.status.textContent = `Recording... ${sec}s`;
+          }, 150);
+        } catch (err) {
+          eEl.status.textContent = 'Mic permission denied or unavailable.';
+        }
+      });
+      eEl.stopRecBtn.addEventListener('click', () => {
+        if (evalState.mediaRecorder && evalState.mediaRecorder.state !== 'inactive') {
+          evalState.mediaRecorder.stop();
+        }
+      });
+      eEl.playStudent.addEventListener('click', () => {
+        if (!evalState.studentUrl) return;
+        stopTeacherAudio();
+        if (evalState.studentAudioEl) evalState.studentAudioEl.pause();
+        const a = new Audio(evalState.studentUrl);
+        evalState.studentAudioEl = a;
+        a.play().catch(() => {});
+      });
+      eEl.downloadWav.addEventListener('click', () => {
+        if (!evalState.studentWavBlob) return;
+        const item = getCurrentItem();
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(evalState.studentWavBlob);
+        a.download = `ch05_${item.id || item.number}_student_16k.wav`;
+        a.click();
+      });
+      eEl.runBtn.addEventListener('click', async () => {
+        if (!evalState.studentBlob) return;
+        const item = getCurrentItem();
+        const backend = (eEl.backendUrl.value || '').trim().replace(/\/$/, '');
+        eEl.runBtn.disabled = true;
+        eEl.status.textContent = backend ? 'Sending 16kHz WAV to FastAPI backend...' : 'Aligning MFCCs, rhythm & pitch (DTW)...';
+        try {
+          let result;
+          if (backend && evalState.studentWavBlob) {
+            const fd = new FormData();
+            fd.append('audio', evalState.studentWavBlob, 'student.wav');
+            fd.append('verse_id', item.kind === 'sloka' ? `sloka_${item.number}` : item.kind);
+            fd.append('chapter', '5');
+            const resp = await fetch(`${backend}/evaluate`, { method: 'POST', body: fd });
+            if (!resp.ok) throw new Error(`Backend HTTP ${resp.status}`);
+            result = await resp.json();
+          } else {
+            result = await evaluateStudentBrowser(item);
+          }
+          renderEvalResults(result, item);
+          eEl.status.textContent = `Done! Overall: ${result.overall}/100`;
+        } catch (err) {
+          eEl.status.textContent = err.message || 'Evaluation failed. Try recording again.';
+        } finally {
+          eEl.runBtn.disabled = false;
+        }
+      });
+    }
+
+    bindEvalEvents();
 
   </script>
   <!-- Sticky Mobile Audio Bar (appears while teacher audio plays) -->
