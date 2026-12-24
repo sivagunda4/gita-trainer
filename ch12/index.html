@@ -896,10 +896,10 @@
       </section>
 
       <section id="bridgeModePanel" class="hidden space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25"><div><h3 class="text-sm sm:text-base font-bold text-maroon-900">Pāda Bridge</h3><p class="text-xs sm:text-sm text-indigoDeep-800/80">Listen to the ending pāda and choose the next verse’s opening before the rhythm runs out.</p></div><div class="flex gap-2"><button id="bridgeReplayBtn" type="button" disabled class="px-3 py-2 rounded-lg bg-white border border-ivory-300 text-sm font-semibold disabled:opacity-50">▶ Replay</button><button id="bridgeNextBtn" type="button" disabled class="px-4 py-2 rounded-lg bg-saffron-600 text-white font-semibold disabled:opacity-50">Next Bridge</button></div></div>
-        <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300"><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From verse #<input id="bridgeFromInput" type="number" min="1" max="19" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To verse #<input id="bridgeToInput" type="number" min="1" max="19" value="19" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions<input id="bridgeCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><button id="bridgeStartBtn" type="button" class="px-4 py-2 rounded-lg bg-maroon-800 text-white font-semibold">Start Bridges</button></div>
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25"><div><h3 class="text-sm sm:text-base font-bold text-maroon-900">Pāda Bridge</h3><p class="text-xs sm:text-sm text-indigoDeep-800/80">Listen to the ending pāda and choose the next verse’s opening.</p></div><div class="flex gap-2"><button id="bridgeReplayBtn" type="button" disabled class="px-3 py-2 rounded-lg bg-white border border-ivory-300 text-sm font-semibold disabled:opacity-50">▶ Replay Anchor</button><button id="bridgeNextBtn" type="button" disabled class="px-4 py-2 rounded-lg bg-saffron-600 text-white font-semibold disabled:opacity-50">Next Bridge</button></div></div>
+        <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300"><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From verse #<input id="bridgeFromInput" type="number" min="1" max="19" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To verse #<input id="bridgeToInput" type="number" min="1" max="19" value="19" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions<input id="bridgeCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Answer time<select id="bridgeTimeLimitInput" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold"><option value="15">15 s</option><option value="20">20 s</option><option value="30" selected>30 s</option><option value="45">45 s</option></select></label><button id="bridgeStartBtn" type="button" class="px-4 py-2 rounded-lg bg-maroon-800 text-white font-semibold">Start Bridges</button></div>
         <h4 id="bridgePrompt" class="text-lg font-bold text-maroon-900"></h4>
-        <div class="h-2.5 rounded-full bg-ivory-200 border border-ivory-300 overflow-hidden"><div id="bridgeTimerBar" class="h-full w-0 bg-saffron-600 transition-[width] duration-100"></div></div>
+        <div class="flex items-center gap-3"><div class="h-2.5 flex-1 rounded-full bg-ivory-200 border border-ivory-300 overflow-hidden"><div id="bridgeTimerBar" class="h-full w-0 bg-saffron-600 transition-[width] duration-100"></div></div><span id="bridgeTimerLabel" class="w-12 text-right text-xs font-bold text-maroon-900">Listen…</span></div>
         <div id="bridgeAnchor" class="rounded-xl p-4 bg-white border-2 border-maroon-800/20"><div id="bridgeAnchorLabel" class="mb-1 text-xs font-bold uppercase tracking-wider text-saffron-700"></div><p id="bridgeAnchorText" class="telugu-serif text-lg sm:text-xl font-semibold text-maroon-900"></p></div>
         <div id="bridgeChoices" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
         <p id="bridgeFeedback" aria-live="polite" class="min-h-6 text-sm font-semibold"></p>
@@ -4197,6 +4197,7 @@
     const bridgeState = {
       rangeFrom: 1, rangeTo: CHAPTER_SLOKAS.length - 1, questionTotal: 10,
       questionNumber: 1, questionsCompleted: 0, transitionPool: [], fromNum: null, toNum: null,
+      timeLimit: 30, acceptingInput: false,
       anchorText: '', choices: [], answerText: '', solved: false, expired: false, finished: false,
       feedback: '', timerId: null, anchorFallbackId: null, anchorRunId: 0,
     };
@@ -4206,6 +4207,7 @@
       if (bridgeState.anchorFallbackId !== null) clearTimeout(bridgeState.anchorFallbackId);
       bridgeState.timerId = null;
       bridgeState.anchorFallbackId = null;
+      bridgeState.acceptingInput = false;
       bridgeState.anchorRunId += 1;
     }
 
@@ -4250,6 +4252,7 @@
       bridgeState.choices = shuffleArray([bridgeState.answerText, ...distractors]);
       bridgeState.solved = false;
       bridgeState.expired = false;
+      bridgeState.acceptingInput = false;
       bridgeState.feedback = '';
       renderBridgeMode();
       playBridgeAnchor(() => startBridgeTimer());
@@ -4257,6 +4260,8 @@
 
     function playBridgeAnchor(onComplete = null) {
       stopBridgeTimer();
+      document.getElementById('bridgeTimerLabel').textContent = 'Listen…';
+      renderBridgeMode();
       const timing = getBridgeTiming(bridgeState.fromNum, 3);
       if (!timing) return;
       const runId = bridgeState.anchorRunId;
@@ -4277,16 +4282,22 @@
 
     function startBridgeTimer() {
       stopBridgeTimer();
-      const duration = 5000;
+      const duration = bridgeState.timeLimit * 1000;
       const startedAt = Date.now();
       const timerBar = document.getElementById('bridgeTimerBar');
+      const timerLabel = document.getElementById('bridgeTimerLabel');
       timerBar.style.width = '100%';
+      timerLabel.textContent = `${bridgeState.timeLimit} s`;
+      bridgeState.acceptingInput = true;
+      renderBridgeMode();
       bridgeState.timerId = setInterval(() => {
         const remaining = Math.max(0, duration - (Date.now() - startedAt));
         timerBar.style.width = `${(remaining / duration) * 100}%`;
+        timerLabel.textContent = `${Math.ceil(remaining / 1000)} s`;
         if (remaining === 0) {
           stopBridgeTimer();
           bridgeState.expired = true;
+          bridgeState.acceptingInput = false;
           bridgeState.questionsCompleted = bridgeState.questionNumber;
           bridgeState.finished = bridgeState.questionsCompleted >= bridgeState.questionTotal;
           bridgeState.feedback = bridgeState.finished
@@ -4301,6 +4312,7 @@
       const from = Number(document.getElementById('bridgeFromInput').value);
       const to = Number(document.getElementById('bridgeToInput').value);
       const total = Number(document.getElementById('bridgeCountInput').value);
+      const timeLimit = Number(document.getElementById('bridgeTimeLimitInput').value);
       const maxStart = CHAPTER_SLOKAS.length - 1;
       if (!Number.isInteger(from) || !Number.isInteger(to) || from < 1 || to > maxStart || from > to) {
         bridgeState.feedback = `Choose a bridge range from 1 to ${maxStart}.`;
@@ -4312,13 +4324,20 @@
         renderBridgeMode();
         return;
       }
+      if (![15, 20, 30, 45].includes(timeLimit)) {
+        bridgeState.feedback = 'Choose an answer time from 15 to 45 seconds.';
+        renderBridgeMode();
+        return;
+      }
       bridgeState.rangeFrom = from;
       bridgeState.rangeTo = to;
       bridgeState.questionTotal = total;
+      bridgeState.timeLimit = timeLimit;
       bridgeState.questionNumber = 1;
       bridgeState.questionsCompleted = 0;
       bridgeState.transitionPool = [];
       bridgeState.finished = false;
+      bridgeState.acceptingInput = false;
       prepareBridgeQuestion();
     }
 
@@ -4330,7 +4349,7 @@
     }
 
     function chooseBridge(text) {
-      if (bridgeState.solved || bridgeState.expired || bridgeState.fromNum === null) return;
+      if (bridgeState.solved || bridgeState.expired || !bridgeState.acceptingInput || bridgeState.fromNum === null) return;
       if (normalizePracticeWord(text) !== normalizePracticeWord(bridgeState.answerText)) {
         bridgeState.feedback = 'Not that pāda. Keep the rhythm and try again.';
         renderBridgeMode();
@@ -4338,16 +4357,32 @@
       }
       stopBridgeTimer();
       bridgeState.solved = true;
+      bridgeState.acceptingInput = false;
       bridgeState.questionsCompleted = bridgeState.questionNumber;
       bridgeState.finished = bridgeState.questionsCompleted >= bridgeState.questionTotal;
-      bridgeState.feedback = bridgeState.finished
-        ? `Bridge complete. Session finished: ${bridgeState.questionTotal} ${bridgeState.questionTotal === 1 ? 'question' : 'questions'}.`
-        : 'Bridge matched. Listen to the verses join together.';
-      renderBridgeMode();
+      bridgeState.feedback = `Correct! Singing Śloka ${bridgeState.fromNum} into ${bridgeState.toNum}.`;
+      playBridgeTransition();
+    }
+
+    function playBridgeTransition() {
       const fromTiming = getBridgeTiming(bridgeState.fromNum, 3);
       const toTiming = getBridgeTiming(bridgeState.toNum, 0);
+      renderBridgeMode();
       if (fromTiming && toTiming) {
-        playTeacherSegment(fromTiming[0], toTiming[1], `Śloka ${bridgeState.fromNum} → ${bridgeState.toNum}`, 1);
+        playTeacherSegment(fromTiming[0], toTiming[1], `Śloka ${bridgeState.fromNum} → ${bridgeState.toNum}`, 1, () => {
+          bridgeState.feedback = 'Bridge recording finished. Use Replay Bridge to hear it again.';
+          renderBridgeMode();
+        });
+      }
+    }
+
+    function replayBridgeAudio() {
+      if (bridgeState.solved) {
+        playBridgeTransition();
+      } else if (!bridgeState.expired && bridgeState.fromNum !== null) {
+        bridgeState.feedback = 'Replay the anchor, then find the continuation.';
+        renderBridgeMode();
+        playBridgeAnchor(() => startBridgeTimer());
       }
     }
 
@@ -4371,7 +4406,7 @@
       bridgeState.choices.forEach((text, index) => {
         const button = document.createElement('button');
         button.type = 'button';
-        button.disabled = bridgeState.fromNum === null || bridgeState.solved || bridgeState.expired;
+        button.disabled = bridgeState.fromNum === null || !bridgeState.acceptingInput || bridgeState.solved || bridgeState.expired;
         button.className = `min-h-[76px] p-4 rounded-xl border-2 text-left telugu-serif text-base sm:text-lg font-semibold transition disabled:opacity-70 ${bridgeState.solved && normalizePracticeWord(text) === normalizePracticeWord(bridgeState.answerText) ? 'border-forest-700 bg-forest-50' : 'border-ivory-300 bg-white hover:border-saffron-500/60'}`;
         button.innerHTML = `<span class="block mb-1 text-[11px] font-bold uppercase text-maroon-800/55">Option ${String.fromCharCode(65 + index)}</span>${escapeHtml(text)}`;
         button.addEventListener('click', () => chooseBridge(text));
@@ -4380,7 +4415,8 @@
       const feedback = document.getElementById('bridgeFeedback');
       feedback.textContent = bridgeState.feedback;
       feedback.className = `min-h-6 text-sm font-semibold ${bridgeState.solved ? 'text-emerald-800' : 'text-rose-800'}`;
-      replay.disabled = bridgeState.fromNum === null || bridgeState.solved || bridgeState.expired;
+      replay.disabled = bridgeState.fromNum === null || bridgeState.expired;
+      replay.textContent = bridgeState.solved ? '▶ Replay Bridge' : '▶ Replay Anchor';
       next.disabled = (!bridgeState.solved && !bridgeState.expired) || bridgeState.finished;
       next.textContent = bridgeState.finished ? 'Session Complete' : 'Next Bridge';
     }
@@ -4636,7 +4672,7 @@
       startBridgeSession();
     });
     document.getElementById('bridgeNextBtn').addEventListener('click', advanceBridgeSession);
-    document.getElementById('bridgeReplayBtn').addEventListener('click', playBridgeAnchor);
+    document.getElementById('bridgeReplayBtn').addEventListener('click', replayBridgeAudio);
     document.getElementById('appModeQuizBtn').addEventListener('click', () => switchAppMode('quiz'));
     document.getElementById('appModeFillBtn').addEventListener('click', () => switchAppMode('fill'));
     document.getElementById('appModeMissingBtn').addEventListener('click', () => switchAppMode('missing'));
