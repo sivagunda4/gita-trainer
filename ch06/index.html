@@ -892,7 +892,7 @@
           <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To śloka #<input id="multiFillToInput" type="number" min="1" max="47" value="47" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label>
           <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Missing words per śloka<input id="multiFillGapCountInput" type="number" min="1" max="10" value="3" class="w-28 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label>
         </div>
-        <div class="bg-white border border-ivory-300 rounded-xl p-4"><div class="flex items-center justify-between gap-2 mb-2"><h4 class="text-xs font-bold uppercase tracking-wider text-maroon-900">Shared Word Pool</h4><span class="text-xs font-semibold text-maroon-800"><span id="multiFillPoolCount">0</span> words</span></div><div id="multiFillWordPool" class="flex flex-wrap gap-2 min-h-[54px] p-2 rounded-lg bg-ivory-50 border border-dashed border-ivory-300"></div></div>
+        <div class="bg-white border border-ivory-300 rounded-xl p-4"><div class="flex flex-wrap items-center justify-between gap-2 mb-2"><h4 class="text-xs font-bold uppercase tracking-wider text-maroon-900">Shared Word Pool (<span id="multiFillPoolCount">0</span>)</h4><div class="flex gap-2"><button id="multiFillCheckBtn" type="button" class="px-3 py-1.5 rounded-lg bg-forest-700 text-white text-xs font-semibold">Check Set</button><button id="multiFillRevealBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-ivory-300 text-xs font-semibold text-maroon-900">Show Answers</button></div></div><div id="multiFillWordPool" class="flex flex-wrap gap-2 min-h-[54px] p-2 rounded-lg bg-ivory-50 border border-dashed border-ivory-300"></div></div>
         <p id="multiFillFeedback" aria-live="polite" class="min-h-6 text-sm font-semibold"></p>
         <div id="multiFillVerses" class="space-y-3"></div>
       </section>
@@ -4975,7 +4975,7 @@
     const multiFillState = {
       count: 2, rangeFrom: 1, rangeTo: CHAPTER_SLOKAS.length, gapCount: 3,
       slokaNums: [], verses: {}, tiles: {}, bank: [], selectedTileId: null, draggedTileId: null,
-      puzzleLanguage: state.language, feedback: '',
+      puzzleLanguage: state.language, feedback: '', checked: false, revealed: false,
     };
 
     function getMultiFillWords(num) {
@@ -4994,6 +4994,8 @@
       multiFillState.draggedTileId = null;
       multiFillState.puzzleLanguage = state.language;
       multiFillState.feedback = '';
+      multiFillState.checked = false;
+      multiFillState.revealed = false;
       nums.forEach((num) => {
         const words = getMultiFillWords(num);
         const gapIndices = shuffleArr(words.map((_, index) => index)).slice(0, multiFillState.gapCount).sort((a, b) => a - b);
@@ -5059,6 +5061,7 @@
       targetVerse.placements[targetIndex] = tileId;
       multiFillState.bank = multiFillState.bank.filter((id) => id !== tileId);
       multiFillState.selectedTileId = null;
+      multiFillState.checked = false;
       const isComplete = targetVerse.gapIndices.every((index) => {
         const placed = multiFillState.tiles[targetVerse.placements[index]];
         return placed && placed.wordIndex === index && placed.slokaNum === targetNum;
@@ -5083,7 +5086,55 @@
       if (!verse || verse.solved || verse.placements[wordIndex] !== tileId) return;
       delete verse.placements[wordIndex];
       if (!multiFillState.bank.includes(tileId)) multiFillState.bank.push(tileId);
+      multiFillState.checked = false;
       multiFillState.feedback = '';
+      renderMultiFillMode();
+    }
+
+    function checkMultiFillSet() {
+      if (!multiFillState.slokaNums.length || multiFillState.revealed) return;
+      let correctWords = 0;
+      let totalWords = 0;
+      let exactVerses = 0;
+      multiFillState.slokaNums.forEach((num) => {
+        const verse = multiFillState.verses[num];
+        const verseCorrectCount = verse.gapIndices.filter((index) => {
+          const tile = multiFillState.tiles[verse.placements[index]];
+          return tile && tile.wordIndex === index && tile.slokaNum === num;
+        }).length;
+        correctWords += verseCorrectCount;
+        const verseCorrect = verseCorrectCount === verse.gapIndices.length;
+        totalWords += verse.gapIndices.length;
+        verse.checked = true;
+        verse.checkedCorrect = verseCorrect;
+        if (verseCorrect) {
+          exactVerses += 1;
+          if (!verse.solved) {
+            verse.solved = true;
+            const item = ALL_ITEMS.find((entry) => entry.kind === 'sloka' && entry.number === num);
+            if (item) playItemPart('full', item, 1);
+          }
+        }
+      });
+      multiFillState.checked = true;
+      multiFillState.feedback = `${exactVerses} / ${multiFillState.slokaNums.length} verses correct • ${correctWords} / ${totalWords} missing words in the right place.`;
+      renderMultiFillMode();
+    }
+
+    function revealMultiFillAnswers() {
+      if (!multiFillState.slokaNums.length || multiFillState.revealed) return;
+      multiFillState.slokaNums.forEach((num) => {
+        const verse = multiFillState.verses[num];
+        verse.gapIndices.forEach((index) => { verse.placements[index] = `MF-${num}-${index}`; });
+        verse.solved = true;
+        verse.checked = true;
+        verse.checkedCorrect = true;
+      });
+      multiFillState.bank = [];
+      multiFillState.selectedTileId = null;
+      multiFillState.revealed = true;
+      multiFillState.checked = true;
+      multiFillState.feedback = 'Answers revealed in the correct word order. Start a new set to try again.';
       renderMultiFillMode();
     }
 
@@ -5100,7 +5151,8 @@
       multiFillState.bank.forEach((tileId) => {
         const button = document.createElement('button');
         button.type = 'button';
-        button.draggable = true;
+        button.draggable = !multiFillState.revealed;
+        button.disabled = multiFillState.revealed;
         button.textContent = getMultiFillTileWord(tileId);
         button.className = `px-3 py-1.5 rounded-lg bg-white border text-sm font-semibold text-maroon-900 ${multiFillState.selectedTileId === tileId ? 'border-saffron-600 ring-2 ring-saffron-500/30' : 'border-ivory-300'}`;
         button.addEventListener('click', () => {
@@ -5144,7 +5196,15 @@
         const progress = document.createElement('span');
         progress.className = 'text-xs font-semibold text-indigoDeep-800/70';
         const placedCount = verseState.gapIndices.filter((index) => verseState.placements[index]).length;
-        progress.textContent = verseState.solved ? '✓ Complete' : `${placedCount} / ${verseState.gapIndices.length} missing words`;
+        const isExact = verseState.gapIndices.every((index) => {
+          const tile = multiFillState.tiles[verseState.placements[index]];
+          return tile && tile.wordIndex === index && tile.slokaNum === num;
+        });
+        progress.textContent = verseState.solved ? '✓ Complete' : multiFillState.checked ? `${verseState.gapIndices.filter((index) => {
+          const tile = multiFillState.tiles[verseState.placements[index]];
+          return tile && tile.wordIndex === index && tile.slokaNum === num;
+        }).length} / ${verseState.gapIndices.length} correct` : `${placedCount} / ${verseState.gapIndices.length} missing words`;
+        if (multiFillState.checked && !isExact) progress.classList.add('text-rose-800');
         heading.append(title, progress);
         card.appendChild(heading);
         const lineBreak = view.line1.length;
@@ -5163,10 +5223,15 @@
             }
             const slot = document.createElement('button');
             slot.type = 'button';
-            slot.className = `min-h-[40px] min-w-[70px] px-2 py-1 rounded-lg border-2 border-dashed text-sm telugu-serif ${verseState.solved ? 'border-forest-600 bg-white' : 'border-saffron-500/60 bg-saffron-50/40'}`;
+            const placedTile = multiFillState.tiles[verseState.placements[wordIndex]];
+            const wordIsCorrect = placedTile && placedTile.wordIndex === wordIndex && placedTile.slokaNum === num;
+            const slotStatusClass = multiFillState.revealed || (multiFillState.checked && wordIsCorrect) || verseState.solved
+              ? 'border-forest-600 bg-forest-50'
+              : multiFillState.checked ? 'border-rose-500 bg-rose-50' : 'border-saffron-500/60 bg-saffron-50/40';
+            slot.className = `min-h-[40px] min-w-[70px] px-2 py-1 rounded-lg border-2 border-dashed text-sm telugu-serif ${slotStatusClass}`;
             const tileId = verseState.placements[wordIndex];
             slot.textContent = tileId ? getMultiFillTileWord(tileId) : '_____';
-            slot.disabled = verseState.solved;
+            slot.disabled = verseState.solved || multiFillState.revealed;
             slot.addEventListener('click', () => {
               if (multiFillState.selectedTileId) placeMultiFillTile(multiFillState.selectedTileId, num, wordIndex);
               else if (tileId) returnMultiFillTile(tileId, num, wordIndex);
@@ -5187,6 +5252,8 @@
       const feedback = document.getElementById('multiFillFeedback');
       feedback.textContent = multiFillState.feedback;
       feedback.className = `min-h-6 text-sm font-semibold ${multiFillState.slokaNums.length && multiFillState.slokaNums.every((num) => multiFillState.verses[num]?.solved) ? 'text-emerald-800' : 'text-rose-800'}`;
+      document.getElementById('multiFillCheckBtn').disabled = !multiFillState.slokaNums.length || multiFillState.revealed;
+      document.getElementById('multiFillRevealBtn').disabled = !multiFillState.slokaNums.length || multiFillState.revealed;
     }
 
     function bindMultiFillEvents() {
@@ -5197,6 +5264,8 @@
         });
       });
       document.getElementById('multiFillStartBtn').addEventListener('click', startMultiFillSet);
+      document.getElementById('multiFillCheckBtn').addEventListener('click', checkMultiFillSet);
+      document.getElementById('multiFillRevealBtn').addEventListener('click', revealMultiFillAnswers);
       document.getElementById('appModeMultiFillBtn').addEventListener('click', () => switchAppMode('multifill'));
     }
 
