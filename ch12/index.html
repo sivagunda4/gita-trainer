@@ -4198,12 +4198,15 @@
       rangeFrom: 1, rangeTo: CHAPTER_SLOKAS.length - 1, questionTotal: 10,
       questionNumber: 1, questionsCompleted: 0, transitionPool: [], fromNum: null, toNum: null,
       anchorText: '', choices: [], answerText: '', solved: false, expired: false, finished: false,
-      feedback: '', timerId: null,
+      feedback: '', timerId: null, anchorFallbackId: null, anchorRunId: 0,
     };
 
     function stopBridgeTimer() {
       if (bridgeState.timerId !== null) clearInterval(bridgeState.timerId);
+      if (bridgeState.anchorFallbackId !== null) clearTimeout(bridgeState.anchorFallbackId);
       bridgeState.timerId = null;
+      bridgeState.anchorFallbackId = null;
+      bridgeState.anchorRunId += 1;
     }
 
     function getBridgeItem(num) {
@@ -4249,13 +4252,27 @@
       bridgeState.expired = false;
       bridgeState.feedback = '';
       renderBridgeMode();
-      playBridgeAnchor();
-      startBridgeTimer();
+      playBridgeAnchor(() => startBridgeTimer());
     }
 
-    function playBridgeAnchor() {
+    function playBridgeAnchor(onComplete = null) {
+      stopBridgeTimer();
       const timing = getBridgeTiming(bridgeState.fromNum, 3);
-      if (timing) playTeacherSegment(timing[0], timing[1], `Śloka ${bridgeState.fromNum} final pāda`, 1);
+      if (!timing) return;
+      const runId = bridgeState.anchorRunId;
+      let choiceWindowStarted = false;
+      const startChoiceWindow = () => {
+        if (choiceWindowStarted || runId !== bridgeState.anchorRunId || bridgeState.solved || bridgeState.expired) return;
+        choiceWindowStarted = true;
+        if (bridgeState.anchorFallbackId !== null) clearTimeout(bridgeState.anchorFallbackId);
+        bridgeState.anchorFallbackId = null;
+        if (onComplete) onComplete();
+        else startBridgeTimer();
+      };
+      const playbackRate = parseFloat(el.rateSlider.value) || 1;
+      const fallbackDelay = Math.max(1500, ((timing[1] - timing[0]) / playbackRate) * 1000 + 1200);
+      bridgeState.anchorFallbackId = setTimeout(startChoiceWindow, fallbackDelay);
+      playTeacherSegment(timing[0], timing[1], `Śloka ${bridgeState.fromNum} final pāda`, 1, startChoiceWindow);
     }
 
     function startBridgeTimer() {
@@ -4273,8 +4290,8 @@
           bridgeState.questionsCompleted = bridgeState.questionNumber;
           bridgeState.finished = bridgeState.questionsCompleted >= bridgeState.questionTotal;
           bridgeState.feedback = bridgeState.finished
-            ? `Time. Session complete: ${bridgeState.questionTotal} bridges attempted. The next pāda was ${bridgeState.answerText}.`
-            : `Time. The next pāda was ${bridgeState.answerText}.`;
+            ? `Time. Session complete: ${bridgeState.questionTotal} bridges attempted.`
+            : 'Time. Move on to the next bridge when ready.';
           renderBridgeMode();
         }
       }, 50);
