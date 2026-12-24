@@ -166,7 +166,7 @@
 
     <!-- Primary App Mode Switcher: Learning Mode | Sloka Assembler | Fill-in-the-Blank Match -->
     <nav aria-label="Study mode switcher" class="mb-4">
-      <div class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-1.5 bg-white p-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="tablist">
+      <div class="grid grid-cols-2 sm:grid-cols-6 lg:grid-cols-11 gap-1.5 bg-white p-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="tablist">
         <button id="appModePratipadBtn" type="button" data-app-mode="pratipad" role="tab" aria-selected="true" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
           <span>📜</span><span>1. Pratipadārtham</span>
         </button>
@@ -188,9 +188,10 @@
         <button id="appModeFillBtn" type="button" data-app-mode="fill" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
           <span>🧩</span><span>7. Fill Pādas</span>
         </button>
-        <button id="appModeProgressiveBtn" type="button" data-app-mode="progressive" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🪜</span><span>8. Recall</span></button>
-        <button id="appModeMissingBtn" type="button" data-app-mode="missing" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>✍️</span><span>9. Missing Word</span></button>
-        <button id="appModeMistakeBtn" type="button" data-app-mode="mistake" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🔎</span><span>10. Spot Error</span></button>
+        <button id="appModeMissingBtn" type="button" data-app-mode="missing" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>✍️</span><span>8. Missing Word</span></button>
+        <button id="appModeMistakeBtn" type="button" data-app-mode="mistake" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🔎</span><span>9. Spot Error</span></button>
+        <button id="appModeMultiFillBtn" type="button" data-app-mode="multifill" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🧺</span><span>10. Multi Fill</span></button>
+        <button id="appModeBridgeBtn" type="button" data-app-mode="bridge" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🔗</span><span>11. Pāda Bridge</span></button>
       </div>
     </nav>
 
@@ -459,7 +460,7 @@
         <!-- Unified Sync Play + Individual Repeat Controls (1–20× per Quarter, Half, or Full) -->
         <div class="rounded-2xl p-3.5 sm:p-4 bg-gradient-to-r from-saffron-50 to-ivory-100 border border-saffron-500/30 space-y-3">
           <!-- Row 1: 4 Quarters (Q1–Q4) each with independent Play & Repeat -->
-          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+          <div id="learnQuarterRepeatControls" class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
             <span class="col-span-2 text-[11px] font-bold uppercase tracking-wider text-maroon-800/75 sm:w-16 shrink-0">Quarters</span>
 
             <div class="flex sm:inline-flex items-center justify-between gap-1 bg-white p-1 rounded-xl border border-saffron-500/30 shadow-sm">
@@ -869,12 +870,6 @@
         </div>
       </section>
 
-      <section id="progressiveModePanel" class="hidden space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25"><div><h3 class="text-sm sm:text-base font-bold text-maroon-900">Progressive Recall</h3><p class="text-xs sm:text-sm text-indigoDeep-800/80">Recall each word as the verse gradually disappears.</p></div><button id="progressiveNextBtn" type="button" disabled class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-saffron-600 text-white transition disabled:opacity-50 disabled:cursor-not-allowed">Next Question</button></div>
-        <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300"><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From śloka #<input id="progressiveFromInput" type="number" min="1" max="20" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To śloka #<input id="progressiveToInput" type="number" min="1" max="20" value="20" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions<input id="progressiveCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><button id="progressiveStartBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-maroon-800 text-white">Start Recall</button></div>
-        <h4 id="progressivePrompt" class="text-lg font-bold text-maroon-900"></h4><div id="progressiveVerse" class="p-4 rounded-xl bg-white border border-ivory-300 telugu-serif text-lg leading-relaxed text-maroon-900"></div><div class="flex flex-wrap gap-2"><input id="progressiveAnswerInput" type="text" autocomplete="off" aria-label="Next recalled word" class="min-w-[180px] flex-1 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-base telugu-serif" /><button id="progressiveCheckBtn" type="button" class="px-4 py-2 rounded-lg bg-forest-700 text-white font-semibold">Check Word</button></div><p id="progressiveFeedback" aria-live="polite" class="min-h-6 text-sm font-semibold"></p>
-      </section>
-
       <section id="missingModePanel" class="hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25"><div><h3 class="text-sm sm:text-base font-bold text-maroon-900">Missing Word</h3><p class="text-xs sm:text-sm text-indigoDeep-800/80">Choose the word that completes the verse.</p></div><button id="missingNextBtn" type="button" disabled class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-saffron-600 text-white transition disabled:opacity-50 disabled:cursor-not-allowed">Next Question</button></div>
         <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300"><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From śloka #<input id="missingFromInput" type="number" min="1" max="20" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To śloka #<input id="missingToInput" type="number" min="1" max="20" value="20" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions<input id="missingCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><button id="missingStartBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-maroon-800 text-white">Start Game</button></div>
@@ -885,6 +880,29 @@
         <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25"><div><h3 class="text-sm sm:text-base font-bold text-maroon-900">Spot the Mistake</h3><p class="text-xs sm:text-sm text-indigoDeep-800/80">One word has been changed. Tap the word that doesn’t belong.</p></div><button id="mistakeNextBtn" type="button" disabled class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-saffron-600 text-white transition disabled:opacity-50 disabled:cursor-not-allowed">Next Question</button></div>
         <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300"><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From śloka #<input id="mistakeFromInput" type="number" min="1" max="20" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To śloka #<input id="mistakeToInput" type="number" min="1" max="20" value="20" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions<input id="mistakeCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><button id="mistakeStartBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-maroon-800 text-white">Start Game</button></div>
         <h4 id="mistakePrompt" class="text-lg font-bold text-maroon-900"></h4><div id="mistakeVerse" class="p-4 rounded-xl bg-white border border-ivory-300 telugu-serif text-lg leading-relaxed text-maroon-900 space-y-2"></div><p id="mistakeFeedback" aria-live="polite" class="min-h-6 text-sm font-semibold"></p>
+      </section>
+
+      <section id="multiFillModePanel" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25"><div><h3 class="text-sm sm:text-base font-bold text-maroon-900">Multi-Sloka Fill</h3><p class="text-xs sm:text-sm text-indigoDeep-800/80">Complete several partial verses using one shared word pool. Each completed verse will sing.</p></div><button id="multiFillStartBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-saffron-600 text-white">Start Set</button></div>
+        <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300">
+          <div class="flex flex-col gap-1"><span class="text-xs font-semibold text-maroon-900">Ślokas</span><div class="inline-flex gap-1" role="group" aria-label="Number of slokas"><button type="button" data-multifill-count="2" class="multi-fill-count-btn px-3 py-2 rounded-lg border text-sm font-bold">2</button><button type="button" data-multifill-count="3" class="multi-fill-count-btn px-3 py-2 rounded-lg border text-sm font-bold">3</button><button type="button" data-multifill-count="4" class="multi-fill-count-btn px-3 py-2 rounded-lg border text-sm font-bold">4</button><button type="button" data-multifill-count="5" class="multi-fill-count-btn px-3 py-2 rounded-lg border text-sm font-bold">5</button></div></div>
+          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From śloka #<input id="multiFillFromInput" type="number" min="1" max="20" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label>
+          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To śloka #<input id="multiFillToInput" type="number" min="1" max="20" value="20" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label>
+          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Missing words per śloka<input id="multiFillGapCountInput" type="number" min="1" max="10" value="3" class="w-28 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label>
+        </div>
+        <div class="bg-white border border-ivory-300 rounded-xl p-4"><div class="flex items-center justify-between gap-2 mb-2"><h4 class="text-xs font-bold uppercase tracking-wider text-maroon-900">Shared Word Pool</h4><span class="text-xs font-semibold text-maroon-800"><span id="multiFillPoolCount">0</span> words</span></div><div id="multiFillWordPool" class="flex flex-wrap gap-2 min-h-[54px] p-2 rounded-lg bg-ivory-50 border border-dashed border-ivory-300"></div></div>
+        <p id="multiFillFeedback" aria-live="polite" class="min-h-6 text-sm font-semibold"></p>
+        <div id="multiFillVerses" class="space-y-3"></div>
+      </section>
+
+      <section id="bridgeModePanel" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25"><div><h3 class="text-sm sm:text-base font-bold text-maroon-900">Pāda Bridge</h3><p class="text-xs sm:text-sm text-indigoDeep-800/80">Listen to the ending pāda and choose the next verse’s opening before the rhythm runs out.</p></div><div class="flex gap-2"><button id="bridgeReplayBtn" type="button" disabled class="px-3 py-2 rounded-lg bg-white border border-ivory-300 text-sm font-semibold disabled:opacity-50">▶ Replay</button><button id="bridgeNextBtn" type="button" disabled class="px-4 py-2 rounded-lg bg-saffron-600 text-white font-semibold disabled:opacity-50">Next Bridge</button></div></div>
+        <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300"><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From verse #<input id="bridgeFromInput" type="number" min="1" max="19" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To verse #<input id="bridgeToInput" type="number" min="1" max="19" value="19" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions<input id="bridgeCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><button id="bridgeStartBtn" type="button" class="px-4 py-2 rounded-lg bg-maroon-800 text-white font-semibold">Start Bridges</button></div>
+        <h4 id="bridgePrompt" class="text-lg font-bold text-maroon-900"></h4>
+        <div class="h-2.5 rounded-full bg-ivory-200 border border-ivory-300 overflow-hidden"><div id="bridgeTimerBar" class="h-full w-0 bg-saffron-600 transition-[width] duration-100"></div></div>
+        <div id="bridgeAnchor" class="rounded-xl p-4 bg-white border-2 border-maroon-800/20"><div id="bridgeAnchorLabel" class="mb-1 text-xs font-bold uppercase tracking-wider text-saffron-700"></div><p id="bridgeAnchorText" class="telugu-serif text-lg sm:text-xl font-semibold text-maroon-900"></p></div>
+        <div id="bridgeChoices" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        <p id="bridgeFeedback" aria-live="polite" class="min-h-6 text-sm font-semibold"></p>
       </section>
     
       <!-- ================= MULTI-SLOKA ASSEMBLER MODE ================= -->
@@ -2986,54 +3004,9 @@
     }
 
     // ── QUARTER-ŚLOKA (PĀDA) TIMINGS & TEXT SPLITTING ──
-    const quarterTextSegmenter = typeof Intl.Segmenter === 'function'
-      ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
-      : null;
-
-    function countQuarterGraphemes(text) {
-      return quarterTextSegmenter
-        ? Array.from(quarterTextSegmenter.segment(text)).filter((part) => !/\s/u.test(part.segment)).length
-        : Array.from(text).filter((character) => !/\s/u.test(character)).length;
-    }
-
-    function splitTextAtBalancedGrapheme(text, leftPrefix = '') {
-      const graphemes = quarterTextSegmenter
-        ? Array.from(quarterTextSegmenter.segment(text), (part) => part.segment)
-        : Array.from(text);
-      let bestSplit = null;
-      for (let index = 1; index < graphemes.length; index += 1) {
-        const left = graphemes.slice(0, index).join('').trimEnd();
-        const right = graphemes.slice(index).join('').trimStart();
-        if (!left || !right) continue;
-        const difference = Math.abs(countQuarterGraphemes(`${leftPrefix}${left}`) - countQuarterGraphemes(right));
-        const wordBoundary = /\s/u.test(graphemes[index - 1]) || /\s/u.test(graphemes[index]);
-        if (!bestSplit || difference < bestSplit.difference || (difference === bestSplit.difference && wordBoundary && !bestSplit.wordBoundary)) {
-          bestSplit = { left, right, difference, wordBoundary };
-        }
-      }
-      return bestSplit ? [bestSplit.left, bestSplit.right] : [text.trim(), ''];
-    }
-
-    function splitWordsInHalf(words, leftPrefix = '') {
-      if (words.length > 1) {
-        let bestMid = 1;
-        let bestDifference = Infinity;
-        for (let mid = 1; mid < words.length; mid += 1) {
-          const leftLength = countQuarterGraphemes(leftPrefix) + countQuarterGraphemes(words.slice(0, mid).join(''));
-          const rightLength = countQuarterGraphemes(words.slice(mid).join(''));
-          const difference = Math.abs(leftLength - rightLength);
-          if (difference < bestDifference) {
-            bestMid = mid;
-            bestDifference = difference;
-          }
-        }
-        const left = words.slice(0, bestMid).join(' ');
-        const right = words.slice(bestMid).join(' ');
-        const totalLength = countQuarterGraphemes(`${leftPrefix}${left}${right}`);
-        if (bestDifference <= Math.max(2, totalLength * 0.1)) return [left, right];
-        return splitTextAtBalancedGrapheme(words.join(' '), leftPrefix);
-      }
-      return splitTextAtBalancedGrapheme(words[0] || '', leftPrefix);
+    function splitWordsInHalf(words) {
+      const midpoint = Math.ceil(words.length / 2);
+      return [words.slice(0, midpoint).join(' '), words.slice(midpoint).join(' ')];
     }
 
     function getItemPadaTimings(item) {
@@ -3051,22 +3024,24 @@
 
     function getItemQuarterTexts(item) {
       const view = getItemLangView(item);
-      // For Śloka 1 & 2, keep speaker intro inside Q1 cleanly!
-      if (item.kind === 'sloka' && item.number === 1) {
-        const w1 = view.line1;
-        const speaker = w1.slice(0, 2).join(' ');
-        const rest = w1.slice(2);
-        const [q1b, q2] = splitWordsInHalf(rest, speaker);
-        const [q3, q4] = splitWordsInHalf(view.line2);
-        return [`${speaker} ${q1b}`, q2, q3, q4];
-      }
-      if (item.kind === 'sloka' && item.number === 2) {
-        const w1 = view.line1;
-        const speaker = w1.slice(0, 2).join(' ');
-        const rest = w1.slice(2);
-        const [q1b, q2] = splitWordsInHalf(rest, speaker);
-        const [q3, q4] = splitWordsInHalf(view.line2);
-        return [`${speaker} ${q1b}`, q2, q3, q4];
+      if (item.kind === 'sloka') {
+        const mappedSpeaker = AUDIO_TIMESTAMPS.speakers && AUDIO_TIMESTAMPS.speakers[String(item.number)];
+        const hasSpeakerMap = AUDIO_TIMESTAMPS.speakers && Object.keys(AUDIO_TIMESTAMPS.speakers).length > 0;
+        const speakerLabel = mappedSpeaker
+          ? mappedSpeaker.label
+          : !hasSpeakerMap && item.number === 1 ? 'అర్జున ఉవాచ' : !hasSpeakerMap && item.number === 2 ? 'శ్రీ భగవానువాచ' : null;
+        if (speakerLabel) {
+          const speakerWords = state.language === 'en'
+            ? (speakerLabel.includes('అర్జున') ? ['arjuna', 'uvāca'] : ['śrī', 'bhagavānuvāca'])
+            : speakerLabel.trim().split(/\s+/);
+          const hasSpeakerPrefix = speakerWords.every((word, index) => view.line1[index] === word);
+          if (hasSpeakerPrefix) {
+            const speaker = speakerWords.join(' ');
+            const [q1, q2] = splitWordsInHalf(view.line1.slice(speakerWords.length));
+            const [q3, q4] = splitWordsInHalf(view.line2);
+            return [`${speaker} ${q1}`.trim(), q2, q3, q4];
+          }
+        }
       }
       const [q1, q2] = splitWordsInHalf(view.line1);
       const [q3, q4] = splitWordsInHalf(view.line2);
@@ -3107,6 +3082,11 @@
     }
 
     function renderLearningMode(item) {
+      const quartersAvailable = item.kind === 'sloka';
+      if (!quartersAvailable && state.learnLayout === 'quarters') state.learnLayout = 'halves';
+      const quarterRepeatControls = document.getElementById('learnQuarterRepeatControls');
+      if (quarterRepeatControls) quarterRepeatControls.classList.toggle('hidden', !quartersAvailable);
+      el.learnLayoutQuartersBtn.classList.toggle('hidden', !quartersAvailable);
       const view = getItemLangView(item);
       const info = renderMahapranaBadge(item);
       el.learnMahapranaTitle.textContent =
@@ -3154,10 +3134,12 @@
       setLBtn(el.learnLayoutWholeBtn, state.learnLayout === 'whole');
       setLBtn(el.learnLayoutHalvesBtn, state.learnLayout === 'halves');
       setLBtn(el.learnLayoutQuartersBtn, state.learnLayout === 'quarters');
+      el.learnLayoutQuartersBtn.classList.toggle('hidden', !quartersAvailable);
+      el.learnLayoutQuartersBtn.disabled = !quartersAvailable;
 
       el.learnWholeView.classList.toggle('hidden', state.learnLayout !== 'whole');
       el.learnHalvesView.classList.toggle('hidden', state.learnLayout !== 'halves');
-      el.learnQuartersView.classList.toggle('hidden', state.learnLayout !== 'quarters');
+      el.learnQuartersView.classList.toggle('hidden', !quartersAvailable || state.learnLayout !== 'quarters');
 
       // Populate Whole Śloka view
       el.wholeSlokaText.innerHTML = `${renderSyncedWordsHtml(view.line1Text, state.language)}<br/>${renderSyncedWordsHtml(view.line2Text, state.language)}`;
@@ -3187,6 +3169,7 @@
 
     function playLearningQuarter(qIdx) {
       const item = getCurrentItem();
+      if (!item || item.kind !== 'sloka') return;
       const pTimings = getItemPadaTimings(item);
       if (!pTimings || !pTimings[qIdx]) return;
       const [s, e] = pTimings[qIdx];
@@ -3773,7 +3756,6 @@
       };
     }
 
-    const progressiveState = { ...createPracticeSession(), lines: [[], []], nextWord: 0, answerDraft: '' };
     const missingWordState = { ...createPracticeSession(), lines: [[], []], targetLine: 0, targetIndex: 0, choices: [] };
     const mistakeState = { ...createPracticeSession(), lines: [[], []], targetLine: 0, targetIndex: 0, replacement: '' };
 
@@ -3878,63 +3860,6 @@
       button.textContent = session.finished ? 'Session Complete' : 'Next Question';
     }
 
-    function prepareProgressiveQuestion(item) {
-      progressiveState.slokaNum = item.number;
-      progressiveState.puzzleLanguage = state.language;
-      progressiveState.lines = practiceLines(item);
-      progressiveState.nextWord = 0;
-      progressiveState.answerDraft = '';
-      progressiveState.solved = false;
-      progressiveState.feedback = '';
-    }
-
-    function renderProgressiveMode() {
-      const verse = document.getElementById('progressiveVerse');
-      const prompt = document.getElementById('progressivePrompt');
-      const input = document.getElementById('progressiveAnswerInput');
-      if (progressiveState.slokaNum !== null && progressiveState.puzzleLanguage !== state.language) {
-        prepareProgressiveQuestion(ALL_ITEMS.find((item) => item.kind === 'sloka' && item.number === progressiveState.slokaNum));
-      }
-      const words = progressiveState.lines.flat();
-      let offset = 0;
-      verse.innerHTML = progressiveState.lines.map((line) => {
-        const text = line.map((word) => {
-          const hidden = offset++ <= progressiveState.nextWord;
-          return hidden ? '<span class="inline-block min-w-[2.5em] border-b-2 border-saffron-500/70 text-transparent select-none">&nbsp;</span>' : escapeHtml(word);
-        }).join(' ');
-        return `<p>${text}</p>`;
-      }).join('');
-      prompt.textContent = progressiveState.slokaNum === null
-        ? 'Choose a range and question count, then start.'
-        : practiceQuestionPrompt(progressiveState, 'Type the next hidden word.', 'తదుపరి దాచిన పదాన్ని టైప్ చేయండి.');
-      input.value = progressiveState.answerDraft;
-      input.disabled = progressiveState.slokaNum === null || progressiveState.solved;
-      document.getElementById('progressiveCheckBtn').disabled = input.disabled;
-      renderPracticeFeedback('progressiveFeedback', progressiveState);
-      setPracticeNextButton('progressiveNextBtn', progressiveState);
-    }
-
-    function checkProgressiveWord() {
-      if (progressiveState.solved || progressiveState.slokaNum === null) return;
-      const answer = document.getElementById('progressiveAnswerInput').value;
-      const expected = progressiveState.lines.flat()[progressiveState.nextWord];
-      if (normalizePracticeWord(answer) !== normalizePracticeWord(expected)) {
-        progressiveState.answerDraft = answer;
-        progressiveState.feedback = 'Not quite. Try the hidden word again.';
-        renderProgressiveMode();
-        return;
-      }
-      progressiveState.nextWord += 1;
-      progressiveState.answerDraft = '';
-      if (progressiveState.nextWord >= progressiveState.lines.flat().length) {
-        completePracticeQuestion(progressiveState, renderProgressiveMode);
-      } else {
-        progressiveState.feedback = 'Correct. Another word disappears.';
-        renderProgressiveMode();
-        document.getElementById('progressiveAnswerInput').focus();
-      }
-    }
-
     function prepareMissingQuestion(item) {
       missingWordState.slokaNum = item.number;
       missingWordState.puzzleLanguage = state.language;
@@ -4035,6 +3960,418 @@
       setPracticeNextButton('mistakeNextBtn', mistakeState);
     }
 
+    const multiFillState = {
+      count: 2, rangeFrom: 1, rangeTo: CHAPTER_SLOKAS.length, gapCount: 3,
+      slokaNums: [], verses: {}, tiles: {}, bank: [], selectedTileId: null, draggedTileId: null,
+      puzzleLanguage: state.language, feedback: '',
+    };
+
+    function getMultiFillWords(num) {
+      const item = ALL_ITEMS.find((entry) => entry.kind === 'sloka' && entry.number === num);
+      if (!item) return [];
+      const view = getItemLangView(item);
+      return [...view.line1, ...view.line2];
+    }
+
+    function buildMultiFillPuzzle(nums) {
+      multiFillState.slokaNums = nums.slice();
+      multiFillState.verses = {};
+      multiFillState.tiles = {};
+      multiFillState.bank = [];
+      multiFillState.selectedTileId = null;
+      multiFillState.draggedTileId = null;
+      multiFillState.puzzleLanguage = state.language;
+      multiFillState.feedback = '';
+      nums.forEach((num) => {
+        const words = getMultiFillWords(num);
+        const gapIndices = shuffleArr(words.map((_, index) => index)).slice(0, multiFillState.gapCount).sort((a, b) => a - b);
+        multiFillState.verses[num] = { gapIndices, placements: {}, solved: false };
+        gapIndices.forEach((wordIndex) => {
+          const id = `MF-${num}-${wordIndex}`;
+          multiFillState.tiles[id] = { id, slokaNum: num, wordIndex };
+          multiFillState.bank.push(id);
+        });
+      });
+      multiFillState.bank = shuffleArr(multiFillState.bank);
+    }
+
+    function startMultiFillSet() {
+      const from = Number(document.getElementById('multiFillFromInput').value);
+      const to = Number(document.getElementById('multiFillToInput').value);
+      const gapCount = Number(document.getElementById('multiFillGapCountInput').value);
+      const minNum = 1;
+      const maxNum = CHAPTER_SLOKAS.length;
+      if (!Number.isInteger(from) || !Number.isInteger(to) || from < minNum || to > maxNum || from > to) {
+        multiFillState.feedback = `Choose a valid verse range from ${minNum} to ${maxNum}.`;
+        renderMultiFillMode();
+        return;
+      }
+      const count = Math.max(2, Math.min(5, multiFillState.count));
+      const candidates = ALL_ITEMS.filter((item) => item.kind === 'sloka' && item.number >= from && item.number <= to);
+      if (candidates.length < count) {
+        multiFillState.feedback = `Select a range containing at least ${count} ślokas.`;
+        renderMultiFillMode();
+        return;
+      }
+      const nums = shuffleArr(candidates.map((item) => item.number)).slice(0, count);
+      const shortestVerseLength = Math.min(...nums.map((num) => getMultiFillWords(num).length));
+      if (!Number.isInteger(gapCount) || gapCount < 1 || gapCount >= shortestVerseLength) {
+        multiFillState.feedback = `Choose 1 to ${Math.max(1, shortestVerseLength - 1)} missing words per śloka.`;
+        renderMultiFillMode();
+        return;
+      }
+      multiFillState.rangeFrom = from;
+      multiFillState.rangeTo = to;
+      multiFillState.gapCount = gapCount;
+      buildMultiFillPuzzle(nums);
+      renderMultiFillMode();
+    }
+
+    function getMultiFillTileWord(tileId) {
+      const tile = multiFillState.tiles[tileId];
+      return tile ? getMultiFillWords(tile.slokaNum)[tile.wordIndex] : '';
+    }
+
+    function placeMultiFillTile(tileId, targetNum, targetIndex) {
+      if (!multiFillState.tiles[tileId]) return;
+      const targetVerse = multiFillState.verses[targetNum];
+      if (!targetVerse || targetVerse.solved || !targetVerse.gapIndices.includes(targetIndex)) return;
+      const currentIndex = Object.keys(targetVerse.placements).find((index) => targetVerse.placements[index] === tileId);
+      if (currentIndex !== undefined && Number(currentIndex) === targetIndex) return;
+      for (const verse of Object.values(multiFillState.verses)) {
+        const placedIndex = Object.keys(verse.placements).find((index) => verse.placements[index] === tileId);
+        if (placedIndex !== undefined) delete verse.placements[placedIndex];
+      }
+      const displacedTile = targetVerse.placements[targetIndex];
+      if (displacedTile) multiFillState.bank.push(displacedTile);
+      targetVerse.placements[targetIndex] = tileId;
+      multiFillState.bank = multiFillState.bank.filter((id) => id !== tileId);
+      multiFillState.selectedTileId = null;
+      const isComplete = targetVerse.gapIndices.every((index) => {
+        const placed = multiFillState.tiles[targetVerse.placements[index]];
+        return placed && placed.wordIndex === index && placed.slokaNum === targetNum;
+      });
+      const allFilled = targetVerse.gapIndices.every((index) => targetVerse.placements[index]);
+      if (isComplete) {
+        targetVerse.solved = true;
+        const item = ALL_ITEMS.find((entry) => entry.kind === 'sloka' && entry.number === targetNum);
+        if (item) playItemPart('full', item, 1);
+        const allSolved = multiFillState.slokaNums.every((num) => multiFillState.verses[num].solved);
+        multiFillState.feedback = allSolved
+          ? `Set complete! ${multiFillState.slokaNums.length} ślokas completed.`
+          : `Śloka ${targetNum} complete. Singing now.`;
+      } else {
+        multiFillState.feedback = allFilled ? 'Some words are in the wrong blanks. Move them to finish this śloka.' : '';
+      }
+      renderMultiFillMode();
+    }
+
+    function returnMultiFillTile(tileId, slokaNum, wordIndex) {
+      const verse = multiFillState.verses[slokaNum];
+      if (!verse || verse.solved) return;
+      if (verse.placements[wordIndex] !== tileId) return;
+      delete verse.placements[wordIndex];
+      if (!multiFillState.bank.includes(tileId)) multiFillState.bank.push(tileId);
+      multiFillState.feedback = '';
+      renderMultiFillMode();
+    }
+
+    function renderMultiFillMode() {
+      const panel = document.getElementById('multiFillModePanel');
+      if (!panel) return;
+      if (multiFillState.slokaNums.length && multiFillState.puzzleLanguage !== state.language) {
+        buildMultiFillPuzzle(multiFillState.slokaNums);
+      }
+      document.querySelectorAll('.multi-fill-count-btn').forEach((button) => {
+        const active = Number(button.dataset.multifillCount) === multiFillState.count;
+        button.className = `multi-fill-count-btn px-3 py-2 rounded-lg border text-sm font-bold transition ${active ? 'bg-maroon-800 text-white border-maroon-800' : 'bg-white text-maroon-900 border-ivory-300'}`;
+      });
+      document.getElementById('multiFillPoolCount').textContent = String(multiFillState.bank.length);
+      const bank = document.getElementById('multiFillWordPool');
+      bank.innerHTML = '';
+      multiFillState.bank.forEach((tileId) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.draggable = true;
+        button.textContent = getMultiFillTileWord(tileId);
+        button.className = `px-3 py-1.5 rounded-lg bg-white border text-sm font-semibold text-maroon-900 ${multiFillState.selectedTileId === tileId ? 'border-saffron-600 ring-2 ring-saffron-500/30' : 'border-ivory-300'}`;
+        button.addEventListener('click', () => {
+          multiFillState.selectedTileId = multiFillState.selectedTileId === tileId ? null : tileId;
+          renderMultiFillMode();
+        });
+        button.addEventListener('dragstart', (event) => {
+          multiFillState.draggedTileId = tileId;
+          event.dataTransfer.setData('text/plain', tileId);
+        });
+        button.addEventListener('dragend', () => { multiFillState.draggedTileId = null; });
+        bank.appendChild(button);
+      });
+      bank.ondragover = (event) => event.preventDefault();
+      bank.ondrop = (event) => {
+        event.preventDefault();
+        const tileId = multiFillState.draggedTileId || event.dataTransfer.getData('text/plain');
+        const tile = multiFillState.tiles[tileId];
+        if (!tile) return;
+        const verse = multiFillState.verses[tile.slokaNum];
+        const placedIndex = Object.keys(verse.placements).find((index) => verse.placements[index] === tileId);
+        if (placedIndex !== undefined) returnMultiFillTile(tileId, tile.slokaNum, Number(placedIndex));
+        multiFillState.draggedTileId = null;
+      };
+
+      const versesZone = document.getElementById('multiFillVerses');
+      versesZone.innerHTML = '';
+      multiFillState.slokaNums.forEach((num) => {
+        const item = ALL_ITEMS.find((entry) => entry.kind === 'sloka' && entry.number === num);
+        const verseState = multiFillState.verses[num];
+        if (!item || !verseState) return;
+        const view = getItemLangView(item);
+        const words = [...view.line1, ...view.line2];
+        const card = document.createElement('section');
+        card.className = `p-4 rounded-xl border-2 ${verseState.solved ? 'bg-forest-50 border-forest-700/50' : 'bg-white border-ivory-300'}`;
+        const heading = document.createElement('div');
+        heading.className = 'flex items-center justify-between gap-2 mb-3';
+        const title = document.createElement('h4');
+        title.className = 'text-sm font-bold text-maroon-900';
+        title.textContent = `Śloka ${num}`;
+        const progress = document.createElement('span');
+        progress.className = 'text-xs font-semibold text-indigoDeep-800/70';
+        const placedCount = verseState.gapIndices.filter((index) => verseState.placements[index]).length;
+        progress.textContent = verseState.solved ? '✓ Complete' : `${placedCount} / ${verseState.gapIndices.length} missing words`;
+        heading.append(title, progress);
+        card.appendChild(heading);
+        const lineBreak = view.line1.length;
+        [words.slice(0, lineBreak), words.slice(lineBreak)].forEach((lineWords, lineNumber) => {
+          const line = document.createElement('div');
+          line.className = 'flex flex-wrap items-center gap-1.5 mb-2 last:mb-0';
+          const offset = lineNumber === 0 ? 0 : lineBreak;
+          lineWords.forEach((word, localIndex) => {
+            const wordIndex = offset + localIndex;
+            if (!verseState.gapIndices.includes(wordIndex)) {
+              const fixedWord = document.createElement('span');
+              fixedWord.className = 'px-1 text-sm sm:text-base telugu-serif text-maroon-900';
+              fixedWord.textContent = word;
+              line.appendChild(fixedWord);
+              return;
+            }
+            const slot = document.createElement('button');
+            slot.type = 'button';
+            slot.className = `min-h-[40px] min-w-[70px] px-2 py-1 rounded-lg border-2 border-dashed text-sm telugu-serif ${verseState.solved ? 'border-forest-600 bg-white' : 'border-saffron-500/60 bg-saffron-50/40'}`;
+            const tileId = verseState.placements[wordIndex];
+            slot.textContent = tileId ? getMultiFillTileWord(tileId) : '_____';
+            slot.disabled = verseState.solved;
+            slot.addEventListener('click', () => {
+              if (multiFillState.selectedTileId) placeMultiFillTile(multiFillState.selectedTileId, num, wordIndex);
+              else if (tileId) returnMultiFillTile(tileId, num, wordIndex);
+            });
+            slot.addEventListener('dragover', (event) => { event.preventDefault(); });
+            slot.addEventListener('drop', (event) => {
+              event.preventDefault();
+              const draggedId = multiFillState.draggedTileId || event.dataTransfer.getData('text/plain');
+              if (draggedId) placeMultiFillTile(draggedId, num, wordIndex);
+              multiFillState.draggedTileId = null;
+            });
+            line.appendChild(slot);
+          });
+          card.appendChild(line);
+        });
+        versesZone.appendChild(card);
+      });
+      const feedback = document.getElementById('multiFillFeedback');
+      feedback.textContent = multiFillState.feedback;
+      feedback.className = `min-h-6 text-sm font-semibold ${multiFillState.slokaNums.length && multiFillState.slokaNums.every((num) => multiFillState.verses[num]?.solved) ? 'text-emerald-800' : 'text-rose-800'}`;
+    }
+
+    function bindMultiFillEvents() {
+      document.querySelectorAll('.multi-fill-count-btn').forEach((button) => {
+        button.addEventListener('click', () => {
+          multiFillState.count = Number(button.dataset.multifillCount) || 2;
+          renderMultiFillMode();
+        });
+      });
+      document.getElementById('multiFillStartBtn').addEventListener('click', startMultiFillSet);
+      document.getElementById('appModeMultiFillBtn').addEventListener('click', () => switchAppMode('multifill'));
+    }
+
+    bindMultiFillEvents();
+
+    const bridgeState = {
+      rangeFrom: 1, rangeTo: CHAPTER_SLOKAS.length - 1, questionTotal: 10,
+      questionNumber: 1, questionsCompleted: 0, transitionPool: [], fromNum: null, toNum: null,
+      anchorText: '', choices: [], answerText: '', solved: false, expired: false, finished: false,
+      feedback: '', timerId: null,
+    };
+
+    function stopBridgeTimer() {
+      if (bridgeState.timerId !== null) clearInterval(bridgeState.timerId);
+      bridgeState.timerId = null;
+    }
+
+    function getBridgeItem(num) {
+      return ALL_ITEMS.find((item) => item.kind === 'sloka' && item.number === num);
+    }
+
+    function getBridgeTiming(num, padaIndex) {
+      const item = getBridgeItem(num);
+      const timings = getItemPadaTimings(item);
+      return timings && timings[padaIndex];
+    }
+
+    function prepareBridgeQuestion() {
+      const availableStarts = [];
+      for (let num = bridgeState.rangeFrom; num <= bridgeState.rangeTo; num += 1) availableStarts.push(num);
+      if (bridgeState.transitionPool.length === 0) {
+        bridgeState.transitionPool = shuffleArray(availableStarts);
+        if (bridgeState.transitionPool.length > 1 && bridgeState.transitionPool[bridgeState.transitionPool.length - 1] === bridgeState.fromNum) {
+          [bridgeState.transitionPool[0], bridgeState.transitionPool[bridgeState.transitionPool.length - 1]] = [bridgeState.transitionPool[bridgeState.transitionPool.length - 1], bridgeState.transitionPool[0]];
+        }
+      }
+      bridgeState.fromNum = bridgeState.transitionPool.pop();
+      bridgeState.toNum = bridgeState.fromNum + 1;
+      const fromItem = getBridgeItem(bridgeState.fromNum);
+      const toItem = getBridgeItem(bridgeState.toNum);
+      bridgeState.anchorText = getItemQuarterTexts(fromItem)[3];
+      bridgeState.answerText = getItemQuarterTexts(toItem)[0];
+      const distractors = [];
+      const seen = new Set([normalizePracticeWord(bridgeState.answerText)]);
+      const candidates = shuffleArray(CHAPTER_SLOKAS.map((item) => item.number).filter((num) => num !== bridgeState.toNum));
+      for (const num of candidates) {
+        const item = getBridgeItem(num);
+        const text = getItemQuarterTexts(item)[0];
+        const key = normalizePracticeWord(text);
+        if (key && !seen.has(key)) {
+          seen.add(key);
+          distractors.push(text);
+          if (distractors.length === 2) break;
+        }
+      }
+      bridgeState.choices = shuffleArray([bridgeState.answerText, ...distractors]);
+      bridgeState.solved = false;
+      bridgeState.expired = false;
+      bridgeState.feedback = '';
+      renderBridgeMode();
+      playBridgeAnchor();
+      startBridgeTimer();
+    }
+
+    function playBridgeAnchor() {
+      const timing = getBridgeTiming(bridgeState.fromNum, 3);
+      if (timing) playTeacherSegment(timing[0], timing[1], `Śloka ${bridgeState.fromNum} final pāda`, 1);
+    }
+
+    function startBridgeTimer() {
+      stopBridgeTimer();
+      const duration = 5000;
+      const startedAt = Date.now();
+      const timerBar = document.getElementById('bridgeTimerBar');
+      timerBar.style.width = '100%';
+      bridgeState.timerId = setInterval(() => {
+        const remaining = Math.max(0, duration - (Date.now() - startedAt));
+        timerBar.style.width = `${(remaining / duration) * 100}%`;
+        if (remaining === 0) {
+          stopBridgeTimer();
+          bridgeState.expired = true;
+          bridgeState.questionsCompleted = bridgeState.questionNumber;
+          bridgeState.finished = bridgeState.questionsCompleted >= bridgeState.questionTotal;
+          bridgeState.feedback = bridgeState.finished
+            ? `Time. Session complete: ${bridgeState.questionTotal} bridges attempted. The next pāda was ${bridgeState.answerText}.`
+            : `Time. The next pāda was ${bridgeState.answerText}.`;
+          renderBridgeMode();
+        }
+      }, 50);
+    }
+
+    function startBridgeSession() {
+      const from = Number(document.getElementById('bridgeFromInput').value);
+      const to = Number(document.getElementById('bridgeToInput').value);
+      const total = Number(document.getElementById('bridgeCountInput').value);
+      const maxStart = CHAPTER_SLOKAS.length - 1;
+      if (!Number.isInteger(from) || !Number.isInteger(to) || from < 1 || to > maxStart || from > to) {
+        bridgeState.feedback = `Choose a bridge range from 1 to ${maxStart}.`;
+        renderBridgeMode();
+        return;
+      }
+      if (!Number.isInteger(total) || total < 1 || total > 100) {
+        bridgeState.feedback = 'Choose between 1 and 100 questions.';
+        renderBridgeMode();
+        return;
+      }
+      bridgeState.rangeFrom = from;
+      bridgeState.rangeTo = to;
+      bridgeState.questionTotal = total;
+      bridgeState.questionNumber = 1;
+      bridgeState.questionsCompleted = 0;
+      bridgeState.transitionPool = [];
+      bridgeState.finished = false;
+      prepareBridgeQuestion();
+    }
+
+    function advanceBridgeSession() {
+      if ((!bridgeState.solved && !bridgeState.expired) || bridgeState.finished) return;
+      stopTeacherAudio();
+      bridgeState.questionNumber = bridgeState.questionsCompleted + 1;
+      prepareBridgeQuestion();
+    }
+
+    function chooseBridge(text) {
+      if (bridgeState.solved || bridgeState.expired || bridgeState.fromNum === null) return;
+      if (normalizePracticeWord(text) !== normalizePracticeWord(bridgeState.answerText)) {
+        bridgeState.feedback = 'Not that pāda. Keep the rhythm and try again.';
+        renderBridgeMode();
+        return;
+      }
+      stopBridgeTimer();
+      bridgeState.solved = true;
+      bridgeState.questionsCompleted = bridgeState.questionNumber;
+      bridgeState.finished = bridgeState.questionsCompleted >= bridgeState.questionTotal;
+      bridgeState.feedback = bridgeState.finished
+        ? `Bridge complete. Session finished: ${bridgeState.questionTotal} ${bridgeState.questionTotal === 1 ? 'question' : 'questions'}.`
+        : 'Bridge matched. Listen to the verses join together.';
+      renderBridgeMode();
+      const fromTiming = getBridgeTiming(bridgeState.fromNum, 3);
+      const toTiming = getBridgeTiming(bridgeState.toNum, 0);
+      if (fromTiming && toTiming) {
+        playTeacherSegment(fromTiming[0], toTiming[1], `Śloka ${bridgeState.fromNum} → ${bridgeState.toNum}`, 1);
+      }
+    }
+
+    function renderBridgeMode() {
+      const prompt = document.getElementById('bridgePrompt');
+      const anchorLabel = document.getElementById('bridgeAnchorLabel');
+      const anchorText = document.getElementById('bridgeAnchorText');
+      const choices = document.getElementById('bridgeChoices');
+      const replay = document.getElementById('bridgeReplayBtn');
+      const next = document.getElementById('bridgeNextBtn');
+      if (bridgeState.fromNum === null) {
+        prompt.textContent = 'Choose a verse range and question count, then start.';
+        anchorLabel.textContent = '';
+        anchorText.textContent = '';
+      } else {
+        prompt.textContent = `Question ${bridgeState.questionNumber} of ${bridgeState.questionTotal}: Which pāda begins Śloka ${bridgeState.toNum}?`;
+        anchorLabel.textContent = `Śloka ${bridgeState.fromNum} • Final pāda`;
+        anchorText.textContent = bridgeState.anchorText;
+      }
+      choices.innerHTML = '';
+      bridgeState.choices.forEach((text, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.disabled = bridgeState.fromNum === null || bridgeState.solved || bridgeState.expired;
+        button.className = `min-h-[76px] p-4 rounded-xl border-2 text-left telugu-serif text-base sm:text-lg font-semibold transition disabled:opacity-70 ${bridgeState.solved && normalizePracticeWord(text) === normalizePracticeWord(bridgeState.answerText) ? 'border-forest-700 bg-forest-50' : 'border-ivory-300 bg-white hover:border-saffron-500/60'}`;
+        button.innerHTML = `<span class="block mb-1 text-[11px] font-bold uppercase text-maroon-800/55">Option ${String.fromCharCode(65 + index)}</span>${escapeHtml(text)}`;
+        button.addEventListener('click', () => chooseBridge(text));
+        choices.appendChild(button);
+      });
+      const feedback = document.getElementById('bridgeFeedback');
+      feedback.textContent = bridgeState.feedback;
+      feedback.className = `min-h-6 text-sm font-semibold ${bridgeState.solved ? 'text-emerald-800' : 'text-rose-800'}`;
+      replay.disabled = bridgeState.fromNum === null || bridgeState.solved || bridgeState.expired;
+      next.disabled = (!bridgeState.solved && !bridgeState.expired) || bridgeState.finished;
+      next.textContent = bridgeState.finished ? 'Session Complete' : 'Next Bridge';
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopBridgeTimer();
+    });
+
     function renderAppModeTabs() {
       const m = state.appMode;
       const setBtn = (btn, active) => {
@@ -4063,10 +4400,6 @@
       if (fillBtn) setBtn(fillBtn, m === 'fill');
       const fillPanel = document.getElementById('fillModePanel');
       if (fillPanel) fillPanel.classList.toggle('hidden', m !== 'fill');
-      const progressiveBtn = document.getElementById('appModeProgressiveBtn');
-      if (progressiveBtn) setBtn(progressiveBtn, m === 'progressive');
-      const progressivePanel = document.getElementById('progressiveModePanel');
-      if (progressivePanel) progressivePanel.classList.toggle('hidden', m !== 'progressive');
       const missingBtn = document.getElementById('appModeMissingBtn');
       if (missingBtn) setBtn(missingBtn, m === 'missing');
       const missingPanel = document.getElementById('missingModePanel');
@@ -4075,12 +4408,20 @@
       if (mistakeBtn) setBtn(mistakeBtn, m === 'mistake');
       const mistakePanel = document.getElementById('mistakeModePanel');
       if (mistakePanel) mistakePanel.classList.toggle('hidden', m !== 'mistake');
+      const multiFillBtn = document.getElementById('appModeMultiFillBtn');
+      if (multiFillBtn) setBtn(multiFillBtn, m === 'multifill');
+      const multiFillPanel = document.getElementById('multiFillModePanel');
+      if (multiFillPanel) multiFillPanel.classList.toggle('hidden', m !== 'multifill');
+      const bridgeBtn = document.getElementById('appModeBridgeBtn');
+      if (bridgeBtn) setBtn(bridgeBtn, m === 'bridge');
+      const bridgePanel = document.getElementById('bridgeModePanel');
+      if (bridgePanel) bridgePanel.classList.toggle('hidden', m !== 'bridge');
 
       el.learningModePanel.classList.toggle('hidden', m !== 'learn');
       el.assemblerModePanel.classList.toggle('hidden', m !== 'assemble');
       el.matchModePanel.classList.toggle('hidden', m !== 'match');
       el.bankModeToggleGroup.classList.toggle('hidden', m !== 'assemble');
-      const hideSingleChrome = (m === 'pratipad' || m === 'match' || m === 'multi' || m === 'quiz' || m === 'fill' || m === 'progressive' || m === 'missing' || m === 'mistake');
+      const hideSingleChrome = (m === 'pratipad' || m === 'match' || m === 'multi' || m === 'quiz' || m === 'fill' || m === 'missing' || m === 'mistake' || m === 'multifill' || m === 'bridge');
       el.singleItemNavBar.classList.toggle('hidden', hideSingleChrome);
       el.mahapranaHeaderBadge.classList.toggle('hidden', hideSingleChrome);
       const audioSection = document.querySelector('section[aria-label="Teacher recording audio controls"]');
@@ -4093,6 +4434,7 @@
 
     function switchAppMode(nextMode) {
       if (state.appMode === nextMode) return;
+      if (nextMode !== 'bridge') stopBridgeTimer();
       if (typeof stopWordsPlayback === 'function') stopWordsPlayback();
       stopTeacherAudio();
       state.appMode = nextMode;
@@ -4120,12 +4462,14 @@
         renderRandomQuiz();
       } else if (state.appMode === 'fill') {
         renderFillPadasMode();
-      } else if (state.appMode === 'progressive') {
-        renderProgressiveMode();
       } else if (state.appMode === 'missing') {
         renderMissingWordMode();
       } else if (state.appMode === 'mistake') {
         renderMistakeMode();
+      } else if (state.appMode === 'multifill') {
+        renderMultiFillMode();
+      } else if (state.appMode === 'bridge') {
+        renderBridgeMode();
       } else if (state.appMode === 'multi') {
         if (typeof renderMultiMode === 'function') renderMultiMode();
       } else if (state.appMode === 'words') {
@@ -4269,24 +4613,17 @@
     el.appModeLearnBtn.addEventListener('click', () => switchAppMode('learn'));
     el.appModeAssembleBtn.addEventListener('click', () => switchAppMode('assemble'));
     el.appModeMatchBtn.addEventListener('click', () => switchAppMode('match'));
+    document.getElementById('appModeBridgeBtn').addEventListener('click', () => switchAppMode('bridge'));
+    document.getElementById('bridgeStartBtn').addEventListener('click', () => {
+      stopTeacherAudio();
+      startBridgeSession();
+    });
+    document.getElementById('bridgeNextBtn').addEventListener('click', advanceBridgeSession);
+    document.getElementById('bridgeReplayBtn').addEventListener('click', playBridgeAnchor);
     document.getElementById('appModeQuizBtn').addEventListener('click', () => switchAppMode('quiz'));
     document.getElementById('appModeFillBtn').addEventListener('click', () => switchAppMode('fill'));
-    document.getElementById('appModeProgressiveBtn').addEventListener('click', () => switchAppMode('progressive'));
     document.getElementById('appModeMissingBtn').addEventListener('click', () => switchAppMode('missing'));
     document.getElementById('appModeMistakeBtn').addEventListener('click', () => switchAppMode('mistake'));
-    document.getElementById('progressiveStartBtn').addEventListener('click', () => {
-      stopTeacherAudio();
-      startPracticeSession(progressiveState, 'progressive', prepareProgressiveQuestion, renderProgressiveMode);
-    });
-    document.getElementById('progressiveNextBtn').addEventListener('click', () => {
-      stopTeacherAudio();
-      advancePracticeSession(progressiveState, prepareProgressiveQuestion, renderProgressiveMode);
-    });
-    document.getElementById('progressiveCheckBtn').addEventListener('click', checkProgressiveWord);
-    document.getElementById('progressiveAnswerInput').addEventListener('input', (event) => { progressiveState.answerDraft = event.target.value; });
-    document.getElementById('progressiveAnswerInput').addEventListener('keydown', (event) => {
-      if (event.key === 'Enter') { event.preventDefault(); checkProgressiveWord(); }
-    });
     document.getElementById('missingStartBtn').addEventListener('click', () => {
       stopTeacherAudio();
       startPracticeSession(missingWordState, 'missing', prepareMissingQuestion, renderMissingWordMode);
