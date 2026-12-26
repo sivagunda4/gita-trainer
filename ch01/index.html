@@ -1624,6 +1624,14 @@
     }
   }
 };
+    const CHAPTER_SLOKAS = Object.entries(ENGLISH_DATA.slokas).map(([number, verse]) => ({
+      number: Number(number),
+      theme: verse.theme,
+      line1Text: verse.line1Text,
+      line2Text: verse.line2Text,
+      meaning: verse.meaning
+    }));
+
     const OPENING_ITEM = {
   "id": "opening",
   "kind": "opening",
