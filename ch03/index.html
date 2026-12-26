@@ -143,10 +143,10 @@
         </div>
         <div class="flex items-center gap-2.5">
           <span id="completedTracker" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-forest-50 text-forest-800 border border-forest-700/25">
-            Completed: 0 / 31
+            Completed: 0 / 45
           </span>
           <span id="progressCounter" class="text-sm font-medium text-maroon-800/80">
-            Item 1 of 31
+            Item 1 of 45
           </span>
         </div>
       </div>
@@ -155,7 +155,7 @@
         Bhagavad Gita Chapter 3 — Sloka Assembly Trainer
       </h1>
       <p class="mt-1 text-sm sm:text-base text-indigoDeep-800/80">
-        Includes beginning &amp; ending salutations and all 43 ślokas (with అర్జున ఉవాచ inside 1 &amp; శ్రీ భగవానువాచ inside 2) using your built-in teacher recording.
+        Includes beginning &amp; ending salutations and all 43 ślokas (with అర్జున ఉవాచ inside 1 &amp; 36, and శ్రీ భగవానువాచ inside 3 &amp; 37) using your built-in teacher recording.
       </p>
 
       <!-- Overall Progress Bar -->
@@ -249,7 +249,7 @@
         <label for="slokaSelect" class="text-xs font-semibold uppercase tracking-wide text-maroon-800/75 shrink-0">
           Jump:
         </label>
-        <select id="slokaSelect" aria-label="Select Opening, any Śloka 1 to 20, or Colophon" class="w-full sm:w-72 px-3 py-2.5 rounded-xl text-sm font-medium bg-ivory-50 text-indigoDeep-900 border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-saffron-500/40"></select>
+        <select id="slokaSelect" aria-label="Select Opening, any Śloka 1 to 43, or Colophon" class="w-full sm:w-72 px-3 py-2.5 rounded-xl text-sm font-medium bg-ivory-50 text-indigoDeep-900 border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-saffron-500/40"></select>
       </div>
 
       <button id="orderToggleBtn" type="button" aria-pressed="false" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium border transition bg-ivory-50 hover:bg-ivory-100 text-maroon-900 border-ivory-300">
@@ -323,10 +323,10 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button id="quickOpeningBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-saffron-100 text-maroon-800 border border-ivory-300 transition" title="Beginning Salutation (0:00.9–0:15.0)">
+            <button id="quickOpeningBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-saffron-100 text-maroon-800 border border-ivory-300 transition" title="Beginning Salutation (0:01.2–0:13.3)">
               ♪ Opening
             </button>
-            <button id="quickColophonBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-saffron-100 text-maroon-800 border border-ivory-300 transition" title="Ending Salutation / Colophon (6:01.6–12:17.0)">
+            <button id="quickColophonBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-saffron-100 text-maroon-800 border border-ivory-300 transition" title="Ending Salutation / Colophon (11:54.5–12:16.6)">
               ♪ Colophon
             </button>
             <label for="rateSlider" class="text-xs font-medium text-indigoDeep-800 ml-1">
@@ -340,7 +340,7 @@
       <!-- LEARNING MODE PANEL (Full text, 1/4 + 1/2 + Full synced audio, Mahāprāṇa spotlight) -->
       
       <!-- ================= 1. PRATIPADARTHAM MODE ================= -->
-      <section id="pratipadModePanel" class="space-y-5">
+      <section id="pratipadModePanel" class="hidden space-y-5">
         <div class="bg-ivory-100/85 border border-ivory-300 rounded-2xl p-4 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
@@ -897,7 +897,7 @@
 
       <section id="bridgeModePanel" class="hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25"><div><h3 class="text-sm sm:text-base font-bold text-maroon-900">Pāda Bridge</h3><p class="text-xs sm:text-sm text-indigoDeep-800/80">Listen to the ending pāda and choose the next verse’s opening.</p></div><div class="flex gap-2"><button id="bridgeReplayBtn" type="button" disabled class="px-3 py-2 rounded-lg bg-white border border-ivory-300 text-sm font-semibold disabled:opacity-50">▶ Replay Anchor</button><button id="bridgeNextBtn" type="button" disabled class="px-4 py-2 rounded-lg bg-saffron-600 text-white font-semibold disabled:opacity-50">Next Bridge</button></div></div>
-        <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300"><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From verse #<input id="bridgeFromInput" type="number" min="1" max="19" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To verse #<input id="bridgeToInput" type="number" min="1" max="19" value="19" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions<input id="bridgeCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Answer time<select id="bridgeTimeLimitInput" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold"><option value="15">15 s</option><option value="20">20 s</option><option value="30" selected>30 s</option><option value="45">45 s</option></select></label><button id="bridgeStartBtn" type="button" class="px-4 py-2 rounded-lg bg-maroon-800 text-white font-semibold">Start Bridges</button></div>
+        <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300"><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From verse #<input id="bridgeFromInput" type="number" min="1" max="42" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To verse #<input id="bridgeToInput" type="number" min="1" max="42" value="42" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions<input id="bridgeCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Answer time<select id="bridgeTimeLimitInput" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold"><option value="15">15 s</option><option value="20">20 s</option><option value="30" selected>30 s</option><option value="45">45 s</option></select></label><button id="bridgeStartBtn" type="button" class="px-4 py-2 rounded-lg bg-maroon-800 text-white font-semibold">Start Bridges</button></div>
         <h4 id="bridgePrompt" class="text-lg font-bold text-maroon-900"></h4>
         <div class="flex items-center gap-3"><div class="h-2.5 flex-1 rounded-full bg-ivory-200 border border-ivory-300 overflow-hidden"><div id="bridgeTimerBar" class="h-full w-0 bg-saffron-600 transition-[width] duration-100"></div></div><span id="bridgeTimerLabel" class="w-12 text-right text-xs font-bold text-maroon-900">Listen…</span></div>
         <div id="bridgeAnchor" class="rounded-xl p-4 bg-white border-2 border-maroon-800/20"><div id="bridgeAnchorLabel" class="mb-1 text-xs font-bold uppercase tracking-wider text-saffron-700"></div><p id="bridgeAnchorText" class="telugu-serif text-lg sm:text-xl font-semibold text-maroon-900"></p></div>
@@ -926,7 +926,7 @@
           <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-ivory-300/70">
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900">
               <span>Start #:</span>
-              <input id="multiStartInput" type="number" min="1" max="20" value="1" class="w-16 h-9 px-2 rounded-xl border border-ivory-300 bg-white text-center text-sm font-bold text-maroon-900 focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+              <input id="multiStartInput" type="number" min="1" max="43" value="1" class="w-16 h-9 px-2 rounded-xl border border-ivory-300 bg-white text-center text-sm font-bold text-maroon-900 focus:outline-none focus:ring-2 focus:ring-saffron-500" />
             </label>
             <button id="multiLoadSeqBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-maroon-900 hover:bg-ivory-50 transition">Load Consecutive</button>
             <button id="multiLoadRandBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-saffron-100 border border-saffron-500/40 text-maroon-900 hover:bg-saffron-500/20 transition">🎲 Random Set</button>
@@ -2144,7 +2144,7 @@
   },
   "17": {
     "theme": "The Self-contented has no binding duty",
-    "line1Text": "yastvātmaratirēva syādātmātṛptaśca mānavaḥ",
+    "line1Text": "yastvātmaratirēva syādātmatṛptaśca mānavaḥ",
     "line2Text": "ātmanyēva ca santuṣṭastasya kāryaṁ na vidyatē",
     "meaning": "But for the person who delights only in the Self, is satisfied with the Self, and is content in the Self alone, there is no duty to perform."
   },
@@ -2665,7 +2665,7 @@
         ? ENGLISH_DATA.opening
         : item.kind === 'colophon'
           ? ENGLISH_DATA.colophon
-          : ENGLISH_DATA.slokas[item.number];
+          : (ENGLISH_DATA.slokas ? ENGLISH_DATA.slokas[item.number] : ENGLISH_DATA[String(item.number)]);
       const speakerEn = item.speaker
         ? (item.speaker.text.includes('అర్జున') ? ENGLISH_DATA.speakers.arjuna : ENGLISH_DATA.speakers.bhagavan)
         : null;
@@ -3926,7 +3926,7 @@
         const hasSpeakerMap = AUDIO_TIMESTAMPS.speakers && Object.keys(AUDIO_TIMESTAMPS.speakers).length > 0;
         const speakerLabel = mappedSpeaker
           ? mappedSpeaker.label
-          : !hasSpeakerMap && item.number === 1 ? 'అర్జున ఉవాచ' : !hasSpeakerMap && item.number === 2 ? 'శ్రీ భగవానువాచ' : null;
+          : !hasSpeakerMap && (item.number === 1 || item.number === 36) ? 'అర్జున ఉవాచ' : !hasSpeakerMap && (item.number === 3 || item.number === 37) ? 'శ్రీ భగవానువాచ' : null;
         if (speakerLabel) {
           const speakerWords = state.language === 'en'
             ? (speakerLabel.includes('అర్జున') ? ['arjuna', 'uvāca'] : ['śrī', 'bhagavānuvāca'])
@@ -4054,7 +4054,7 @@
     function clampRepeat(val) {
       const n = parseInt(val, 10);
       if (Number.isNaN(n)) return 1;
-      return Math.max(1, Math.min(43, n));
+      return Math.max(1, Math.min(20, n));
     }
     function getQRepeat(qIdx) {
       const inputs = [el.repQ1Input, el.repQ2Input, el.repQ3Input, el.repQ4Input];
@@ -6717,7 +6717,8 @@
         } else if (mode === 'learn') {
           const itemIdx = ALL_ITEMS.findIndex((it) => it.kind === 'sloka' && it.number === num);
           if (itemIdx !== -1) {
-            state.currentIndex = itemIdx;
+            const pos = state.displayOrder.indexOf(itemIdx);
+            if (pos !== -1) state.currentPosition = pos;
             renderAll();
           }
           const lPill = document.getElementById('learnSeqStatus');
@@ -6971,19 +6972,7 @@
     bindPratipadEvents();
     renderAll();
 
-    const _readOnlyBtn = document.getElementById('pratipadReadOnlyBtn');
-    if (_readOnlyBtn) {
-      _readOnlyBtn.addEventListener('click', () => {
-        stopTeacherAudio();
-        stopRangeSequence();
-        const token = seqEngine.runToken;
-        seqEngine.active = true;
-        seqEngine.mode = 'pratipad';
-        readPratipadAndMeaningForSloka(pratipadState.currentNum || 1, token).then(() => {
-          if (seqEngine.active && token === seqEngine.runToken) stopRangeSequence();
-        });
-      });
-    }
+    // Removed duplicate pratipadReadOnlyBtn listener
 
   </script>
   <!-- Sticky Mobile Audio Bar (appears while teacher audio plays) -->
