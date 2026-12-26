@@ -401,8 +401,18 @@
           </div>
 
           <div id="pratipadVerseBox" class="rounded-xl p-3.5 sm:p-4 bg-ivory-50 border border-ivory-200 space-y-1.5">
+            <div id="pratipadOrigLabel" class="text-[11px] font-bold uppercase tracking-wider text-maroon-800/70 mb-1">మూల శ్లోకము (Original Śloka)</div>
             <p id="pratipadLine1" class="text-base sm:text-lg font-semibold text-maroon-900 telugu-serif leading-relaxed"></p>
             <p id="pratipadLine2" class="text-base sm:text-lg font-semibold text-maroon-900 telugu-serif leading-relaxed"></p>
+          </div>
+
+          <!-- Chanting Flow (4 Rhythmic Pādas with Pause Markers & Audio) -->
+          <div id="pratipadChantingFlowBox" class="rounded-xl p-3.5 sm:p-4 bg-saffron-50/70 border border-saffron-500/35 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="pratipadFlowLabel" class="text-[11px] font-bold uppercase tracking-wider text-saffron-800">పఠన క్రమము (Chanting Flow · 4 Pādas)</div>
+              <button id="pratipadFlowPlayFullBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-saffron-600 hover:bg-saffron-700 text-white transition active:scale-95">▶ Play Full Śloka</button>
+            </div>
+            <div id="pratipadFlowGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
           </div>
 
           <!-- Word-by-word Meaning Table -->
@@ -410,8 +420,8 @@
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="border-b border-ivory-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-maroon-800/75 bg-ivory-50">
-                  <th class="py-2 px-3 rounded-tl-lg">Word (పదం)</th>
-                  <th class="py-2 px-3 rounded-tr-lg">Meaning (అర్థం)</th>
+                  <th class="py-2 px-3 rounded-tl-lg w-[44%] sm:w-[40%]">Word &amp; Breakdown (పదం · పదవిభాగం)</th>
+                  <th class="py-2 px-3 rounded-tr-lg">Meaning &amp; Sub-word Meanings (అర్థం)</th>
                 </tr>
               </thead>
               <tbody id="pratipadTableBody" class="divide-y divide-ivory-200 text-sm"></tbody>
@@ -6477,6 +6487,1125 @@
       rafId: null,
     };
 
+    const PRATIPADARTHA_BREAKDOWNS = {
+  "1:śrī bhagavānuvāca": [
+    "శ్రీ + భగవాన్ + ఉవాచ",
+    "śrī + bhagavān + uvāca",
+    "శ్రీ = శుభప్రదుడు / ఐశ్వర్యయుక్తుడు · భగవాన్ = భగవంతుడు · ఉవాచ = పలికెను",
+    "śrī = auspicious/glorious · bhagavān = the Lord · uvāca = spoke"
+  ],
+  "1:anāśritaḥ": [
+    "అన్ + ఆశ్రితః",
+    "an + āśritaḥ",
+    "అన్ = లేని / కాని · ఆశ్రితః = ఆశ్రయించినవాడు",
+    "an = not · āśritaḥ = depending on / taking refuge in"
+  ],
+  "1:karmaphalaṁ": [
+    "కర్మ + ఫలమ్",
+    "karma + phalam",
+    "కర్మ = పని · ఫలమ్ = ప్రతిఫలం",
+    "karma = action · phalam = fruit/result"
+  ],
+  "1:na niragniḥ": [
+    "న + నిః + అగ్నిః",
+    "na + niḥ + agniḥ",
+    "న = కాదు · నిః = లేని · అగ్నిః = యజ్ఞాగ్ని",
+    "na = not · niḥ = without · agniḥ = sacrificial fire"
+  ],
+  "1:na cākriyaḥ": [
+    "న + చ + అక్రియః",
+    "na + ca + akriyaḥ",
+    "న = కాదు · చ = మరియు · అక్రియః = క్రియలు (కర్మలు) లేనివాడు",
+    "na = not · ca = and · akriyaḥ = inactive / without duties"
+  ],
+  "2:sannyāsamiti": [
+    "సన్న్యాసమ్ + ఇతి",
+    "sannyāsam + iti",
+    "సన్న్యాసమ్ = సన్న్యాసము · ఇతి = అని",
+    "sannyāsam = renunciation · iti = thus"
+  ],
+  "2:asannyastasaṅkalpaḥ": [
+    "అ + సన్న్యస్త + సఙ్కల్పః",
+    "a + sannyasta + saṅkalpaḥ",
+    "అ = లేని · సన్న్యస్త = త్యజించిన · సఙ్కల్పః = కోరిక/సంకల్పము",
+    "a = not · sannyasta = renounced · saṅkalpaḥ = selfish desire/intention"
+  ],
+  "2:kaścana": [
+    "కః + చన",
+    "kaḥ + cana",
+    "కః = ఎవడు · చన = కూడా (ఎవడూ)",
+    "kaḥ = who · cana = ever (anyone)"
+  ],
+  "3:munēryōgaṁ": [
+    "మునేః + యోగమ్",
+    "munēḥ + yōgam",
+    "మునేః = మునికి · యోగమ్ = ధ్యానయోగమును",
+    "munēḥ = of the sage · yōgam = yoga (to ascend)"
+  ],
+  "3:kāraṇamucyatē": [
+    "కారణమ్ + ఉచ్యతే",
+    "kāraṇam + ucyatē",
+    "కారణమ్ = కారణము · ఉచ్యతే = చెప్పబడుతోంది",
+    "kāraṇam = cause/means · ucyatē = is said to be"
+  ],
+  "3:yōgārūḍhasya": [
+    "యోగ + ఆరూఢస్య",
+    "yōga + ārūḍhasya",
+    "యోగ = యోగమును · ఆరూఢస్య = అధిరోహించినవానికి",
+    "yōga = yoga · ārūḍhasya = of one who has attained/mounted"
+  ],
+  "3:tasyaiva": [
+    "తస్య + ఏవ",
+    "tasya + ēva",
+    "తస్య = అతనికే · ఏవ = నిశ్చయముగా",
+    "tasya = of him · ēva = indeed/only"
+  ],
+  "4:nēndriyārthēṣu": [
+    "న + ఇన్ద్రియ + అర్థేషు",
+    "na + indriya + arthēṣu",
+    "న = కాదు · ఇన్ద్రియ = ఇంద్రియముల యొక్క · అర్థేషు = విషయములందు",
+    "na = not · indriya = senses · arthēṣu = in objects"
+  ],
+  "4:na karmasvanuṣajjatē": [
+    "న + కర్మసు + అనుషజ్జతే",
+    "na + karmasu + anuṣajjatē",
+    "న = కాదు · కర్మసు = కర్మలందు · అనుషజ్జతే = ఆసక్తుడగును",
+    "na = not · karmasu = in actions · anuṣajjatē = becomes attached"
+  ],
+  "4:sarvasaṅkalpasannyāsī": [
+    "సర్వ + సఙ్కల్ప + సన్న్యాసీ",
+    "sarva + saṅkalpa + sannyāsī",
+    "సర్వ = సమస్త · సఙ్కల్ప = సంకల్పములను/కోరికలను · సన్న్యాసీ = త్యజించినవాడు",
+    "sarva = all · saṅkalpa = desires/thoughts · sannyāsī = renouncer"
+  ],
+  "4:yōgārūḍhaḥ": [
+    "యోగ + ఆరూఢః",
+    "yōga + ārūḍhaḥ",
+    "యోగ = యోగమునందు · ఆరూఢః = నిలబడినవాడు/చేరినవాడు",
+    "yōga = yoga · ārūḍhaḥ = established/attained"
+  ],
+  "4:tadōcyatē": [
+    "తదా + ఉచ్యతే",
+    "tadā + ucyatē",
+    "తదా = అప్పుడు · ఉచ్యతే = చెప్పబడును",
+    "tadā = then · ucyatē = is called"
+  ],
+  "5:ātmanātmānaṁ": [
+    "ఆత్మనా + ఆత్మానమ్",
+    "ātmanā + ātmānam",
+    "ఆత్మనా = తనచేత (మనస్సుచేత) · ఆత్మానమ్ = తనను తాను",
+    "ātmanā = by oneself · ātmānam = oneself"
+  ],
+  "5:nātmānamavasādayēt": [
+    "న + ఆత్మానమ్ + అవసాదయేత్",
+    "na + ātmānam + avasādayēt",
+    "న = వద్దు · ఆత్మానమ్ = తనను · అవసాదయేత్ = దిగజార్చుకొనరాదు",
+    "na = not · ātmānam = oneself · avasādayēt = degrade/let down"
+  ],
+  "5:ātmaiva hyātmanō bandhuḥ": [
+    "ఆత్మా + ఏవ + హి + ఆత్మనః + బన్ధుః",
+    "ātmā + ēva + hi + ātmanaḥ + bandhuḥ",
+    "ఆత్మా = తానే · ఏవ = నిశ్చయముగా · హి = కదా · ఆత్మనః = తనకు · బన్ధుః = మిత్రుడు",
+    "ātmā = self · ēva = indeed · hi = verily · ātmanaḥ = of the self · bandhuḥ = friend"
+  ],
+  "5:ātmaiva ripurātmanaḥ": [
+    "ఆత్మా + ఏవ + రిపుః + ఆత్మనః",
+    "ātmā + ēva + ripuḥ + ātmanaḥ",
+    "ఆత్మా = తానే · ఏవ = కేవలం · రిపుః = శత్రువు · ఆత్మనః = తనకు",
+    "ātmā = self · ēva = alone · ripuḥ = enemy · ātmanaḥ = of the self"
+  ],
+  "6:ātmanastasya": [
+    "ఆత్మనః + తస్య",
+    "ātmanaḥ + tasya",
+    "ఆత్మనః = ఆత్మకు · తస్య = అతని యొక్క",
+    "ātmanaḥ = of the self · tasya = of that (person)"
+  ],
+  "6:yēna ātmaiva": [
+    "యేన + ఆత్మా + ఏవ",
+    "yēna + ātmā + ēva",
+    "యేన = ఎవరిచేత · ఆత్మా = ఆత్మ/మనస్సు · ఏవ = స్వయముగా",
+    "yēna = by whom · ātmā = the self/mind · ēva = indeed"
+  ],
+  "6:anātmanastu": [
+    "అన్ + ఆత్మనః + తు",
+    "an + ātmanaḥ + tu",
+    "అన్ = లేని · ఆత్మనః = జయింపబడని మనస్సుగలవానికి · తు = అయితే",
+    "an = not · ātmanaḥ = self-controlled · tu = but"
+  ],
+  "6:śatrutvē": [
+    "శత్రు + త్వే",
+    "śatru + tvē",
+    "శత్రు = శత్రు · త్వే = భావములో",
+    "śatru = enemy · tvē = in the state of"
+  ],
+  "6:vartēta ātmaiva": [
+    "వర్తేత + ఆత్మా + ఏవ",
+    "vartēta + ātmā + ēva",
+    "వర్తేత = వర్తించును · ఆత్మా = తన ఆత్మయే · ఏవ = నిశ్చయముగా",
+    "vartēta = behaves/acts · ātmā = the self · ēva = indeed"
+  ],
+  "6:śatruvat": [
+    "శత్రు + వత్",
+    "śatru + vat",
+    "శత్రు = శత్రువు · వత్ = వలె",
+    "śatru = enemy · vat = like"
+  ],
+  "7:jitātmanaḥ": [
+    "జిత + ఆత్మనః",
+    "jita + ātmanaḥ",
+    "జిత = జయించిన · ఆత్మనః = మనస్సు/ఇంద్రియములు గలవానికి",
+    "jita = conquered · ātmanaḥ = of one whose self/mind"
+  ],
+  "7:paramātmā": [
+    "పరమ + ఆత్మా",
+    "parama + ātmā",
+    "పరమ = సర్వోత్కృష్టమైన · ఆత్మా = ఆత్మ/పరమాత్మ",
+    "parama = supreme · ātmā = Self/Soul"
+  ],
+  "7:śītōṣṇasukhaduḥkhēṣu": [
+    "శీత + ఉష్ణ + సుఖ + దుఃఖేషు",
+    "śīta + uṣṇa + sukha + duḥkhēṣu",
+    "శీత = చలి · ఉష్ణ = వేడి · సుఖ = సుఖము · దుఃఖేషు = దుఃఖములందు",
+    "śīta = cold · uṣṇa = heat · sukha = pleasure · duḥkhēṣu = in pain"
+  ],
+  "7:mānāpamānayōḥ": [
+    "మాన + అపమానయోః",
+    "māna + apamānayōḥ",
+    "మాన = గౌరవము · అపమానయోః = అవమానములందు",
+    "māna = honor · apamānayōḥ = and dishonor"
+  ],
+  "8:jñānavijñānatṛptātmā": [
+    "జ్ఞాన + విజ్ఞాన + తృప్త + ఆత్మా",
+    "jñāna + vijñāna + tṛpta + ātmā",
+    "జ్ఞాన = శాస్త్రజ్ఞానము · విజ్ఞాన = అనుభవజ్ఞానము · తృప్త = తృప్తిచెందిన · ఆత్మా = అంతఃకరణము గలవాడు",
+    "jñāna = knowledge · vijñāna = realized wisdom · tṛpta = satisfied · ātmā = self/mind"
+  ],
+  "8:kūṭasthaḥ": [
+    "కూట + స్థః",
+    "kūṭa + sthaḥ",
+    "కూట = శిఖరము/అడుగురాయి వలె చలించని · స్థః = నిలబడినవాడు",
+    "kūṭa = anvil/peak (unshakeable) · sthaḥ = situated/abiding"
+  ],
+  "8:vijitēndriyaḥ": [
+    "విజిత + ఇన్ద్రియః",
+    "vijita + indriyaḥ",
+    "విజిత = పూర్తిగా జయించిన · ఇన్ద్రియః = ఇంద్రియములు గలవాడు",
+    "vijita = thoroughly conquered · indriyaḥ = senses"
+  ],
+  "8:yukta ityucyatē": [
+    "యుక్తః + ఇతి + ఉచ్యతే",
+    "yuktaḥ + iti + ucyatē",
+    "యుక్తః = యోగి/సమాహితుడు · ఇతి = అని · ఉచ్యతే = చెప్పబడును",
+    "yuktaḥ = harmonized/yogi · iti = thus · ucyatē = is called"
+  ],
+  "8:samalōṣṭāśmakāñcanaḥ": [
+    "సమ + లోష్ట + అశ్మ + కాఞ్చనః",
+    "sama + lōṣṭa + aśma + kāñcanaḥ",
+    "సమ = సమానంగా చూసే · లోష్ట = మట్టిపెల్ల · అశ్మ = రాయి · కాఞ్చనః = బంగారము",
+    "sama = equal · lōṣṭa = clod of earth · aśma = stone · kāñcanaḥ = gold"
+  ],
+  "9:dvēṣyabandhuṣu": [
+    "ద్వేష్య + బన్ధుషు",
+    "dvēṣya + bandhuṣu",
+    "ద్వేష్య = ద్వేషింపదగినవారు · బన్ధుషు = బంధువులందు",
+    "dvēṣya = hateful/hostile · bandhuṣu = and relatives/friends"
+  ],
+  "9:sādhuṣvapi ca pāpēṣu": [
+    "సాధుషు + అపి + చ + పాపేషు",
+    "sādhuṣu + api + ca + pāpēṣu",
+    "సాధుషు = సజ్జనులందు · అపి = కూడా · చ = మరియు · పాపేషు = పాపులందు",
+    "sādhuṣu = among the righteous · api = also · ca = and · pāpēṣu = among the wicked"
+  ],
+  "9:samabuddhirviśiṣyatē": [
+    "సమ + బుద్ధిః + విశిష్యతే",
+    "sama + buddhiḥ + viśiṣyatē",
+    "సమ = సమానమైన · బుద్ధిః = బుద్ధిగలవాడు · విశిష్యతే = శ్రేష్ఠుడగును",
+    "sama = equal · buddhiḥ = intellect/mind · viśiṣyatē = excels"
+  ],
+  "10:yatacittātmā": [
+    "యత + చిత్త + ఆత్మా",
+    "yata + citta + ātmā",
+    "యత = నియంత్రించిన · చిత్త = మనస్సు · ఆత్మా = శరీరము/బుద్ధి గలవాడు",
+    "yata = controlled · citta = mind · ātmā = self/body"
+  ],
+  "10:nirāśīraparigrahaḥ": [
+    "నిః + ఆశీః + అపరిగ్రహః",
+    "niḥ + āśīḥ + aparigrahaḥ",
+    "నిః = లేని · ఆశీః = ఆశలు/కోరికలు · అపరిగ్రహః = వస్తు సంగ్రహణ లేనివాడు",
+    "niḥ = without · āśīḥ = expectation/desire · aparigrahaḥ = non-possessive"
+  ],
+  "11:sthiramāsanamātmanaḥ": [
+    "స్థిరమ్ + ఆసనమ్ + ఆత్మనః",
+    "sthiram + āsanam + ātmanaḥ",
+    "స్థిరమ్ = కదలని · ఆసనమ్ = ఆసనమును · ఆత్మనః = తన కొరకు",
+    "sthiram = firm/steady · āsanam = seat · ātmanaḥ = for oneself"
+  ],
+  "11:nātyucchritaṁ": [
+    "న + అతి + ఉచ్ఛ్రితమ్",
+    "na + ati + ucchritam",
+    "న = కాదు · అతి = మరీ · ఉచ్ఛ్రితమ్ = ఎత్తైనది",
+    "na = not · ati = too · ucchritam = high"
+  ],
+  "11:nātinīcaṁ": [
+    "న + అతి + నీచమ్",
+    "na + ati + nīcam",
+    "న = కాదు · అతి = మరీ · నీచమ్ = తక్కువ ఎత్తు (తగ్గు) గలది",
+    "na = not · ati = too · nīcam = low"
+  ],
+  "11:cailājinakuśōttaram": [
+    "చైల + అజిన + కుశ + ఉత్తరమ్",
+    "caila + ajina + kuśa + uttaram",
+    "చైల = వస్త్రము · అజిన = జింకచర్మము · కుశ = దర్భగడ్డి · ఉత్తరమ్ = ఒకదానిపై ఒకటి (క్రింది నుండి)",
+    "caila = cloth · ajina = deerskin · kuśa = kuśa grass · uttaram = one over another"
+  ],
+  "12:yatacittēndriyakriyaḥ": [
+    "యత + చిత్త + ఇన్ద్రియ + క్రియః",
+    "yata + citta + indriya + kriyaḥ",
+    "యత = అదుపులో ఉన్న · చిత్త = మనస్సు · ఇన్ద్రియ = ఇంద్రియముల · క్రియః = వ్యాపారములు గలవాడు",
+    "yata = restrained · citta = mind · indriya = senses · kriyaḥ = actions/activities"
+  ],
+  "12:upaviśyāsanē": [
+    "ఉపవిశ్య + ఆసనే",
+    "upaviśya + āsanē",
+    "ఉపవిశ్య = కూర్చుని · ఆసనే = ఆసనముపై",
+    "upaviśya = sitting · āsanē = on the seat"
+  ],
+  "12:ātmaviśuddhayē": [
+    "ఆత్మ + విశుద్ధయే",
+    "ātma + viśuddhayē",
+    "ఆత్మ = అంతఃకరణము యొక్క · విశుద్ధయే = పవిత్రత/శుద్ధి కొరకు",
+    "ātma = self/mind · viśuddhayē = for purification"
+  ],
+  "13:kāyaśirōgrīvaṁ": [
+    "కాయ + శిరః + గ్రీవమ్",
+    "kāya + śiraḥ + grīvam",
+    "కాయ = శరీరము · శిరః = తల · గ్రీవమ్ = మెడ",
+    "kāya = torso/body · śiraḥ = head · grīvam = neck"
+  ],
+  "13:dhārayannacalaṁ": [
+    "ధారయన్ + అచలమ్",
+    "dhārayan + acalam",
+    "ధారయన్ = నిలుపుతూ · అచలమ్ = కదలకుండా",
+    "dhārayan = holding · acalam = unmoving/steady"
+  ],
+  "13:nāsikāgraṁ svaṁ": [
+    "నాసికా + అగ్రమ్ + స్వమ్",
+    "nāsikā + agram + svam",
+    "నాసికా = ముక్కు యొక్క · అగ్రమ్ = చివర (అగ్రభాగము) · స్వమ్ = తన యొక్క",
+    "nāsikā = nose · agram = tip · svam = one's own"
+  ],
+  "13:diśaśca anavalōkayan": [
+    "దిశః + చ + అన్ + అవలోకయన్",
+    "diśaḥ + ca + an + avalōkayan",
+    "దిశః = దిక్కులను · చ = మరియు · అన్ = కాకుండా · అవలోకయన్ = చూడడం (చూడకుండా)",
+    "diśaḥ = directions · ca = and · an = not · avalōkayan = looking around"
+  ],
+  "14:praśāntātmā": [
+    "ప్రశాన్త + ఆత్మా",
+    "praśānta + ātmā",
+    "ప్రశాన్త = పూర్తిగా శాంతమైన · ఆత్మా = మనస్సు గలవాడు",
+    "praśānta = serene/calm · ātmā = mind/self"
+  ],
+  "14:vigatabhīḥ": [
+    "విగత + భీః",
+    "vigata + bhīḥ",
+    "విగత = తొలగిపోయిన · భీః = భయము గలవాడు",
+    "vigata = gone/free from · bhīḥ = fear"
+  ],
+  "14:brahmacārivratē sthitaḥ": [
+    "బ్రహ్మచారి + వ్రతే + స్థితః",
+    "brahmacāri + vratē + sthitaḥ",
+    "బ్రహ్మచారి = బ్రహ్మచర్య · వ్రతే = వ్రతమునందు · స్థితః = నిలిచినవాడు",
+    "brahmacāri = celibate/disciplined · vratē = in the vow · sthitaḥ = firmly established"
+  ],
+  "14:maccittaḥ": [
+    "మత్ + చిత్తః",
+    "mat + cittaḥ",
+    "మత్ = నాయందు · చిత్తః = మనస్సు నిలిపినవాడు",
+    "mat = in Me · cittaḥ = mind fixed"
+  ],
+  "14:matparaḥ": [
+    "మత్ + పరః",
+    "mat + paraḥ",
+    "మత్ = నన్నే · పరః = పరమలక్ష్యముగా కలవాడు",
+    "mat = Me · paraḥ = supreme goal"
+  ],
+  "15:yuñjannēvaṁ": [
+    "యుఞ్జన్ + ఏవమ్",
+    "yuñjan + ēvam",
+    "యుఞ్జన్ = యోగమందు నిలుపుతూ · ఏవమ్ = ఈ విధముగా",
+    "yuñjan = engaging/uniting · ēvam = thus"
+  ],
+  "15:sadātmānaṁ": [
+    "సదా + ఆత్మానమ్",
+    "sadā + ātmānam",
+    "సదా = ఎల్లప్పుడు · ఆత్మానమ్ = మనస్సును/ఆత్మను",
+    "sadā = always · ātmānam = the self/mind"
+  ],
+  "15:niyatamānasaḥ": [
+    "నియత + మానసః",
+    "niyata + mānasaḥ",
+    "నియత = నిగ్రహింపబడిన · మానసః = మనస్సు గలవాడు",
+    "niyata = disciplined/controlled · mānasaḥ = mind"
+  ],
+  "15:nirvāṇaparamāṁ": [
+    "నిర్వాణ + పరమామ్",
+    "nirvāṇa + paramām",
+    "నిర్వాణ = మోక్షమే · పరమామ్ = పరమ సీమగా/లక్ష్యంగా గల",
+    "nirvāṇa = liberation/bliss · paramām = culminating in/supreme"
+  ],
+  "15:matsaṁsthāṁ": [
+    "మత్ + సంస్థామ్",
+    "mat + saṁsthām",
+    "మత్ = నాయందు · సంస్థామ్ = స్థితిని/నిలకడను",
+    "mat = in Me · saṁsthām = abiding/resting"
+  ],
+  "16:nātyaśnatastu": [
+    "న + అతి + అశ్నతః + తు",
+    "na + ati + aśnataḥ + tu",
+    "న = కాదు · అతి = అధికంగా · అశ్నతః = భుజించేవానికి · తు = అయితే",
+    "na = not · ati = too much · aśnataḥ = of one who eats · tu = indeed"
+  ],
+  "16:yōgō'sti": [
+    "యోగః + అస్తి",
+    "yōgaḥ + asti",
+    "యోగః = యోగము · అస్తి = ఉన్నది",
+    "yōgaḥ = yoga · asti = exists/is possible"
+  ],
+  "16:na caikāntamanaśnataḥ": [
+    "న + చ + ఏకాన్తమ్ + అన్ + అశ్నతః",
+    "na + ca + ēkāntam + an + aśnataḥ",
+    "న = కాదు · చ = మరియు · ఏకాన్తమ్ = పూర్తిగా · అన్ + అశ్నతః = తిననివానికి",
+    "na = not · ca = and · ēkāntam = completely · an-aśnataḥ = not eating/fasting"
+  ],
+  "16:na cāti svapnaśīlasya": [
+    "న + చ + అతి + స్వప్న + శీలస్య",
+    "na + ca + ati + svapna + śīlasya",
+    "న చ = మరియు కాదు · అతి = మరీ ఎక్కువ · స్వప్న = నిద్రించే · శీలస్య = స్వభావము గలవానికి",
+    "na ca = and not · ati = too much · svapna = sleep · śīlasya = habitual/inclined"
+  ],
+  "16:jāgratō naiva": [
+    "జాగ్రతః + న + ఏవ",
+    "jāgrataḥ + na + ēva",
+    "జాగ్రతః = మేల్కొని ఉండేవానికి · న = కాదు · ఏవ = నిశ్చయముగా",
+    "jāgrataḥ = staying awake · na = not · ēva = indeed"
+  ],
+  "16:cārjuna": [
+    "చ + అర్జున",
+    "ca + arjuna",
+    "చ = మరియు · అర్జున = ఓ అర్జునా",
+    "ca = and · arjuna = O Arjuna"
+  ],
+  "17:yuktāhāravihārasya": [
+    "యుక్త + ఆహార + విహారస్య",
+    "yukta + āhāra + vihārasya",
+    "యుక్త = మితమైన/సమతౌల్య · ఆహార = భోజనము · విహారస్య = విహారము/విశ్రాంతి గలవానికి",
+    "yukta = regulated/balanced · āhāra = food · vihārasya = recreation/activity"
+  ],
+  "17:yuktacēṣṭasya": [
+    "యుక్త + చేష్టస్య",
+    "yukta + cēṣṭasya",
+    "యుక్త = మితమైన/సరియైన · చేష్టస్య = ప్రయత్నము/పనులు గలవానికి",
+    "yukta = regulated · cēṣṭasya = effort/exertion"
+  ],
+  "17:yuktasvapnāvabōdhasya": [
+    "యుక్త + స్వప్న + అవబోధస్య",
+    "yukta + svapna + avabōdhasya",
+    "యుక్త = మితమైన · స్వప్న = నిద్ర · అవబోధస్య = మెలకువ గలవానికి",
+    "yukta = balanced · svapna = sleep · avabōdhasya = wakefulness"
+  ],
+  "17:duḥkhahā": [
+    "దుఃఖ + హా",
+    "duḥkha + hā",
+    "దుఃఖ = దుఃఖములను · హా = నశింపజేయునది",
+    "duḥkha = sorrow/suffering · hā = destroyer"
+  ],
+  "18:ātmanyēvāvatiṣṭhatē": [
+    "ఆత్మని + ఏవ + అవతిష్ఠతే",
+    "ātmani + ēva + avatiṣṭhatē",
+    "ఆత్మని = ఆత్మయందే · ఏవ = నిశ్చయముగా · అవతిష్ఠతే = స్థిరముగా నిలుచును",
+    "ātmani = in the Self · ēva = alone · avatiṣṭhatē = becomes steadily established"
+  ],
+  "18:niḥspṛhaḥ": [
+    "నిః + స్పృహః",
+    "niḥ + spṛhaḥ",
+    "నిః = లేని · స్పృహః = కోరిక/ఆశ గలవాడు",
+    "niḥ = free from · spṛhaḥ = longing/desire"
+  ],
+  "18:sarvakāmēbhyaḥ": [
+    "సర్వ + కామేభ్యః",
+    "sarva + kāmēbhyaḥ",
+    "సర్వ = సమస్త · కామేభ్యః = కోరికల నుండి",
+    "sarva = all · kāmēbhyaḥ = from desires"
+  ],
+  "18:yukta ityucyatē": [
+    "యుక్తః + ఇతి + ఉచ్యతే",
+    "yuktaḥ + iti + ucyatē",
+    "యుక్తః = యోగి · ఇతి = అని · ఉచ్యతే = చెప్పబడును",
+    "yuktaḥ = established in yoga · iti = thus · ucyatē = is called"
+  ],
+  "19:nivātasthaḥ": [
+    "నిః + వాత + స్థః",
+    "niḥ + vāta + sthaḥ",
+    "నిః = లేని · వాత = గాలి · స్థః = ప్రదేశమందు ఉన్నది",
+    "niḥ = without · vāta = wind · sthaḥ = placed/situated"
+  ],
+  "19:nēṅgatē": [
+    "న + ఇఙ్గతే",
+    "na + iṅgatē",
+    "న = లేదు · ఇఙ్గతే = కదులును/రెపరెపలాడును",
+    "na = not · iṅgatē = flickers/moves"
+  ],
+  "19:sōpamā smṛtā": [
+    "సా + ఉపమా + స్మృతా",
+    "sā + upamā + smṛtā",
+    "సా = ఆ · ఉపమా = పోలిక/ఉపమానము · స్మృతా = చెప్పబడినది",
+    "sā = that · upamā = simile/analogy · smṛtā = is remembered/cited"
+  ],
+  "19:yatacittasya": [
+    "యత + చిత్తస్య",
+    "yata + cittasya",
+    "యత = అదుపుచేసిన · చిత్తస్య = మనస్సు గలవాని యొక్క",
+    "yata = restrained · cittasya = of the mind"
+  ],
+  "19:yōgamātmanaḥ": [
+    "యోగమ్ + ఆత్మనః",
+    "yōgam + ātmanaḥ",
+    "యోగమ్ = యోగమును/సమాధిని · ఆత్మనః = ఆత్మ యొక్క",
+    "yōgam = yoga/union · ātmanaḥ = of the Self"
+  ],
+  "20:yatrōparamatē": [
+    "యత్ర + ఉపరమతే",
+    "yatra + uparamatē",
+    "యత్ర = ఎక్కడ · ఉపరమతే = శాంతించును/విరమించును",
+    "yatra = where · uparamatē = becomes quiet/ceases"
+  ],
+  "20:yōgasēvayā": [
+    "యోగ + సేవయా",
+    "yōga + sēvayā",
+    "యోగ = యోగము యొక్క · సేవయా = అభ్యాసము/సేవ చేత",
+    "yōga = yoga · sēvayā = through practice/service"
+  ],
+  "20:yatra caiva": [
+    "యత్ర + చ + ఏవ",
+    "yatra + ca + ēva",
+    "యత్ర = ఎక్కడ · చ = మరియు · ఏవ = నిశ్చయముగా",
+    "yatra = where · ca = and · ēva = indeed"
+  ],
+  "20:ātmanātmānaṁ": [
+    "ఆత్మనా + ఆత్మానమ్",
+    "ātmanā + ātmānam",
+    "ఆత్మనా = స్వచ్ఛమైన మనస్సు/బుద్ధిచేత · ఆత్మానమ్ = పరమాత్మను/తన ఆత్మను",
+    "ātmanā = by the purified mind · ātmānam = the Self"
+  ],
+  "21:sukhamātyantikaṁ": [
+    "సుఖమ్ + ఆత్యన్తికమ్",
+    "sukham + ātyantikam",
+    "సుఖమ్ = ఆనందము · ఆత్యన్తికమ్ = అంతులేని/పరమమైన",
+    "sukham = happiness/bliss · ātyantikam = infinite/supreme"
+  ],
+  "21:yattat": [
+    "యత్ + తత్",
+    "yat + tat",
+    "యత్ = ఏదైతే · తత్ = ఆ (సుఖము)",
+    "yat = which · tat = that"
+  ],
+  "21:buddhigrāhyam": [
+    "బుద్ధి + గ్రాహ్యమ్",
+    "buddhi + grāhyam",
+    "బుద్ధి = సూక్ష్మబుద్ధి చేత · గ్రాహ్యమ్ = గ్రహింపదగినది",
+    "buddhi = pure intellect · grāhyam = grasped/perceived"
+  ],
+  "21:atīndriyam": [
+    "అతి + ఇన్ద్రియమ్",
+    "ati + indriyam",
+    "అతి = అతీతమైన · ఇన్ద్రియమ్ = ఇంద్రియములకు",
+    "ati = beyond · indriyam = the senses"
+  ],
+  "21:na caivāyaṁ": [
+    "న + చ + ఏవ + అయమ్",
+    "na + ca + ēva + ayam",
+    "న = కాదు · చ ఏవ = నిశ్చయముగా · అయమ్ = ఇతడు (యోగి)",
+    "na = not · ca ēva = indeed · ayam = this (yogi)"
+  ],
+  "21:sthitaścalati": [
+    "స్థితః + చలతి",
+    "sthitaḥ + calati",
+    "స్థితః = నిలిచినవాడు · చలతి = చలించును/వెనక్కితగ్గును",
+    "sthitaḥ = established · calati = swerves/moves away"
+  ],
+  "22:cāparaṁ lābhaṁ": [
+    "చ + అపరమ్ + లాభమ్",
+    "ca + aparam + lābham",
+    "చ = మరియు · అపరమ్ = ఇతరమైన · లాభమ్ = లాభమును",
+    "ca = and · aparam = another · lābham = gain"
+  ],
+  "22:manyatē nādhikaṁ": [
+    "మన్యతే + న + అధికమ్",
+    "manyatē + na + adhikam",
+    "మన్యతే = భావించును · న = కాదు · అధికమ్ = గొప్పది/అధికమైనది",
+    "manyatē = considers · na = not · adhikam = greater"
+  ],
+  "22:guruṇāpi": [
+    "గురుణా + అపి",
+    "guruṇā + api",
+    "గురుణా = గొప్పదైన/భారీయైన · అపి = కూడా",
+    "guruṇā = heavy/great · api = even"
+  ],
+  "23:duḥkhasaṁyōgaviyōgaṁ": [
+    "దుఃఖ + సంయోగ + వియోగమ్",
+    "duḥkha + saṁyōga + viyōgam",
+    "దుఃఖ = దుఃఖముతో · సంయోగ = సంబంధము యొక్క · వియోగమ్ = విడదీయబడుట/నివృత్తి",
+    "duḥkha = sorrow · saṁyōga = contact/association · viyōgam = disconnection/severing"
+  ],
+  "23:yōgasaṁjñitam": [
+    "యోగ + సంజ్ఞితమ్",
+    "yōga + saṁjñitam",
+    "యోగ = యోగము అను · సంజ్ఞితమ్ = పేరుగలది",
+    "yōga = yoga · saṁjñitam = named/known as"
+  ],
+  "23:yōgō'nirviṇṇacētasā": [
+    "యోగః + అనిర్విణ్ణ + చేతసా",
+    "yōgaḥ + anirviṇṇa + cētasā",
+    "యోగః = యోగము · అనిర్విణ్ణ = విసుగు/నిరాశ లేని · చేతసా = మనస్సుతో",
+    "yōgaḥ = yoga · anirviṇṇa = undiscouraged/unwearied · cētasā = with mind"
+  ],
+  "24:saṅkalpaprabhavān": [
+    "సఙ్కల్ప + ప్రభవాన్",
+    "saṅkalpa + prabhavān",
+    "సఙ్కల్ప = సంకల్పముల (ఊహల) నుండి · ప్రభవాన్ = పుట్టిన",
+    "saṅkalpa = imagination/thought · prabhavān = born of"
+  ],
+  "24:sarvānaśēṣataḥ": [
+    "సర్వాన్ + అశేషతః",
+    "sarvān + aśēṣataḥ",
+    "సర్వాన్ = సమస్తమును · అశేషతః = ఏమాత్రం మిగలకుండా",
+    "sarvān = all · aśēṣataḥ = without remainder/completely"
+  ],
+  "24:manasaiva": [
+    "మనసా + ఏవ",
+    "manasā + ēva",
+    "మనసా = మనస్సుచేత · ఏవ = నే/మాత్రమే",
+    "manasā = by the mind · ēva = alone"
+  ],
+  "24:indriyagrāmaṁ": [
+    "ఇన్ద్రియ + గ్రామమ్",
+    "indriya + grāmam",
+    "ఇన్ద్రియ = ఇంద్రియముల యొక్క · గ్రామమ్ = సమూహమును",
+    "indriya = senses · grāmam = multitude/group"
+  ],
+  "25:dhṛtigṛhītayā": [
+    "ధృతి + గృహీతయా",
+    "dhṛti + gṛhītayā",
+    "ధృతి = ధైర్యము/నిశ్చయముతో · గృహీతయా = నిండిన (బుద్ధితో)",
+    "dhṛti = firmness/patience · gṛhītayā = held/sustained by"
+  ],
+  "25:ātmasaṁsthaṁ manaḥ kṛtvā": [
+    "ఆత్మ + సంస్థమ్ + మనః + కృత్వా",
+    "ātma + saṁstham + manaḥ + kṛtvā",
+    "ఆత్మ = ఆత్మయందు · సంస్థమ్ = నిలిచిన · మనః = మనస్సును · కృత్వా = చేసి",
+    "ātma = in the Self · saṁstham = established · manaḥ = mind · kṛtvā = having made"
+  ],
+  "25:na kiñcidapi": [
+    "న + కిఞ్చిత్ + అపి",
+    "na + kiñcit + api",
+    "న = కాదు · కిఞ్చిత్ = ఏదైనా · అపి = కూడా (ఏమాత్రమూ)",
+    "na = not · kiñcit = anything · api = even"
+  ],
+  "26:cañcalamasthiram": [
+    "చఞ్చలమ్ + అస్థిరమ్",
+    "cañcalam + asthiram",
+    "చఞ్చలమ్ = చలించేది · అస్థిరమ్ = స్థిరంగా ఉండనిది",
+    "cañcalam = restless/fickle · asthiram = unsteady"
+  ],
+  "26:tatastatō": [
+    "తతః + తతః",
+    "tataḥ + tataḥ",
+    "తతః తతః = అక్కడి నుండి, అక్కడి నుండి",
+    "tataḥ = from there · tataḥ = from there"
+  ],
+  "26:niyamyaitat": [
+    "నియమ్య + ఏతత్",
+    "niyamya + ētat",
+    "నియమ్య = నియంత్రించి · ఏతత్ = దీనిని (మనస్సును)",
+    "niyamya = restraining · ētat = this (mind)"
+  ],
+  "26:ātmanyēva": [
+    "ఆత్మని + ఏవ",
+    "ātmani + ēva",
+    "ఆత్మని = ఆత్మయందే · ఏవ = మాత్రమే",
+    "ātmani = in the Self · ēva = alone"
+  ],
+  "27:praśāntamanasaṁ": [
+    "ప్రశాన్త + మనసమ్",
+    "praśānta + manasam",
+    "ప్రశాన్త = పూర్తిగా శాంతమైన · మనసమ్ = మనస్సు గలవానిని",
+    "praśānta = completely calm · manasam = mind"
+  ],
+  "27:hyēnaṁ yōginaṁ": [
+    "హి + ఏనమ్ + యోగినమ్",
+    "hi + ēnam + yōginam",
+    "హి = నిశ్చయముగా · ఏనమ్ = ఈ · యోగినమ్ = యోగిని",
+    "hi = indeed · ēnam = this · yōginam = yogi"
+  ],
+  "27:sukhamuttamam": [
+    "సుఖమ్ + ఉత్తమమ్",
+    "sukham + uttamam",
+    "సుఖమ్ = ఆనందము · ఉత్తమమ్ = అత్యుత్తమమైన",
+    "sukham = happiness/bliss · uttamam = highest"
+  ],
+  "27:śāntarajasaṁ": [
+    "శాన్త + రజసమ్",
+    "śānta + rajasam",
+    "శాన్త = అణగిపోయిన · రజసమ్ = రజోగుణము గలవానిని",
+    "śānta = pacified · rajasam = passion/rajas"
+  ],
+  "27:brahmabhūtam": [
+    "బ్రహ్మ + భూతమ్",
+    "brahma + bhūtam",
+    "బ్రహ్మ = బ్రహ్మముతో · భూతమ్ = ఏకీభవించినవానిని",
+    "brahma = Brahman · bhūtam = become/united with"
+  ],
+  "27:akalmaṣam": [
+    "అ + కల్మషమ్",
+    "a + kalmaṣam",
+    "అ = లేని · కల్మషమ్ = పాపము/దోషము గలవానిని",
+    "a = without · kalmaṣam = stain/impurity"
+  ],
+  "28:yuñjannēvaṁ": [
+    "యుఞ్జన్ + ఏవమ్",
+    "yuñjan + ēvam",
+    "యుఞ్జన్ = యోగమందు నిలుపుతూ · ఏవమ్ = ఈ విధముగా",
+    "yuñjan = practicing yoga · ēvam = thus"
+  ],
+  "28:sadātmānaṁ": [
+    "సదా + ఆత్మానమ్",
+    "sadā + ātmānam",
+    "సదా = ఎల్లప్పుడూ · ఆత్మానమ్ = మనస్సును/ఆత్మను",
+    "sadā = always · ātmānam = the self"
+  ],
+  "28:vigatakalmaṣaḥ": [
+    "విగత + కల్మషః",
+    "vigata + kalmaṣaḥ",
+    "విగత = తొలగిపోయిన · కల్మషః = పాపము/దోషము గలవాడు",
+    "vigata = freed from · kalmaṣaḥ = impurity/sin"
+  ],
+  "28:brahmasaṁsparśaṁ": [
+    "బ్రహ్మ + సంస్పర్శమ్",
+    "brahma + saṁsparśam",
+    "బ్రహ్మ = బ్రహ్మముతో · సంస్పర్శమ్ = స్పర్శ/ఐక్యత వలన కలిగేది",
+    "brahma = Brahman · saṁsparśam = contact/union"
+  ],
+  "29:sarvabhūtastham": [
+    "సర్వ + భూత + స్థమ్",
+    "sarva + bhūta + stham",
+    "సర్వ = సమస్త · భూత = ప్రాణులందు · స్థమ్ = ఉన్న",
+    "sarva = all · bhūta = beings · stham = abiding in"
+  ],
+  "29:sarvabhūtāni cātmani": [
+    "సర్వ + భూతాని + చ + ఆత్మని",
+    "sarva + bhūtāni + ca + ātmani",
+    "సర్వ = సమస్త · భూతాని = ప్రాణులను · చ = మరియు · ఆత్మని = తన ఆత్మయందు",
+    "sarva = all · bhūtāni = beings · ca = and · ātmani = in the Self"
+  ],
+  "29:yōgayuktātmā": [
+    "యోగ + యుక్త + ఆత్మా",
+    "yōga + yukta + ātmā",
+    "యోగ = యోగముతో · యుక్త = కూడిన · ఆత్మా = మనస్సు గలవాడు",
+    "yōga = yoga · yukta = united/harmonized · ātmā = self"
+  ],
+  "29:sarvatra samadarśanaḥ": [
+    "సర్వత్ర + సమ + దర్శనః",
+    "sarvatra + sama + darśanaḥ",
+    "సర్వత్ర = అంతటా · సమ = సమానముగా · దర్శనః = చూసేవాడు",
+    "sarvatra = everywhere · sama = equal · darśanaḥ = vision/seeing"
+  ],
+  "30:tasyāhaṁ": [
+    "తస్య + అహమ్",
+    "tasya + aham",
+    "తస్య = అతనికి · అహమ్ = నేను",
+    "tasya = to him · aham = I"
+  ],
+  "31:sarvabhūtasthitaṁ": [
+    "సర్వ + భూత + స్థితమ్",
+    "sarva + bhūta + sthitam",
+    "సర్వ = సమస్త · భూత = ప్రాణులందు · స్థితమ్ = నెలకొని ఉన్న",
+    "sarva = all · bhūta = beings · sthitam = dwelling in"
+  ],
+  "31:ēkatvamāsthitaḥ": [
+    "ఏకత్వమ్ + ఆస్థితః",
+    "ēkatvam + āsthitaḥ",
+    "ఏకత్వమ్ = ఏకత్వమును · ఆస్థితః = ఆశ్రయించినవాడు",
+    "ēkatvam = oneness/unity · āsthitaḥ = established in"
+  ],
+  "31:sarvathā vartamānō'pi": [
+    "సర్వథా + వర్తమానః + అపి",
+    "sarvathā + vartamānaḥ + api",
+    "సర్వథా = అన్ని విధములుగా · వర్తమానః = వ్యవహరించుచున్న · అపి = కూడా",
+    "sarvathā = in every way · vartamānaḥ = living/acting · api = even"
+  ],
+  "32:ātmaupamyēna": [
+    "ఆత్మ + ఔపమ్యేన",
+    "ātma + aupamyēna",
+    "ఆత్మ = తనతో · ఔపమ్యేన = పోలిక చేత",
+    "ātma = self · aupamyēna = by comparison/likeness"
+  ],
+  "32:yō'rjuna": [
+    "యః + అర్జున",
+    "yaḥ + arjuna",
+    "యః = ఎవడు · అర్జున = ఓ అర్జునా",
+    "yaḥ = who · arjuna = O Arjuna"
+  ],
+  "33:yō'yaṁ yōgaḥ": [
+    "యః + అయమ్ + యోగః",
+    "yaḥ + ayam + yōgaḥ",
+    "యః = ఏ · అయమ్ = ఈ · యోగః = యోగము",
+    "yaḥ = which · ayam = this · yōgaḥ = yoga"
+  ],
+  "33:madhusūdana": [
+    "మధు + సూదన",
+    "madhu + sūdana",
+    "మధు = మధు అనబడే రాక్షసుని · సూదన = సంహరించినవాడా",
+    "madhu = demon Madhu · sūdana = slayer"
+  ],
+  "33:ētasyāhaṁ na paśyāmi": [
+    "ఏతస్య + అహమ్ + న + పశ్యామి",
+    "ētasya + aham + na + paśyāmi",
+    "ఏతస్య = దీని యొక్క · అహమ్ = నేను · న = లేదు · పశ్యామి = చూస్తున్నాను",
+    "ētasya = of this · aham = I · na = not · paśyāmi = see"
+  ],
+  "34:balavaddṛḍham": [
+    "బలవత్ + దృఢమ్",
+    "balavat + dṛḍham",
+    "బలవత్ = బలమైనది · దృఢమ్ = కఠినమైనది/మొండిది",
+    "balavat = powerful · dṛḍham = stubborn/firm"
+  ],
+  "34:tasyāhaṁ nigrahaṁ": [
+    "తస్య + అహమ్ + నిగ్రహమ్",
+    "tasya + aham + nigraham",
+    "తస్య = దాని యొక్క · అహమ్ = నేను · నిగ్రహమ్ = అదుపుచేయుటను",
+    "tasya = its · aham = I · nigraham = control/restraint"
+  ],
+  "34:vāyōriva": [
+    "వాయోః + ఇవ",
+    "vāyōḥ + iva",
+    "వాయోః = గాలిని (అదుపుచేయుట) · ఇవ = వలె",
+    "vāyōḥ = of the wind · iva = like"
+  ],
+  "34:suduṣkaram": [
+    "సు + దుష్కరమ్",
+    "su + duṣkaram",
+    "సు = మిక్కిలి · దుష్కరమ్ = చేయడానికి కష్టమైనది",
+    "su = very/exceedingly · duṣkaram = difficult to accomplish"
+  ],
+  "35:śrī bhagavānuvāca": [
+    "శ్రీ + భగవాన్ + ఉవాచ",
+    "śrī + bhagavān + uvāca",
+    "శ్రీ = శుభప్రదుడు · భగవాన్ = భగవంతుడు · ఉవాచ = పలికెను",
+    "śrī = glorious · bhagavān = the Lord · uvāca = spoke"
+  ],
+  "35:asaṁśayaṁ": [
+    "అ + సంశయమ్",
+    "a + saṁśayam",
+    "అ = లేని · సంశయమ్ = సందేహము",
+    "a = without · saṁśayam = doubt"
+  ],
+  "35:mahābāhō": [
+    "మహా + బాహో",
+    "mahā + bāhō",
+    "మహా = గొప్ప · బాహో = భుజములు గలవాడా",
+    "mahā = mighty · bāhō = armed"
+  ],
+  "35:manō durnigrahaṁ": [
+    "మనః + దుః + నిగ్రహమ్",
+    "manaḥ + duḥ + nigraham",
+    "మనః = మనస్సు · దుః = కష్టమైన · నిగ్రహమ్ = నిగ్రహింపబడేది",
+    "manaḥ = mind · duḥ = hard · nigraham = to control"
+  ],
+  "36:asaṁyatātmanā": [
+    "అ + సంయత + ఆత్మనా",
+    "a + saṁyata + ātmanā",
+    "అ = లేని · సంయత = నిగ్రహించిన · ఆత్మనా = మనస్సు గలవానిచేత",
+    "a = un- · saṁyata = restrained · ātmanā = by the self/mind"
+  ],
+  "36:yōgaḥ duṣprāpa": [
+    "యోగః + దుః + ప్రాపః",
+    "yōgaḥ + duḥ + prāpaḥ",
+    "యోగః = యోగము · దుః = కష్టము · ప్రాపః = పొందదగినది",
+    "yōgaḥ = yoga · duḥ = difficult · prāpaḥ = to attain"
+  ],
+  "36:vaśyātmanā tu": [
+    "వశ్య + ఆత్మనా + తు",
+    "vaśya + ātmanā + tu",
+    "వశ్య = అదుపులో ఉన్న · ఆత్మనా = మనస్సు గలవానిచేత · తు = అయితే",
+    "vaśya = controlled · ātmanā = self/mind · tu = however"
+  ],
+  "36:śakyō'vāptum": [
+    "శక్యః + అవాప్తుమ్",
+    "śakyaḥ + avāptum",
+    "శక్యః = సాధ్యము · అవాప్తుమ్ = పొందుటకు",
+    "śakyaḥ = possible · avāptum = to attain"
+  ],
+  "37:śraddhayōpētaḥ": [
+    "శ్రద్ధయా + ఉపేతః",
+    "śraddhayā + upētaḥ",
+    "శ్రద్ధయా = శ్రద్ధతో · ఉపేతః = కూడినవాడు",
+    "śraddhayā = with faith · upētaḥ = endowed"
+  ],
+  "37:yōgāccalitamānasaḥ": [
+    "యోగాత్ + చలిత + మానసః",
+    "yōgāt + calita + mānasaḥ",
+    "యోగాత్ = యోగము నుండి · చలిత = చెదిరిన · మానసః = మనస్సు గలవాడు",
+    "yōgāt = from yoga · calita = slipped/fallen · mānasaḥ = mind"
+  ],
+  "37:aprāpya yōgasaṁsiddhiṁ": [
+    "అప్రాప్య + యోగ + సంసిద్ధిమ్",
+    "aprāpya + yōga + saṁsiddhim",
+    "అప్రాప్య = పొందకుండానే · యోగ = యోగము యొక్క · సంసిద్ధిమ్ = పరిపూర్ణతను",
+    "aprāpya = without attaining · yōga = yoga · saṁsiddhim = perfection"
+  ],
+  "38:kaccinnōbhayavibhraṣṭaḥ": [
+    "కచ్చిత్ + న + ఉభయ + విభ్రష్టః",
+    "kaccit + na + ubhaya + vibhraṣṭaḥ",
+    "కచ్చిత్ = ఏమో · న = కాదా · ఉభయ = రెండు (భోగ, యోగ) మార్గాల నుండి · విభ్రష్టః = జారిపడినవాడు",
+    "kaccit = is it · na = not · ubhaya = both · vibhraṣṭaḥ = fallen from"
+  ],
+  "38:chinnābhramiva": [
+    "ఛిన్న + అభ్రమ్ + ఇవ",
+    "chinna + abhram + iva",
+    "ఛిన్న = విడిపోయిన · అభ్రమ్ = మేఘము · ఇవ = వలె",
+    "chinna = torn/scattered · abhram = cloud · iva = like"
+  ],
+  "38:apratiṣṭhō": [
+    "అ + ప్రతిష్ఠః",
+    "a + pratiṣṭhaḥ",
+    "అ = లేని · ప్రతిష్ఠః = ఆధారము గలవాడు",
+    "a = without · pratiṣṭhaḥ = foundation/support"
+  ],
+  "38:mahābāhō": [
+    "మహా + బాహో",
+    "mahā + bāhō",
+    "మహా = గొప్ప · బాహో = భుజములు గలవాడా",
+    "mahā = mighty · bāhō = armed"
+  ],
+  "39:ētanmē saṁśayaṁ": [
+    "ఏతత్ + మే + సంశయమ్",
+    "ētat + mē + saṁśayam",
+    "ఏతత్ = ఈ · మే = నా యొక్క · సంశయమ్ = సందేహమును",
+    "ētat = this · mē = my · saṁśayam = doubt"
+  ],
+  "39:chēttumarhasyaśēṣataḥ": [
+    "ఛేత్తుమ్ + అర్హసి + అశేషతః",
+    "chēttum + arhasi + aśēṣataḥ",
+    "ఛేత్తుమ్ = ఛేదించుటకు (తొలగించుటకు) · అర్హసి = సమర్థుడవు · అశేషతః = పూర్తిగా",
+    "chēttum = to dispel/cut · arhasi = ought/are able · aśēṣataḥ = completely"
+  ],
+  "39:tvadanyaḥ": [
+    "త్వత్ + అన్యః",
+    "tvat + anyaḥ",
+    "త్వత్ = నీకంటే · అన్యః = వేరొకడు",
+    "tvat = than You · anyaḥ = other"
+  ],
+  "39:saṁśayasyāsya": [
+    "సంశయస్య + అస్య",
+    "saṁśayasya + asya",
+    "సంశయస్య = సందేహము యొక్క · అస్య = ఈ",
+    "saṁśayasya = of the doubt · asya = this"
+  ],
+  "39:na hyupapadyatē": [
+    "న + హి + ఉపపద్యతే",
+    "na + hi + upapadyatē",
+    "న = కాదు · హి = నిశ్చయముగా · ఉపపద్యతే = సాధ్యమగును",
+    "na = not · hi = indeed · upapadyatē = is found/possible"
+  ],
+  "40:śrī bhagavānuvāca": [
+    "శ్రీ + భగవాన్ + ఉవాచ",
+    "śrī + bhagavān + uvāca",
+    "శ్రీ = శుభప్రదుడు · భగవాన్ = భగవంతుడు · ఉవాచ = పలికెను",
+    "śrī = glorious · bhagavān = the Lord · uvāca = spoke"
+  ],
+  "40:naivēha": [
+    "న + ఏవ + ఇహ",
+    "na + ēva + iha",
+    "న = లేదు · ఏవ = నిశ్చయముగా · ఇహ = ఇహలోకమందు",
+    "na = not · ēva = indeed · iha = in this world"
+  ],
+  "40:nāmutra": [
+    "న + అముత్ర",
+    "na + amutra",
+    "న = లేదు · అముత్ర = పరలోకమందు",
+    "na = not · amutra = in the next world"
+  ],
+  "40:vināśastasya": [
+    "వినాశః + తస్య",
+    "vināśaḥ + tasya",
+    "వినాశః = నాశనము · తస్య = అతనికి",
+    "vināśaḥ = destruction · tasya = of him"
+  ],
+  "40:na hi kalyāṇakṛt": [
+    "న + హి + కల్యాణ + కృత్",
+    "na + hi + kalyāṇa + kṛt",
+    "న హి = ఎప్పుడూ కాదు · కల్యాణ = శుభకర్మలు · కృత్ = చేయువాడు",
+    "na hi = never · kalyāṇa = auspicious/good · kṛt = doer"
+  ],
+  "41:puṇyakṛtāṁ lōkān": [
+    "పుణ్య + కృతామ్ + లోకాన్",
+    "puṇya + kṛtām + lōkān",
+    "పుణ్య = పుణ్యము · కృతామ్ = చేసినవారి · లోకాన్ = లోకములను",
+    "puṇya = merit/virtue · kṛtām = of doers · lōkān = worlds"
+  ],
+  "41:yōgabhraṣṭō'bhijāyatē": [
+    "యోగ + భ్రష్టః + అభిజాయతే",
+    "yōga + bhraṣṭaḥ + abhijāyatē",
+    "యోగ = యోగము నుండి · భ్రష్టః = జారిపడినవాడు · అభిజాయతే = పుట్టును",
+    "yōga = yoga · bhraṣṭaḥ = fallen · abhijāyatē = is born"
+  ],
+  "42:yōgināmēva kulē": [
+    "యోగినామ్ + ఏవ + కులే",
+    "yōginām + ēva + kulē",
+    "యోగినామ్ = యోగుల యొక్క · ఏవ = నే · కులే = వంశమునందు",
+    "yōginām = of yogis · ēva = indeed · kulē = in the family"
+  ],
+  "42:ētaddhi": [
+    "ఏతత్ + హి",
+    "ētat + hi",
+    "ఏతత్ = ఇది · హి = నిశ్చయముగా",
+    "ētat = this · hi = indeed"
+  ],
+  "42:durlabhataraṁ": [
+    "దుర్లభ + తరమ్",
+    "durlabha + taram",
+    "దుర్లభ = పొందరాని · తరమ్ = మరింతగా",
+    "durlabha = rare · taram = more (comparative)"
+  ],
+  "42:yadīdṛśam": [
+    "యత్ + ఈదృశమ్",
+    "yat + īdṛśam",
+    "యత్ = ఏదైతే · ఈదృశమ్ = ఇటువంటిది",
+    "yat = which · īdṛśam = such/like this"
+  ],
+  "43:taṁ buddhisaṁyōgaṁ": [
+    "తమ్ + బుద్ధి + సంయోగమ్",
+    "tam + buddhi + saṁyōgam",
+    "తమ్ = ఆ · బుద్ధి = జ్ఞాన/బుద్ధి · సంయోగమ్ = సంబంధమును",
+    "tam = that · buddhi = intellect/wisdom · saṁyōgam = union/connection"
+  ],
+  "43:paurvadēhikam": [
+    "పౌర్వ + దేహికమ్",
+    "paurva + dēhikam",
+    "పౌర్వ = పూర్వ · దేహికమ్ = దేహము/జన్మకు సంబంధించినది",
+    "paurva = previous · dēhikam = belonging to the body/birth"
+  ],
+  "43:kurunandana": [
+    "కురు + నన్దన",
+    "kuru + nandana",
+    "కురు = కురువంశమునకు · నన్దన = ఆనందము కలిగించువాడా",
+    "kuru = Kuru dynasty · nandana = delight/son"
+  ],
+  "44:pūrvābhyāsēna": [
+    "పూర్వ + అభ్యాసేన",
+    "pūrva + abhyāsēna",
+    "పూర్వ = పూర్వజన్మ · అభ్యాసేన = అభ్యాసము చేత",
+    "pūrva = former · abhyāsēna = by practice"
+  ],
+  "44:tēnaiva": [
+    "తేన + ఏవ",
+    "tēna + ēva",
+    "తేన = దానిచేత · ఏవ = మాత్రమే",
+    "tēna = by that · ēva = alone"
+  ],
+  "44:hyavaśō'pi saḥ": [
+    "హి + అవశః + అపి + సః",
+    "hi + avaśaḥ + api + saḥ",
+    "హి = నిశ్చయముగా · అవశః = తన ఆధీనంలో లేకున్నా · అపి = కూడా · సః = అతడు",
+    "hi = indeed · avaśaḥ = helplessly/involuntarily · api = even · saḥ = he"
+  ],
+  "44:jijñāsurapi": [
+    "జిజ్ఞాసుః + అపి",
+    "jijñāsuḥ + api",
+    "జిజ్ఞాసుః = తెలుసుకోగోరువాడు · అపి = కూడా",
+    "jijñāsuḥ = inquirer/seeker · api = even"
+  ],
+  "44:śabdabrahmātivartatē": [
+    "శబ్ద + బ్రహ్మ + అతివర్తతే",
+    "śabda + brahma + ativartatē",
+    "శబ్ద = వేదశబ్ద · బ్రహ్మ = బ్రహ్మమును (కామ్యకర్మలను) · అతివర్తతే = అధిగమించును",
+    "śabda = Vedic word/ritual · brahma = scripture · ativartatē = transcends"
+  ],
+  "45:prayatnādyatamānastu": [
+    "ప్రయత్నాత్ + యతమానః + తు",
+    "prayatnāt + yatamānaḥ + tu",
+    "ప్రయత్నాత్ = ప్రయత్నముతో · యతమానః = కృషిచేయువాడు · తు = అయితే",
+    "prayatnāt = with effort · yatamānaḥ = striving · tu = but"
+  ],
+  "45:saṁśuddhakilbiṣaḥ": [
+    "సంశుద్ధ + కిల్బిషః",
+    "saṁśuddha + kilbiṣaḥ",
+    "సంశుద్ధ = పూర్తిగా శుద్ధమైన · కిల్బిషః = పాపము గలవాడు",
+    "saṁśuddha = thoroughly cleansed · kilbiṣaḥ = sins/impurities"
+  ],
+  "45:anēkajanmasaṁsiddhaḥ": [
+    "అనేక + జన్మ + సంసిద్ధః",
+    "anēka + janma + saṁsiddhaḥ",
+    "అనేక = అనేక · జన్మ = జన్మలలో · సంసిద్ధః = సిద్ధిపొందినవాడు",
+    "anēka = many · janma = births · saṁsiddhaḥ = perfected"
+  ],
+  "46:tapasvibhyō'dhikō yōgī": [
+    "తపస్విభ్యః + అధికః + యోగీ",
+    "tapasvibhyaḥ + adhikaḥ + yōgī",
+    "తపస్విభ్యః = తపస్వుల కంటే · అధికః = శ్రేష్ఠుడు · యోగీ = యోగి",
+    "tapasvibhyaḥ = than ascetics · adhikaḥ = greater · yōgī = yogi"
+  ],
+  "46:jñānibhyō'pi": [
+    "జ్ఞానిభ్యః + అపి",
+    "jñānibhyaḥ + api",
+    "జ్ఞానిభ్యః = జ్ఞానుల కంటే · అపి = కూడా",
+    "jñānibhyaḥ = than scholars/gnostics · api = even"
+  ],
+  "46:matō'dhikaḥ": [
+    "మతః + అధికః",
+    "mataḥ + adhikaḥ",
+    "మతః = భావింపబడ్డాడు · అధికః = శ్రేష్ఠుడు",
+    "mataḥ = considered · adhikaḥ = superior"
+  ],
+  "46:karmibhyaścādhikō yōgī": [
+    "కర్మిభ్యః + చ + అధికః + యోగీ",
+    "karmibhyaḥ + ca + adhikaḥ + yōgī",
+    "కర్మిభ్యః = కర్మికుల కంటే · చ = మరియు · అధికః = శ్రేష్ఠుడు · యోగీ = యోగి",
+    "karmibhyaḥ = than ritualists · ca = and · adhikaḥ = superior · yōgī = yogi"
+  ],
+  "46:tasmādyōgī": [
+    "తస్మాత్ + యోగీ",
+    "tasmāt + yōgī",
+    "తస్మాత్ = కాబట్టి · యోగీ = యోగిగా",
+    "tasmāt = therefore · yōgī = a yogi"
+  ],
+  "46:bhavārjuna": [
+    "భవ + అర్జున",
+    "bhava + arjuna",
+    "భవ = కమ్ము/అవుము · అర్జున = ఓ అర్జునా",
+    "bhava = become · arjuna = O Arjuna"
+  ],
+  "47:yōgināmapi sarvēṣāṁ": [
+    "యోగినామ్ + అపి + సర్వేషామ్",
+    "yōginām + api + sarvēṣām",
+    "యోగినామ్ = యోగులందరిలో · అపి = కూడా · సర్వేషామ్ = అందరిలో",
+    "yōginām = of yogis · api = even · sarvēṣām = of all"
+  ],
+  "47:madgatēnāntarātmanā": [
+    "మద్గతేన + అన్తః + ఆత్మనా",
+    "madgatēna + antaḥ + ātmanā",
+    "మద్గతేన = నాయందు లీనమైన · అన్తః = లోపలి · ఆత్మనా = మనస్సుతో",
+    "madgatēna = absorbed in Me · antaḥ = inner · ātmanā = self/mind"
+  ],
+  "47:sa mē yuktatamō mataḥ": [
+    "సః + మే + యుక్తతమః + మతః",
+    "saḥ + mē + yuktatamaḥ + mataḥ",
+    "సః = అతడు · మే = నాకు · యుక్తతమః = అత్యుత్తమ యోగి · మతః = అభిప్రాయము",
+    "saḥ = he · mē = by Me · yuktatamaḥ = highest yogi · mataḥ = considered"
+  ]
+};
+
     const pratipadState = {
       currentNum: 1,
       repeatCount: 3,
@@ -6518,6 +7647,11 @@
         theme: document.getElementById('pratipadThemeText'),
         line1: document.getElementById('pratipadLine1'),
         line2: document.getElementById('pratipadLine2'),
+        origLabel: document.getElementById('pratipadOrigLabel'),
+        flowBox: document.getElementById('pratipadChantingFlowBox'),
+        flowLabel: document.getElementById('pratipadFlowLabel'),
+        flowGrid: document.getElementById('pratipadFlowGrid'),
+        flowPlayFullBtn: document.getElementById('pratipadFlowPlayFullBtn'),
         tbody: document.getElementById('pratipadTableBody'),
         tableWrap: document.getElementById('pratipadTableWrap'),
         meaningLabel: document.getElementById('pratipadMeaningLabel'),
@@ -6554,10 +7688,69 @@
 
       pEl.numLabel.textContent = isEn ? `Śloka ${num} of ${maxN}` : `శ్లోకము ${num} / ${maxN}`;
       pEl.theme.textContent = view.theme || '';
+      if (pEl.origLabel) pEl.origLabel.textContent = isEn ? 'Original Śloka' : 'మూల శ్లోకము (Original Śloka)';
       pEl.line1.textContent = view.line1Text || '';
       pEl.line2.textContent = view.line2Text || '';
       pEl.meaningLabel.textContent = isEn ? 'Full Meaning' : 'తాత్పర్యము (Full Meaning)';
       pEl.meaningText.textContent = view.meaning || '';
+
+      // Render Chanting Flow (4 rhythmic pādas with breath/pause markers + exact teacher audio buttons)
+      if (pEl.flowLabel) {
+        pEl.flowLabel.textContent = isEn
+          ? 'Chanting Flow · 4 Pādas (pause at | and ||)'
+          : 'పఠన క్రమము · 4 పాదములు (| వద్ద చిన్న విరామం, || వద్ద పూర్తి విరామం)';
+      }
+      if (pEl.flowPlayFullBtn) {
+        pEl.flowPlayFullBtn.textContent = isEn ? '▶ Play Full Śloka' : '▶ పూర్తి శ్లోకం వినండి';
+        pEl.flowPlayFullBtn.onclick = () => {
+          playTeacherSegment(item.audio.fullStart, item.audio.fullEnd, `Śloka ${num}`, 1);
+        };
+      }
+      if (pEl.flowGrid) {
+        pEl.flowGrid.innerHTML = '';
+        const quarters = getItemQuarterTexts(item);
+        const timings = getItemPadaTimings(item);
+        const pauseMarkers = ['', ' |', '', ' ||'];
+        quarters.forEach((qText, qi) => {
+          const card = document.createElement('div');
+          card.className = 'flex items-start justify-between gap-2 rounded-lg bg-white border border-saffron-500/25 px-3 py-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)]';
+
+          const left = document.createElement('div');
+          left.className = 'min-w-0 flex-1 space-y-0.5';
+
+          const tag = document.createElement('span');
+          tag.className = 'inline-block text-[10px] font-bold uppercase tracking-wider text-saffron-700';
+          tag.textContent = isEn ? `Q${qi + 1} · Pāda ${qi + 1}` : `పాదం ${qi + 1} (Q${qi + 1})`;
+
+          const txt = document.createElement('div');
+          txt.className = 'text-sm sm:text-[15px] font-semibold text-maroon-900 leading-snug ' + (isEn ? '' : 'telugu-serif');
+          const marker = pauseMarkers[qi] ? `<span class="text-saffron-700 font-bold">${pauseMarkers[qi]}</span>` : '';
+          txt.innerHTML = highlightMahapranasHtml(qText, state.language) + marker;
+
+          left.appendChild(tag);
+          left.appendChild(txt);
+
+          const playBtn = document.createElement('button');
+          playBtn.type = 'button';
+          playBtn.className = 'shrink-0 mt-0.5 w-7 h-7 rounded-full bg-saffron-100 hover:bg-saffron-200 text-maroon-900 border border-saffron-500/35 text-xs font-bold flex items-center justify-center transition active:scale-95';
+          playBtn.setAttribute('aria-label', `Play Śloka ${num} Pāda ${qi + 1}`);
+          playBtn.title = isEn ? `Play Q${qi + 1}` : `పాదం ${qi + 1} వినండి`;
+          playBtn.textContent = '▶';
+          const seg = timings && timings[qi];
+          if (seg && seg.length === 2) {
+            playBtn.addEventListener('click', () => {
+              playTeacherSegment(seg[0], seg[1], `Śloka ${num} Q${qi + 1}`, 1);
+            });
+          } else {
+            playBtn.disabled = true;
+            playBtn.classList.add('opacity-40');
+          }
+
+          card.appendChild(left);
+          card.appendChild(playBtn);
+          pEl.flowGrid.appendChild(card);
+        });
+      }
 
       const entries = (typeof PRATIPADARTHA_DATA !== 'undefined' && PRATIPADARTHA_DATA[String(num)]) || [];
       pEl.tbody.innerHTML = '';
@@ -6567,14 +7760,42 @@
         pEl.tableWrap.classList.remove('hidden');
         entries.forEach((row) => {
           const [wTe, wEn, mTe, mEn] = row;
+          const bKey = `${num}:${wEn}`;
+          const bd = (typeof PRATIPADARTHA_BREAKDOWNS !== 'undefined' && PRATIPADARTHA_BREAKDOWNS[bKey]) || null;
+
           const tr = document.createElement('tr');
           tr.className = 'hover:bg-saffron-50/50 transition';
+
           const tdW = document.createElement('td');
-          tdW.className = 'py-2 px-3 font-semibold text-maroon-900 align-top whitespace-nowrap ' + (isEn ? '' : 'telugu-serif');
-          tdW.textContent = isEn ? wEn : wTe;
+          tdW.className = 'py-2.5 px-3 align-top';
+
+          const wMain = document.createElement('div');
+          wMain.className = 'font-semibold text-maroon-900 ' + (isEn ? '' : 'telugu-serif');
+          wMain.textContent = isEn ? wEn : wTe;
+          tdW.appendChild(wMain);
+
+          if (bd) {
+            const wSplit = document.createElement('div');
+            wSplit.className = 'mt-1 inline-flex flex-wrap items-center gap-1 rounded-md bg-saffron-50 border border-saffron-500/25 px-2 py-0.5 text-[11px] sm:text-xs font-medium text-saffron-900 ' + (isEn ? '' : 'telugu-serif');
+            wSplit.textContent = `↳ ${isEn ? bd[1] : bd[0]}`;
+            tdW.appendChild(wSplit);
+          }
+
           const tdM = document.createElement('td');
-          tdM.className = 'py-2 px-3 text-indigoDeep-900 align-top';
-          tdM.textContent = isEn ? mEn : mTe;
+          tdM.className = 'py-2.5 px-3 text-indigoDeep-900 align-top';
+
+          const mMain = document.createElement('div');
+          mMain.className = 'leading-snug';
+          mMain.textContent = isEn ? mEn : mTe;
+          tdM.appendChild(mMain);
+
+          if (bd) {
+            const mSub = document.createElement('div');
+            mSub.className = 'mt-1 text-[11px] sm:text-xs text-maroon-800/80 bg-ivory-50 border-l-2 border-saffron-500/60 pl-2 py-0.5 leading-relaxed';
+            mSub.textContent = isEn ? bd[3] : bd[2];
+            tdM.appendChild(mSub);
+          }
+
           tr.appendChild(tdW);
           tr.appendChild(tdM);
           pEl.tbody.appendChild(tr);
