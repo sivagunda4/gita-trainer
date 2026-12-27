@@ -136,9 +136,7 @@
     <header class="mb-6">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
         <div class="flex flex-wrap items-center gap-2">
-          <a href="../" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-white hover:bg-ivory-100 text-maroon-900 border border-ivory-300 transition shadow-sm">
-            ← All Chapters
-          </a>
+          
           <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-saffron-100 text-maroon-800 border border-saffron-500/30">
             శ్రీమద్భగవద్గీతా • అధ్యాయము 5 • కర్మసన్న్యాసయోగః
           </span>
@@ -168,36 +166,32 @@
 
     <!-- Primary App Mode Switcher: Learning Mode | Sloka Assembler | Fill-in-the-Blank Match -->
     <nav aria-label="Study mode switcher" class="mb-4">
-      <div class="grid grid-cols-2 sm:grid-cols-6 lg:grid-cols-11 gap-1.5 bg-white p-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="tablist">
-        <button id="appModePratipadBtn" type="button" data-app-mode="pratipad" role="tab" aria-selected="true" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
-          <span>📜</span><span>1. Pratipadārtham</span>
+      <div class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-1.5 bg-white p-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="tablist">
+        <button id="appModeLearnBtn" type="button" data-app-mode="learn" role="tab" aria-selected="true" class="app-mode-btn col-span-2 sm:col-span-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+          <span>📖</span><span>1. Learn &amp; Pratipadārtham</span>
         </button>
-        <button id="appModeLearnBtn" type="button" data-app-mode="learn" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
-          <span>📖</span><span>2. Learning Mode</span>
+        <button id="appModeAssembleBtn" type="button" data-app-mode="assemble" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+          <span>🧩</span><span>2. Assembler</span>
         </button>
-        <button id="appModeAssembleBtn" type="button" data-app-mode="assemble" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
-          <span>🧩</span><span>3. Assembler</span>
+        <button id="appModeMultiBtn" type="button" data-app-mode="multi" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+          <span>📚</span><span>3. Multi-Sloka</span>
         </button>
-        <button id="appModeMultiBtn" type="button" data-app-mode="multi" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
-          <span>📚</span><span>4. Multi-Sloka</span>
+        <button id="appModeMatchBtn" type="button" data-app-mode="match" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+          <span>🔢</span><span>4. Order by #</span>
         </button>
-        <button id="appModeMatchBtn" type="button" data-app-mode="match" role="tab" aria-selected="false" class="app-mode-btn col-span-2 sm:col-span-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
-          <span>🔢</span><span>5. Order by #</span>
+        <button id="appModeQuizBtn" type="button" data-app-mode="quiz" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+          <span>🎲</span><span>5. Random Quiz</span>
         </button>
-        <button id="appModeQuizBtn" type="button" data-app-mode="quiz" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
-          <span>🎲</span><span>6. Random Quiz</span>
+        <button id="appModeFillBtn" type="button" data-app-mode="fill" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
+          <span>🧩</span><span>6. Fill Pādas</span>
         </button>
-        <button id="appModeFillBtn" type="button" data-app-mode="fill" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
-          <span>🧩</span><span>7. Fill Pādas</span>
+        <button id="appModeMissingBtn" type="button" data-app-mode="missing" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>✍️</span><span>7. Missing Word</span></button>
+        <button id="appModeMistakeBtn" type="button" data-app-mode="mistake" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🔎</span><span>8. Spot Error</span></button>
+        <button id="appModeMultiFillBtn" type="button" data-app-mode="multifill" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🧺</span><span>9. Multi Fill</span></button>
+        <button id="appModeBridgeBtn" type="button" data-app-mode="bridge" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🔗</span><span>10. Pāda Bridge</span></button>
+        <button id="appModeMpTableBtn" type="button" data-app-mode="mpTable" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
+          <span>🔤</span><span>11. Mahāprāṇas</span>
         </button>
-        <button id="appModeMissingBtn" type="button" data-app-mode="missing" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition">
-          <span>✍️</span><span>8. Missing Word</span>
-        </button>
-        <button id="appModeMistakeBtn" type="button" data-app-mode="mistake" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition">
-          <span>🔎</span><span>9. Spot Error</span>
-        </button>
-        <button id="appModeMultiFillBtn" type="button" data-app-mode="multifill" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🧺</span><span>10. Multi Fill</span></button>
-        <button id="appModeBridgeBtn" type="button" data-app-mode="bridge" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🔗</span><span>11. Pāda Bridge</span></button>
       </div>
     </nav>
 
@@ -255,7 +249,7 @@
         <label for="slokaSelect" class="text-xs font-semibold uppercase tracking-wide text-maroon-800/75 shrink-0">
           Jump:
         </label>
-        <select id="slokaSelect" aria-label="Select Opening, any Śloka 1 to 29, or Colophon" class="w-full sm:w-72 px-3 py-2.5 rounded-xl text-sm font-medium bg-ivory-50 text-indigoDeep-900 border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-saffron-500/40"></select>
+        <select id="slokaSelect" aria-label="Select Opening, any Śloka 1 to 20, or Colophon" class="w-full sm:w-72 px-3 py-2.5 rounded-xl text-sm font-medium bg-ivory-50 text-indigoDeep-900 border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-saffron-500/40"></select>
       </div>
 
       <button id="orderToggleBtn" type="button" aria-pressed="false" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium border transition bg-ivory-50 hover:bg-ivory-100 text-maroon-900 border-ivory-300">
@@ -315,7 +309,7 @@
           <span id="playbackStatusPill" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-saffron-100 text-maroon-900 border border-saffron-500/30"></span>
         </div>
 
-        <!-- Repeat (1–20), Speed, Salutation & Speaker Quick-Play -->
+        <!-- Repeat (1–29), Speed, Salutation & Speaker Quick-Play -->
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-saffron-500/15">
           <div id="assemblerRepeatControls" class="flex flex-wrap items-center gap-2.5">
             <span class="text-xs font-semibold text-maroon-900">Repeat:</span>
@@ -345,13 +339,14 @@
 
       <!-- LEARNING MODE PANEL (Full text, 1/4 + 1/2 + Full synced audio, Mahāprāṇa spotlight) -->
       
-      <!-- ================= 1. PRATIPADARTHAM MODE ================= -->
-      <section id="pratipadModePanel" class="space-y-5">
-        <div class="bg-ivory-100/85 border border-ivory-300 rounded-2xl p-4 space-y-3">
+      
+      <section id="learningModePanel" class="mb-6 space-y-5">
+        <!-- Optional Continuous Range Sequence & Read-Aloud Bar (idle until explicitly clicked) -->
+        <div class="bg-ivory-100/85 border border-ivory-300 rounded-2xl p-3.5 sm:p-4 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
-              <h2 class="text-base sm:text-lg font-bold text-maroon-900">1. Pratipadārtham &amp; Meaning</h2>
-              <p class="text-xs text-indigoDeep-800/75">Each repeat (1–10×) plays the teacher śloka recording, then reads each Sanskrit word, its meaning, and the full meaning aloud.</p>
+              <h2 class="text-base sm:text-lg font-bold text-maroon-900">1. Learn &amp; Pratipadārtham</h2>
+              <p class="text-xs text-indigoDeep-800/75">Study the original śloka, highlight Mahāprāṇas, play quarter/half/full audio, or click any word in the table to hear your teacher pronounce it. Continuous playback only runs when you start it.</p>
             </div>
             <span id="pratipadStatusPill" class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-white border border-ivory-300 text-maroon-900">Ready</span>
           </div>
@@ -380,7 +375,7 @@
                 <option value="10">10×</option>
               </select>
             </label>
-            <button id="pratipadStartSeqBtn" type="button" class="px-4 h-9 rounded-xl text-xs font-bold bg-maroon-800 text-white hover:bg-maroon-900 shadow-sm transition">▶ Play Range Sequence</button>
+            <button id="pratipadStartSeqBtn" type="button" class="px-3.5 h-9 rounded-xl text-xs font-bold bg-maroon-800 text-white hover:bg-maroon-900 shadow-sm transition">▶ Play Range Sequence</button>
             <button id="pratipadPlayOneBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-saffron-600 text-white hover:bg-saffron-700 transition">▶ This Śloka</button>
             <button id="pratipadReadOnlyBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-forest-100 text-forest-800 border border-forest-700/30 hover:bg-forest-50 transition">🔊 Read Meanings</button>
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9 cursor-pointer select-none">
@@ -389,54 +384,11 @@
             </label>
             <button id="pratipadStopBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-200 text-maroon-900 hover:bg-ivory-300 transition">■ Stop</button>
           </div>
-        </div>
-
-        <!-- Active Śloka Card -->
-        <div id="pratipadCard" class="bg-white border-2 border-saffron-500/35 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-ivory-200">
-            <div>
-              <span id="pratipadNumLabel" class="text-xs font-bold uppercase tracking-wider text-saffron-700">Śloka 1</span>
-              <h3 id="pratipadThemeText" class="text-sm sm:text-base font-bold text-maroon-900 mt-0.5"></h3>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button id="pratipadPrevBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-100 text-maroon-900 border border-ivory-300 hover:bg-ivory-200 transition">← Prev</button>
-              <button id="pratipadNextBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-100 text-maroon-900 border border-ivory-300 hover:bg-ivory-200 transition">Next →</button>
-            </div>
+          <div class="hidden">
+            <button id="learnPlayRangeBtn" type="button"></button>
+            <button id="learnStopRangeBtn" type="button"></button>
+            <span id="learnSeqStatus"></span>
           </div>
-
-          <div id="pratipadVerseBox" class="rounded-xl p-3.5 sm:p-4 bg-ivory-50 border border-ivory-200 space-y-1.5">
-            <p id="pratipadLine1" class="text-base sm:text-lg font-semibold text-maroon-900 telugu-serif leading-relaxed"></p>
-            <p id="pratipadLine2" class="text-base sm:text-lg font-semibold text-maroon-900 telugu-serif leading-relaxed"></p>
-          </div>
-
-          <!-- Word-by-word Meaning Table -->
-          <div id="pratipadTableWrap" class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="border-b border-ivory-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-maroon-800/75 bg-ivory-50">
-                  <th class="py-2 px-3 rounded-tl-lg">Word (పదం)</th>
-                  <th class="py-2 px-3 rounded-tr-lg">Meaning (అర్థం)</th>
-                </tr>
-              </thead>
-              <tbody id="pratipadTableBody" class="divide-y divide-ivory-200 text-sm"></tbody>
-            </table>
-          </div>
-
-          <!-- Full Śloka Meaning -->
-          <div class="rounded-xl p-3.5 bg-forest-50 border border-forest-700/25">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-forest-800 mb-1" id="pratipadMeaningLabel">తాత్పర్యము (Full Meaning)</div>
-            <p id="pratipadMeaningText" class="text-sm text-indigoDeep-900 leading-relaxed"></p>
-          </div>
-        </div>
-      </section>
-      <section id="learningModePanel" class="hidden mb-6 space-y-5">
-        <!-- Range Auto-Advance Sequence Bar (uses active From/To range & Full repeat count) -->
-        <div class="rounded-2xl p-3.5 bg-gradient-to-r from-forest-700/5 via-ivory-50 to-saffron-500/10 border border-forest-700/25 flex flex-wrap items-center justify-between gap-2.5">
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="learnPlayRangeBtn" type="button" class="px-4 py-2 rounded-xl bg-forest-700 hover:bg-forest-600 text-white text-xs sm:text-sm font-bold shadow-sm transition active:scale-95">▶ Play Selected Range (Repeat Full ×)</button>
-            <button id="learnStopRangeBtn" type="button" class="px-3.5 py-2 rounded-xl bg-ivory-200 hover:bg-ivory-300 text-maroon-900 text-xs sm:text-sm font-bold transition active:scale-95">■ Stop</button>
-          </div>
-          <span id="learnSeqStatus" class="text-xs font-semibold text-maroon-800 px-2.5 py-1 rounded-full bg-white/80 border border-ivory-300">Ready — repeats each śloka in the selected range</span>
         </div>
         <!-- Mahāprāṇa Spotlight Card (Unforgettable) -->
         <div class="rounded-2xl p-4 bg-gradient-to-r from-rose-50 via-amber-50 to-saffron-50 border-2 border-rose-300/70 shadow-sm">
@@ -629,6 +581,48 @@
             <span id="learnMeaningTag" class="text-xs font-semibold text-forest-700"></span>
           </div>
           <p id="learnMeaningText" class="telugu-text text-base sm:text-lg text-indigoDeep-900"></p>
+        </div>
+      
+        <!-- Word-by-Word Pratipadārtham Table & Full Meaning (Synced with Śloka & Teacher Voice) -->
+        <div id="pratipadCard" class="bg-white border-2 border-saffron-500/30 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-ivory-200">
+            <div>
+              <span id="pratipadNumLabel" class="text-xs font-bold uppercase tracking-wider text-saffron-700">Śloka 1</span>
+              <h3 id="pratipadTableHeading" class="text-sm sm:text-base font-bold text-maroon-900 mt-0.5">Pratipadārtham (Click any word to hear teacher's voice)</h3>
+            </div>
+            <span id="pratipadHintBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-saffron-50 text-saffron-900 border border-saffron-500/30">♪ Teacher voice per word</span>
+          </div>
+
+          <div id="pratipadEmptyNotice" class="hidden rounded-xl p-3.5 bg-ivory-50 border border-ivory-200 text-sm text-indigoDeep-800/80">
+            Word-by-word Pratipadārtham is available for ślokas 1–29. Use the synced audio controls above to listen to this salutation.
+          </div>
+
+          <div id="pratipadTableWrap" class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-ivory-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-maroon-800/75 bg-ivory-50">
+                  <th class="py-2 px-3 rounded-tl-lg w-[46%] sm:w-[42%]">Word &amp; Breakdown (పదం · పదవిభాగం)</th>
+                  <th class="py-2 px-3 rounded-tr-lg">Meaning &amp; Sub-word Meanings (అర్థం)</th>
+                </tr>
+              </thead>
+              <tbody id="pratipadTableBody" class="divide-y divide-ivory-200 text-sm"></tbody>
+            </table>
+          </div>
+
+          <!-- Full Śloka Meaning -->
+          <div class="rounded-xl p-3.5 bg-forest-50 border border-forest-700/25">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-forest-800 mb-1" id="pratipadMeaningLabel">తాత్పర్యము (Full Meaning)</div>
+            <p id="pratipadMeaningText" class="text-sm text-indigoDeep-900 leading-relaxed"></p>
+          </div>
+
+          <!-- Hidden legacy IDs so references never null-crash -->
+          <div class="hidden">
+            <h3 id="pratipadThemeText"></h3>
+            <button id="pratipadPrevBtn" type="button"></button>
+            <button id="pratipadNextBtn" type="button"></button>
+            <div id="pratipadVerseBox"><div id="pratipadOrigLabel"></div><p id="pratipadLine1"></p><p id="pratipadLine2"></p></div>
+            <div id="pratipadChantingFlowBox"><div id="pratipadFlowLabel"></div><button id="pratipadFlowPlayFullBtn" type="button"></button><div id="pratipadFlowGrid"></div></div>
+          </div>
         </div>
       </section>
 
@@ -877,36 +871,15 @@
       </section>
 
       <section id="missingModePanel" class="hidden space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25">
-          <div><h3 class="text-sm sm:text-base font-bold text-maroon-900">Missing Word</h3><p class="text-xs sm:text-sm text-indigoDeep-800/80">Choose the word that completes the verse.</p></div>
-          <button id="missingNextBtn" type="button" disabled class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-saffron-600 text-white transition disabled:opacity-50 disabled:cursor-not-allowed">Next Question</button>
-        </div>
-        <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300">
-          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From śloka #<input id="missingFromInput" type="number" min="1" max="29" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label>
-          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To śloka #<input id="missingToInput" type="number" min="1" max="29" value="29" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label>
-          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions<input id="missingCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label>
-          <button id="missingStartBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-maroon-800 text-white">Start Game</button>
-        </div>
-        <h4 id="missingPrompt" class="text-lg font-bold text-maroon-900"></h4>
-        <div id="missingVerse" class="p-4 rounded-xl bg-white border border-ivory-300 telugu-serif text-lg leading-relaxed text-maroon-900"></div>
-        <div id="missingChoices" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-        <p id="missingFeedback" aria-live="polite" class="min-h-6 text-sm font-semibold"></p>
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25"><div><h3 class="text-sm sm:text-base font-bold text-maroon-900">Missing Word</h3><p class="text-xs sm:text-sm text-indigoDeep-800/80">Choose the word that completes the verse.</p></div><button id="missingNextBtn" type="button" disabled class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-saffron-600 text-white transition disabled:opacity-50 disabled:cursor-not-allowed">Next Question</button></div>
+        <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300"><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From śloka #<input id="missingFromInput" type="number" min="1" max="29" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To śloka #<input id="missingToInput" type="number" min="1" max="29" value="29" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions<input id="missingCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><button id="missingStartBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-maroon-800 text-white">Start Game</button></div>
+        <h4 id="missingPrompt" class="text-lg font-bold text-maroon-900"></h4><div id="missingVerse" class="p-4 rounded-xl bg-white border border-ivory-300 telugu-serif text-lg leading-relaxed text-maroon-900"></div><div id="missingChoices" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div><p id="missingFeedback" aria-live="polite" class="min-h-6 text-sm font-semibold"></p>
       </section>
 
       <section id="mistakeModePanel" class="hidden space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25">
-          <div><h3 class="text-sm sm:text-base font-bold text-maroon-900">Spot the Mistake</h3><p class="text-xs sm:text-sm text-indigoDeep-800/80">One word has been changed. Tap the word that doesn’t belong.</p></div>
-          <button id="mistakeNextBtn" type="button" disabled class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-saffron-600 text-white transition disabled:opacity-50 disabled:cursor-not-allowed">Next Question</button>
-        </div>
-        <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300">
-          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From śloka #<input id="mistakeFromInput" type="number" min="1" max="29" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label>
-          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To śloka #<input id="mistakeToInput" type="number" min="1" max="29" value="29" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label>
-          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions<input id="mistakeCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label>
-          <button id="mistakeStartBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-maroon-800 text-white">Start Game</button>
-        </div>
-        <h4 id="mistakePrompt" class="text-lg font-bold text-maroon-900"></h4>
-        <div id="mistakeVerse" class="p-4 rounded-xl bg-white border border-ivory-300 telugu-serif text-lg leading-relaxed text-maroon-900 space-y-2"></div>
-        <p id="mistakeFeedback" aria-live="polite" class="min-h-6 text-sm font-semibold"></p>
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25"><div><h3 class="text-sm sm:text-base font-bold text-maroon-900">Spot the Mistake</h3><p class="text-xs sm:text-sm text-indigoDeep-800/80">One word has been changed. Tap the word that doesn’t belong.</p></div><button id="mistakeNextBtn" type="button" disabled class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-saffron-600 text-white transition disabled:opacity-50 disabled:cursor-not-allowed">Next Question</button></div>
+        <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300"><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From śloka #<input id="mistakeFromInput" type="number" min="1" max="29" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To śloka #<input id="mistakeToInput" type="number" min="1" max="29" value="29" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions<input id="mistakeCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><button id="mistakeStartBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-maroon-800 text-white">Start Game</button></div>
+        <h4 id="mistakePrompt" class="text-lg font-bold text-maroon-900"></h4><div id="mistakeVerse" class="p-4 rounded-xl bg-white border border-ivory-300 telugu-serif text-lg leading-relaxed text-maroon-900 space-y-2"></div><p id="mistakeFeedback" aria-live="polite" class="min-h-6 text-sm font-semibold"></p>
       </section>
 
       <section id="multiFillModePanel" class="hidden space-y-5">
@@ -924,7 +897,7 @@
 
       <section id="bridgeModePanel" class="hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25"><div><h3 class="text-sm sm:text-base font-bold text-maroon-900">Pāda Bridge</h3><p class="text-xs sm:text-sm text-indigoDeep-800/80">Listen to the ending pāda and choose the next verse’s opening.</p></div><div class="flex gap-2"><button id="bridgeReplayBtn" type="button" disabled class="px-3 py-2 rounded-lg bg-white border border-ivory-300 text-sm font-semibold disabled:opacity-50">▶ Replay Anchor</button><button id="bridgeNextBtn" type="button" disabled class="px-4 py-2 rounded-lg bg-saffron-600 text-white font-semibold disabled:opacity-50">Next Bridge</button></div></div>
-        <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300"><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From verse #<input id="bridgeFromInput" type="number" min="1" max="28" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To verse #<input id="bridgeToInput" type="number" min="1" max="28" value="28" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions<input id="bridgeCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Answer time<select id="bridgeTimeLimitInput" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold"><option value="15">15 s</option><option value="20">20 s</option><option value="30" selected>30 s</option><option value="45">45 s</option></select></label><button id="bridgeStartBtn" type="button" class="px-4 py-2 rounded-lg bg-maroon-800 text-white font-semibold">Start Bridges</button></div>
+        <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300"><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From verse #<input id="bridgeFromInput" type="number" min="1" max="19" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To verse #<input id="bridgeToInput" type="number" min="1" max="19" value="19" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions<input id="bridgeCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Answer time<select id="bridgeTimeLimitInput" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold"><option value="15">15 s</option><option value="20">20 s</option><option value="30" selected>30 s</option><option value="45">45 s</option></select></label><button id="bridgeStartBtn" type="button" class="px-4 py-2 rounded-lg bg-maroon-800 text-white font-semibold">Start Bridges</button></div>
         <h4 id="bridgePrompt" class="text-lg font-bold text-maroon-900"></h4>
         <div class="flex items-center gap-3"><div class="h-2.5 flex-1 rounded-full bg-ivory-200 border border-ivory-300 overflow-hidden"><div id="bridgeTimerBar" class="h-full w-0 bg-saffron-600 transition-[width] duration-100"></div></div><span id="bridgeTimerLabel" class="w-12 text-right text-xs font-bold text-maroon-900">Listen…</span></div>
         <div id="bridgeAnchor" class="rounded-xl p-4 bg-white border-2 border-maroon-800/20"><div id="bridgeAnchorLabel" class="mb-1 text-xs font-bold uppercase tracking-wider text-saffron-700"></div><p id="bridgeAnchorText" class="telugu-serif text-lg sm:text-xl font-semibold text-maroon-900"></p></div>
@@ -953,7 +926,7 @@
           <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-ivory-300/70">
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900">
               <span>Start #:</span>
-              <input id="multiStartInput" type="number" min="1" max="29" value="1" class="w-16 h-9 px-2 rounded-xl border border-ivory-300 bg-white text-center text-sm font-bold text-maroon-900 focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+              <input id="multiStartInput" type="number" min="1" max="20" value="1" class="w-16 h-9 px-2 rounded-xl border border-ivory-300 bg-white text-center text-sm font-bold text-maroon-900 focus:outline-none focus:ring-2 focus:ring-saffron-500" />
             </label>
             <button id="multiLoadSeqBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-maroon-900 hover:bg-ivory-50 transition">Load Consecutive</button>
             <button id="multiLoadRandBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-saffron-100 border border-saffron-500/40 text-maroon-900 hover:bg-saffron-500/20 transition">🎲 Random Set</button>
@@ -992,6 +965,73 @@
 
         <!-- Selected Sloka Assembly Slots -->
         <div id="multiSlotsContainer" class="space-y-3.5"></div>
+      </section>
+    
+      <!-- ================= PRATIPADARTHAM (WORD-BY-WORD MEANING) MODE ================= -->
+          
+      <!-- ================= MAHAPRANA WORDS TABLE MODE ================= -->
+      <section id="mahapranaTablePanel" class="hidden space-y-4">
+        <div class="bg-ivory-100/80 border border-ivory-300 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-maroon-900">11. Mahāprāṇa Words Table</h2>
+              <p class="text-xs text-indigoDeep-800/75">Every word containing aspirated consonants (మహాప్రాణాక్షరాలు) across this chapter, with line audio.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-xl bg-white border border-ivory-300 font-bold text-maroon-900">
+                Words: <span id="mpTableWordCount" class="text-saffron-700">0</span>
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-white border border-ivory-300 font-bold text-maroon-900">
+                Total Mahāprāṇas: <span id="mpTableTotalCount" class="text-maroon-800">0</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-ivory-300/70">
+            <input id="mpTableSearch" type="search" placeholder="Filter words or śloka..." class="flex-1 min-w-[160px] max-w-xs h-9 px-3 rounded-xl border border-ivory-300 bg-white text-sm text-indigoDeep-900 focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9 cursor-pointer">
+              <input id="mpTableScopeAll" type="checkbox" checked class="accent-maroon-800" />
+              <span>Entire chapter</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-900 bg-white border border-rose-300/80 rounded-xl px-2.5 h-9 cursor-pointer select-none">
+              <input id="mpTableHighlightToggle" type="checkbox" checked class="w-4 h-4 accent-rose-700 rounded" />
+              <span>Highlight Mahāprāṇas</span>
+            </label>
+            <div class="inline-flex items-center gap-1 bg-white border border-ivory-300 rounded-xl px-2 h-9">
+              <span class="text-xs font-bold text-maroon-900 mr-0.5">Repeat:</span>
+              <button id="mpRepMinusBtn" type="button" aria-label="Decrease repeat" class="w-6 h-6 rounded-lg bg-ivory-100 hover:bg-ivory-200 font-bold text-maroon-900 text-sm transition">−</button>
+              <input id="mpRepInput" type="number" min="1" max="20" value="3" aria-label="Mahaprana repeat count 1 to 20" class="w-9 text-center text-sm font-bold text-maroon-900 bg-transparent focus:outline-none" />
+              <button id="mpRepPlusBtn" type="button" aria-label="Increase repeat" class="w-6 h-6 rounded-lg bg-ivory-100 hover:bg-ivory-200 font-bold text-maroon-900 text-sm transition">+</button>
+              <span class="text-xs font-bold text-maroon-800/70">×</span>
+            </div>
+            <button id="mpTablePlayAllBtn" type="button" class="px-3.5 h-9 rounded-xl text-xs font-bold bg-saffron-600 text-white hover:bg-saffron-700 shadow-sm transition">▶ Play All</button>
+            <button id="mpTableStopBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-200 text-maroon-900 hover:bg-ivory-300 transition">■ Stop Audio</button>
+            <span id="mpTablePlayStatus" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-saffron-100 text-maroon-900 border border-saffron-500/40"></span>
+          </div>
+
+          <div id="mpLetterFilters" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+
+        <div class="bg-white border border-ivory-300 rounded-2xl shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-maroon-800 text-ivory-50 text-xs uppercase tracking-wider">
+                  <th class="py-2.5 px-3 font-bold w-10">#</th>
+                  <th class="py-2.5 px-3 font-bold whitespace-nowrap">Śloka</th>
+                  <th class="py-2.5 px-3 font-bold">Word</th>
+                  <th class="py-2.5 px-3 font-bold whitespace-nowrap">Mahāprāṇa(s)</th>
+                  <th class="py-2.5 px-3 font-bold text-center whitespace-nowrap">Count</th>
+                  <th class="py-2.5 px-3 font-bold text-center whitespace-nowrap">Line / Audio</th>
+                </tr>
+              </thead>
+              <tbody id="mpTableBody" class="divide-y divide-ivory-200"></tbody>
+            </table>
+          </div>
+          <div id="mpTableEmpty" class="hidden p-6 text-center text-sm text-indigoDeep-800/70">
+            No matching mahāprāṇa words found for this filter.
+          </div>
+        </div>
       </section>
     </main>
 
@@ -2051,7 +2091,7 @@
         number: 18,
         theme: 'పండితుల సమదర్శనము',
         line1Text: 'విద్యావినయసమ్పన్నే బ్రాహ్మణే గవి హస్తిని',
-        line2Text: 'శుని చైవ శ్వపాకే చ పణ్డితాః సమదర్శినః',
+        line2Text: 'శుని చైవ శశ్వపాకే చ పణ్డితాః సమదర్శినః',
         meaning: 'విద్యావినయసంపన్నుడైన బ్రాహ్మణునియందు, ఆవుయందు, ఏనుగునందు, కుక్కయందు, శ్వపచునియందు పండితులు సమదృష్టి కలిగి ఉంటారు.'
       },
       {
@@ -2316,7 +2356,7 @@
     };
 
     const state = {
-      appMode: 'pratipad', // 'learn' | 'assemble' | 'match'
+      appMode: 'learn', // 'learn' | 'assemble' | 'match'
       learnLayout: 'quarters', // 'whole' | 'halves' | 'quarters'
       language: 'te', // 'te' | 'en'
       highlightMahapranas: true,
@@ -2685,6 +2725,7 @@
         el.padaTexts[idx].querySelectorAll('.sync-word').forEach((w) => w.classList.remove('sync-word-active'));
         if (isAct) highlightWordAtFraction(el.padaTexts[idx], frac);
       });
+          if (item && item.kind === 'sloka' && typeof highlightPratipadRowForTime === 'function') highlightPratipadRowForTime(curTime, item);
     }
 
     function playTeacherSegment(startSec, endSec, label, reps = getRepeatCount(), onComplete = null) {
@@ -3571,12 +3612,16 @@
       el.halfTime2.textContent = `${formatTime(item.audio.l2Start)}–${formatTime(item.audio.l2End)}`;
       el.halfText1.innerHTML = renderSyncedWordsHtml(view.line1Text, state.language);
       el.halfText2.innerHTML = renderSyncedWordsHtml(view.line2Text, state.language);
+          if (typeof renderPratipadMode === 'function') {
+        if (item.kind === 'sloka') pratipadState.currentNum = item.number;
+        renderPratipadMode(item);
+      }
     }
 
     function clampRepeat(val) {
       const n = parseInt(val, 10);
       if (Number.isNaN(n)) return 1;
-      return Math.max(1, Math.min(20, n));
+      return Math.max(1, Math.min(29, n));
     }
     function getQRepeat(qIdx) {
       const inputs = [el.repQ1Input, el.repQ2Input, el.repQ3Input, el.repQ4Input];
@@ -4358,12 +4403,15 @@
           const isChangedWord = lineIndex === mistakeState.targetLine && wordIndex === mistakeState.targetIndex;
           const button = document.createElement('button');
           button.type = 'button';
-          button.className = mistakeState.solved ? 'telugu-serif text-left text-maroon-900' : 'telugu-serif text-left text-maroon-900 border-b border-dashed border-ivory-400 hover:bg-saffron-50';
+          button.className = mistakeState.solved
+            ? 'telugu-serif text-left text-maroon-900'
+            : 'telugu-serif text-left text-maroon-900 border-b border-dashed border-ivory-400 hover:bg-saffron-50';
           button.textContent = isChangedWord && !mistakeState.solved ? mistakeState.replacement : word;
           button.disabled = mistakeState.solved || mistakeState.slokaNum === null;
           button.addEventListener('click', () => {
-            if (isChangedWord) completePracticeQuestion(mistakeState, renderMistakeMode);
-            else {
+            if (isChangedWord) {
+              completePracticeQuestion(mistakeState, renderMistakeMode);
+            } else {
               mistakeState.feedback = 'That word is correct. Keep looking.';
               renderMistakeMode();
             }
@@ -4487,7 +4535,8 @@
 
     function returnMultiFillTile(tileId, slokaNum, wordIndex) {
       const verse = multiFillState.verses[slokaNum];
-      if (!verse || verse.solved || verse.placements[wordIndex] !== tileId) return;
+      if (!verse || verse.solved) return;
+      if (verse.placements[wordIndex] !== tileId) return;
       delete verse.placements[wordIndex];
       if (!multiFillState.bank.includes(tileId)) multiFillState.bank.push(tileId);
       multiFillState.checked = false;
@@ -4543,8 +4592,11 @@
     }
 
     function renderMultiFillMode() {
-      if (!document.getElementById('multiFillModePanel')) return;
-      if (multiFillState.slokaNums.length && multiFillState.puzzleLanguage !== state.language) buildMultiFillPuzzle(multiFillState.slokaNums);
+      const panel = document.getElementById('multiFillModePanel');
+      if (!panel) return;
+      if (multiFillState.slokaNums.length && multiFillState.puzzleLanguage !== state.language) {
+        buildMultiFillPuzzle(multiFillState.slokaNums);
+      }
       document.querySelectorAll('.multi-fill-count-btn').forEach((button) => {
         const active = Number(button.dataset.multifillCount) === multiFillState.count;
         button.className = `multi-fill-count-btn px-3 py-2 rounded-lg border text-sm font-bold transition ${active ? 'bg-maroon-800 text-white border-maroon-800' : 'bg-white text-maroon-900 border-ivory-300'}`;
@@ -4721,7 +4773,8 @@
       const seen = new Set([normalizePracticeWord(bridgeState.answerText)]);
       const candidates = shuffleArray(CHAPTER_SLOKAS.map((item) => item.number).filter((num) => num !== bridgeState.toNum));
       for (const num of candidates) {
-        const text = getItemQuarterTexts(getBridgeItem(num))[0];
+        const item = getBridgeItem(num);
+        const text = getItemQuarterTexts(item)[0];
         const key = normalizePracticeWord(text);
         if (key && !seen.has(key)) {
           seen.add(key);
@@ -4901,6 +4954,10 @@
       next.textContent = bridgeState.finished ? 'Session Complete' : 'Next Bridge';
     }
 
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopBridgeTimer();
+    });
+
     function renderAppModeTabs() {
       const m = state.appMode;
       const setBtn = (btn, active) => {
@@ -4909,7 +4966,7 @@
           ? 'app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition bg-maroon-800 text-white shadow-sm'
           : 'app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition text-maroon-900 hover:bg-ivory-100';
       };
-      const pratipadBtn = document.getElementById('appModePratipadBtn');
+            const pratipadBtn = document.getElementById('appModePratipadBtn');
       if (pratipadBtn) setBtn(pratipadBtn, m === 'pratipad');
       const pratipadPanel = document.getElementById('pratipadModePanel');
       if (pratipadPanel) pratipadPanel.classList.toggle('hidden', m !== 'pratipad');
@@ -4959,12 +5016,26 @@
       if (headerWrap) headerWrap.classList.toggle('hidden', hideSingleChrome);
       if (el.autoPlayToggleWrapper) el.autoPlayToggleWrapper.classList.toggle('hidden', m !== 'assemble');
       if (el.assemblerRepeatControls) el.assemblerRepeatControls.classList.toggle('hidden', m !== 'assemble');
+          const mpBtn = document.getElementById('appModeMpTableBtn');
+      if (mpBtn) setBtn(mpBtn, m === 'mpTable');
+      const mpPanel = document.getElementById('mahapranaTablePanel');
+      if (mpPanel) mpPanel.classList.toggle('hidden', m !== 'mpTable');
+      if (m === 'mpTable') {
+        if (el.bankModeToggleGroup) el.bankModeToggleGroup.classList.add('hidden');
+        if (el.singleItemNavBar) el.singleItemNavBar.classList.add('hidden');
+        if (el.mahapranaHeaderBadge) el.mahapranaHeaderBadge.classList.add('hidden');
+        const _audSec = document.querySelector('section[aria-label="Teacher recording audio controls"]');
+        if (_audSec) _audSec.classList.add('hidden');
+        const _hdrW = el.slokaNumberLabel && el.slokaNumberLabel.closest('div.pb-4');
+        if (_hdrW) _hdrW.classList.add('hidden');
+      }
     }
 
     function switchAppMode(nextMode) {
       if (state.appMode === nextMode) return;
+      if (typeof stopMpLoop === 'function') stopMpLoop();
       if (nextMode !== 'bridge') stopBridgeTimer();
-      if (typeof stopRangeSequence === 'function') stopRangeSequence();
+      if (typeof stopWordsPlayback === 'function') stopWordsPlayback();
       stopTeacherAudio();
       state.appMode = nextMode;
       renderAll();
@@ -4979,9 +5050,7 @@
       renderDropdown();
       const curItem = getCurrentItem();
       renderMahapranaBadge(curItem);
-      if (state.appMode === 'pratipad') {
-        if (typeof renderPratipadMode === 'function') renderPratipadMode();
-      } else if (state.appMode === 'learn') {
+      if (state.appMode === 'pratipad') state.appMode = 'learn'; else if (state.appMode === 'learn') {
         renderLearningMode(curItem);
       } else if (state.appMode === 'assemble') {
         renderWorkspace();
@@ -5001,6 +5070,11 @@
         renderBridgeMode();
       } else if (state.appMode === 'multi') {
         if (typeof renderMultiMode === 'function') renderMultiMode();
+      } else if (state.appMode === 'words') {
+        if (typeof renderWordsMode === 'function') renderWordsMode();
+      }
+      if (state.appMode === 'mpTable' && typeof renderMahapranaTable === 'function') {
+        renderMahapranaTable();
       }
     }
 
@@ -5858,14 +5932,6 @@
 
     bindMultiEvents();
 
-  
-    const learnAutoAdvEl = document.getElementById('learnAutoAdvanceToggle');
-    if (learnAutoAdvEl) {
-      learnAutoAdvEl.checked = Boolean(state.learnAutoAdvance);
-      learnAutoAdvEl.addEventListener('change', () => {
-        state.learnAutoAdvance = learnAutoAdvEl.checked;
-      });
-    }
   
     const PRATIPADARTHA_DATA = {
   "1": [
@@ -7194,6 +7260,11 @@
         theme: document.getElementById('pratipadThemeText'),
         line1: document.getElementById('pratipadLine1'),
         line2: document.getElementById('pratipadLine2'),
+        origLabel: document.getElementById('pratipadOrigLabel'),
+        flowBox: document.getElementById('pratipadChantingFlowBox'),
+        flowLabel: document.getElementById('pratipadFlowLabel'),
+        flowGrid: document.getElementById('pratipadFlowGrid'),
+        flowPlayFullBtn: document.getElementById('pratipadFlowPlayFullBtn'),
         tbody: document.getElementById('pratipadTableBody'),
         tableWrap: document.getElementById('pratipadTableWrap'),
         meaningLabel: document.getElementById('pratipadMeaningLabel'),
@@ -7215,52 +7286,241 @@
       }
     }
 
-    function renderPratipadMode() {
+    function clearSlokaWordHighlights() {
+      document.querySelectorAll('#learningModePanel .sync-word-active').forEach((w) => w.classList.remove('sync-word-active'));
+    }
+
+    function normalizeWordMatch(str) {
+      return (str || '').toLowerCase().replace(/[|।॥,.!?;:'"’”()\-–—\sఽ]/g, '');
+    }
+
+    function highlightSlokaWordForPratipad(wordText, entryIdx, totalEntries) {
+      clearSlokaWordHighlights();
+      const containers = [];
+      if (state.learnLayout === 'whole') {
+        if (el.wholeSlokaText) containers.push(el.wholeSlokaText);
+      } else if (state.learnLayout === 'halves') {
+        if (el.halfText1) containers.push(el.halfText1);
+        if (el.halfText2) containers.push(el.halfText2);
+      } else {
+        (el.padaTexts || []).forEach((pt) => { if (pt) containers.push(pt); });
+      }
+      const allSpans = [];
+      containers.forEach((c) => c.querySelectorAll('.sync-word').forEach((s) => allSpans.push(s)));
+      if (!allSpans.length) return;
+
+      const tokens = (wordText || '').trim().split(/\s+/).map(normalizeWordMatch).filter(Boolean);
+      let matched = false;
+      if (tokens.length > 0) {
+        allSpans.forEach((sp) => {
+          const st = normalizeWordMatch(sp.textContent);
+          if (!st) return;
+          if (tokens.some((tk) => tk === st || (tk.length >= 3 && (st.includes(tk) || tk.includes(st))))) {
+            sp.classList.add('sync-word-active');
+            matched = true;
+          }
+        });
+      }
+      if (!matched && totalEntries > 0) {
+        const approxIdx = Math.min(allSpans.length - 1, Math.floor((entryIdx / totalEntries) * allSpans.length));
+        if (allSpans[approxIdx]) allSpans[approxIdx].classList.add('sync-word-active');
+      }
+    }
+
+    function highlightPratipadRowForTime(curTime, item) {
+      if (!item || item.kind !== 'sloka') return;
+      const num = item.number;
+      const entries = (typeof PRATIPADARTHA_DATA !== 'undefined' && PRATIPADARTHA_DATA[String(num)]) || [];
+      if (!entries.length) return;
+      const ts = item.audio;
+      if (!ts) return;
+      let startBase = ts.l1Start;
+      if (AUDIO_TIMESTAMPS.speakers && AUDIO_TIMESTAMPS.speakers[String(num)]) {
+        startBase = Math.max(startBase, AUDIO_TIMESTAMPS.speakers[String(num)].end + 0.25);
+      }
+      const d1 = Math.max(0.5, ts.l1End - startBase);
+      const d2 = Math.max(0.5, ts.l2End - ts.l2Start);
+      const dTotal = d1 + d2;
+      let offset = -1;
+      if (curTime >= startBase - 0.15 && curTime <= ts.l1End + 0.08) {
+        offset = Math.max(0, Math.min(d1, curTime - startBase));
+      } else if (curTime >= ts.l2Start - 0.12 && curTime <= ts.l2End + 0.15) {
+        offset = d1 + Math.max(0, Math.min(d2, curTime - ts.l2Start));
+      } else {
+        highlightPratipadRow(-1);
+        return;
+      }
+      const frac = Math.max(0, Math.min(0.9999, offset / dTotal));
+      const weights = entries.map((r) => Math.max(2, ((r[0] || '') + '').replace(/\s+/g, '').length));
+      const totalW = weights.reduce((a, b) => a + b, 0) || entries.length;
+      const targetW = frac * totalW;
+      let acc = 0;
+      let hitIdx = entries.length - 1;
+      for (let i = 0; i < weights.length; i++) {
+        acc += weights[i];
+        if (targetW <= acc) { hitIdx = i; break; }
+      }
       const pEl = getPratipadEls();
-      if (!pEl.panel) return;
+      if (!pEl.tbody) return;
+      pEl.tbody.querySelectorAll('tr').forEach((tr, i) => {
+        const active = i === hitIdx;
+        tr.classList.toggle('bg-saffron-100', active);
+        tr.classList.toggle('ring-2', active);
+        tr.classList.toggle('ring-saffron-500', active);
+      });
+    }
+
+    async function playSinglePratipadWordInTeacherVoice(num, rowIdx, wordText, totalEntries) {
+      stopRangeSequence();
+      stopTeacherAudio();
+      const slice = getTeacherSliceForPratipadWord(num, wordText, rowIdx, totalEntries);
+      if (!slice) {
+        setPratipadStatus(`Audio slice unavailable for Śloka ${num}`, false);
+        return;
+      }
+      const token = seqEngine.runToken;
+      seqEngine.active = true;
+      seqEngine.mode = 'word';
+      highlightPratipadRow(rowIdx);
+      highlightSlokaWordForPratipad(wordText, rowIdx, totalEntries);
+      setPratipadStatus(`Śloka ${num} • Teacher voice: ${wordText}`, true);
+      await playTeacherWordSlice(slice.start, slice.end, token);
+      if (token === seqEngine.runToken) {
+        seqEngine.active = false;
+        seqEngine.mode = null;
+        highlightPratipadRow(-1);
+        clearSlokaWordHighlights();
+        setPratipadStatus(`✓ Played: ${wordText}`, true);
+      }
+    }
+
+    function renderPratipadMode(activeItemArg = null) {
+      const pEl = getPratipadEls();
+      if (!pEl.tbody) return;
       const maxN = CHAPTER_SLOKAS.length;
       if (pEl.from) pEl.from.max = String(maxN);
       if (pEl.to) pEl.to.max = String(maxN);
-      const num = Math.max(1, Math.min(maxN, pratipadState.currentNum || 1));
+      const isEn = state.language === 'en';
+      const activeItem = activeItemArg || getCurrentItem();
+      const emptyNotice = document.getElementById('pratipadEmptyNotice');
+      const tableHeading = document.getElementById('pratipadTableHeading');
+      const hintBadge = document.getElementById('pratipadHintBadge');
+
+      if (tableHeading) {
+        tableHeading.textContent = isEn
+          ? 'Pratipadārtham (Click any word to hear teacher voice)'
+          : 'ప్రతిపదార్థము (గురువుగారి స్వరంలో వినడానికి ఏదైనా పదంపై క్లిక్ చేయండి)';
+      }
+      if (hintBadge) {
+        hintBadge.textContent = isEn ? '♪ Teacher voice per word' : '♪ ప్రతి పదానికి గురువు స్వరం';
+      }
+
+      if (activeItem && activeItem.kind !== 'sloka') {
+        if (pEl.numLabel) pEl.numLabel.textContent = activeItem.label || '';
+        if (pEl.meaningLabel) pEl.meaningLabel.textContent = isEn ? 'Full Meaning' : 'తాత్పర్యము (Full Meaning)';
+        const view = getItemLangView(activeItem);
+        if (pEl.meaningText) pEl.meaningText.textContent = view.meaning || '';
+        pEl.tbody.innerHTML = '';
+        if (pEl.tableWrap) pEl.tableWrap.classList.add('hidden');
+        if (emptyNotice) emptyNotice.classList.remove('hidden');
+        return;
+      }
+
+      if (emptyNotice) emptyNotice.classList.add('hidden');
+      const num = Math.max(1, Math.min(maxN, (activeItem && activeItem.kind === 'sloka') ? activeItem.number : (pratipadState.currentNum || 1)));
       pratipadState.currentNum = num;
       const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === num);
       if (!item) return;
       const view = getItemLangView(item);
-      const isEn = state.language === 'en';
 
-      pEl.numLabel.textContent = isEn ? `Śloka ${num} of ${maxN}` : `శ్లోకము ${num} / ${maxN}`;
-      pEl.theme.textContent = view.theme || '';
-      pEl.line1.textContent = view.line1Text || '';
-      pEl.line2.textContent = view.line2Text || '';
-      pEl.meaningLabel.textContent = isEn ? 'Full Meaning' : 'తాత్పర్యము (Full Meaning)';
-      pEl.meaningText.textContent = view.meaning || '';
+      if (pEl.numLabel) pEl.numLabel.textContent = isEn ? `Śloka ${num} of ${maxN}` : `శ్లోకము ${num} / ${maxN}`;
+      if (pEl.theme) pEl.theme.textContent = view.theme || '';
+      if (pEl.origLabel) pEl.origLabel.textContent = isEn ? 'Original Śloka' : 'మూల శ్లోకము (Original Śloka)';
+      if (pEl.line1) pEl.line1.textContent = view.line1Text || '';
+      if (pEl.line2) pEl.line2.textContent = view.line2Text || '';
+      if (pEl.meaningLabel) pEl.meaningLabel.textContent = isEn ? 'Full Meaning' : 'తాత్పర్యము (Full Meaning)';
+      if (pEl.meaningText) pEl.meaningText.textContent = view.meaning || '';
 
       const entries = (typeof PRATIPADARTHA_DATA !== 'undefined' && PRATIPADARTHA_DATA[String(num)]) || [];
       pEl.tbody.innerHTML = '';
       if (entries.length === 0) {
-        pEl.tableWrap.classList.add('hidden');
+        if (pEl.tableWrap) pEl.tableWrap.classList.add('hidden');
       } else {
-        pEl.tableWrap.classList.remove('hidden');
-        entries.forEach((row) => {
+        if (pEl.tableWrap) pEl.tableWrap.classList.remove('hidden');
+        entries.forEach((row, rowIdx) => {
           const [wTe, wEn, mTe, mEn] = row;
+          const displayWord = isEn ? wEn : wTe;
+          const bKey = `${num}:${wEn}`;
+          const bd = (typeof PRATIPADARTHA_BREAKDOWNS !== 'undefined' && PRATIPADARTHA_BREAKDOWNS[bKey]) || null;
+
           const tr = document.createElement('tr');
           tr.className = 'hover:bg-saffron-50/50 transition';
+
           const tdW = document.createElement('td');
-          tdW.className = 'py-2 px-3 font-semibold text-maroon-900 align-top whitespace-nowrap ' + (isEn ? '' : 'telugu-serif');
-          tdW.textContent = isEn ? wEn : wTe;
+          tdW.className = 'py-2.5 px-3 align-top';
+
+          const wRow = document.createElement('div');
+          wRow.className = 'flex items-start gap-2';
+
+          const playBtn = document.createElement('button');
+          playBtn.type = 'button';
+          playBtn.className = 'shrink-0 mt-0.5 w-7 h-7 rounded-full bg-saffron-100 hover:bg-saffron-200 text-maroon-900 border border-saffron-500/40 text-xs font-bold flex items-center justify-center shadow-sm transition active:scale-95';
+          playBtn.setAttribute('aria-label', `Play teacher pronunciation for ${displayWord}`);
+          playBtn.title = isEn ? `Hear teacher pronounce "${displayWord}"` : `"${displayWord}" గురువుగారి స్వరంలో వినండి`;
+          playBtn.textContent = '▶';
+          playBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playSinglePratipadWordInTeacherVoice(num, rowIdx, displayWord, entries.length);
+          });
+
+          const wMain = document.createElement('button');
+          wMain.type = 'button';
+          wMain.className = 'text-left font-semibold text-maroon-900 hover:text-saffron-700 hover:underline transition cursor-pointer ' + (isEn ? '' : 'telugu-serif');
+          wMain.innerHTML = highlightMahapranasHtml(displayWord, state.language);
+          wMain.addEventListener('click', () => {
+            playSinglePratipadWordInTeacherVoice(num, rowIdx, displayWord, entries.length);
+          });
+
+          wRow.appendChild(playBtn);
+          wRow.appendChild(wMain);
+          tdW.appendChild(wRow);
+
+          if (bd) {
+            const wSplit = document.createElement('div');
+            wSplit.className = 'mt-1 ml-9 inline-flex flex-wrap items-center gap-1 rounded-md bg-saffron-50 border border-saffron-500/25 px-2 py-0.5 text-[11px] sm:text-xs font-medium text-saffron-900 ' + (isEn ? '' : 'telugu-serif');
+            wSplit.innerHTML = `↳ ${highlightMahapranasHtml(isEn ? bd[1] : bd[0], state.language)}`;
+            tdW.appendChild(wSplit);
+          }
+
           const tdM = document.createElement('td');
-          tdM.className = 'py-2 px-3 text-indigoDeep-900 align-top';
-          tdM.textContent = isEn ? mEn : mTe;
+          tdM.className = 'py-2.5 px-3 text-indigoDeep-900 align-top';
+
+          const mMain = document.createElement('div');
+          mMain.className = 'leading-snug';
+          mMain.textContent = isEn ? mEn : mTe;
+          tdM.appendChild(mMain);
+
+          if (bd) {
+            const mSub = document.createElement('div');
+            mSub.className = 'mt-1 text-[11px] sm:text-xs text-maroon-800/80 bg-ivory-50 border-l-2 border-saffron-500/60 pl-2 py-0.5 leading-relaxed';
+            mSub.textContent = isEn ? bd[3] : bd[2];
+            tdM.appendChild(mSub);
+          }
+
           tr.appendChild(tdW);
           tr.appendChild(tdM);
           pEl.tbody.appendChild(tr);
         });
       }
 
-      pEl.prevBtn.disabled = num <= 1;
-      pEl.nextBtn.disabled = num >= maxN;
-      pEl.prevBtn.classList.toggle('opacity-40', num <= 1);
-      pEl.nextBtn.classList.toggle('opacity-40', num >= maxN);
+      if (pEl.prevBtn) {
+        pEl.prevBtn.disabled = num <= 1;
+        pEl.prevBtn.classList.toggle('opacity-40', num <= 1);
+      }
+      if (pEl.nextBtn) {
+        pEl.nextBtn.disabled = num >= maxN;
+        pEl.nextBtn.classList.toggle('opacity-40', num >= maxN);
+      }
     }
 
     // ── Pratipadārtham & Meaning Read-Aloud Engine ──
@@ -7771,6 +8031,443 @@
         });
       });
     }
+
+  
+    // ================= MAHAPRANA WORDS TABLE STATE & LOGIC =================
+    const mpTableState = {
+      selectedLetter: 'ALL',
+      search: '',
+      entireChapter: true,
+      highlight: true,
+    };
+
+    function getMpTableEls() {
+      return {
+        panel: document.getElementById('mahapranaTablePanel'),
+        btn: document.getElementById('appModeMpTableBtn'),
+        wordCount: document.getElementById('mpTableWordCount'),
+        totalCount: document.getElementById('mpTableTotalCount'),
+        search: document.getElementById('mpTableSearch'),
+        scopeAll: document.getElementById('mpTableScopeAll'),
+        stopBtn: document.getElementById('mpTableStopBtn'),
+        filters: document.getElementById('mpLetterFilters'),
+        tbody: document.getElementById('mpTableBody'),
+        empty: document.getElementById('mpTableEmpty'),
+      };
+    }
+
+    function highlightWordMpForce(word, lang) {
+      const safe = escapeHtml(word);
+      if (lang === 'te') {
+        return safe.replace(/([ఖఘఛఝఠఢథధఫభ])/g, '<mark class="mahaprana-mark">$1</mark>');
+      }
+      return safe.replace(/(kh|gh|ch|jh|ṭh|ḍh|th|dh|ph|bh)/gi, '<mark class="mahaprana-mark">$1</mark>');
+    }
+
+    function collectChapterMahapranaRows() {
+      const lang = state.language;
+      const bounds = getActiveRangeBounds();
+      const rows = [];
+      const letterTotals = {};
+      ALL_ITEMS.forEach((item) => {
+        if (!mpTableState.entireChapter && item.kind === 'sloka') {
+          if (item.number < bounds.start || item.number > bounds.end) return;
+        }
+        const view = getItemLangView(item);
+        const slokaBadge = item.kind === 'opening'
+          ? 'Opening'
+          : item.kind === 'colophon'
+            ? 'Colophon'
+            : `Śloka ${item.number}`;
+        const lines = [
+          { label: 'L1', text: view.line1Text || '', start: item.audio ? item.audio.l1Start : null, end: item.audio ? item.audio.l1End : null },
+          { label: 'L2', text: view.line2Text || '', start: item.audio ? item.audio.l2Start : null, end: item.audio ? item.audio.l2End : null },
+        ];
+        lines.forEach((ln) => {
+          const words = ln.text.trim().split(/\s+/).filter(Boolean);
+          words.forEach((rawWord) => {
+            const cleanWord = rawWord.replace(/^[|,।॥"'()]+|[|,।॥"'()]+$/g, '');
+            if (!cleanWord) return;
+            const info = analyzeMahapranas(cleanWord, lang);
+            if (info.total > 0) {
+              Object.keys(info.counts).forEach((k) => {
+                letterTotals[k] = (letterTotals[k] || 0) + info.counts[k];
+              });
+              rows.push({
+                item,
+                slokaBadge,
+                word: cleanWord,
+                counts: info.counts,
+                total: info.total,
+                lineLabel: ln.label,
+                start: ln.start,
+                end: ln.end,
+              });
+            }
+          });
+        });
+      });
+      return { rows, letterTotals };
+    }
+
+    
+    // ---- Enhanced Word Playback (1–20×) & Play All for Mahāprāṇas Tab ----
+    const mpPlayState = {
+      repeatCount: 3,
+      playingAll: false,
+      activeIdx: -1,
+      runToken: 0,
+      lastFiltered: [],
+    };
+
+    function getMpRepeatCount() {
+      const inp = document.getElementById('mpRepInput');
+      const raw = inp ? parseInt(inp.value, 10) : mpPlayState.repeatCount;
+      const val = Math.max(1, Math.min(20, Number.isNaN(raw) ? 3 : raw));
+      mpPlayState.repeatCount = val;
+      if (inp) inp.value = String(val);
+      return val;
+    }
+
+    function getWordSliceForMpRow(row) {
+      const item = row.item;
+      if (!item || row.start === null || row.end === null) return null;
+      const isL2 = /Line 2|L2/i.test(row.lineLabel || '');
+      const teLine = isL2 ? (item.line2Te || []) : (item.line1Te || []);
+      const enLine = isL2 ? (item.line2En || []) : (item.line1En || []);
+      const lineWords = state.language === 'en' ? enLine : teLine;
+      const norm = (s) => String(s || '').replace(/[।॥|.,;!?'"()—-]/g, '').trim();
+      const targetNorm = norm(row.word);
+      let wIdx = lineWords.findIndex((w) => norm(w) === targetNorm);
+      if (wIdx === -1) wIdx = lineWords.findIndex((w) => norm(w).includes(targetNorm) || targetNorm.includes(norm(w)));
+      if (wIdx === -1 || !lineWords.length) {
+        return { start: row.start, end: row.end };
+      }
+
+      const n = lineWords.length;
+      const mid = Math.ceil(n / 2);
+      let segStart = row.start;
+      let segEnd = row.end;
+      let sliceArr = lineWords;
+      let idxInSlice = wIdx;
+
+      const pada = item.kind === 'sloka' ? PADA_TIMESTAMPS[String(item.number)] : null;
+      if (pada) {
+        const firstQ = wIdx < mid;
+        const qKey = isL2 ? (firstQ ? 'p3' : 'p4') : (firstQ ? 'p1' : 'p2');
+        const qPair = pada[qKey];
+        if (qPair && qPair.length === 2) {
+          segStart = qPair[0];
+          segEnd = qPair[1];
+          sliceArr = firstQ ? lineWords.slice(0, mid) : lineWords.slice(mid);
+          idxInSlice = firstQ ? wIdx : (wIdx - mid);
+        }
+      }
+
+      const weights = sliceArr.map((w) => Math.max(2, norm(w).length));
+      const totalW = weights.reduce((a, b) => a + b, 0) || 1;
+      const beforeW = weights.slice(0, idxInSlice).reduce((a, b) => a + b, 0);
+      const thisW = weights[idxInSlice] || 2;
+      const dur = Math.max(0.3, segEnd - segStart);
+      const rawStart = segStart + (beforeW / totalW) * dur;
+      const rawEnd = segStart + ((beforeW + thisW) / totalW) * dur;
+      const wStart = Math.max(segStart, Number((rawStart - 0.14).toFixed(2)));
+      const wEnd = Math.min(segEnd, Math.max(wStart + 0.55, Number((rawEnd + 0.18).toFixed(2))));
+      return { start: wStart, end: wEnd };
+    }
+
+    function highlightActiveMpRow(idx) {
+      document.querySelectorAll('#mpTableBody tr').forEach((tr, i) => {
+        if (i === idx) {
+          tr.classList.add('bg-saffron-100', 'ring-2', 'ring-inset', 'ring-saffron-500');
+          if (mpPlayState.playingAll) {
+            tr.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        } else {
+          tr.classList.remove('bg-saffron-100', 'ring-2', 'ring-inset', 'ring-saffron-500');
+        }
+      });
+    }
+
+    function stopMpLoop() {
+      mpPlayState.runToken += 1;
+      mpPlayState.playingAll = false;
+      mpPlayState.activeIdx = -1;
+      stopTeacherAudio();
+      highlightActiveMpRow(-1);
+      const st = document.getElementById('mpTablePlayStatus');
+      if (st) st.classList.add('hidden');
+    }
+
+    function playMpRowWord(row, idx, reps, onDone) {
+      const slice = getWordSliceForMpRow(row);
+      if (!slice) { if (typeof onDone === 'function') onDone(); return; }
+      const myToken = ++mpPlayState.runToken;
+      mpPlayState.activeIdx = idx;
+      highlightActiveMpRow(idx);
+      const totalReps = Math.max(1, Math.min(20, reps || 1));
+      const st = document.getElementById('mpTablePlayStatus');
+
+      try {
+        if (el.teacherAudioEl.readyState === 0) el.teacherAudioEl.load();
+      } catch (_) {}
+
+      const playRep = (repNum) => {
+        if (myToken !== mpPlayState.runToken) return;
+        const audio = el.teacherAudioEl;
+        audio.playbackRate = parseFloat(el.rateSlider.value) || 1.0;
+
+        if (st) {
+          st.classList.remove('hidden');
+          st.textContent = `Playing: ${row.word} (${repNum}/${totalReps})`;
+        }
+        audioEngine.playing = true;
+        audioEngine.activeLabel = `${row.word}`;
+        audioEngine.currentRep = repNum;
+        audioEngine.totalReps = totalReps;
+        updateAudioUi();
+
+        const watch = () => {
+          if (myToken !== mpPlayState.runToken) return;
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => { if (myToken === mpPlayState.runToken) stopMpLoop(); });
+          }
+          const tick = () => {
+            if (myToken !== mpPlayState.runToken) return;
+            if (audio.currentTime >= slice.end - 0.02 || audio.ended) {
+              audio.pause();
+              if (repNum < totalReps) {
+                audioEngine.pauseTimerId = setTimeout(() => playRep(repNum + 1), 360);
+              } else if (typeof onDone === 'function') {
+                onDone();
+              } else {
+                mpPlayState.activeIdx = -1;
+                highlightActiveMpRow(-1);
+                if (st) st.classList.add('hidden');
+              }
+              return;
+            }
+            audioEngine.rafId = requestAnimationFrame(tick);
+          };
+          audioEngine.rafId = requestAnimationFrame(tick);
+        };
+
+        if (Math.abs(audio.currentTime - slice.start) > 0.06) {
+          const onSeeked = () => {
+            audio.removeEventListener('seeked', onSeeked);
+            watch();
+          };
+          audio.addEventListener('seeked', onSeeked, { once: true });
+          try { audio.currentTime = slice.start; } catch (_) { watch(); }
+        } else {
+          watch();
+        }
+      };
+
+      playRep(1);
+    }
+
+    function playAllMpRows() {
+      const list = mpPlayState.lastFiltered || [];
+      if (!list.length) return;
+      stopMpLoop();
+      mpPlayState.playingAll = true;
+      const reps = getMpRepeatCount();
+      const step = (idx) => {
+        if (!mpPlayState.playingAll) return;
+        if (idx >= list.length) { stopMpLoop(); return; }
+        playMpRowWord(list[idx], idx, reps, () => {
+          if (!mpPlayState.playingAll) return;
+          audioEngine.pauseTimerId = setTimeout(() => step(idx + 1), 420);
+        });
+      };
+      step(0);
+    }
+
+    function renderMahapranaTable() {
+      const mEl = getMpTableEls();
+      if (!mEl.panel) return;
+      const lang = state.language;
+      const { rows, letterTotals } = collectChapterMahapranaRows();
+
+      // Render filter chips
+      const letters = Object.keys(letterTotals).sort((a, b) => letterTotals[b] - letterTotals[a]);
+      if (mpTableState.selectedLetter !== 'ALL' && !letterTotals[mpTableState.selectedLetter]) {
+        mpTableState.selectedLetter = 'ALL';
+      }
+      mEl.filters.innerHTML = '';
+      const makeChip = (key, text) => {
+        const active = mpTableState.selectedLetter === key;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = text;
+        b.className = active
+          ? 'px-2.5 py-1 rounded-full text-xs font-bold bg-maroon-800 text-white border border-maroon-800 transition'
+          : 'px-2.5 py-1 rounded-full text-xs font-bold bg-white text-maroon-900 border border-ivory-300 hover:border-saffron-500 transition';
+        b.addEventListener('click', () => {
+          mpTableState.selectedLetter = key;
+          renderMahapranaTable();
+        });
+        return b;
+      };
+      const totalAllMp = Object.values(letterTotals).reduce((acc, v) => acc + v, 0);
+      mEl.filters.appendChild(makeChip('ALL', `All (${totalAllMp})`));
+      letters.forEach((ltr) => {
+        mEl.filters.appendChild(makeChip(ltr, `${ltr} ×${letterTotals[ltr]}`));
+      });
+
+      // Apply letter & search filter
+      const q = (mpTableState.search || '').trim().toLowerCase();
+      const filtered = rows.filter((r) => {
+        if (mpTableState.selectedLetter !== 'ALL' && !r.counts[mpTableState.selectedLetter]) return false;
+        if (q) {
+          const hit = r.word.toLowerCase().includes(q) || r.slokaBadge.toLowerCase().includes(q);
+          if (!hit) return false;
+        }
+        return true;
+      });
+
+      const filteredMpSum = filtered.reduce((acc, r) => acc + r.total, 0);
+      mEl.wordCount.textContent = String(filtered.length);
+      mEl.totalCount.textContent = String(filteredMpSum);
+
+      mpPlayState.lastFiltered = filtered;
+      mEl.tbody.innerHTML = '';
+      if (filtered.length === 0) {
+        mEl.empty.classList.remove('hidden');
+        return;
+      }
+      mEl.empty.classList.add('hidden');
+
+      filtered.forEach((r, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = idx % 2 === 0 ? 'bg-white hover:bg-saffron-50/50 transition' : 'bg-ivory-50/60 hover:bg-saffron-50/50 transition';
+
+        const tdIdx = document.createElement('td');
+        tdIdx.className = 'py-2 px-3 text-xs font-semibold text-indigoDeep-800/60';
+        tdIdx.textContent = String(idx + 1);
+
+        const tdSloka = document.createElement('td');
+        tdSloka.className = 'py-2 px-3 whitespace-nowrap';
+        const sBtn = document.createElement('button');
+        sBtn.type = 'button';
+        sBtn.className = 'px-2 py-0.5 rounded-lg text-xs font-bold bg-saffron-100 text-maroon-900 border border-saffron-500/30 hover:bg-saffron-500/20 transition';
+        sBtn.textContent = r.slokaBadge;
+        sBtn.title = 'Open this śloka in Learning Mode';
+        sBtn.addEventListener('click', () => {
+          state.selectedItemId = r.item.id;
+          switchAppMode('learn');
+        });
+        tdSloka.appendChild(sBtn);
+
+        const tdWord = document.createElement('td');
+        tdWord.className = 'py-2 px-3 text-base font-semibold text-indigoDeep-900' + (lang === 'te' ? ' telugu-serif' : '');
+        if (mpTableState.highlight) { tdWord.innerHTML = highlightWordMpForce(r.word, lang); } else { tdWord.textContent = r.word; }
+
+        const tdMps = document.createElement('td');
+        tdMps.className = 'py-2 px-3 whitespace-nowrap';
+        Object.keys(r.counts).forEach((k) => {
+          const pill = document.createElement('span');
+          pill.className = 'inline-flex items-center px-2 py-0.5 mr-1 rounded-full text-xs font-bold bg-rose-50 text-maroon-800 border border-rose-300/70';
+          pill.textContent = r.counts[k] > 1 ? `${k} ×${r.counts[k]}` : k;
+          tdMps.appendChild(pill);
+        });
+
+        const tdCount = document.createElement('td');
+        tdCount.className = 'py-2 px-3 text-center text-xs font-bold text-maroon-900';
+        tdCount.textContent = String(r.total);
+
+        const tdAudio = document.createElement('td');
+        tdAudio.className = 'py-2 px-3 text-center whitespace-nowrap';
+        if (r.start !== null && r.end !== null) {
+          const wrapBtns = document.createElement('div');
+          wrapBtns.className = 'inline-flex items-center gap-1';
+          const repsNow = getMpRepeatCount();
+          const wBtn = document.createElement('button');
+          wBtn.type = 'button';
+          wBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-600 text-white hover:bg-saffron-700 transition';
+          wBtn.textContent = repsNow > 1 ? `▶ Word (${repsNow}×)` : '▶ Word';
+          wBtn.title = `Play word "${r.word}" in teacher's voice (${repsNow}×)`;
+          wBtn.addEventListener('click', () => {
+            mpPlayState.playingAll = false;
+            playMpRowWord(r, idx, getMpRepeatCount(), null);
+          });
+          const pBtn = document.createElement('button');
+          pBtn.type = 'button';
+          pBtn.className = 'px-2 py-1 rounded-lg text-[11px] font-bold bg-ivory-100 text-maroon-900 border border-ivory-300 hover:bg-ivory-200 transition';
+          pBtn.textContent = r.lineLabel;
+          pBtn.title = `Listen to full ${r.slokaBadge} ${r.lineLabel}`;
+          pBtn.addEventListener('click', () => {
+            stopMpLoop();
+            playTeacherSegment(r.start, r.end, `${r.slokaBadge} ${r.lineLabel}`, 1);
+          });
+          wrapBtns.appendChild(wBtn);
+          wrapBtns.appendChild(pBtn);
+          tdAudio.appendChild(wrapBtns);
+        } else {
+          tdAudio.textContent = r.lineLabel;
+        }
+
+        tr.appendChild(tdIdx);
+        tr.appendChild(tdSloka);
+        tr.appendChild(tdWord);
+        tr.appendChild(tdMps);
+        tr.appendChild(tdCount);
+        tr.appendChild(tdAudio);
+        mEl.tbody.appendChild(tr);
+      });
+    }
+
+    function bindMahapranaTableEvents() {
+      const mEl = getMpTableEls();
+      if (!mEl.panel) return;
+      if (mEl.btn) mEl.btn.addEventListener('click', () => switchAppMode('mpTable'));
+      if (mEl.search) {
+        mEl.search.addEventListener('input', () => {
+          mpTableState.search = mEl.search.value;
+          renderMahapranaTable();
+        });
+      }
+      if (mEl.scopeAll) {
+        mEl.scopeAll.addEventListener('change', () => {
+          mpTableState.entireChapter = mEl.scopeAll.checked;
+          renderMahapranaTable();
+        });
+      }
+      const mpHlToggle = document.getElementById('mpTableHighlightToggle');
+      if (mpHlToggle) {
+        mpHlToggle.checked = Boolean(mpTableState.highlight);
+        mpHlToggle.addEventListener('change', () => {
+          mpTableState.highlight = mpHlToggle.checked;
+          renderMahapranaTable();
+        });
+      }
+      const mpMinus = document.getElementById('mpRepMinusBtn');
+      const mpPlus = document.getElementById('mpRepPlusBtn');
+      const mpInp = document.getElementById('mpRepInput');
+      const mpAll = document.getElementById('mpTablePlayAllBtn');
+      if (mpMinus) mpMinus.addEventListener('click', () => {
+        if (mpInp) mpInp.value = String(Math.max(1, getMpRepeatCount() - 1));
+        getMpRepeatCount();
+        renderMahapranaTable();
+      });
+      if (mpPlus) mpPlus.addEventListener('click', () => {
+        if (mpInp) mpInp.value = String(Math.min(20, getMpRepeatCount() + 1));
+        getMpRepeatCount();
+        renderMahapranaTable();
+      });
+      if (mpInp) mpInp.addEventListener('change', () => {
+        getMpRepeatCount();
+        renderMahapranaTable();
+      });
+      if (mpAll) mpAll.addEventListener('click', playAllMpRows);
+      if (mEl.stopBtn) {
+        mEl.stopBtn.addEventListener('click', () => stopMpLoop());
+      }
+    }
+
+    bindMahapranaTableEvents();
 
   </script>
   <!-- Sticky Mobile Audio Bar (appears while teacher audio plays) -->
