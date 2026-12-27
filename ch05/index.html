@@ -2680,6 +2680,11 @@
       playing: false,
       rafId: null,
       pauseTimerId: null,
+      endTimerId: null,
+      onTimeUpdate: null,
+      onSeeked: null,
+      onLoadedMeta: null,
+      onEnded: null,
       currentRep: 0,
       totalReps: 1,
       activeLabel: '',
@@ -2750,7 +2755,30 @@
         clearTimeout(audioEngine.pauseTimerId);
         audioEngine.pauseTimerId = null;
       }
-      try { el.teacherAudioEl.pause(); } catch (_) {}
+      if (audioEngine.endTimerId) {
+        clearTimeout(audioEngine.endTimerId);
+        audioEngine.endTimerId = null;
+      }
+      const audio = el.teacherAudioEl;
+      if (audio) {
+        if (audioEngine.onTimeUpdate) {
+          audio.removeEventListener('timeupdate', audioEngine.onTimeUpdate);
+          audioEngine.onTimeUpdate = null;
+        }
+        if (audioEngine.onSeeked) {
+          audio.removeEventListener('seeked', audioEngine.onSeeked);
+          audioEngine.onSeeked = null;
+        }
+        if (audioEngine.onLoadedMeta) {
+          audio.removeEventListener('loadedmetadata', audioEngine.onLoadedMeta);
+          audioEngine.onLoadedMeta = null;
+        }
+        if (audioEngine.onEnded) {
+          audio.removeEventListener('ended', audioEngine.onEnded);
+          audioEngine.onEnded = null;
+        }
+        try { audio.pause(); } catch (_) {}
+      }
       clearPadaHighlights();
       updateAudioUi();
     }
@@ -2829,67 +2857,143 @@
 
     function playTeacherSegment(startSec, endSec, label, reps = getRepeatCount(), onComplete = null, rateOverride = null) {
       stopTeacherAudio();
+      if (!Number.isFinite(startSec) || !Number.isFinite(endSec) || endSec <= startSec) {
+        return;
+      }
       const token = audioEngine.runToken;
       const totalReps = Math.max(1, Math.min(20, reps || 1));
+      const safeStart = Math.max(0, startSec);
+      const safeEnd = endSec;
       audioEngine.playing = true;
       audioEngine.totalReps = totalReps;
       audioEngine.currentRep = 1;
       audioEngine.activeLabel = label;
       updateAudioUi();
 
-      // Prime audio element immediately inside user gesture so subsequent mobile repeats work on iOS/Android
-      try {
-        if (el.teacherAudioEl.readyState === 0) {
-          el.teacherAudioEl.load();
+      const clearRepWatchers = () => {
+        if (audioEngine.rafId) {
+          cancelAnimationFrame(audioEngine.rafId);
+          audioEngine.rafId = null;
         }
-      } catch (_) {}
+        if (audioEngine.endTimerId) {
+          clearTimeout(audioEngine.endTimerId);
+          audioEngine.endTimerId = null;
+        }
+        const a = el.teacherAudioEl;
+        if (audioEngine.onTimeUpdate) {
+          a.removeEventListener('timeupdate', audioEngine.onTimeUpdate);
+          audioEngine.onTimeUpdate = null;
+        }
+        if (audioEngine.onEnded) {
+          a.removeEventListener('ended', audioEngine.onEnded);
+          audioEngine.onEnded = null;
+        }
+      };
 
       const startOneRep = () => {
         if (token !== audioEngine.runToken) return;
         const audio = el.teacherAudioEl;
-        audio.playbackRate = (rateOverride !== null && rateOverride > 0) ? rateOverride : (parseFloat(el.rateSlider.value) || 1.0);
+        const rate = (rateOverride !== null && rateOverride > 0) ? rateOverride : (parseFloat(el.rateSlider.value) || 1.0);
+        audio.playbackRate = rate;
+
+        let repFinished = false;
+        const finishRep = () => {
+          if (repFinished || token !== audioEngine.runToken) return;
+          repFinished = true;
+          clearRepWatchers();
+          try { audio.pause(); } catch (_) {}
+          if (audioEngine.currentRep < audioEngine.totalReps) {
+            audioEngine.currentRep += 1;
+            updateAudioUi();
+            audioEngine.pauseTimerId = setTimeout(startOneRep, 550);
+          } else {
+            stopTeacherAudio();
+            if (typeof onComplete === 'function') onComplete();
+          }
+        };
 
         const beginWatch = () => {
           if (token !== audioEngine.runToken) return;
-          updatePadaHighlightForTime(startSec + 0.05, getCurrentItem());
+          // Ensure we actually started near safeStart (guards against stale seek)
+          if (audio.currentTime >= safeEnd - 0.05 || audio.currentTime < safeStart - 0.5) {
+            try { audio.currentTime = safeStart; } catch (_) {}
+          }
+          updatePadaHighlightForTime(safeStart + 0.05, getCurrentItem());
+
+          const checkStop = () => {
+            if (token !== audioEngine.runToken || repFinished) return;
+            if (audio.currentTime >= safeEnd - 0.03 || audio.ended) {
+              finishRep();
+              return true;
+            }
+            updatePadaHighlightForTime(audio.currentTime, getCurrentItem());
+            return false;
+          };
+
+          audioEngine.onTimeUpdate = () => checkStop();
+          audioEngine.onEnded = () => finishRep();
+          audio.addEventListener('timeupdate', audioEngine.onTimeUpdate);
+          audio.addEventListener('ended', audioEngine.onEnded);
+
+          const checkRaf = () => {
+            if (token !== audioEngine.runToken || repFinished) return;
+            if (!checkStop()) {
+              audioEngine.rafId = requestAnimationFrame(checkRaf);
+            }
+          };
+
+          // Hard-stop safety timer so playback ALWAYS stops at the end of this śloka
+          // even when backgrounded or inside a throttled iframe (e.g. Google Sites).
+          const expectedMs = Math.max(250, ((safeEnd - safeStart) / rate) * 1000);
+          audioEngine.endTimerId = setTimeout(() => {
+            if (token !== audioEngine.runToken || repFinished) return;
+            if (audio.currentTime >= safeEnd - 0.35 || audio.paused || audio.ended) {
+              finishRep();
+            } else {
+              // If audio buffered slightly, schedule one short follow-up guard
+              const remMs = Math.max(120, ((safeEnd - audio.currentTime) / rate) * 1000 + 120);
+              audioEngine.endTimerId = setTimeout(finishRep, remMs);
+            }
+          }, expectedMs + 220);
+
           const p = audio.play();
           if (p && typeof p.catch === 'function') {
             p.catch(() => { if (token === audioEngine.runToken) stopTeacherAudio(); });
           }
-          const checkEnd = () => {
-            if (token !== audioEngine.runToken) return;
-            if (audio.currentTime >= endSec - 0.03 || audio.ended) {
-              audio.pause();
-              if (audioEngine.currentRep < audioEngine.totalReps) {
-                audioEngine.currentRep += 1;
-                updateAudioUi();
-                audioEngine.pauseTimerId = setTimeout(startOneRep, 550);
-              } else {
-                stopTeacherAudio();
-                if (typeof onComplete === 'function') onComplete();
-              }
-              return;
-            }
-            updatePadaHighlightForTime(audio.currentTime, getCurrentItem());
-            audioEngine.rafId = requestAnimationFrame(checkEnd);
-          };
-          audioEngine.rafId = requestAnimationFrame(checkEnd);
+          audioEngine.rafId = requestAnimationFrame(checkRaf);
         };
 
-        if (Math.abs(audio.currentTime - startSec) > 0.08) {
-          const onSeeked = () => {
-            audio.removeEventListener('seeked', onSeeked);
-            beginWatch();
-          };
-          audio.addEventListener('seeked', onSeeked, { once: true });
-          try {
-            audio.currentTime = Math.max(0, startSec);
-          } catch (_) {
-            audio.removeEventListener('seeked', onSeeked);
+        const seekAndStart = () => {
+          if (token !== audioEngine.runToken) return;
+          if (Math.abs(audio.currentTime - safeStart) > 0.08) {
+            const onSeeked = () => {
+              if (audioEngine.onSeeked === onSeeked) audioEngine.onSeeked = null;
+              beginWatch();
+            };
+            audioEngine.onSeeked = onSeeked;
+            audio.addEventListener('seeked', onSeeked, { once: true });
+            try {
+              audio.currentTime = safeStart;
+            } catch (_) {
+              audio.removeEventListener('seeked', onSeeked);
+              if (audioEngine.onSeeked === onSeeked) audioEngine.onSeeked = null;
+              beginWatch();
+            }
+          } else {
             beginWatch();
           }
+        };
+
+        if (audio.readyState < 1) {
+          const onMeta = () => {
+            if (audioEngine.onLoadedMeta === onMeta) audioEngine.onLoadedMeta = null;
+            seekAndStart();
+          };
+          audioEngine.onLoadedMeta = onMeta;
+          audio.addEventListener('loadedmetadata', onMeta, { once: true });
+          try { audio.load(); } catch (_) {}
         } else {
-          beginWatch();
+          seekAndStart();
         }
       };
 
@@ -8927,9 +9031,12 @@
       mpTestState.questions.forEach((q) => {
         let qDone = true;
         q.blanks.forEach((b) => {
-          if (b.answeredWord !== null) {
+          if (b.isCorrect) {
             answered++;
-            if (b.isCorrect) correct++;
+            correct++;
+          } else if (b.answeredWord !== null) {
+            answered++;
+            qDone = false;
           } else {
             qDone = false;
           }
@@ -9005,8 +9112,8 @@
 
         const filledCount = q.blanks.filter((b) => b.answeredWord !== null).length;
         const correctCount = q.blanks.filter((b) => b.isCorrect === true).length;
-        const allDone = filledCount === q.blanks.length;
-        const allRight = allDone && correctCount === q.blanks.length;
+        const allDone = correctCount === q.blanks.length && q.blanks.length > 0;
+        const allRight = allDone;
 
         const card = document.createElement('div');
         card.className = 'rounded-2xl p-4 sm:p-5 border-2 bg-white transition ' + (
@@ -9025,7 +9132,7 @@
         numBadge.textContent = `Śloka ${q.num}`;
         const progBadge = document.createElement('span');
         progBadge.className = 'text-xs font-semibold text-indigoDeep-800/75';
-        progBadge.textContent = `${filledCount}/${q.blanks.length} answered • ${q.options.length} options`;
+        progBadge.textContent = `${correctCount}/${q.blanks.length} correct • ${q.options.length} options`;
         left.appendChild(numBadge);
         left.appendChild(progBadge);
         if (allDone) {
@@ -9089,8 +9196,17 @@
                 slotBtn.innerHTML = '✓ ' + mpTestHighlightWordHtml(b.word, lang);
                 slotBtn.className = 'min-h-[38px] px-3 py-1 rounded-xl border-2 border-forest-700 bg-forest-100 text-forest-800 text-sm sm:text-base font-bold';
               } else {
-                slotBtn.innerHTML = `✗ <span class="line-through opacity-75">${escapeHtml(b.answeredWord)}</span> → ${mpTestHighlightWordHtml(b.word, lang)}`;
-                slotBtn.className = 'min-h-[38px] px-3 py-1 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 text-sm font-bold';
+                slotBtn.innerHTML = `✗ <span class="line-through opacity-75">${escapeHtml(b.answeredWord)}</span> <span class="text-xs font-bold text-rose-700 ml-1">• Try again</span>`;
+                slotBtn.className = 'min-h-[38px] px-3 py-1 rounded-xl border-2 border-dashed text-sm font-bold transition cursor-pointer ' + (
+                  isAct
+                    ? 'border-rose-500 bg-rose-50 text-rose-900 ring-2 ring-rose-400/40'
+                    : 'border-rose-400 bg-rose-50/70 text-rose-900 hover:border-rose-600'
+                );
+                slotBtn.title = 'Click to choose another answer for this blank';
+                slotBtn.addEventListener('click', () => {
+                  q.activeBlankIdx = bIdx;
+                  renderMpTestMode();
+                });
               }
               lineDiv.appendChild(slotBtn);
             }
@@ -9105,7 +9221,12 @@
         const prompt = document.createElement('div');
         prompt.className = 'flex flex-wrap items-center justify-between gap-2 mb-2 text-xs font-semibold text-maroon-800/80';
         if (!allDone) {
-          prompt.innerHTML = `<span>Select the exact spelling (with or without mahāprāṇa) for <strong>Blank ${q.activeBlankIdx + 1}</strong>:</span>`;
+          const curBlank = q.blanks[q.activeBlankIdx];
+          if (curBlank && curBlank.answeredWord !== null && !curBlank.isCorrect) {
+            prompt.innerHTML = `<span class="text-rose-700">Not quite — select another answer for <strong>Blank ${q.activeBlankIdx + 1}</strong>:</span>`;
+          } else {
+            prompt.innerHTML = `<span>Select the exact spelling (with or without mahāprāṇa) for <strong>Blank ${q.activeBlankIdx + 1}</strong>:</span>`;
+          }
         } else {
           const mpTotal = q.blanks.filter((b) => b.isMp).length;
           prompt.textContent = `Completed — ${mpTotal} of ${q.blanks.length} blank(s) use a mahāprāṇa. Highlighted letters show mahāprāṇas.`;
@@ -9156,19 +9277,22 @@
           btn.addEventListener('click', () => {
             if (opt.used || allDone) return;
             const b = q.blanks[q.activeBlankIdx];
-            if (!b || b.answeredWord !== null) return;
+            if (!b || b.isCorrect) return;
             opt.used = true;
             b.answeredWord = opt.text;
             b.selectedOptId = opt.id;
             b.isCorrect = (opt.text === b.word);
 
-            const nextIdx = q.blanks.findIndex((bl) => bl.answeredWord === null);
-            if (nextIdx !== -1) q.activeBlankIdx = nextIdx;
-
-            renderMpTestMode();
-
-            if (mpTestState.autoPlay && nextIdx === -1) {
-              playMpTestSloka(q.num);
+            if (b.isCorrect) {
+              const nextIdx = q.blanks.findIndex((bl) => !bl.isCorrect);
+              if (nextIdx !== -1) q.activeBlankIdx = nextIdx;
+              renderMpTestMode();
+              if (mpTestState.autoPlay && nextIdx === -1) {
+                playMpTestSloka(q.num);
+              }
+            } else {
+              // Keep focus on this blank so the user can immediately choose another option
+              renderMpTestMode();
             }
           });
           optGrid.appendChild(btn);
