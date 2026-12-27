@@ -1253,6 +1253,18 @@
       "l2Start": 477.78,
       "l2End": 484.74
     }
+  },
+  "speakers": {
+    "1": {
+      "start": 15.47,
+      "end": 17.96,
+      "label": "అర్జున ఉవాచ"
+    },
+    "2": {
+      "start": 35.02,
+      "end": 38.55,
+      "label": "శ్రీ భగవానువాచ"
+    }
   }
 };
 
@@ -8142,6 +8154,31 @@
       return val;
     }
 
+    function highlightActiveMpRow(idx) {
+      const tbody = document.getElementById('mpTableBody');
+      if (!tbody) return;
+      const trs = tbody.querySelectorAll('tr');
+      trs.forEach((tr, i) => {
+        if (i === idx) {
+          tr.classList.add('ring-2', 'ring-saffron-500', '!bg-saffron-100/80');
+          try { tr.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (_) {}
+        } else {
+          tr.classList.remove('ring-2', 'ring-saffron-500', '!bg-saffron-100/80');
+        }
+      });
+    }
+
+    function stopMpLoop() {
+      mpPlayState.runToken += 1;
+      mpPlayState.playingAll = false;
+      mpPlayState.activeIdx = -1;
+      highlightActiveMpRow(-1);
+      const st = document.getElementById('mpTablePlayStatus');
+      if (st) st.classList.add('hidden');
+      stopTeacherAudio();
+    }
+
+
         function estimateSyllableWeight(word, lang) {
       const clean = (word || '').replace(/[|,।॥"'()—\-]/g, '').trim();
       if (!clean) return 1;
@@ -8225,38 +8262,10 @@
       return { start: wStart, end: wEnd };
     }
 
-    function highlightActiveMpRow(idx) {
-      const tbody = document.getElementById('mpTableBody');
-      if (!tbody) return;
-      const rows = tbody.querySelectorAll('tr');
-      rows.forEach((tr, i) => {
-        if (i === idx) {
-          tr.classList.add('ring-2', 'ring-saffron-500', 'bg-saffron-50');
-          try { tr.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
-        } else {
-          tr.classList.remove('ring-2', 'ring-saffron-500', 'bg-saffron-50');
-        }
-      });
-    }
-
-    function stopMpLoop() {
-      mpPlayState.playingAll = false;
-      mpPlayState.runToken += 1;
-      mpPlayState.activeIdx = -1;
-      highlightActiveMpRow(-1);
-      const st = document.getElementById('mpTablePlayStatus');
-      if (st) {
-        st.classList.add('hidden');
-        st.textContent = '';
-      }
-      if (typeof stopTeacherAudio === 'function') {
-        stopTeacherAudio();
-      }
-    }
-
     function playMpRowWord(row, idx, reps, onDone) {
       const slice = getWordSliceForMpRow(row);
       if (!slice) { if (typeof onDone === 'function') onDone(); return; }
+      stopTeacherAudio();
       const myToken = ++mpPlayState.runToken;
       mpPlayState.activeIdx = idx;
       highlightActiveMpRow(idx);
@@ -8300,8 +8309,6 @@
                 mpPlayState.activeIdx = -1;
                 highlightActiveMpRow(-1);
                 if (st) st.classList.add('hidden');
-                audioEngine.playing = false;
-                updateAudioUi();
               }
               return;
             }
@@ -8311,12 +8318,18 @@
         };
 
         if (Math.abs(audio.currentTime - slice.start) > 0.06) {
-          const onSeeked = () => {
-            audio.removeEventListener('seeked', onSeeked);
+          let started = false;
+          let fallbackId = null;
+          const runOnce = () => {
+            if (started) return;
+            started = true;
+            if (fallbackId) clearTimeout(fallbackId);
+            audio.removeEventListener('seeked', runOnce);
             watch();
           };
-          audio.addEventListener('seeked', onSeeked, { once: true });
-          try { audio.currentTime = slice.start; } catch (_) { watch(); }
+          audio.addEventListener('seeked', runOnce, { once: true });
+          fallbackId = setTimeout(runOnce, 450);
+          try { audio.currentTime = slice.start; } catch (_) { runOnce(); }
         } else {
           watch();
         }

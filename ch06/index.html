@@ -991,6 +991,18 @@
               <input id="mpTableScopeAll" type="checkbox" checked class="accent-maroon-800" />
               <span>Entire chapter</span>
             </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-900 bg-white border border-rose-300/80 rounded-xl px-2.5 h-9 cursor-pointer select-none">
+              <input id="mpTableHighlightToggle" type="checkbox" checked class="w-4 h-4 accent-rose-700 rounded" />
+              <span>Highlight Mahāprāṇas</span>
+            </label>
+            <div class="inline-flex items-center gap-1 bg-white border border-ivory-300 rounded-xl px-2 h-9">
+              <span class="text-xs font-bold text-maroon-900 mr-0.5">Repeat:</span>
+              <button id="mpRepMinusBtn" type="button" aria-label="Decrease repeat" class="w-6 h-6 rounded-lg bg-ivory-100 hover:bg-ivory-200 font-bold text-maroon-900 text-sm transition">−</button>
+              <input id="mpRepInput" type="number" min="1" max="20" value="3" aria-label="Mahaprana repeat count 1 to 20" class="w-9 text-center text-sm font-bold text-maroon-900 bg-transparent focus:outline-none" />
+              <button id="mpRepPlusBtn" type="button" aria-label="Increase repeat" class="w-6 h-6 rounded-lg bg-ivory-100 hover:bg-ivory-200 font-bold text-maroon-900 text-sm transition">+</button>
+              <span class="text-xs font-bold text-maroon-800/70">×</span>
+            </div>
+            <button id="mpTablePlayAllBtn" type="button" class="px-3.5 h-9 rounded-xl text-xs font-bold bg-saffron-600 text-white hover:bg-saffron-700 shadow-sm transition">▶ Play All</button>
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9">
               <span>Speed:</span>
               <select id="mpTableSpeedSelect" aria-label="Mahaprana playback speed" class="bg-transparent font-bold text-maroon-900 focus:outline-none">
@@ -1003,6 +1015,7 @@
               </select>
             </label>
             <button id="mpTableStopBtn" type="button"  class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-200 text-maroon-900 hover:bg-ivory-300 transition">■ Stop Audio</button>
+            <span id="mpTablePlayStatus" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-saffron-100 text-maroon-900 border border-saffron-500/40"></span>
           </div>
 
           <div id="mpLetterFilters" class="flex flex-wrap items-center gap-1.5"></div>
@@ -8557,6 +8570,7 @@
       selectedLetter: 'ALL',
       search: '',
       entireChapter: true,
+      highlight: true,
       speed: 0.75,
     };
 
@@ -8613,20 +8627,13 @@
           : item.kind === 'colophon'
             ? 'Colophon'
             : `Śloka ${item.number}`;
-        const pada = item.kind === 'sloka' ? PADA_TIMESTAMPS[String(item.number)] : null;
         const lines = [
-          { label: 'L1', halfNum: 1, text: view.line1Text || '', start: item.audio ? item.audio.l1Start : null, end: item.audio ? item.audio.l1End : null },
-          { label: 'L2', halfNum: 2, text: view.line2Text || '', start: item.audio ? item.audio.l2Start : null, end: item.audio ? item.audio.l2End : null },
+          { label: 'L1', text: view.line1Text || '', start: item.audio ? item.audio.l1Start : null, end: item.audio ? item.audio.l1End : null },
+          { label: 'L2', text: view.line2Text || '', start: item.audio ? item.audio.l2Start : null, end: item.audio ? item.audio.l2End : null },
         ];
         lines.forEach((ln) => {
-          const rawWords = ln.text.trim().split(/\s+/).filter(Boolean);
-          const n = rawWords.length;
-          if (!n) return;
-          const mid = Math.ceil(n / 2);
-          const speakerObj = (ln.halfNum === 1 && item.kind === 'sloka' && AUDIO_TIMESTAMPS.speakers) ? AUDIO_TIMESTAMPS.speakers[String(item.number)] : null;
-          const speakerOffset = speakerObj ? 2 : 0;
-
-          rawWords.forEach((rawWord, idx) => {
+          const words = ln.text.trim().split(/\s+/).filter(Boolean);
+          words.forEach((rawWord) => {
             const cleanWord = rawWord.replace(/^[|,।॥"'()]+|[|,।॥"'()]+$/g, '');
             if (!cleanWord) return;
             const info = analyzeMahapranas(cleanWord, lang);
@@ -8634,57 +8641,6 @@
               Object.keys(info.counts).forEach((k) => {
                 letterTotals[k] = (letterTotals[k] || 0) + info.counts[k];
               });
-
-              let wStart = ln.start;
-              let wEnd = ln.end;
-
-              if (ln.start !== null && ln.end !== null) {
-                let segStart = ln.start;
-                let segEnd = ln.end;
-                let sliceWords = rawWords;
-                let idxInSlice = idx;
-
-                if (speakerObj && idx < speakerOffset) {
-                  segStart = speakerObj.start;
-                  segEnd = speakerObj.end;
-                  sliceWords = rawWords.slice(0, speakerOffset);
-                  idxInSlice = idx;
-                } else if (pada) {
-                  const bodyWords = rawWords.slice(speakerOffset);
-                  const bodyIdx = idx - speakerOffset;
-                  const bodyMid = Math.ceil(bodyWords.length / 2);
-                  const inFirstQ = bodyIdx < bodyMid;
-                  const qKey = ln.halfNum === 1 ? (inFirstQ ? 'p1' : 'p2') : (inFirstQ ? 'p3' : 'p4');
-                  const qPair = pada[qKey];
-                  if (qPair && qPair.length === 2) {
-                    segStart = (ln.halfNum === 1 && inFirstQ && speakerObj) ? (speakerObj.end + 0.35) : qPair[0];
-                    segEnd = qPair[1];
-                    sliceWords = inFirstQ ? bodyWords.slice(0, bodyMid) : bodyWords.slice(bodyMid);
-                    idxInSlice = inFirstQ ? bodyIdx : (bodyIdx - bodyMid);
-                  }
-                } else if (item.kind === 'sloka') {
-                  const inFirstQ = idx < mid;
-                  sliceWords = inFirstQ ? rawWords.slice(0, mid) : rawWords.slice(mid);
-                  idxInSlice = inFirstQ ? idx : (idx - mid);
-                  const halfDur = (ln.end - ln.start) / 2;
-                  segStart = inFirstQ ? ln.start : (ln.start + halfDur);
-                  segEnd = inFirstQ ? (ln.start + halfDur) : ln.end;
-                }
-
-                const weights = sliceWords.map((w) => estimateSyllableWeight(w, lang));
-                const totalW = weights.reduce((a, b) => a + b, 0) || 1;
-                const beforeW = weights.slice(0, idxInSlice).reduce((a, b) => a + b, 0);
-                const thisW = weights[idxInSlice] || 1;
-                const segDur = Math.max(0.25, segEnd - segStart);
-                const rawStart = segStart + (beforeW / totalW) * segDur;
-                const rawEnd = segStart + ((beforeW + thisW) / totalW) * segDur;
-
-                const isLastInSlice = idxInSlice === sliceWords.length - 1;
-                wStart = Math.max(segStart, Number((rawStart - 0.03).toFixed(2)));
-                const endTrim = isLastInSlice ? 0.02 : 0.07;
-                wEnd = Math.max(wStart + 0.22, Math.min(segEnd, Number((rawEnd - endTrim).toFixed(2))));
-              }
-
               rows.push({
                 item,
                 slokaBadge,
@@ -8694,14 +8650,232 @@
                 lineLabel: ln.label,
                 start: ln.start,
                 end: ln.end,
-                wStart,
-                wEnd,
               });
             }
           });
         });
       });
       return { rows, letterTotals };
+    }
+
+    
+    // ---- Enhanced Word Playback (1–20×) & Play All for Mahāprāṇas Tab ----
+    const mpPlayState = {
+      repeatCount: 3,
+      playingAll: false,
+      activeIdx: -1,
+      runToken: 0,
+      lastFiltered: [],
+    };
+
+    function getMpRepeatCount() {
+      const inp = document.getElementById('mpRepInput');
+      const raw = inp ? parseInt(inp.value, 10) : mpPlayState.repeatCount;
+      const val = Math.max(1, Math.min(20, Number.isNaN(raw) ? 3 : raw));
+      mpPlayState.repeatCount = val;
+      if (inp) inp.value = String(val);
+      return val;
+    }
+
+    function highlightActiveMpRow(idx) {
+      const tbody = document.getElementById('mpTableBody');
+      if (!tbody) return;
+      const trs = tbody.querySelectorAll('tr');
+      trs.forEach((tr, i) => {
+        if (i === idx) {
+          tr.classList.add('ring-2', 'ring-saffron-500', '!bg-saffron-100/80');
+          try { tr.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (_) {}
+        } else {
+          tr.classList.remove('ring-2', 'ring-saffron-500', '!bg-saffron-100/80');
+        }
+      });
+    }
+
+    function stopMpLoop() {
+      mpPlayState.runToken += 1;
+      mpPlayState.playingAll = false;
+      mpPlayState.activeIdx = -1;
+      highlightActiveMpRow(-1);
+      const st = document.getElementById('mpTablePlayStatus');
+      if (st) st.classList.add('hidden');
+      stopTeacherAudio();
+    }
+
+
+        function estimateSyllableWeight(word, lang) {
+      const clean = (word || '').replace(/[|,।॥"'()—\-]/g, '').trim();
+      if (!clean) return 1;
+      if (lang === 'te') {
+        const aksharas = clean.match(/[\u0C05-\u0C39\u0C58-\u0C61]/g);
+        const longVowels = clean.match(/[\u0C3E\u0C40\u0C42\u0C44\u0C47\u0C48\u0C4B\u0C4C]/g);
+        const visarga = clean.match(/[\u0C02\u0C03]/g);
+        return Math.max(1.2, (aksharas ? aksharas.length : 1) + 0.35 * (longVowels ? longVowels.length : 0) + 0.25 * (visarga ? visarga.length : 0));
+      }
+      const vowels = clean.toLowerCase().match(/[aāiīuūeēoōṛṝ]+/g);
+      const longs = clean.toLowerCase().match(/[āīūēō]/g);
+      return Math.max(1.2, (vowels ? vowels.length : 1) + 0.35 * (longs ? longs.length : 0));
+    }
+
+    function getWordSliceForMpRow(row) {
+      const item = row.item;
+      if (!item || row.start === null || row.end === null) return null;
+      const isL2 = /Line 2|L2/i.test(row.lineLabel || '');
+      const lang = state.language === 'en' ? 'en' : 'te';
+      const teLine = isL2 ? (item.line2Te || []) : (item.line1Te || []);
+      const enLine = isL2 ? (item.line2En || []) : (item.line1En || []);
+      const lineWords = lang === 'en' ? enLine : teLine;
+      const norm = (s) => String(s || '').replace(/[।॥|.,;!?'"()—\-]/g, '').trim();
+      const targetNorm = norm(row.word);
+      let wIdx = lineWords.findIndex((w) => norm(w) === targetNorm);
+      if (wIdx === -1) wIdx = lineWords.findIndex((w) => norm(w).includes(targetNorm) || targetNorm.includes(norm(w)));
+      if (wIdx === -1 || !lineWords.length) {
+        return { start: row.start, end: row.end };
+      }
+
+      const n = lineWords.length;
+      const mid = Math.ceil(n / 2);
+      const speakerObj = (!isL2 && item.kind === 'sloka' && AUDIO_TIMESTAMPS.speakers) ? AUDIO_TIMESTAMPS.speakers[String(item.number)] : null;
+      const speakerOffset = speakerObj ? 2 : 0;
+
+      let segStart = row.start;
+      let segEnd = row.end;
+      let sliceArr = lineWords;
+      let idxInSlice = wIdx;
+
+      const pada = item.kind === 'sloka' ? PADA_TIMESTAMPS[String(item.number)] : null;
+      if (speakerObj && wIdx < speakerOffset) {
+        segStart = speakerObj.start;
+        segEnd = speakerObj.end;
+        sliceArr = lineWords.slice(0, speakerOffset);
+        idxInSlice = wIdx;
+      } else if (pada) {
+        const bodyWords = lineWords.slice(speakerOffset);
+        const bodyIdx = wIdx - speakerOffset;
+        const bodyMid = Math.ceil(bodyWords.length / 2);
+        const firstQ = bodyIdx < bodyMid;
+        const qKey = isL2 ? (firstQ ? 'p3' : 'p4') : (firstQ ? 'p1' : 'p2');
+        const qPair = pada[qKey];
+        if (qPair && qPair.length === 2) {
+          segStart = (!isL2 && firstQ && speakerObj) ? (speakerObj.end + 0.35) : qPair[0];
+          segEnd = qPair[1];
+          sliceArr = firstQ ? bodyWords.slice(0, bodyMid) : bodyWords.slice(bodyMid);
+          idxInSlice = firstQ ? bodyIdx : (bodyIdx - bodyMid);
+        }
+      } else if (item.kind === 'sloka') {
+        const firstQ = wIdx < mid;
+        sliceArr = firstQ ? lineWords.slice(0, mid) : lineWords.slice(mid);
+        idxInSlice = firstQ ? wIdx : (wIdx - mid);
+        const halfDur = (row.end - row.start) / 2;
+        segStart = firstQ ? row.start : (row.start + halfDur);
+        segEnd = firstQ ? (row.start + halfDur) : row.end;
+      }
+
+      const weights = sliceArr.map((w) => estimateSyllableWeight(w, lang));
+      const totalW = weights.reduce((a, b) => a + b, 0) || 1;
+      const beforeW = weights.slice(0, idxInSlice).reduce((a, b) => a + b, 0);
+      const thisW = weights[idxInSlice] || 1;
+      const segDur = Math.max(0.25, segEnd - segStart);
+      const rawStart = segStart + (beforeW / totalW) * segDur;
+      const rawEnd = segStart + ((beforeW + thisW) / totalW) * segDur;
+
+      const isLastInSlice = idxInSlice === sliceArr.length - 1;
+      const wStart = Math.max(segStart, Number((rawStart - 0.03).toFixed(2)));
+      const endTrim = isLastInSlice ? 0.02 : 0.07;
+      const wEnd = Math.max(wStart + 0.22, Math.min(segEnd, Number((rawEnd - endTrim).toFixed(2))));
+      return { start: wStart, end: wEnd };
+    }
+
+    function playMpRowWord(row, idx, reps, onDone) {
+      const slice = getWordSliceForMpRow(row);
+      if (!slice) { if (typeof onDone === 'function') onDone(); return; }
+      stopTeacherAudio();
+      const myToken = ++mpPlayState.runToken;
+      mpPlayState.activeIdx = idx;
+      highlightActiveMpRow(idx);
+      const totalReps = Math.max(1, Math.min(20, reps || 1));
+      const st = document.getElementById('mpTablePlayStatus');
+
+      try {
+        if (el.teacherAudioEl.readyState === 0) el.teacherAudioEl.load();
+      } catch (_) {}
+
+      const playRep = (repNum) => {
+        if (myToken !== mpPlayState.runToken) return;
+        const audio = el.teacherAudioEl;
+        audio.playbackRate = mpTableState.speed || 0.75;
+
+        if (st) {
+          st.classList.remove('hidden');
+          st.textContent = `Playing: ${row.word} (${repNum}/${totalReps})`;
+        }
+        audioEngine.playing = true;
+        audioEngine.activeLabel = `${row.word}`;
+        audioEngine.currentRep = repNum;
+        audioEngine.totalReps = totalReps;
+        updateAudioUi();
+
+        const watch = () => {
+          if (myToken !== mpPlayState.runToken) return;
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => { if (myToken === mpPlayState.runToken) stopMpLoop(); });
+          }
+          const tick = () => {
+            if (myToken !== mpPlayState.runToken) return;
+            if (audio.currentTime >= slice.end - 0.02 || audio.ended) {
+              audio.pause();
+              if (repNum < totalReps) {
+                audioEngine.pauseTimerId = setTimeout(() => playRep(repNum + 1), 360);
+              } else if (typeof onDone === 'function') {
+                onDone();
+              } else {
+                mpPlayState.activeIdx = -1;
+                highlightActiveMpRow(-1);
+                if (st) st.classList.add('hidden');
+              }
+              return;
+            }
+            audioEngine.rafId = requestAnimationFrame(tick);
+          };
+          audioEngine.rafId = requestAnimationFrame(tick);
+        };
+
+        if (Math.abs(audio.currentTime - slice.start) > 0.06) {
+          let started = false;
+          let fallbackId = null;
+          const runOnce = () => {
+            if (started) return;
+            started = true;
+            if (fallbackId) clearTimeout(fallbackId);
+            audio.removeEventListener('seeked', runOnce);
+            watch();
+          };
+          audio.addEventListener('seeked', runOnce, { once: true });
+          fallbackId = setTimeout(runOnce, 450);
+          try { audio.currentTime = slice.start; } catch (_) { runOnce(); }
+        } else {
+          watch();
+        }
+      };
+
+      playRep(1);
+    }
+
+    function playAllMpRows() {
+      const list = mpPlayState.lastFiltered || [];
+      if (!list.length) return;
+      stopMpLoop();
+      mpPlayState.playingAll = true;
+      const reps = getMpRepeatCount();
+      const step = (idx) => {
+        if (!mpPlayState.playingAll) return;
+        if (idx >= list.length) { stopMpLoop(); return; }
+        playMpRowWord(list[idx], idx, reps, () => {
+          if (!mpPlayState.playingAll) return;
+          audioEngine.pauseTimerId = setTimeout(() => step(idx + 1), 420);
+        });
+      };
+      step(0);
     }
 
     function renderMahapranaTable() {
@@ -8751,6 +8925,7 @@
       mEl.wordCount.textContent = String(filtered.length);
       mEl.totalCount.textContent = String(filteredMpSum);
 
+      mpPlayState.lastFiltered = filtered;
       mEl.tbody.innerHTML = '';
       if (filtered.length === 0) {
         mEl.empty.classList.remove('hidden');
@@ -8781,7 +8956,7 @@
 
         const tdWord = document.createElement('td');
         tdWord.className = 'py-2 px-3 text-base font-semibold text-indigoDeep-900' + (lang === 'te' ? ' telugu-serif' : '');
-        tdWord.innerHTML = highlightWordMpForce(r.word, lang);
+        if (mpTableState.highlight) { tdWord.innerHTML = highlightWordMpForce(r.word, lang); } else { tdWord.textContent = r.word; }
 
         const tdMps = document.createElement('td');
         tdMps.className = 'py-2 px-3 whitespace-nowrap';
@@ -8799,29 +8974,30 @@
         const tdAudio = document.createElement('td');
         tdAudio.className = 'py-2 px-3 text-center whitespace-nowrap';
         if (r.start !== null && r.end !== null) {
-          const wrap = document.createElement('div');
-          wrap.className = 'inline-flex items-center gap-1';
+          const wrapBtns = document.createElement('div');
+          wrapBtns.className = 'inline-flex items-center gap-1';
+          const repsNow = getMpRepeatCount();
           const wBtn = document.createElement('button');
           wBtn.type = 'button';
           wBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-600 text-white hover:bg-saffron-700 transition';
-          wBtn.textContent = '▶ Word';
-          wBtn.title = `Play "${r.word}" at ${(mpTableState.speed || 0.75).toFixed(2)}×`;
+          wBtn.textContent = repsNow > 1 ? `▶ Word (${repsNow}×)` : '▶ Word';
+          wBtn.title = `Play word "${r.word}" in teacher's voice (${repsNow}×)`;
           wBtn.addEventListener('click', () => {
-            const s = (r.wStart !== null && r.wStart !== undefined) ? r.wStart : r.start;
-            const e = (r.wEnd !== null && r.wEnd !== undefined) ? r.wEnd : r.end;
-            playTeacherSegment(s, e, `${r.word} (${(mpTableState.speed || 0.75).toFixed(2)}×)`, 1, null, mpTableState.speed || 0.75);
+            mpPlayState.playingAll = false;
+            playMpRowWord(r, idx, getMpRepeatCount(), null);
           });
-          const lBtn = document.createElement('button');
-          lBtn.type = 'button';
-          lBtn.className = 'px-2 py-1 rounded-lg text-[11px] font-bold bg-ivory-100 text-maroon-900 border border-ivory-300 hover:bg-ivory-200 transition';
-          lBtn.textContent = r.lineLabel;
-          lBtn.title = `Play full ${r.slokaBadge} ${r.lineLabel} at ${(mpTableState.speed || 0.75).toFixed(2)}×`;
-          lBtn.addEventListener('click', () => {
+          const pBtn = document.createElement('button');
+          pBtn.type = 'button';
+          pBtn.className = 'px-2 py-1 rounded-lg text-[11px] font-bold bg-ivory-100 text-maroon-900 border border-ivory-300 hover:bg-ivory-200 transition';
+          pBtn.textContent = r.lineLabel;
+          pBtn.title = `Listen to full ${r.slokaBadge} ${r.lineLabel}`;
+          pBtn.addEventListener('click', () => {
+            stopMpLoop();
             playTeacherSegment(r.start, r.end, `${r.slokaBadge} ${r.lineLabel} (${(mpTableState.speed || 0.75).toFixed(2)}×)`, 1, null, mpTableState.speed || 0.75);
           });
-          wrap.appendChild(wBtn);
-          wrap.appendChild(lBtn);
-          tdAudio.appendChild(wrap);
+          wrapBtns.appendChild(wBtn);
+          wrapBtns.appendChild(pBtn);
+          tdAudio.appendChild(wrapBtns);
         } else {
           tdAudio.textContent = r.lineLabel;
         }
@@ -8852,6 +9028,33 @@
           renderMahapranaTable();
         });
       }
+      const mpHlToggle = document.getElementById('mpTableHighlightToggle');
+      if (mpHlToggle) {
+        mpHlToggle.checked = Boolean(mpTableState.highlight);
+        mpHlToggle.addEventListener('change', () => {
+          mpTableState.highlight = mpHlToggle.checked;
+          renderMahapranaTable();
+        });
+      }
+      const mpMinus = document.getElementById('mpRepMinusBtn');
+      const mpPlus = document.getElementById('mpRepPlusBtn');
+      const mpInp = document.getElementById('mpRepInput');
+      const mpAll = document.getElementById('mpTablePlayAllBtn');
+      if (mpMinus) mpMinus.addEventListener('click', () => {
+        if (mpInp) mpInp.value = String(Math.max(1, getMpRepeatCount() - 1));
+        getMpRepeatCount();
+        renderMahapranaTable();
+      });
+      if (mpPlus) mpPlus.addEventListener('click', () => {
+        if (mpInp) mpInp.value = String(Math.min(20, getMpRepeatCount() + 1));
+        getMpRepeatCount();
+        renderMahapranaTable();
+      });
+      if (mpInp) mpInp.addEventListener('change', () => {
+        getMpRepeatCount();
+        renderMahapranaTable();
+      });
+      if (mpAll) mpAll.addEventListener('click', playAllMpRows);
       if (mEl.speedSelect) {
         mEl.speedSelect.value = String(mpTableState.speed);
         mEl.speedSelect.addEventListener('change', () => {
@@ -8859,7 +9062,7 @@
         });
       }
       if (mEl.stopBtn) {
-        mEl.stopBtn.addEventListener('click', () => stopTeacherAudio());
+        mEl.stopBtn.addEventListener('click', () => stopMpLoop());
       }
     }
 
