@@ -340,14 +340,55 @@
       <!-- LEARNING MODE PANEL (Full text, 1/4 + 1/2 + Full synced audio, Mahāprāṇa spotlight) -->
       
       
-      <section id="learningModePanel" class="hidden mb-6 space-y-5">
-        <!-- Range Auto-Advance Sequence Bar (uses active From/To range & Full repeat count) -->
-        <div class="rounded-2xl p-3.5 bg-gradient-to-r from-forest-700/5 via-ivory-50 to-saffron-500/10 border border-forest-700/25 flex flex-wrap items-center justify-between gap-2.5">
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="learnPlayRangeBtn" type="button" class="px-4 py-2 rounded-xl bg-forest-700 hover:bg-forest-600 text-white text-xs sm:text-sm font-bold shadow-sm transition active:scale-95">▶ Play Selected Range (Repeat Full ×)</button>
-            <button id="learnStopRangeBtn" type="button" class="px-3.5 py-2 rounded-xl bg-ivory-200 hover:bg-ivory-300 text-maroon-900 text-xs sm:text-sm font-bold transition active:scale-95">■ Stop</button>
+      <section id="learningModePanel" class="mb-6 space-y-5">
+        <!-- Optional Continuous Range Sequence & Read-Aloud Bar (idle until explicitly clicked) -->
+        <div class="bg-ivory-100/85 border border-ivory-300 rounded-2xl p-3.5 sm:p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-maroon-900">1. Learn &amp; Pratipadārtham</h2>
+              <p class="text-xs text-indigoDeep-800/75">Study the original śloka, highlight Mahāprāṇas, play quarter/half/full audio, or click any word in the table to hear your teacher pronounce it. Continuous playback only runs when you start it.</p>
+            </div>
+            <span id="pratipadStatusPill" class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-white border border-ivory-300 text-maroon-900">Ready</span>
           </div>
-          <span id="learnSeqStatus" class="text-xs font-semibold text-maroon-800 px-2.5 py-1 rounded-full bg-white/80 border border-ivory-300">Ready — repeats each śloka in the selected range</span>
+
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-ivory-300/70">
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9">
+              <span>From:</span>
+              <input id="pratipadFromInput" type="number" min="1" max="43" value="1" class="w-12 text-center font-bold text-maroon-900 focus:outline-none" />
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9">
+              <span>To:</span>
+              <input id="pratipadToInput" type="number" min="1" max="43" value="43" class="w-12 text-center font-bold text-maroon-900 focus:outline-none" />
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9">
+              <span>Repeat each:</span>
+              <select id="pratipadRepeatSelect" aria-label="Pratipadārtham repeat per śloka" class="bg-transparent font-bold text-maroon-900 focus:outline-none">
+                <option value="1">1×</option>
+                <option value="2">2×</option>
+                <option value="3" selected>3×</option>
+                <option value="4">4×</option>
+                <option value="5">5×</option>
+                <option value="6">6×</option>
+                <option value="7">7×</option>
+                <option value="8">8×</option>
+                <option value="9">9×</option>
+                <option value="10">10×</option>
+              </select>
+            </label>
+            <button id="pratipadStartSeqBtn" type="button" class="px-3.5 h-9 rounded-xl text-xs font-bold bg-maroon-800 text-white hover:bg-maroon-900 shadow-sm transition">▶ Play Range Sequence</button>
+            <button id="pratipadPlayOneBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-saffron-600 text-white hover:bg-saffron-700 transition">▶ This Śloka</button>
+            <button id="pratipadReadOnlyBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-forest-100 text-forest-800 border border-forest-700/30 hover:bg-forest-50 transition">🔊 Read Meanings</button>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9 cursor-pointer select-none">
+              <input id="pratipadReadAloudChk" type="checkbox" checked class="accent-maroon-800 w-3.5 h-3.5" />
+              <span>Read Pratipadārtham &amp; Meaning</span>
+            </label>
+            <button id="pratipadStopBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-200 text-maroon-900 hover:bg-ivory-300 transition">■ Stop</button>
+          </div>
+          <div class="hidden">
+            <button id="learnPlayRangeBtn" type="button"></button>
+            <button id="learnStopRangeBtn" type="button"></button>
+            <span id="learnSeqStatus"></span>
+          </div>
         </div>
         <!-- Mahāprāṇa Spotlight Card (Unforgettable) -->
         <div class="rounded-2xl p-4 bg-gradient-to-r from-rose-50 via-amber-50 to-saffron-50 border-2 border-rose-300/70 shadow-sm">
@@ -542,7 +583,9 @@
           <p id="learnMeaningText" class="telugu-text text-base sm:text-lg text-indigoDeep-900"></p>
         </div>
       
-<div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-ivory-200">
+        <!-- Word-by-Word Pratipadārtham Table & Full Meaning (Synced with Śloka & Teacher Voice) -->
+        <div id="pratipadCard" class="bg-white border-2 border-saffron-500/30 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-ivory-200">
             <div>
               <span id="pratipadNumLabel" class="text-xs font-bold uppercase tracking-wider text-saffron-700">Śloka 1</span>
               <h3 id="pratipadTableHeading" class="text-sm sm:text-base font-bold text-maroon-900 mt-0.5">Pratipadārtham (Click any word to hear teacher's voice)</h3>
@@ -4082,7 +4125,10 @@
       el.halfTime2.textContent = `${formatTime(item.audio.l2Start)}–${formatTime(item.audio.l2End)}`;
       el.halfText1.innerHTML = renderSyncedWordsHtml(view.line1Text, state.language);
       el.halfText2.innerHTML = renderSyncedWordsHtml(view.line2Text, state.language);
-          if (typeof renderPratipadMode === 'function') renderPratipadMode();
+      if (typeof renderPratipadMode === 'function') {
+        if (item.kind === 'sloka') pratipadState.currentNum = item.number;
+        renderPratipadMode(item);
+      }
     }
 
     function clampRepeat(val) {
@@ -8859,52 +8905,133 @@
       }
     }
 
-    function renderPratipadMode() {
+    function renderPratipadMode(activeItemArg = null) {
       const pEl = getPratipadEls();
-      if (!pEl.panel) return;
+      if (!pEl.tbody) return;
       const maxN = CHAPTER_SLOKAS.length;
       if (pEl.from) pEl.from.max = String(maxN);
       if (pEl.to) pEl.to.max = String(maxN);
-      const num = Math.max(1, Math.min(maxN, pratipadState.currentNum || 1));
+      const isEn = state.language === 'en';
+      const activeItem = activeItemArg || getCurrentItem();
+      const emptyNotice = document.getElementById('pratipadEmptyNotice');
+      const tableHeading = document.getElementById('pratipadTableHeading');
+      const hintBadge = document.getElementById('pratipadHintBadge');
+
+      if (tableHeading) {
+        tableHeading.textContent = isEn
+          ? 'Pratipadārtham (Click any word to hear teacher voice)'
+          : 'ప్రతిపదార్థము (గురువుగారి స్వరంలో వినడానికి ఏదైనా పదంపై క్లిక్ చేయండి)';
+      }
+      if (hintBadge) {
+        hintBadge.textContent = isEn ? '♪ Teacher voice per word' : '♪ ప్రతి పదానికి గురువు స్వరం';
+      }
+
+      if (activeItem && activeItem.kind !== 'sloka') {
+        if (pEl.numLabel) pEl.numLabel.textContent = activeItem.label || '';
+        if (pEl.meaningLabel) pEl.meaningLabel.textContent = isEn ? 'Full Meaning' : 'తాత్పర్యము (Full Meaning)';
+        const view = getItemLangView(activeItem);
+        if (pEl.meaningText) pEl.meaningText.textContent = view.meaning || '';
+        pEl.tbody.innerHTML = '';
+        if (pEl.tableWrap) pEl.tableWrap.classList.add('hidden');
+        if (emptyNotice) emptyNotice.classList.remove('hidden');
+        return;
+      }
+
+      if (emptyNotice) emptyNotice.classList.add('hidden');
+      const num = Math.max(1, Math.min(maxN, (activeItem && activeItem.kind === 'sloka') ? activeItem.number : (pratipadState.currentNum || 1)));
       pratipadState.currentNum = num;
       const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === num);
       if (!item) return;
       const view = getItemLangView(item);
-      const isEn = state.language === 'en';
 
-      pEl.numLabel.textContent = isEn ? `Śloka ${num} of ${maxN}` : `శ్లోకము ${num} / ${maxN}`;
-      pEl.theme.textContent = view.theme || '';
-      pEl.line1.textContent = view.line1Text || '';
-      pEl.line2.textContent = view.line2Text || '';
-      pEl.meaningLabel.textContent = isEn ? 'Full Meaning' : 'తాత్పర్యము (Full Meaning)';
-      pEl.meaningText.textContent = view.meaning || '';
+      if (pEl.numLabel) pEl.numLabel.textContent = isEn ? `Śloka ${num} of ${maxN}` : `శ్లోకము ${num} / ${maxN}`;
+      if (pEl.theme) pEl.theme.textContent = view.theme || '';
+      if (pEl.origLabel) pEl.origLabel.textContent = isEn ? 'Original Śloka' : 'మూల శ్లోకము (Original Śloka)';
+      if (pEl.line1) pEl.line1.textContent = view.line1Text || '';
+      if (pEl.line2) pEl.line2.textContent = view.line2Text || '';
+      if (pEl.meaningLabel) pEl.meaningLabel.textContent = isEn ? 'Full Meaning' : 'తాత్పర్యము (Full Meaning)';
+      if (pEl.meaningText) pEl.meaningText.textContent = view.meaning || '';
 
       const entries = (typeof PRATIPADARTHA_DATA !== 'undefined' && PRATIPADARTHA_DATA[String(num)]) || [];
       pEl.tbody.innerHTML = '';
       if (entries.length === 0) {
-        pEl.tableWrap.classList.add('hidden');
+        if (pEl.tableWrap) pEl.tableWrap.classList.add('hidden');
       } else {
-        pEl.tableWrap.classList.remove('hidden');
-        entries.forEach((row) => {
+        if (pEl.tableWrap) pEl.tableWrap.classList.remove('hidden');
+        entries.forEach((row, rowIdx) => {
           const [wTe, wEn, mTe, mEn] = row;
+          const displayWord = isEn ? wEn : wTe;
+          const bKey = `${num}:${wEn}`;
+          const bd = (typeof PRATIPADARTHA_BREAKDOWNS !== 'undefined' && PRATIPADARTHA_BREAKDOWNS[bKey]) || null;
+
           const tr = document.createElement('tr');
           tr.className = 'hover:bg-saffron-50/50 transition';
+
           const tdW = document.createElement('td');
-          tdW.className = 'py-2 px-3 font-semibold text-maroon-900 align-top whitespace-nowrap ' + (isEn ? '' : 'telugu-serif');
-          tdW.textContent = isEn ? wEn : wTe;
+          tdW.className = 'py-2.5 px-3 align-top';
+
+          const wRow = document.createElement('div');
+          wRow.className = 'flex items-start gap-2';
+
+          const playBtn = document.createElement('button');
+          playBtn.type = 'button';
+          playBtn.className = 'shrink-0 mt-0.5 w-7 h-7 rounded-full bg-saffron-100 hover:bg-saffron-200 text-maroon-900 border border-saffron-500/40 text-xs font-bold flex items-center justify-center shadow-sm transition active:scale-95';
+          playBtn.setAttribute('aria-label', `Play teacher pronunciation for ${displayWord}`);
+          playBtn.title = isEn ? `Hear teacher pronounce "${displayWord}"` : `"${displayWord}" గురువుగారి స్వరంలో వినండి`;
+          playBtn.textContent = '▶';
+          playBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playSinglePratipadWordInTeacherVoice(num, rowIdx, displayWord, entries.length);
+          });
+
+          const wMain = document.createElement('button');
+          wMain.type = 'button';
+          wMain.className = 'text-left font-semibold text-maroon-900 hover:text-saffron-700 hover:underline transition cursor-pointer ' + (isEn ? '' : 'telugu-serif');
+          wMain.innerHTML = highlightMahapranasHtml(displayWord, state.language);
+          wMain.addEventListener('click', () => {
+            playSinglePratipadWordInTeacherVoice(num, rowIdx, displayWord, entries.length);
+          });
+
+          wRow.appendChild(playBtn);
+          wRow.appendChild(wMain);
+          tdW.appendChild(wRow);
+
+          if (bd) {
+            const wSplit = document.createElement('div');
+            wSplit.className = 'mt-1 ml-9 inline-flex flex-wrap items-center gap-1 rounded-md bg-saffron-50 border border-saffron-500/25 px-2 py-0.5 text-[11px] sm:text-xs font-medium text-saffron-900 ' + (isEn ? '' : 'telugu-serif');
+            wSplit.innerHTML = `↳ ${highlightMahapranasHtml(isEn ? bd[1] : bd[0], state.language)}`;
+            tdW.appendChild(wSplit);
+          }
+
           const tdM = document.createElement('td');
-          tdM.className = 'py-2 px-3 text-indigoDeep-900 align-top';
-          tdM.textContent = isEn ? mEn : mTe;
+          tdM.className = 'py-2.5 px-3 text-indigoDeep-900 align-top';
+
+          const mMain = document.createElement('div');
+          mMain.className = 'leading-snug';
+          mMain.textContent = isEn ? mEn : mTe;
+          tdM.appendChild(mMain);
+
+          if (bd) {
+            const mSub = document.createElement('div');
+            mSub.className = 'mt-1 text-[11px] sm:text-xs text-maroon-800/80 bg-ivory-50 border-l-2 border-saffron-500/60 pl-2 py-0.5 leading-relaxed';
+            mSub.textContent = isEn ? bd[3] : bd[2];
+            tdM.appendChild(mSub);
+          }
+
           tr.appendChild(tdW);
           tr.appendChild(tdM);
           pEl.tbody.appendChild(tr);
         });
       }
 
-      pEl.prevBtn.disabled = num <= 1;
-      pEl.nextBtn.disabled = num >= maxN;
-      pEl.prevBtn.classList.toggle('opacity-40', num <= 1);
-      pEl.nextBtn.classList.toggle('opacity-40', num >= maxN);
+      if (pEl.prevBtn) {
+        pEl.prevBtn.disabled = num <= 1;
+        pEl.prevBtn.classList.toggle('opacity-40', num <= 1);
+      }
+      if (pEl.nextBtn) {
+        pEl.nextBtn.disabled = num >= maxN;
+        pEl.nextBtn.classList.toggle('opacity-40', num >= maxN);
+      }
     }
 
     // ── Pratipadārtham & Meaning Read-Aloud Engine ──
@@ -9230,7 +9357,7 @@
 
     function bindPratipadEvents() {
       const pEl = getPratipadEls();
-      if (!pEl.panel) return;
+      if (!pEl.tbody) return;
       const maxN = CHAPTER_SLOKAS.length;
       if (pEl.to) pEl.to.value = String(maxN);
       if (pEl.repSel) {
