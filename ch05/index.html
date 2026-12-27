@@ -8225,6 +8225,35 @@
       return { start: wStart, end: wEnd };
     }
 
+    function highlightActiveMpRow(idx) {
+      const tbody = document.getElementById('mpTableBody');
+      if (!tbody) return;
+      const rows = tbody.querySelectorAll('tr');
+      rows.forEach((tr, i) => {
+        if (i === idx) {
+          tr.classList.add('ring-2', 'ring-saffron-500', 'bg-saffron-50');
+          try { tr.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+        } else {
+          tr.classList.remove('ring-2', 'ring-saffron-500', 'bg-saffron-50');
+        }
+      });
+    }
+
+    function stopMpLoop() {
+      mpPlayState.playingAll = false;
+      mpPlayState.runToken += 1;
+      mpPlayState.activeIdx = -1;
+      highlightActiveMpRow(-1);
+      const st = document.getElementById('mpTablePlayStatus');
+      if (st) {
+        st.classList.add('hidden');
+        st.textContent = '';
+      }
+      if (typeof stopTeacherAudio === 'function') {
+        stopTeacherAudio();
+      }
+    }
+
     function playMpRowWord(row, idx, reps, onDone) {
       const slice = getWordSliceForMpRow(row);
       if (!slice) { if (typeof onDone === 'function') onDone(); return; }
@@ -8271,6 +8300,8 @@
                 mpPlayState.activeIdx = -1;
                 highlightActiveMpRow(-1);
                 if (st) st.classList.add('hidden');
+                audioEngine.playing = false;
+                updateAudioUi();
               }
               return;
             }
