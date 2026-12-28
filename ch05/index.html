@@ -5475,6 +5475,21 @@
       state.rangeTo = hi;
       updateRangeDisplayOrder(null);
       initMatchForRange(true);
+      if (typeof mpTableState !== 'undefined') mpTableState.entireChapter = false;
+      if (typeof sTableState !== 'undefined') sTableState.scopeAll = false;
+      if (typeof mpTestState !== 'undefined') {
+        mpTestState.selectedNums = new Set();
+        for (let n = lo; n <= hi; n++) mpTestState.selectedNums.add(n);
+        if (state.appMode === 'mpTest' && typeof generateMpTestQuestions === 'function') generateMpTestQuestions();
+      }
+      if (typeof sTestState !== 'undefined') {
+        sTestState.selectedIds.clear();
+        ALL_ITEMS.forEach((it) => {
+          if (it.kind === 'sloka' && it.number >= lo && it.number <= hi) sTestState.selectedIds.add(it.id);
+        });
+        sTestState.initialized = true;
+        if (state.appMode === 'sTest' && typeof buildSTestQuestions === 'function') buildSTestQuestions();
+      }
       renderAll();
       if (state.appMode === 'pratipad' && typeof window._autoStartPratipad === 'function') {
         const pFrom = document.getElementById('pratipadFromInput');
@@ -5492,6 +5507,19 @@
       state.rangeTo = CHAPTER_SLOKAS.length;
       updateRangeDisplayOrder(null);
       initMatchForRange(true);
+      if (typeof mpTableState !== 'undefined') mpTableState.entireChapter = true;
+      if (typeof sTableState !== 'undefined') sTableState.scopeAll = true;
+      if (typeof mpTestState !== 'undefined') {
+        mpTestState.selectedNums = new Set();
+        for (let n = 1; n <= CHAPTER_SLOKAS.length; n++) mpTestState.selectedNums.add(n);
+        if (state.appMode === 'mpTest' && typeof generateMpTestQuestions === 'function') generateMpTestQuestions();
+      }
+      if (typeof sTestState !== 'undefined') {
+        sTestState.selectedIds.clear();
+        ALL_ITEMS.forEach((it) => sTestState.selectedIds.add(it.id));
+        sTestState.initialized = true;
+        if (state.appMode === 'sTest' && typeof buildSTestQuestions === 'function') buildSTestQuestions();
+      }
       renderAll();
       if (state.appMode === 'pratipad' && typeof window._autoStartPratipad === 'function') {
         const pFrom = document.getElementById('pratipadFromInput');
@@ -8446,8 +8474,9 @@
       const rows = [];
       const letterTotals = {};
       ALL_ITEMS.forEach((item) => {
-        if (!mpTableState.entireChapter && item.kind === 'sloka') {
-          if (item.number < bounds.start || item.number > bounds.end) return;
+        if (!mpTableState.entireChapter) {
+          if (item.kind === 'sloka' && (item.number < bounds.start || item.number > bounds.end)) return;
+          if (item.kind !== 'sloka' && !state.rangeIncludeAll) return;
         }
         const view = getItemLangView(item);
         const slokaBadge = item.kind === 'opening'
