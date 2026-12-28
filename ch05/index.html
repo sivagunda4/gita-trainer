@@ -195,6 +195,12 @@
         <button id="appModeMpTestBtn" type="button" data-app-mode="mpTest" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
           <span>🎯</span><span>12. Mahāprāṇa Test</span>
         </button>
+        <button id="appModeSTableBtn" type="button" data-app-mode="sTable" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
+          <span>〰️</span><span>13. 'S' Sounds (శ•ష•స)</span>
+        </button>
+        <button id="appModeSTestBtn" type="button" data-app-mode="sTest" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
+          <span>🎧</span><span>14. 'S' Sound Test</span>
+        </button>
       </div>
     </nav>
 
@@ -1116,6 +1122,148 @@
 
         <!-- Question Cards -->
         <div id="mpTestCardsContainer" class="space-y-4"></div>
+      </section>
+    
+      <!-- ================= 13. 'S' SOUNDS (SIBILANTS: శ • ష • స) TABLE ================= -->
+      <section id="sTablePanel" class="hidden space-y-4">
+        <div class="bg-ivory-100/85 border border-ivory-300 rounded-2xl p-4 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-maroon-900">Chapter 5 'S'-Sound Words (ఊష్మములు • śa / ṣa / sa)</h2>
+              <p class="text-xs text-indigoDeep-800/75">All Chapter 5 words containing the 3 Sanskrit/Telugu sibilant variations. Filter, search, highlight, and play each word's śloka.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="px-2.5 py-1 rounded-xl bg-white border border-ivory-300 font-bold text-maroon-900">
+                Words: <span id="sTableWordCount" class="text-saffron-700">0</span>
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-white border border-ivory-300 font-bold text-maroon-900">
+                'S' letters: <span id="sTableTotalCount" class="text-maroon-800">0</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- 3-Variation Pronunciation Guide -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="rounded-xl p-2.5 bg-indigo-50 border border-indigo-200 text-xs">
+              <div class="flex items-center gap-1.5 font-bold text-indigo-900">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-indigo-200 text-indigo-950 font-bold">శ</span>
+                <span>śa — Palatal (తాలవ్యము)</span>
+              </div>
+              <p class="text-[11px] text-indigo-900/80 mt-1">Soft "sh" — mid-tongue rises toward the hard palate (like <em>ship</em>).</p>
+            </div>
+            <div class="rounded-xl p-2.5 bg-amber-50 border border-amber-300 text-xs">
+              <div class="flex items-center gap-1.5 font-bold text-amber-950">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-amber-200 text-amber-950 font-bold">ష</span>
+                <span>ṣa — Retroflex (మూర్ధన్యము)</span>
+              </div>
+              <p class="text-[11px] text-amber-950/80 mt-1">Deep "ṣh" — curl tongue tip slightly back toward the roof of the mouth.</p>
+            </div>
+            <div class="rounded-xl p-2.5 bg-emerald-50 border border-emerald-200 text-xs">
+              <div class="flex items-center gap-1.5 font-bold text-emerald-950">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-emerald-200 text-emerald-950 font-bold">స</span>
+                <span>sa — Dental (దంత్యము)</span>
+              </div>
+              <p class="text-[11px] text-emerald-950/80 mt-1">Crisp plain "s" — tongue tip rests lightly behind upper teeth.</p>
+            </div>
+          </div>
+
+          <!-- Search, Scope, Highlight & Audio Controls -->
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-ivory-300/70">
+            <input id="sTableSearch" type="search" placeholder="Search Telugu or English word..." class="flex-1 min-w-[180px] h-9 px-3 rounded-xl border border-ivory-300 bg-white text-sm text-indigoDeep-900 focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9 cursor-pointer">
+              <input id="sTableScopeAll" type="checkbox" checked class="accent-maroon-800" />
+              <span>All Ch 5</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9 cursor-pointer">
+              <input id="sTableHighlightToggle" type="checkbox" checked class="accent-maroon-800" />
+              <span>Highlight</span>
+            </label>
+            <div class="inline-flex items-center gap-1 bg-white border border-ivory-300 rounded-xl px-1.5 h-9">
+              <span class="text-[11px] font-bold text-maroon-900 pl-1">Rep:</span>
+              <button id="sRepMinusBtn" type="button" class="w-6 h-6 rounded-lg bg-ivory-100 hover:bg-ivory-200 text-xs font-bold">−</button>
+              <input id="sRepInput" type="number" min="1" max="10" value="1" class="w-8 text-center text-xs font-bold text-maroon-900 focus:outline-none" />
+              <button id="sRepPlusBtn" type="button" class="w-6 h-6 rounded-lg bg-ivory-100 hover:bg-ivory-200 text-xs font-bold">+</button>
+            </div>
+            <button id="sTablePlayAllBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-saffron-600 text-white hover:bg-saffron-700 transition">▶ Play All</button>
+            <button id="sTableStopBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-200 text-maroon-900 hover:bg-ivory-300 transition">■ Stop</button>
+            <span id="sTablePlayStatus" class="text-xs font-semibold text-maroon-800/80"></span>
+          </div>
+
+          <!-- Filter Chips -->
+          <div id="sLetterFilters" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+
+        <!-- Word Table -->
+        <div class="bg-white border border-ivory-300 rounded-2xl overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead class="bg-ivory-100 text-maroon-900 text-xs uppercase tracking-wider border-b border-ivory-300">
+                <tr>
+                  <th class="px-3 py-2.5 w-20">Śloka</th>
+                  <th class="px-3 py-2.5">Word</th>
+                  <th class="px-3 py-2.5">Transliteration / Script</th>
+                  <th class="px-3 py-2.5">'S' Variations</th>
+                  <th class="px-3 py-2.5 text-right w-24">Audio</th>
+                </tr>
+              </thead>
+              <tbody id="sTableBody" class="divide-y divide-ivory-200"></tbody>
+            </table>
+          </div>
+          <p id="sTableEmpty" class="hidden p-6 text-center text-sm text-indigoDeep-800/65">No matching words found for the current filter.</p>
+        </div>
+      </section>
+
+      <!-- ================= 14. 'S' SOUND (శ • ష • స) MINIMAL-PAIR TEST ================= -->
+      <section id="sTestModePanel" class="hidden space-y-5">
+        <div class="bg-ivory-100/85 border border-ivory-300 rounded-2xl p-4 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-maroon-900">'S'-Sound Variation Test (శ • ష • స — Chapter 5)</h2>
+              <p class="text-xs text-indigoDeep-800/75">Every word is shown with all <strong>3 's' variations</strong> (palatal <strong>శ / ś</strong>, retroflex <strong>ష / ṣ</strong>, dental <strong>స / s</strong>). Listen to the teacher's chanting and pick the exact correct spelling.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="px-2.5 py-1 rounded-xl bg-white border border-ivory-300 font-bold text-maroon-900">
+                Score: <span id="sTestScoreText" class="text-forest-700">0 / 0</span>
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-white border border-ivory-300 font-bold text-maroon-900">
+                Ślokas: <span id="sTestDoneText" class="text-saffron-700">0 / 0</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-2.5 border-t border-ivory-300/70">
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9">
+              <span>Focus:</span>
+              <select id="sTestFocusSelect" class="bg-transparent font-bold text-maroon-900 focus:outline-none">
+                <option value="all">All 3 (శ • ష • స)</option>
+                <option value="sha">శ (śa — Palatal)</option>
+                <option value="ssha">ష (ṣa — Retroflex)</option>
+                <option value="sa">స (sa — Dental)</option>
+                <option value="mixed">Mixed (2+ types in word)</option>
+              </select>
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9 cursor-pointer">
+              <input id="sTestAutoPlayChk" type="checkbox" checked class="accent-maroon-800" />
+              <span>Auto-play śloka</span>
+            </label>
+            <button id="sTestGenerateBtn" type="button" class="px-4 h-9 rounded-xl text-xs font-bold bg-maroon-800 text-white hover:bg-maroon-900 shadow-sm transition">🎯 Generate Test</button>
+            <button id="sTestStopAudioBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-200 text-maroon-900 hover:bg-ivory-300 transition">■ Stop Audio</button>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-ivory-300/70">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-maroon-900">Select Ślokas (<span id="sTestSelectedCount">0</span> selected)</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="sTestUseRangeBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-ivory-300 font-semibold text-maroon-900 hover:bg-ivory-50 transition">Use Range</button>
+                <button id="sTestSelectAllBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-ivory-300 font-semibold text-maroon-900 hover:bg-ivory-50 transition">Select All</button>
+                <button id="sTestClearSelBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-ivory-300 font-semibold text-maroon-900 hover:bg-ivory-50 transition">Clear</button>
+              </div>
+            </div>
+            <div id="sTestSlokaPicker" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <div id="sTestCardsContainer" class="space-y-4"></div>
       </section>
     </main>
 
@@ -5210,7 +5358,7 @@
       el.assemblerModePanel.classList.toggle('hidden', m !== 'assemble');
       el.matchModePanel.classList.toggle('hidden', m !== 'match');
       el.bankModeToggleGroup.classList.toggle('hidden', m !== 'assemble');
-      const hideSingleChrome = (m === 'pratipad' || m === 'match' || m === 'multi' || m === 'quiz' || m === 'fill' || m === 'missing' || m === 'mistake' || m === 'multifill' || m === 'bridge' || m === 'mpTable' || m === 'mpTest');
+      const hideSingleChrome = (m === 'pratipad' || m === 'match' || m === 'multi' || m === 'quiz' || m === 'fill' || m === 'missing' || m === 'mistake' || m === 'multifill' || m === 'bridge' || m === 'mpTable' || m === 'mpTest' || m === 'sTable' || m === 'sTest');
       el.singleItemNavBar.classList.toggle('hidden', hideSingleChrome);
       el.mahapranaHeaderBadge.classList.toggle('hidden', hideSingleChrome);
       const audioSection = document.querySelector('section[aria-label="Teacher recording audio controls"]');
@@ -5227,6 +5375,14 @@
       if (mpTestPanel) mpTestPanel.classList.toggle('hidden', m !== 'mpTest');
       const mpPanel = document.getElementById('mahapranaTablePanel');
       if (mpPanel) mpPanel.classList.toggle('hidden', m !== 'mpTable');
+      const sTableBtn = document.getElementById('appModeSTableBtn');
+      if (sTableBtn) setBtn(sTableBtn, m === 'sTable');
+      const sTablePanel = document.getElementById('sTablePanel');
+      if (sTablePanel) sTablePanel.classList.toggle('hidden', m !== 'sTable');
+      const sTestBtn = document.getElementById('appModeSTestBtn');
+      if (sTestBtn) setBtn(sTestBtn, m === 'sTest');
+      const sTestPanel = document.getElementById('sTestModePanel');
+      if (sTestPanel) sTestPanel.classList.toggle('hidden', m !== 'sTest');
       if (m === 'mpTable') {
         if (el.bankModeToggleGroup) el.bankModeToggleGroup.classList.add('hidden');
         if (el.singleItemNavBar) el.singleItemNavBar.classList.add('hidden');
@@ -5241,6 +5397,7 @@
     function switchAppMode(nextMode) {
       if (state.appMode === nextMode) return;
       if (typeof stopMpLoop === 'function') stopMpLoop();
+      if (typeof stopSTableLoop === 'function') stopSTableLoop();
       if (nextMode !== 'bridge') stopBridgeTimer();
       if (typeof stopWordsPlayback === 'function') stopWordsPlayback();
       stopTeacherAudio();
@@ -5286,6 +5443,13 @@
       if (state.appMode === 'mpTest' && typeof renderMpTestMode === 'function') {
         renderMpTestMode();
       }
+
+    if (state.appMode === 'sTable' && typeof renderSTableMode === 'function') {
+      renderSTableMode();
+    }
+    if (state.appMode === 'sTest' && typeof renderSTestMode === 'function') {
+      renderSTestMode();
+    }
     }
 
     // Listeners
@@ -9364,6 +9528,565 @@
     }
 
     bindMpTestEvents();
+
+  
+    // ================= 13. 'S' SOUNDS TABLE & 14. 'S' SOUND TEST =================
+    const S_META = {
+      sha:  { te: 'శ', en: 'ś', label: 'శ (śa)', full: 'Palatal (తాలవ్యము)', badgeCls: 'bg-indigo-100 text-indigo-900 border-indigo-300', hlCls: 'bg-indigo-200 text-indigo-950 rounded px-0.5 font-bold' },
+      ssha: { te: 'ష', en: 'ṣ', label: 'ష (ṣa)', full: 'Retroflex (మూర్ధన్యము)', badgeCls: 'bg-amber-100 text-amber-950 border-amber-400', hlCls: 'bg-amber-200 text-amber-950 rounded px-0.5 font-bold' },
+      sa:   { te: 'స', en: 's', label: 'స (sa)', full: 'Dental (దంత్యము)', badgeCls: 'bg-emerald-100 text-emerald-900 border-emerald-300', hlCls: 'bg-emerald-200 text-emerald-950 rounded px-0.5 font-bold' },
+    };
+    const S_KEYS = ['sha', 'ssha', 'sa'];
+    const S_TE_TO_KEY = { 'శ': 'sha', 'ష': 'ssha', 'స': 'sa' };
+    const S_EN_TO_KEY = { 'ś': 'sha', 'Ś': 'sha', 'ṣ': 'ssha', 'Ṣ': 'ssha', 's': 'sa', 'S': 'sa' };
+
+    const sTableState = {
+      filter: 'all',
+      search: '',
+      scopeAll: true,
+      highlight: true,
+      playingLoop: false,
+      loopToken: 0,
+      loopIdx: 0,
+      loopList: [],
+    };
+
+    const sTestState = {
+      selectedIds: new Set(),
+      focus: 'all',
+      autoPlay: true,
+      questions: [], // [{ id, itemId, label, teWord, enWord, targetKey, targetCharIdxTe, targetCharIdxEn, options: [{key, text, isCorrect}], answeredKey: null }]
+      initialized: false,
+    };
+
+    function escapeHtmlS(str) {
+      return String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function countSVarsInTe(word) {
+      const counts = { sha: 0, ssha: 0, sa: 0 };
+      for (const ch of (word || '')) {
+        const k = S_TE_TO_KEY[ch];
+        if (k) counts[k] += 1;
+      }
+      return counts;
+    }
+
+    function highlightSWordTe(word, enabled) {
+      if (!enabled) return escapeHtmlS(word);
+      let out = '';
+      for (const ch of (word || '')) {
+        const k = S_TE_TO_KEY[ch];
+        if (k) out += `<mark class="${S_META[k].hlCls}">${escapeHtmlS(ch)}</mark>`;
+        else out += escapeHtmlS(ch);
+      }
+      return out;
+    }
+
+    function highlightSWordEn(word, enabled) {
+      if (!enabled) return escapeHtmlS(word);
+      let out = '';
+      for (const ch of (word || '')) {
+        const k = S_EN_TO_KEY[ch];
+        if (k) out += `<mark class="${S_META[k].hlCls}">${escapeHtmlS(ch)}</mark>`;
+        else out += escapeHtmlS(ch);
+      }
+      return out;
+    }
+
+    function getSWordRows() {
+      const bounds = getActiveRangeBounds();
+      const rows = [];
+      ALL_ITEMS.forEach((item) => {
+        if (!sTableState.scopeAll) {
+          if (item.kind === 'sloka' && (item.number < bounds.start || item.number > bounds.end)) return;
+          if (item.kind !== 'sloka' && !state.rangeIncludeAll) return;
+        }
+        const enObj = item.kind === 'opening'
+          ? (ENGLISH_DATA.opening || {})
+          : item.kind === 'colophon'
+            ? (ENGLISH_DATA.colophon || {})
+            : ((ENGLISH_DATA.slokas && ENGLISH_DATA.slokas[String(item.number)]) || {});
+        const teWords = `${item.line1Text || ''} ${item.line2Text || ''}`.trim().split(/\s+/).filter(Boolean);
+        const enWords = `${enObj.line1Text || ''} ${enObj.line2Text || ''}`.trim().split(/\s+/).filter(Boolean);
+        const sameLen = teWords.length === enWords.length;
+
+        teWords.forEach((tw, idx) => {
+          const counts = countSVarsInTe(tw);
+          const total = counts.sha + counts.ssha + counts.sa;
+          if (total === 0) return;
+          const ew = sameLen ? enWords[idx] : '';
+          const types = S_KEYS.filter((k) => counts[k] > 0);
+          rows.push({
+            item,
+            itemId: item.id,
+            slokaLabel: item.kind === 'opening' ? 'Open' : item.kind === 'colophon' ? 'End' : `#${item.number}`,
+            teWord: tw,
+            enWord: ew,
+            counts,
+            total,
+            types,
+          });
+        });
+      });
+      return rows;
+    }
+
+    function stopSTableLoop() {
+      sTableState.playingLoop = false;
+      sTableState.loopToken += 1;
+      const st = document.getElementById('sTablePlayStatus');
+      if (st) st.textContent = '';
+    }
+
+    function getFilteredSRows() {
+      const all = getSWordRows();
+      const q = sTableState.search.trim().toLowerCase();
+      return all.filter((r) => {
+        if (sTableState.filter === 'mixed' && r.types.length < 2) return false;
+        if (S_KEYS.includes(sTableState.filter) && r.counts[sTableState.filter] === 0) return false;
+        if (q) {
+          const hay = `${r.teWord} ${r.enWord} ${r.slokaLabel}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderSTableMode() {
+      const panel = document.getElementById('sTablePanel');
+      if (!panel) return;
+      const allRows = getSWordRows();
+      const filtered = getFilteredSRows();
+
+      const wc = document.getElementById('sTableWordCount');
+      const tc = document.getElementById('sTableTotalCount');
+      if (wc) wc.textContent = String(filtered.length);
+      if (tc) tc.textContent = String(filtered.reduce((acc, r) => acc + r.total, 0));
+
+      // Counts for filter chips
+      const filterDefs = [
+        { key: 'all',   label: 'All', count: allRows.length },
+        { key: 'sha',   label: 'శ • śa', count: allRows.filter((r) => r.counts.sha > 0).length },
+        { key: 'ssha',  label: 'ష • ṣa', count: allRows.filter((r) => r.counts.ssha > 0).length },
+        { key: 'sa',    label: 'స • sa', count: allRows.filter((r) => r.counts.sa > 0).length },
+        { key: 'mixed', label: 'Mixed (2+)', count: allRows.filter((r) => r.types.length >= 2).length },
+      ];
+      const fWrap = document.getElementById('sLetterFilters');
+      if (fWrap) {
+        fWrap.innerHTML = '';
+        filterDefs.forEach((fd) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = sTableState.filter === fd.key;
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border transition ' + (
+            active
+              ? 'bg-maroon-800 text-white border-maroon-800 shadow-sm'
+              : 'bg-white text-maroon-900 border-ivory-300 hover:bg-ivory-50'
+          );
+          btn.textContent = `${fd.label} (${fd.count})`;
+          btn.addEventListener('click', () => {
+            sTableState.filter = fd.key;
+            renderSTableMode();
+          });
+          fWrap.appendChild(btn);
+        });
+      }
+
+      const tbody = document.getElementById('sTableBody');
+      const empty = document.getElementById('sTableEmpty');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      if (filtered.length === 0) {
+        if (empty) empty.classList.remove('hidden');
+        return;
+      }
+      if (empty) empty.classList.add('hidden');
+
+      const isEn = state.language === 'en';
+      filtered.forEach((r) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-ivory-50/80 transition';
+
+        const tdSl = document.createElement('td');
+        tdSl.className = 'px-3 py-2.5 font-bold text-maroon-900 whitespace-nowrap';
+        tdSl.textContent = r.slokaLabel;
+
+        const tdMain = document.createElement('td');
+        tdMain.className = 'px-3 py-2.5 font-semibold text-base text-indigoDeep-900';
+        tdMain.innerHTML = isEn && r.enWord
+          ? highlightSWordEn(r.enWord, sTableState.highlight)
+          : highlightSWordTe(r.teWord, sTableState.highlight);
+
+        const tdAlt = document.createElement('td');
+        tdAlt.className = 'px-3 py-2.5 text-xs sm:text-sm text-indigoDeep-800/80';
+        tdAlt.innerHTML = isEn
+          ? highlightSWordTe(r.teWord, sTableState.highlight)
+          : (r.enWord ? highlightSWordEn(r.enWord, sTableState.highlight) : '—');
+
+        const tdVars = document.createElement('td');
+        tdVars.className = 'px-3 py-2.5';
+        const vWrap = document.createElement('div');
+        vWrap.className = 'flex flex-wrap gap-1';
+        S_KEYS.forEach((k) => {
+          if (r.counts[k] === 0) return;
+          const sp = document.createElement('span');
+          sp.className = `inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border ${S_META[k].badgeCls}`;
+          sp.textContent = `${S_META[k].te}/${S_META[k].en} ×${r.counts[k]}`;
+          vWrap.appendChild(sp);
+        });
+        tdVars.appendChild(vWrap);
+
+        const tdAud = document.createElement('td');
+        tdAud.className = 'px-3 py-2.5 text-right whitespace-nowrap';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-saffron-100 text-maroon-900 border border-saffron-500/40 hover:bg-saffron-500/20 transition';
+        btn.textContent = '▶ Listen';
+        btn.addEventListener('click', () => {
+          const ts = r.item.audio;
+          if (!ts) return;
+          const repInp = document.getElementById('sRepInput');
+          const reps = Math.max(1, Math.min(10, parseInt(repInp ? repInp.value : '1', 10) || 1));
+          playTeacherSegment(ts.l1Start, ts.l2End, `${r.item.label} • ${r.teWord}`, reps);
+        });
+        tdAud.appendChild(btn);
+
+        tr.appendChild(tdSl);
+        tr.appendChild(tdMain);
+        tr.appendChild(tdAlt);
+        tr.appendChild(tdVars);
+        tr.appendChild(tdAud);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function replaceCharAt(str, idx, newChar) {
+      const chars = Array.from(str);
+      if (idx < 0 || idx >= chars.length) return str;
+      chars[idx] = newChar;
+      return chars.join('');
+    }
+
+    function findTargetSIndex(str, mapObj, preferredKey = null) {
+      const chars = Array.from(str || '');
+      const candidates = [];
+      for (let i = 0; i < chars.length; i++) {
+        const k = mapObj[chars[i]];
+        if (k && (!preferredKey || k === preferredKey)) {
+          candidates.push({ idx: i, key: k });
+        }
+      }
+      if (candidates.length === 0) return null;
+      return candidates[Math.floor(Math.random() * candidates.length)];
+    }
+
+    function shuffleS(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+
+    function initSTestDefaultSelection() {
+      if (sTestState.initialized) return;
+      sTestState.initialized = true;
+      const bounds = getActiveRangeBounds();
+      const maxDefault = Math.min(bounds.end, bounds.start + 4);
+      for (let n = bounds.start; n <= maxDefault; n++) {
+        const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === n);
+        if (item) sTestState.selectedIds.add(item.id);
+      }
+    }
+
+    function buildSTestQuestions() {
+      const focusEl = document.getElementById('sTestFocusSelect');
+      sTestState.focus = focusEl ? focusEl.value : 'all';
+      const preferredKey = S_KEYS.includes(sTestState.focus) ? sTestState.focus : null;
+
+      const selectedItems = ALL_ITEMS.filter((it) => sTestState.selectedIds.has(it.id));
+      const questions = [];
+
+      selectedItems.forEach((item) => {
+        const enObj = item.kind === 'opening'
+          ? (ENGLISH_DATA.opening || {})
+          : item.kind === 'colophon'
+            ? (ENGLISH_DATA.colophon || {})
+            : ((ENGLISH_DATA.slokas && ENGLISH_DATA.slokas[String(item.number)]) || {});
+        const teWords = `${item.line1Text || ''} ${item.line2Text || ''}`.trim().split(/\s+/).filter(Boolean);
+        const enWords = `${enObj.line1Text || ''} ${enObj.line2Text || ''}`.trim().split(/\s+/).filter(Boolean);
+        const sameLen = teWords.length === enWords.length;
+
+        const matching = [];
+        teWords.forEach((tw, idx) => {
+          const counts = countSVarsInTe(tw);
+          const types = S_KEYS.filter((k) => counts[k] > 0);
+          if (types.length === 0) return;
+          if (sTestState.focus === 'mixed' && types.length < 2) return;
+          if (preferredKey && counts[preferredKey] === 0) return;
+          matching.push({ tw, ew: sameLen ? enWords[idx] : '', counts });
+        });
+        if (matching.length === 0) return;
+
+        // Pick up to 2 distinct words per śloka so test stays brisk & varied
+        const chosen = shuffleS(matching).slice(0, 2);
+        chosen.forEach((c, qSub) => {
+          const teTarget = findTargetSIndex(c.tw, S_TE_TO_KEY, preferredKey);
+          if (!teTarget) return;
+          const tKey = teTarget.key;
+          const enTarget = c.ew ? findTargetSIndex(c.ew, S_EN_TO_KEY, tKey) : null;
+
+          const options = shuffleS(S_KEYS.map((k) => ({
+            key: k,
+            teText: replaceCharAt(c.tw, teTarget.idx, S_META[k].te),
+            enText: enTarget ? replaceCharAt(c.ew, enTarget.idx, S_META[k].en) : '',
+            isCorrect: k === tKey,
+          })));
+
+          questions.push({
+            id: `${item.id}-${qSub}-${Math.random().toString(36).slice(2, 6)}`,
+            item,
+            itemId: item.id,
+            label: item.kind === 'opening' ? 'Opening Salutation' : item.kind === 'colophon' ? 'Colophon' : `Śloka ${item.number}`,
+            teWord: c.tw,
+            enWord: c.ew,
+            teBlank: replaceCharAt(c.tw, teTarget.idx, '___'),
+            enBlank: enTarget ? replaceCharAt(c.ew, enTarget.idx, '___') : '',
+            targetKey: tKey,
+            options,
+            answeredKey: null,
+          });
+        });
+      });
+
+      sTestState.questions = questions;
+      renderSTestMode();
+    }
+
+    function renderSTestMode() {
+      const panel = document.getElementById('sTestModePanel');
+      if (!panel) return;
+      initSTestDefaultSelection();
+
+      // Update picker chips
+      const picker = document.getElementById('sTestSlokaPicker');
+      const selCountEl = document.getElementById('sTestSelectedCount');
+      if (selCountEl) selCountEl.textContent = String(sTestState.selectedIds.size);
+      if (picker) {
+        picker.innerHTML = '';
+        ALL_ITEMS.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = sTestState.selectedIds.has(item.id);
+          btn.className = 'min-w-[36px] h-8 px-2 rounded-lg text-xs font-bold border transition ' + (
+            active
+              ? 'bg-maroon-800 text-white border-maroon-800'
+              : 'bg-white text-maroon-900 border-ivory-300 hover:bg-ivory-50'
+          );
+          btn.textContent = item.kind === 'opening' ? 'Open' : item.kind === 'colophon' ? 'End' : String(item.number);
+          btn.addEventListener('click', () => {
+            if (sTestState.selectedIds.has(item.id)) sTestState.selectedIds.delete(item.id);
+            else sTestState.selectedIds.add(item.id);
+            renderSTestMode();
+          });
+          picker.appendChild(btn);
+        });
+      }
+
+      // Update score
+      const answered = sTestState.questions.filter((q) => q.answeredKey !== null);
+      const correct = answered.filter((q) => q.answeredKey === q.targetKey);
+      const doneItems = new Set(answered.map((q) => q.itemId));
+      const allQItems = new Set(sTestState.questions.map((q) => q.itemId));
+      const scoreEl = document.getElementById('sTestScoreText');
+      const doneEl = document.getElementById('sTestDoneText');
+      if (scoreEl) scoreEl.textContent = `${correct.length} / ${answered.length}`;
+      if (doneEl) doneEl.textContent = `${doneItems.size} / ${allQItems.size}`;
+
+      // Render cards
+      const container = document.getElementById('sTestCardsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      if (sTestState.questions.length === 0) {
+        container.innerHTML = '<div class="rounded-2xl p-6 bg-white border border-ivory-300 text-center text-sm text-indigoDeep-800/70">Select one or more ślokas above and click <strong>🎯 Generate Test</strong> to practice <strong>శ (śa) • ష (ṣa) • స (sa)</strong> variations.</div>';
+        return;
+      }
+
+      const isEn = state.language === 'en';
+      sTestState.questions.forEach((q, idx) => {
+        const isDone = q.answeredKey !== null;
+        const isRight = isDone && q.answeredKey === q.targetKey;
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl p-4 border-2 transition ' + (
+          !isDone
+            ? 'bg-white border-ivory-300'
+            : isRight
+              ? 'bg-forest-50 border-forest-700/60'
+              : 'bg-rose-50/40 border-rose-400/80'
+        );
+
+        const hdr = document.createElement('div');
+        hdr.className = 'flex flex-wrap items-center justify-between gap-2 mb-2.5';
+        const left = document.createElement('div');
+        left.className = 'flex items-center gap-2';
+        const num = document.createElement('span');
+        num.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-maroon-800 text-white';
+        num.textContent = `Q${idx + 1} • ${q.label}`;
+        left.appendChild(num);
+        if (isDone) {
+          const badge = document.createElement('span');
+          badge.className = isRight
+            ? 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-forest-100 text-forest-800 border border-forest-700/30'
+            : 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-400/40';
+          badge.textContent = isRight ? `✓ Correct (${S_META[q.targetKey].label})` : `✗ Answer: ${S_META[q.targetKey].label}`;
+          left.appendChild(badge);
+        }
+
+        const playBtn = document.createElement('button');
+        playBtn.type = 'button';
+        playBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-100 text-maroon-900 border border-saffron-500/40 hover:bg-saffron-500/20 transition';
+        playBtn.textContent = '▶ Listen Śloka';
+        playBtn.addEventListener('click', () => {
+          const ts = q.item.audio;
+          if (ts) playTeacherSegment(ts.l1Start, ts.l2End, q.label, 1);
+        });
+        hdr.appendChild(left);
+        hdr.appendChild(playBtn);
+        card.appendChild(hdr);
+
+        const prompt = document.createElement('div');
+        prompt.className = 'mb-3';
+        const blankMain = isEn && q.enBlank ? q.enBlank : q.teBlank;
+        const blankSub = isEn ? q.teBlank : q.enBlank;
+        prompt.innerHTML = `<p class="text-xs text-indigoDeep-800/70 mb-1">Which <strong>'s'</strong> sound completes this word?</p>
+          <p class="text-lg sm:text-xl font-bold text-maroon-900 tracking-wide">${escapeHtmlS(blankMain)}</p>
+          ${blankSub ? `<p class="text-xs text-indigoDeep-800/70 mt-0.5">${escapeHtmlS(blankSub)}</p>` : ''}`;
+        card.appendChild(prompt);
+
+        const optGrid = document.createElement('div');
+        optGrid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-2';
+        q.options.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = isDone;
+          const picked = q.answeredKey === opt.key;
+          let cls = 'min-h-[48px] px-3 py-2 rounded-xl border-2 text-left transition flex flex-col justify-center ';
+          if (!isDone) {
+            cls += 'bg-ivory-50 border-ivory-300 hover:border-saffron-500 hover:bg-saffron-50 cursor-pointer';
+          } else if (opt.isCorrect) {
+            cls += 'bg-forest-100 border-forest-700 text-forest-900 font-bold';
+          } else if (picked) {
+            cls += 'bg-rose-100 border-rose-500 text-rose-900';
+          } else {
+            cls += 'bg-ivory-50/50 border-ivory-200 text-indigoDeep-800/60';
+          }
+          btn.className = cls;
+          const mainTxt = isEn && opt.enText ? opt.enText : opt.teText;
+          const subTxt = isEn ? opt.teText : opt.enText;
+          btn.innerHTML = `<span class="text-base font-bold">${escapeHtmlS(mainTxt)}</span>
+            <span class="text-[11px] opacity-80">${escapeHtmlS(S_META[opt.key].label)} • ${escapeHtmlS(S_META[opt.key].full)}${subTxt ? ' — ' + escapeHtmlS(subTxt) : ''}</span>`;
+          btn.addEventListener('click', () => {
+            q.answeredKey = opt.key;
+            if (sTestState.autoPlay && q.item.audio) {
+              playTeacherSegment(q.item.audio.l1Start, q.item.audio.l2End, q.label, 1);
+            }
+            renderSTestMode();
+          });
+          optGrid.appendChild(btn);
+        });
+        card.appendChild(optGrid);
+
+        container.appendChild(card);
+      });
+    }
+
+    function bindSModes() {
+      const sTableBtn = document.getElementById('appModeSTableBtn');
+      const sTestBtn = document.getElementById('appModeSTestBtn');
+      if (sTableBtn) sTableBtn.addEventListener('click', () => switchAppMode('sTable'));
+      if (sTestBtn) sTestBtn.addEventListener('click', () => switchAppMode('sTest'));
+
+      const searchEl = document.getElementById('sTableSearch');
+      if (searchEl) searchEl.addEventListener('input', () => { sTableState.search = searchEl.value; renderSTableMode(); });
+      const scopeEl = document.getElementById('sTableScopeAll');
+      if (scopeEl) scopeEl.addEventListener('change', () => { sTableState.scopeAll = scopeEl.checked; renderSTableMode(); });
+      const hlEl = document.getElementById('sTableHighlightToggle');
+      if (hlEl) hlEl.addEventListener('change', () => { sTableState.highlight = hlEl.checked; renderSTableMode(); });
+
+      const repInp = document.getElementById('sRepInput');
+      const repMin = document.getElementById('sRepMinusBtn');
+      const repPlus = document.getElementById('sRepPlusBtn');
+      if (repMin && repInp) repMin.addEventListener('click', () => { repInp.value = String(Math.max(1, (parseInt(repInp.value, 10) || 1) - 1)); });
+      if (repPlus && repInp) repPlus.addEventListener('click', () => { repInp.value = String(Math.min(10, (parseInt(repInp.value, 10) || 1) + 1)); });
+
+      const stopBtn = document.getElementById('sTableStopBtn');
+      if (stopBtn) stopBtn.addEventListener('click', () => { stopSTableLoop(); stopTeacherAudio(); });
+
+      const playAllBtn = document.getElementById('sTablePlayAllBtn');
+      if (playAllBtn) {
+        playAllBtn.addEventListener('click', () => {
+          const rows = getFilteredSRows();
+          if (rows.length === 0) return;
+          stopSTableLoop();
+          const token = sTableState.loopToken;
+          sTableState.playingLoop = true;
+          const uniqueItems = [];
+          const seen = new Set();
+          rows.forEach((r) => {
+            if (!seen.has(r.itemId) && r.item.audio) {
+              seen.add(r.itemId);
+              uniqueItems.push(r.item);
+            }
+          });
+          let idx = 0;
+          const status = document.getElementById('sTablePlayStatus');
+          const next = () => {
+            if (!sTableState.playingLoop || token !== sTableState.loopToken) return;
+            if (idx >= uniqueItems.length) {
+              stopSTableLoop();
+              return;
+            }
+            const it = uniqueItems[idx++];
+            const reps = Math.max(1, Math.min(10, parseInt(repInp ? repInp.value : '1', 10) || 1));
+            if (status) status.textContent = `Playing ${idx}/${uniqueItems.length}: ${it.label}`;
+            playTeacherSegment(it.audio.l1Start, it.audio.l2End, it.label, reps, () => {
+              setTimeout(next, 350);
+            });
+          };
+          next();
+        });
+      }
+
+      const genBtn = document.getElementById('sTestGenerateBtn');
+      if (genBtn) genBtn.addEventListener('click', buildSTestQuestions);
+      const stStopBtn = document.getElementById('sTestStopAudioBtn');
+      if (stStopBtn) stStopBtn.addEventListener('click', () => stopTeacherAudio());
+      const stAuto = document.getElementById('sTestAutoPlayChk');
+      if (stAuto) stAuto.addEventListener('change', () => { sTestState.autoPlay = stAuto.checked; });
+      const useRangeBtn = document.getElementById('sTestUseRangeBtn');
+      if (useRangeBtn) useRangeBtn.addEventListener('click', () => {
+        sTestState.selectedIds.clear();
+        const b = getActiveRangeBounds();
+        ALL_ITEMS.forEach((it) => {
+          if (it.kind === 'sloka' && it.number >= b.start && it.number <= b.end) sTestState.selectedIds.add(it.id);
+        });
+        renderSTestMode();
+      });
+      const selAllBtn = document.getElementById('sTestSelectAllBtn');
+      if (selAllBtn) selAllBtn.addEventListener('click', () => {
+        ALL_ITEMS.forEach((it) => sTestState.selectedIds.add(it.id));
+        renderSTestMode();
+      });
+      const clrBtn = document.getElementById('sTestClearSelBtn');
+      if (clrBtn) clrBtn.addEventListener('click', () => {
+        sTestState.selectedIds.clear();
+        renderSTestMode();
+      });
+    }
+
+    bindSModes();
 
   </script>
   <!-- Sticky Mobile Audio Bar (appears while teacher audio plays) -->

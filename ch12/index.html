@@ -192,6 +192,15 @@
         <button id="appModeMpTableBtn" type="button" data-app-mode="mpTable" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
           <span>🔤</span><span>11. Mahāprāṇas</span>
         </button>
+        </button>
+        <button id="appModeMpTestBtn" type="button" data-app-mode="mpTest" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
+          <span>🎯</span><span>12. Mahāprāṇa Test</span>
+        </button>
+        <button id="appModeSTableBtn" type="button" data-app-mode="sTable" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
+          <span>〰️</span><span>13. 'S' Sounds (శ•ష•స)</span>
+        </button>
+        <button id="appModeSTestBtn" type="button" data-app-mode="sTest" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
+          <span>🎧</span><span>14. 'S' Sound Test</span>
       </div>
     </nav>
 
@@ -1043,7 +1052,218 @@
             No matching mahāprāṇa words found for this filter.
           </div>
         </div>
+            </section>
+    
+      <!-- ================= 12. MAHĀPRĀṆA TEST MODE ================= -->
+      <section id="mpTestModePanel" class="hidden space-y-5">
+        <div class="bg-ivory-100/85 border border-ivory-300 rounded-2xl p-4 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-maroon-900">Mahāprāṇa Minimal-Pair Test (Chapter 12 Only)</h2>
+              <p class="text-xs text-indigoDeep-800/75">Every word appears twice: <strong>with</strong> and <strong>without</strong> its mahāprāṇa (e.g., <em>bhagavān / bagavān</em>). For <strong>K blanks</strong>, you get <strong>4×K options</strong>: K correct + K wrong-aspiration twins + K Chapter 12 distractors + K their twins.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="px-2.5 py-1 rounded-xl bg-white border border-ivory-300 font-bold text-maroon-900">
+                Score: <span id="mpTestScoreText" class="text-forest-700">0 / 0</span>
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-white border border-ivory-300 font-bold text-maroon-900">
+                Ślokas: <span id="mpTestDoneText" class="text-saffron-700">0 / 0</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Controls row -->
+          <div class="flex flex-wrap items-center gap-3 pt-2.5 border-t border-ivory-300/70">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-bold uppercase tracking-wide text-maroon-800/75">Blanks / Śloka:</span>
+              <button type="button" data-mptest-blanks="1" class="mptest-blank-btn min-w-[34px] h-8 px-2 rounded-lg text-xs font-bold border transition">1</button>
+              <button type="button" data-mptest-blanks="2" class="mptest-blank-btn min-w-[34px] h-8 px-2 rounded-lg text-xs font-bold border transition">2</button>
+              <button type="button" data-mptest-blanks="3" class="mptest-blank-btn min-w-[34px] h-8 px-2 rounded-lg text-xs font-bold border transition">3</button>
+              <button type="button" data-mptest-blanks="4" class="mptest-blank-btn min-w-[34px] h-8 px-2 rounded-lg text-xs font-bold border transition">4</button>
+              <button type="button" data-mptest-blanks="5" class="mptest-blank-btn min-w-[34px] h-8 px-2 rounded-lg text-xs font-bold border transition">5</button>
+              <span id="mpTestOptionsRule" class="text-[11px] font-semibold text-saffron-700 ml-1">(12 options: 3 correct + 3 twins + 6 Ch.12 distractors)</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-bold uppercase tracking-wide text-maroon-800/75">Focus:</span>
+              <select id="mpTestFocusSelect" aria-label="Mahaprana focus mode" class="h-8 px-2.5 rounded-lg border border-ivory-300 bg-white text-xs font-bold text-maroon-900 focus:outline-none focus:ring-2 focus:ring-saffron-500">
+                <option value="mixed">Mix &amp; Match (Mahāprāṇa + Regular)</option>
+                <option value="mp">Mahāprāṇa Words Only</option>
+                <option value="nonmp">Non-Mahāprāṇa Words Only</option>
+              </select>
+            </div>
+
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 cursor-pointer select-none">
+              <input id="mpTestAutoPlayChk" type="checkbox" checked class="w-4 h-4 rounded accent-maroon-800" />
+              <span>Play śloka after answer</span>
+            </label>
+
+            <div class="sm:ml-auto flex flex-wrap items-center gap-1.5">
+              <button id="mpTestGenerateBtn" type="button" class="px-3.5 h-8 rounded-xl text-xs font-bold bg-maroon-800 text-white hover:bg-maroon-900 shadow-sm transition">↻ New Test Mix</button>
+              <button id="mpTestStopAudioBtn" type="button" class="px-3 h-8 rounded-xl text-xs font-bold bg-ivory-200 text-maroon-900 hover:bg-ivory-300 transition">■ Stop Audio</button>
+            </div>
+          </div>
+
+          <!-- User Śloka Selection Chips -->
+          <div class="pt-2.5 border-t border-ivory-300/70 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wide text-maroon-800/75">
+                Select Ślokas to Test (<span id="mpTestSelectedCount">0</span> selected):
+              </span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="mpTestUseRangeBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-saffron-100 border border-saffron-500/40 text-maroon-900 hover:bg-saffron-500/20 transition">Use Top Range</button>
+                <button id="mpTestSelectAllBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-ivory-300 text-maroon-900 hover:bg-ivory-50 transition">All (1–20)</button>
+                <button id="mpTestClearSelBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-ivory-300 text-indigoDeep-800 hover:bg-ivory-50 transition">Clear</button>
+              </div>
+            </div>
+            <div id="mpTestSlokaPicker" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Question Cards -->
+        <div id="mpTestCardsContainer" class="space-y-4"></div>
       </section>
+    
+      <!-- ================= 13. 'S' SOUNDS (SIBILANTS: శ • ష • స) TABLE ================= -->
+      <section id="sTablePanel" class="hidden space-y-4">
+        <div class="bg-ivory-100/85 border border-ivory-300 rounded-2xl p-4 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-maroon-900">Chapter 12 'S'-Sound Words (ఊష్మములు • śa / ṣa / sa)</h2>
+              <p class="text-xs text-indigoDeep-800/75">All Chapter 12 words containing the 3 Sanskrit/Telugu sibilant variations. Filter, search, highlight, and play each word's śloka.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="px-2.5 py-1 rounded-xl bg-white border border-ivory-300 font-bold text-maroon-900">
+                Words: <span id="sTableWordCount" class="text-saffron-700">0</span>
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-white border border-ivory-300 font-bold text-maroon-900">
+                'S' letters: <span id="sTableTotalCount" class="text-maroon-800">0</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- 3-Variation Pronunciation Guide -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="rounded-xl p-2.5 bg-indigo-50 border border-indigo-200 text-xs">
+              <div class="flex items-center gap-1.5 font-bold text-indigo-900">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-indigo-200 text-indigo-950 font-bold">శ</span>
+                <span>śa — Palatal (తాలవ్యము)</span>
+              </div>
+              <p class="text-[11px] text-indigo-900/80 mt-1">Soft "sh" — mid-tongue rises toward the hard palate (like <em>ship</em>).</p>
+            </div>
+            <div class="rounded-xl p-2.5 bg-amber-50 border border-amber-300 text-xs">
+              <div class="flex items-center gap-1.5 font-bold text-amber-950">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-amber-200 text-amber-950 font-bold">ష</span>
+                <span>ṣa — Retroflex (మూర్ధన్యము)</span>
+              </div>
+              <p class="text-[11px] text-amber-950/80 mt-1">Deep "ṣh" — curl tongue tip slightly back toward the roof of the mouth.</p>
+            </div>
+            <div class="rounded-xl p-2.5 bg-emerald-50 border border-emerald-200 text-xs">
+              <div class="flex items-center gap-1.5 font-bold text-emerald-950">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-emerald-200 text-emerald-950 font-bold">స</span>
+                <span>sa — Dental (దంత్యము)</span>
+              </div>
+              <p class="text-[11px] text-emerald-950/80 mt-1">Crisp plain "s" — tongue tip rests lightly behind upper teeth.</p>
+            </div>
+          </div>
+
+          <!-- Search, Scope, Highlight & Audio Controls -->
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-ivory-300/70">
+            <input id="sTableSearch" type="search" placeholder="Search Telugu or English word..." class="flex-1 min-w-[180px] h-9 px-3 rounded-xl border border-ivory-300 bg-white text-sm text-indigoDeep-900 focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9 cursor-pointer">
+              <input id="sTableScopeAll" type="checkbox" checked class="accent-maroon-800" />
+              <span>All Ch 12</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9 cursor-pointer">
+              <input id="sTableHighlightToggle" type="checkbox" checked class="accent-maroon-800" />
+              <span>Highlight</span>
+            </label>
+            <div class="inline-flex items-center gap-1 bg-white border border-ivory-300 rounded-xl px-1.5 h-9">
+              <span class="text-[11px] font-bold text-maroon-900 pl-1">Rep:</span>
+              <button id="sRepMinusBtn" type="button" class="w-6 h-6 rounded-lg bg-ivory-100 hover:bg-ivory-200 text-xs font-bold">−</button>
+              <input id="sRepInput" type="number" min="1" max="10" value="1" class="w-8 text-center text-xs font-bold text-maroon-900 focus:outline-none" />
+              <button id="sRepPlusBtn" type="button" class="w-6 h-6 rounded-lg bg-ivory-100 hover:bg-ivory-200 text-xs font-bold">+</button>
+            </div>
+            <button id="sTablePlayAllBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-saffron-600 text-white hover:bg-saffron-700 transition">▶ Play All</button>
+            <button id="sTableStopBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-200 text-maroon-900 hover:bg-ivory-300 transition">■ Stop</button>
+            <span id="sTablePlayStatus" class="text-xs font-semibold text-maroon-800/80"></span>
+          </div>
+
+          <!-- Filter Chips -->
+          <div id="sLetterFilters" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+
+        <!-- Word Table -->
+        <div class="bg-white border border-ivory-300 rounded-2xl overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead class="bg-ivory-100 text-maroon-900 text-xs uppercase tracking-wider border-b border-ivory-300">
+                <tr>
+                  <th class="px-3 py-2.5 w-20">Śloka</th>
+                  <th class="px-3 py-2.5">Word</th>
+                  <th class="px-3 py-2.5">Transliteration / Script</th>
+                  <th class="px-3 py-2.5">'S' Variations</th>
+                  <th class="px-3 py-2.5 text-right w-24">Audio</th>
+                </tr>
+              </thead>
+              <tbody id="sTableBody" class="divide-y divide-ivory-200"></tbody>
+            </table>
+          </div>
+          <p id="sTableEmpty" class="hidden p-6 text-center text-sm text-indigoDeep-800/65">No matching words found for the current filter.</p>
+        </div>
+      </section>
+
+      <!-- ================= 14. 'S' SOUND (శ • ష • స) MINIMAL-PAIR TEST ================= -->
+      <section id="sTestModePanel" class="hidden space-y-5">
+        <div class="bg-ivory-100/85 border border-ivory-300 rounded-2xl p-4 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-maroon-900">'S'-Sound Variation Test (శ • ష • స — Chapter 12)</h2>
+              <p class="text-xs text-indigoDeep-800/75">Every word is shown with all <strong>3 's' variations</strong> (palatal <strong>శ / ś</strong>, retroflex <strong>ష / ṣ</strong>, dental <strong>స / s</strong>). Listen to the teacher's chanting and pick the exact correct spelling.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="px-2.5 py-1 rounded-xl bg-white border border-ivory-300 font-bold text-maroon-900">
+                Score: <span id="sTestScoreText" class="text-forest-700">0 / 0</span>
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-white border border-ivory-300 font-bold text-maroon-900">
+                Ślokas: <span id="sTestDoneText" class="text-saffron-700">0 / 0</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-2.5 border-t border-ivory-300/70">
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9">
+              <span>Focus:</span>
+              <select id="sTestFocusSelect" class="bg-transparent font-bold text-maroon-900 focus:outline-none">
+                <option value="all">All 3 (శ • ష • స)</option>
+                <option value="sha">శ (śa — Palatal)</option>
+                <option value="ssha">ష (ṣa — Retroflex)</option>
+                <option value="sa">స (sa — Dental)</option>
+                <option value="mixed">Mixed (2+ types in word)</option>
+              </select>
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9 cursor-pointer">
+              <input id="sTestAutoPlayChk" type="checkbox" checked class="accent-maroon-800" />
+              <span>Auto-play śloka</span>
+            </label>
+            <button id="sTestGenerateBtn" type="button" class="px-4 h-9 rounded-xl text-xs font-bold bg-maroon-800 text-white hover:bg-maroon-900 shadow-sm transition">🎯 Generate Test</button>
+            <button id="sTestStopAudioBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-200 text-maroon-900 hover:bg-ivory-300 transition">■ Stop Audio</button>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-ivory-300/70">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-maroon-900">Select Ślokas (<span id="sTestSelectedCount">0</span> selected)</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="sTestUseRangeBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-ivory-300 font-semibold text-maroon-900 hover:bg-ivory-50 transition">Use Range</button>
+                <button id="sTestSelectAllBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-ivory-300 font-semibold text-maroon-900 hover:bg-ivory-50 transition">Select All</button>
+                <button id="sTestClearSelBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-ivory-300 font-semibold text-maroon-900 hover:bg-ivory-50 transition">Clear</button>
+              </div>
+            </div>
+            <div id="sTestSlokaPicker" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <div id="sTestCardsContainer" class="space-y-4"></div>
     </main>
 
     <footer class="mt-6 text-center text-xs text-maroon-800/65">
@@ -2009,6 +2229,9 @@
       if (typeof multiState !== 'undefined' && multiState.slokaNums.length > 0) {
         initMultiSet(multiState.slokaNums);
       }
+      if (typeof mpTestState !== 'undefined' && mpTestState.selectedNums.size > 0) {
+        generateMpTestQuestions();
+      }
       renderAll();
     }
 
@@ -2257,6 +2480,11 @@
       playing: false,
       rafId: null,
       pauseTimerId: null,
+      endTimerId: null,
+      onTimeUpdate: null,
+      onSeeked: null,
+      onLoadedMeta: null,
+      onEnded: null,
       currentRep: 0,
       totalReps: 1,
       activeLabel: '',
@@ -2327,7 +2555,30 @@
         clearTimeout(audioEngine.pauseTimerId);
         audioEngine.pauseTimerId = null;
       }
-      try { el.teacherAudioEl.pause(); } catch (_) {}
+      if (audioEngine.endTimerId) {
+        clearTimeout(audioEngine.endTimerId);
+        audioEngine.endTimerId = null;
+      }
+      const audio = el.teacherAudioEl;
+      if (audio) {
+        if (audioEngine.onTimeUpdate) {
+          audio.removeEventListener('timeupdate', audioEngine.onTimeUpdate);
+          audioEngine.onTimeUpdate = null;
+        }
+        if (audioEngine.onSeeked) {
+          audio.removeEventListener('seeked', audioEngine.onSeeked);
+          audioEngine.onSeeked = null;
+        }
+        if (audioEngine.onLoadedMeta) {
+          audio.removeEventListener('loadedmetadata', audioEngine.onLoadedMeta);
+          audioEngine.onLoadedMeta = null;
+        }
+        if (audioEngine.onEnded) {
+          audio.removeEventListener('ended', audioEngine.onEnded);
+          audioEngine.onEnded = null;
+        }
+        try { audio.pause(); } catch (_) {}
+      }
       clearPadaHighlights();
       updateAudioUi();
     }
@@ -2406,67 +2657,143 @@
 
     function playTeacherSegment(startSec, endSec, label, reps = getRepeatCount(), onComplete = null, rateOverride = null) {
       stopTeacherAudio();
+      if (!Number.isFinite(startSec) || !Number.isFinite(endSec) || endSec <= startSec) {
+        return;
+      }
       const token = audioEngine.runToken;
       const totalReps = Math.max(1, Math.min(20, reps || 1));
+      const safeStart = Math.max(0, startSec);
+      const safeEnd = endSec;
       audioEngine.playing = true;
       audioEngine.totalReps = totalReps;
       audioEngine.currentRep = 1;
       audioEngine.activeLabel = label;
       updateAudioUi();
 
-      // Prime audio element immediately inside user gesture so subsequent mobile repeats work on iOS/Android
-      try {
-        if (el.teacherAudioEl.readyState === 0) {
-          el.teacherAudioEl.load();
+      const clearRepWatchers = () => {
+        if (audioEngine.rafId) {
+          cancelAnimationFrame(audioEngine.rafId);
+          audioEngine.rafId = null;
         }
-      } catch (_) {}
+        if (audioEngine.endTimerId) {
+          clearTimeout(audioEngine.endTimerId);
+          audioEngine.endTimerId = null;
+        }
+        const a = el.teacherAudioEl;
+        if (audioEngine.onTimeUpdate) {
+          a.removeEventListener('timeupdate', audioEngine.onTimeUpdate);
+          audioEngine.onTimeUpdate = null;
+        }
+        if (audioEngine.onEnded) {
+          a.removeEventListener('ended', audioEngine.onEnded);
+          audioEngine.onEnded = null;
+        }
+      };
 
       const startOneRep = () => {
         if (token !== audioEngine.runToken) return;
         const audio = el.teacherAudioEl;
-        audio.playbackRate = (rateOverride !== null && rateOverride > 0) ? rateOverride : (parseFloat(el.rateSlider.value) || 1.0);
+        const rate = (rateOverride !== null && rateOverride > 0) ? rateOverride : (parseFloat(el.rateSlider.value) || 1.0);
+        audio.playbackRate = rate;
+
+        let repFinished = false;
+        const finishRep = () => {
+          if (repFinished || token !== audioEngine.runToken) return;
+          repFinished = true;
+          clearRepWatchers();
+          try { audio.pause(); } catch (_) {}
+          if (audioEngine.currentRep < audioEngine.totalReps) {
+            audioEngine.currentRep += 1;
+            updateAudioUi();
+            audioEngine.pauseTimerId = setTimeout(startOneRep, 550);
+          } else {
+            stopTeacherAudio();
+            if (typeof onComplete === 'function') onComplete();
+          }
+        };
 
         const beginWatch = () => {
           if (token !== audioEngine.runToken) return;
-          updatePadaHighlightForTime(startSec + 0.05, getCurrentItem());
+          // Ensure we actually started near safeStart (guards against stale seek)
+          if (audio.currentTime >= safeEnd - 0.05 || audio.currentTime < safeStart - 0.5) {
+            try { audio.currentTime = safeStart; } catch (_) {}
+          }
+          updatePadaHighlightForTime(safeStart + 0.05, getCurrentItem());
+
+          const checkStop = () => {
+            if (token !== audioEngine.runToken || repFinished) return;
+            if (audio.currentTime >= safeEnd - 0.03 || audio.ended) {
+              finishRep();
+              return true;
+            }
+            updatePadaHighlightForTime(audio.currentTime, getCurrentItem());
+            return false;
+          };
+
+          audioEngine.onTimeUpdate = () => checkStop();
+          audioEngine.onEnded = () => finishRep();
+          audio.addEventListener('timeupdate', audioEngine.onTimeUpdate);
+          audio.addEventListener('ended', audioEngine.onEnded);
+
+          const checkRaf = () => {
+            if (token !== audioEngine.runToken || repFinished) return;
+            if (!checkStop()) {
+              audioEngine.rafId = requestAnimationFrame(checkRaf);
+            }
+          };
+
+          // Hard-stop safety timer so playback ALWAYS stops at the end of this śloka
+          // even when backgrounded or inside a throttled iframe (e.g. Google Sites).
+          const expectedMs = Math.max(250, ((safeEnd - safeStart) / rate) * 1000);
+          audioEngine.endTimerId = setTimeout(() => {
+            if (token !== audioEngine.runToken || repFinished) return;
+            if (audio.currentTime >= safeEnd - 0.35 || audio.paused || audio.ended) {
+              finishRep();
+            } else {
+              // If audio buffered slightly, schedule one short follow-up guard
+              const remMs = Math.max(120, ((safeEnd - audio.currentTime) / rate) * 1000 + 120);
+              audioEngine.endTimerId = setTimeout(finishRep, remMs);
+            }
+          }, expectedMs + 220);
+
           const p = audio.play();
           if (p && typeof p.catch === 'function') {
             p.catch(() => { if (token === audioEngine.runToken) stopTeacherAudio(); });
           }
-          const checkEnd = () => {
-            if (token !== audioEngine.runToken) return;
-            if (audio.currentTime >= endSec - 0.03 || audio.ended) {
-              audio.pause();
-              if (audioEngine.currentRep < audioEngine.totalReps) {
-                audioEngine.currentRep += 1;
-                updateAudioUi();
-                audioEngine.pauseTimerId = setTimeout(startOneRep, 550);
-              } else {
-                stopTeacherAudio();
-                if (typeof onComplete === 'function') onComplete();
-              }
-              return;
-            }
-            updatePadaHighlightForTime(audio.currentTime, getCurrentItem());
-            audioEngine.rafId = requestAnimationFrame(checkEnd);
-          };
-          audioEngine.rafId = requestAnimationFrame(checkEnd);
+          audioEngine.rafId = requestAnimationFrame(checkRaf);
         };
 
-        if (Math.abs(audio.currentTime - startSec) > 0.08) {
-          const onSeeked = () => {
-            audio.removeEventListener('seeked', onSeeked);
-            beginWatch();
-          };
-          audio.addEventListener('seeked', onSeeked, { once: true });
-          try {
-            audio.currentTime = Math.max(0, startSec);
-          } catch (_) {
-            audio.removeEventListener('seeked', onSeeked);
+        const seekAndStart = () => {
+          if (token !== audioEngine.runToken) return;
+          if (Math.abs(audio.currentTime - safeStart) > 0.08) {
+            const onSeeked = () => {
+              if (audioEngine.onSeeked === onSeeked) audioEngine.onSeeked = null;
+              beginWatch();
+            };
+            audioEngine.onSeeked = onSeeked;
+            audio.addEventListener('seeked', onSeeked, { once: true });
+            try {
+              audio.currentTime = safeStart;
+            } catch (_) {
+              audio.removeEventListener('seeked', onSeeked);
+              if (audioEngine.onSeeked === onSeeked) audioEngine.onSeeked = null;
+              beginWatch();
+            }
+          } else {
             beginWatch();
           }
+        };
+
+        if (audio.readyState < 1) {
+          const onMeta = () => {
+            if (audioEngine.onLoadedMeta === onMeta) audioEngine.onLoadedMeta = null;
+            seekAndStart();
+          };
+          audioEngine.onLoadedMeta = onMeta;
+          audio.addEventListener('loadedmetadata', onMeta, { once: true });
+          try { audio.load(); } catch (_) {}
         } else {
-          beginWatch();
+          seekAndStart();
         }
       };
 
@@ -4683,7 +5010,7 @@
       el.assemblerModePanel.classList.toggle('hidden', m !== 'assemble');
       el.matchModePanel.classList.toggle('hidden', m !== 'match');
       el.bankModeToggleGroup.classList.toggle('hidden', m !== 'assemble');
-      const hideSingleChrome = (m === 'pratipad' || m === 'match' || m === 'multi' || m === 'quiz' || m === 'fill' || m === 'missing' || m === 'mistake' || m === 'multifill' || m === 'bridge');
+      const hideSingleChrome = (m === 'pratipad' || m === 'match' || m === 'multi' || m === 'quiz' || m === 'fill' || m === 'missing' || m === 'mistake' || m === 'multifill' || m === 'bridge' || m === 'mpTable' || m === 'mpTest' || m === 'sTable' || m === 'sTest');
       el.singleItemNavBar.classList.toggle('hidden', hideSingleChrome);
       el.mahapranaHeaderBadge.classList.toggle('hidden', hideSingleChrome);
       const audioSection = document.querySelector('section[aria-label="Teacher recording audio controls"]');
@@ -4694,8 +5021,20 @@
       if (el.assemblerRepeatControls) el.assemblerRepeatControls.classList.toggle('hidden', m !== 'assemble');
           const mpBtn = document.getElementById('appModeMpTableBtn');
       if (mpBtn) setBtn(mpBtn, m === 'mpTable');
+      const mpTestBtn = document.getElementById('appModeMpTestBtn');
+      if (mpTestBtn) setBtn(mpTestBtn, m === 'mpTest');
+      const mpTestPanel = document.getElementById('mpTestModePanel');
+      if (mpTestPanel) mpTestPanel.classList.toggle('hidden', m !== 'mpTest');
       const mpPanel = document.getElementById('mahapranaTablePanel');
       if (mpPanel) mpPanel.classList.toggle('hidden', m !== 'mpTable');
+      const sTableBtn = document.getElementById('appModeSTableBtn');
+      if (sTableBtn) setBtn(sTableBtn, m === 'sTable');
+      const sTablePanel = document.getElementById('sTablePanel');
+      if (sTablePanel) sTablePanel.classList.toggle('hidden', m !== 'sTable');
+      const sTestBtn = document.getElementById('appModeSTestBtn');
+      if (sTestBtn) setBtn(sTestBtn, m === 'sTest');
+      const sTestPanel = document.getElementById('sTestModePanel');
+      if (sTestPanel) sTestPanel.classList.toggle('hidden', m !== 'sTest');
       if (m === 'mpTable') {
         if (el.bankModeToggleGroup) el.bankModeToggleGroup.classList.add('hidden');
         if (el.singleItemNavBar) el.singleItemNavBar.classList.add('hidden');
@@ -4710,6 +5049,7 @@
     function switchAppMode(nextMode) {
       if (state.appMode === nextMode) return;
       if (typeof stopMpLoop === 'function') stopMpLoop();
+      if (typeof stopSTableLoop === 'function') stopSTableLoop();
       if (nextMode !== 'bridge') stopBridgeTimer();
       if (typeof stopWordsPlayback === 'function') stopWordsPlayback();
       stopTeacherAudio();
@@ -4751,6 +5091,15 @@
       }
       if (state.appMode === 'mpTable' && typeof renderMahapranaTable === 'function') {
         renderMahapranaTable();
+      }
+      if (state.appMode === 'mpTest' && typeof renderMpTestMode === 'function') {
+        renderMpTestMode();
+      }
+      if (state.appMode === 'sTable' && typeof renderSTableMode === 'function') {
+        renderSTableMode();
+      }
+      if (state.appMode === 'sTest' && typeof renderSTestMode === 'function') {
+        renderSTestMode();
       }
     }
 
@@ -6926,6 +7275,1199 @@
     }
 
     bindMahapranaTableEvents();
+
+  
+  
+    // ================= 12. MAHĀPRĀṆA MINIMAL-PAIR TEST (CHAPTER 5 ONLY) =================
+    const mpTestState = {
+      selectedNums: new Set([1, 2, 3]),
+      blanksPerSloka: 3,
+      focusMode: 'mixed', // 'mixed' | 'mp' | 'nonmp'
+      autoPlay: true,
+      questions: [],
+      initialized: false,
+    };
+
+    // Exact 10 Sanskrit/Telugu stop-consonant aspiration pairs
+    const TE_ASP_TO_UNASP = {
+      'ఖ': 'క', 'ఘ': 'గ', 'ఛ': 'చ', 'ఝ': 'జ', 'ఠ': 'ట',
+      'ఢ': 'డ', 'థ': 'త', 'ధ': 'ద', 'ఫ': 'ప', 'భ': 'బ',
+    };
+    const TE_UNASP_TO_ASP = {
+      'క': 'ఖ', 'గ': 'ఘ', 'చ': 'ఛ', 'జ': 'ఝ', 'ట': 'ఠ',
+      'డ': 'ఢ', 'త': 'థ', 'ద': 'ధ', 'ప': 'ఫ', 'బ': 'భ',
+    };
+    const EN_ASP_TO_UNASP = {
+      'kh': 'k', 'gh': 'g', 'ch': 'c', 'jh': 'j', 'ṭh': 'ṭ',
+      'ḍh': 'ḍ', 'th': 't', 'dh': 'd', 'ph': 'p', 'bh': 'b',
+      'Kh': 'K', 'Gh': 'G', 'Ch': 'C', 'Jh': 'J', 'Ṭh': 'Ṭ',
+      'Ḍh': 'Ḍ', 'Th': 'T', 'Dh': 'D', 'Ph': 'P', 'Bh': 'B',
+    };
+    const EN_UNASP_TO_ASP = {
+      'k': 'kh', 'g': 'gh', 'c': 'ch', 'j': 'jh', 'ṭ': 'ṭh',
+      'ḍ': 'ḍh', 't': 'th', 'd': 'dh', 'p': 'ph', 'b': 'bh',
+      'K': 'Kh', 'G': 'Gh', 'C': 'Ch', 'J': 'Jh', 'Ṭ': 'Ṭh',
+      'Ḍ': 'Ḍh', 'T': 'Th', 'D': 'Dh', 'P': 'Ph', 'B': 'Bh',
+    };
+
+    function mpTestIsMahapranaWord(word, lang) {
+      if (!word) return false;
+      const info = analyzeMahapranas(word, lang);
+      return info.total > 0;
+    }
+
+    /**
+     * Build the minimal-pair twin of a word:
+     * - If the word has a mahāprāṇa stop, remove aspiration on the first one (e.g., bhagavān -> bagavān).
+     * - Otherwise, add aspiration on the first unaspirated stop (e.g., karma -> kharma).
+     * Returns null if the word has no toggleable stop consonant.
+     */
+    function makeMahapranaTwin(word, lang) {
+      if (!word) return null;
+      if (lang === 'te') {
+        for (let i = 0; i < word.length; i++) {
+          const ch = word[i];
+          if (TE_ASP_TO_UNASP[ch]) {
+            return word.slice(0, i) + TE_ASP_TO_UNASP[ch] + word.slice(i + 1);
+          }
+        }
+        for (let i = 0; i < word.length; i++) {
+          const ch = word[i];
+          if (TE_UNASP_TO_ASP[ch]) {
+            return word.slice(0, i) + TE_UNASP_TO_ASP[ch] + word.slice(i + 1);
+          }
+        }
+        return null;
+      }
+      // English IAST: prefer removing aspiration from first aspirated stop
+      const aspRe = /(kh|gh|ch|jh|ṭh|ḍh|th|dh|ph|bh|Kh|Gh|Ch|Jh|Ṭh|Ḍh|Th|Dh|Ph|Bh)/;
+      const aspM = word.match(aspRe);
+      if (aspM) {
+        const idx = aspM.index;
+        const tok = aspM[0];
+        return word.slice(0, idx) + EN_ASP_TO_UNASP[tok] + word.slice(idx + tok.length);
+      }
+      // Otherwise add aspiration to first unaspirated stop (not already followed by h)
+      const unaspRe = /([kgcjṭḍtdpbKGCJṬḌTDPB])(?![hH])/;
+      const unaspM = word.match(unaspRe);
+      if (unaspM) {
+        const idx = unaspM.index;
+        const tok = unaspM[0];
+        return word.slice(0, idx) + EN_UNASP_TO_ASP[tok] + word.slice(idx + 1);
+      }
+      return null;
+    }
+
+    function mpTestHighlightWordHtml(word, lang) {
+      const safe = escapeHtml(word);
+      if (lang === 'te') {
+        return safe.replace(TE_MAHAPRANA_REGEX, '<span class="px-0.5 rounded bg-rose-200/80 text-maroon-900 font-extrabold">$1</span>');
+      }
+      return safe.replace(EN_MAHAPRANA_REGEX, '<span class="px-0.5 rounded bg-rose-200/80 text-maroon-900 font-extrabold">$1</span>');
+    }
+
+    function mpTestShuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+
+    // Strictly build pool ONLY from CHAPTER_SLOKAS in Chapter 12, keeping words that have clean minimal-pair twins
+    function getChapterOnlyWordPool(lang) {
+      const seen = new Set();
+      const mpWords = [];
+      const nonMpWords = [];
+      CHAPTER_SLOKAS.forEach((s) => {
+        const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === s.number);
+        if (!item) return;
+        const view = getItemLangView(item);
+        const words = ((view.line1Text || '') + ' ' + (view.line2Text || '')).trim().split(/\s+/).filter(Boolean);
+        words.forEach((w) => {
+          if (seen.has(w)) return;
+          seen.add(w);
+          const twin = makeMahapranaTwin(w, lang);
+          if (!twin || twin === w) return;
+          if (mpTestIsMahapranaWord(w, lang)) mpWords.push(w);
+          else nonMpWords.push(w);
+        });
+      });
+      return { mpWords, nonMpWords, allWords: mpWords.concat(nonMpWords) };
+    }
+
+    function buildMpTestQuestionForSloka(num, lang, chapterPool) {
+      const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === num);
+      if (!item) return null;
+      const view = getItemLangView(item);
+      const l1 = (view.line1Text || '').trim().split(/\s+/).filter(Boolean);
+      const l2 = (view.line2Text || '').trim().split(/\s+/).filter(Boolean);
+      const allWords = l1.concat(l2);
+      if (allWords.length === 0) return null;
+
+      // Only pick blank positions that can form a distinct minimal-pair twin (with vs without mahāprāṇa)
+      const mpPositions = [];
+      const nonMpPositions = [];
+      const fallbackPositions = [];
+      const chosenWordTexts = new Set();
+
+      allWords.forEach((w, idx) => {
+        const twin = makeMahapranaTwin(w, lang);
+        if (twin && twin !== w) {
+          if (mpTestIsMahapranaWord(w, lang)) mpPositions.push(idx);
+          else nonMpPositions.push(idx);
+        } else {
+          fallbackPositions.push(idx);
+        }
+      });
+
+      const targetK = Math.max(1, Math.min(mpTestState.blanksPerSloka, allWords.length));
+      const picked = [];
+      const pushUniquePos = (posList, limit) => {
+        for (const p of posList) {
+          if (picked.length >= limit) break;
+          const w = allWords[p];
+          if (picked.includes(p) || chosenWordTexts.has(w)) continue;
+          chosenWordTexts.add(w);
+          picked.push(p);
+        }
+      };
+
+      const shMp = mpTestShuffle(mpPositions);
+      const shNon = mpTestShuffle(nonMpPositions);
+      const shFb = mpTestShuffle(fallbackPositions);
+
+      if (mpTestState.focusMode === 'mp') {
+        pushUniquePos(shMp, targetK);
+        pushUniquePos(shNon, targetK);
+      } else if (mpTestState.focusMode === 'nonmp') {
+        pushUniquePos(shNon, targetK);
+        pushUniquePos(shMp, targetK);
+      } else {
+        const wantMp = Math.min(shMp.length, Math.max(1, Math.ceil(targetK / 2)));
+        pushUniquePos(shMp, wantMp);
+        pushUniquePos(shNon, targetK);
+        pushUniquePos(shMp, targetK);
+      }
+      pushUniquePos(shFb, targetK);
+      picked.sort((a, b) => a - b);
+
+      const blanks = picked.map((pos) => {
+        const word = allWords[pos];
+        const twin = makeMahapranaTwin(word, lang);
+        return {
+          pos,
+          word,
+          twin,
+          isMp: mpTestIsMahapranaWord(word, lang),
+          answeredWord: null,
+          selectedOptId: null,
+          isCorrect: null,
+        };
+      });
+
+      // Build exact 4×K options:
+      //   Group 1: K correct words (from blanks)
+      //   Group 2: K wrong-aspiration twins of those exact blanks
+      //   Group 3: K distractor words from Chapter 12 (not in this sloka)
+      //   Group 4: K wrong-aspiration twins of those Chapter 12 distractors
+      const usedOptionTexts = new Set();
+      const options = [];
+
+      const addOption = (id, text, kind, twinOf) => {
+        options.push({
+          id,
+          text,
+          isMp: mpTestIsMahapranaWord(text, lang),
+          kind, // 'correct' | 'correct-twin' | 'distractor' | 'distractor-twin'
+          twinOf: twinOf || null,
+          used: false,
+        });
+        usedOptionTexts.add(text);
+      };
+
+      blanks.forEach((b, idx) => {
+        addOption(`C-${num}-${idx}`, b.word, 'correct', b.twin);
+      });
+      blanks.forEach((b, idx) => {
+        if (b.twin && !usedOptionTexts.has(b.twin)) {
+          addOption(`CT-${num}-${idx}`, b.twin, 'correct-twin', b.word);
+        }
+      });
+
+      const slokaWordSet = new Set(allWords);
+      const availMp = mpTestShuffle(chapterPool.mpWords.filter((w) => !slokaWordSet.has(w) && !usedOptionTexts.has(w)));
+      const availNon = mpTestShuffle(chapterPool.nonMpWords.filter((w) => !slokaWordSet.has(w) && !usedOptionTexts.has(w)));
+
+      const needDistPairs = blanks.length;
+      const distPairs = [];
+
+      const tryAddPair = (w) => {
+        if (!w || usedOptionTexts.has(w)) return false;
+        const tw = makeMahapranaTwin(w, lang);
+        if (!tw || tw === w || usedOptionTexts.has(tw)) return false;
+        distPairs.push({ word: w, twin: tw });
+        usedOptionTexts.add(w);
+        usedOptionTexts.add(tw);
+        return true;
+      };
+
+      let pi = 0, ni = 0;
+      if (mpTestState.focusMode === 'mp') {
+        while (distPairs.length < needDistPairs && (pi < availMp.length || ni < availNon.length)) {
+          if (pi < availMp.length) { tryAddPair(availMp[pi++]); }
+          else if (ni < availNon.length) { tryAddPair(availNon[ni++]); }
+        }
+      } else if (mpTestState.focusMode === 'nonmp') {
+        while (distPairs.length < needDistPairs && (ni < availNon.length || pi < availMp.length)) {
+          if (ni < availNon.length) { tryAddPair(availNon[ni++]); }
+          else if (pi < availMp.length) { tryAddPair(availMp[pi++]); }
+        }
+      } else {
+        while (distPairs.length < needDistPairs && (pi < availMp.length || ni < availNon.length)) {
+          if (distPairs.length % 2 === 0 && pi < availMp.length) tryAddPair(availMp[pi++]);
+          else if (ni < availNon.length) tryAddPair(availNon[ni++]);
+          else if (pi < availMp.length) tryAddPair(availMp[pi++]);
+          else break;
+        }
+      }
+
+      distPairs.forEach((dp, idx) => {
+        addOption(`D-${num}-${idx}`, dp.word, 'distractor', dp.twin);
+        addOption(`DT-${num}-${idx}`, dp.twin, 'distractor-twin', dp.word);
+      });
+
+      return {
+        num,
+        line1Len: l1.length,
+        allWords,
+        blanks,
+        options: mpTestShuffle(options),
+        activeBlankIdx: 0,
+      };
+    }
+
+    function generateMpTestQuestions() {
+      const lang = state.language;
+      const pool = getChapterOnlyWordPool(lang);
+      const sorted = Array.from(mpTestState.selectedNums).sort((a, b) => a - b);
+      mpTestState.questions = sorted
+        .map((num) => buildMpTestQuestionForSloka(num, lang, pool))
+        .filter(Boolean);
+      mpTestState.initialized = true;
+      renderMpTestMode();
+    }
+
+    function playMpTestSloka(num) {
+      const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === num);
+      const ts = (item && item.audio) || AUDIO_TIMESTAMPS.slokas[String(num)];
+      if (ts) {
+        playTeacherSegment(ts.l1Start, ts.l2End, `Śloka ${num}`, 1);
+      }
+    }
+
+    function updateMpTestStats() {
+      const scoreEl = document.getElementById('mpTestScoreText');
+      const doneEl = document.getElementById('mpTestDoneText');
+      const ruleEl = document.getElementById('mpTestOptionsRule');
+      const selEl = document.getElementById('mpTestSelectedCount');
+      let correct = 0, answered = 0, doneSlokas = 0;
+      mpTestState.questions.forEach((q) => {
+        let qDone = true;
+        q.blanks.forEach((b) => {
+          if (b.isCorrect) {
+            answered++;
+            correct++;
+          } else if (b.answeredWord !== null) {
+            answered++;
+            qDone = false;
+          } else {
+            qDone = false;
+          }
+        });
+        if (qDone && q.blanks.length > 0) doneSlokas++;
+      });
+      if (scoreEl) scoreEl.textContent = `${correct} / ${answered}`;
+      if (doneEl) doneEl.textContent = `${doneSlokas} / ${mpTestState.questions.length}`;
+      if (ruleEl) {
+        const k = mpTestState.blanksPerSloka;
+        ruleEl.textContent = `(${k * 4} options: ${k} correct + ${k} wrong twins + ${k * 2} Ch.12 distractor pairs)`;
+      }
+      if (selEl) selEl.textContent = String(mpTestState.selectedNums.size);
+    }
+
+    function renderMpTestPicker() {
+      const picker = document.getElementById('mpTestSlokaPicker');
+      if (!picker) return;
+      picker.innerHTML = '';
+      CHAPTER_SLOKAS.forEach((s) => {
+        const num = s.number;
+        const active = mpTestState.selectedNums.has(num);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = String(num);
+        btn.className = active
+          ? 'min-w-[34px] h-8 px-2 rounded-lg text-xs font-bold bg-maroon-800 text-white border border-maroon-800 shadow-sm transition'
+          : 'min-w-[34px] h-8 px-2 rounded-lg text-xs font-bold bg-white text-maroon-900 border border-ivory-300 hover:border-saffron-500 hover:bg-saffron-50 transition';
+        btn.addEventListener('click', () => {
+          if (mpTestState.selectedNums.has(num)) mpTestState.selectedNums.delete(num);
+          else mpTestState.selectedNums.add(num);
+          generateMpTestQuestions();
+        });
+        picker.appendChild(btn);
+      });
+    }
+
+    function renderMpTestMode() {
+      const panel = document.getElementById('mpTestModePanel');
+      if (!panel) return;
+      if (!mpTestState.initialized) {
+        generateMpTestQuestions();
+        return;
+      }
+
+      document.querySelectorAll('.mptest-blank-btn').forEach((btn) => {
+        const k = parseInt(btn.getAttribute('data-mptest-blanks'), 10);
+        const active = k === mpTestState.blanksPerSloka;
+        btn.className = active
+          ? 'mptest-blank-btn min-w-[34px] h-8 px-2 rounded-lg text-xs font-bold border transition bg-maroon-800 text-white border-maroon-800 shadow-sm'
+          : 'mptest-blank-btn min-w-[34px] h-8 px-2 rounded-lg text-xs font-bold border transition bg-white text-maroon-900 border-ivory-300 hover:bg-ivory-50';
+      });
+
+      renderMpTestPicker();
+      updateMpTestStats();
+
+      const container = document.getElementById('mpTestCardsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (mpTestState.questions.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'rounded-2xl p-8 text-center bg-white border border-dashed border-ivory-300 text-sm text-indigoDeep-800/75';
+        empty.textContent = 'Select one or more śloka numbers above to start the Mahāprāṇa test.';
+        container.appendChild(empty);
+        return;
+      }
+
+      const lang = state.language;
+      mpTestState.questions.forEach((q) => {
+        const blankByPos = {};
+        q.blanks.forEach((b, bIdx) => { blankByPos[b.pos] = { b, bIdx }; });
+
+        const filledCount = q.blanks.filter((b) => b.answeredWord !== null).length;
+        const correctCount = q.blanks.filter((b) => b.isCorrect === true).length;
+        const allDone = correctCount === q.blanks.length && q.blanks.length > 0;
+        const allRight = allDone;
+
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl p-4 sm:p-5 border-2 bg-white transition ' + (
+          allDone
+            ? (allRight ? 'border-forest-700/60 bg-forest-50/40' : 'border-saffron-500/70')
+            : 'border-ivory-300'
+        );
+
+        // Header
+        const hdr = document.createElement('div');
+        hdr.className = 'flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-ivory-200';
+        const left = document.createElement('div');
+        left.className = 'flex flex-wrap items-center gap-2';
+        const numBadge = document.createElement('span');
+        numBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-maroon-800 text-white';
+        numBadge.textContent = `Śloka ${q.num}`;
+        const progBadge = document.createElement('span');
+        progBadge.className = 'text-xs font-semibold text-indigoDeep-800/75';
+        progBadge.textContent = `${correctCount}/${q.blanks.length} correct • ${q.options.length} options`;
+        left.appendChild(numBadge);
+        left.appendChild(progBadge);
+        if (allDone) {
+          const resBadge = document.createElement('span');
+          resBadge.className = allRight
+            ? 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-forest-100 text-forest-800 border border-forest-700/30'
+            : 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-saffron-100 text-maroon-900 border border-saffron-500/40';
+          resBadge.textContent = allRight ? `✓ Perfect (${correctCount}/${q.blanks.length})` : `${correctCount}/${q.blanks.length} correct`;
+          left.appendChild(resBadge);
+        }
+
+        const right = document.createElement('div');
+        right.className = 'flex items-center gap-1.5';
+        const playBtn = document.createElement('button');
+        playBtn.type = 'button';
+        playBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-saffron-100 text-maroon-900 border border-saffron-500/40 hover:bg-saffron-500/20 transition';
+        playBtn.textContent = '▶ Play Śloka';
+        playBtn.addEventListener('click', () => playMpTestSloka(q.num));
+        const stopBtn = document.createElement('button');
+        stopBtn.type = 'button';
+        stopBtn.className = 'px-2 py-1 rounded-lg text-xs font-bold bg-ivory-200 text-maroon-900 hover:bg-ivory-300 transition';
+        stopBtn.textContent = '■';
+        stopBtn.title = 'Stop audio';
+        stopBtn.addEventListener('click', () => stopTeacherAudio());
+        right.appendChild(playBtn);
+        right.appendChild(stopBtn);
+        hdr.appendChild(left);
+        hdr.appendChild(right);
+        card.appendChild(hdr);
+
+        // Verse lines with interactive blanks
+        const verseBox = document.createElement('div');
+        verseBox.className = 'space-y-2.5 mb-4 p-3 rounded-xl bg-ivory-50 border border-ivory-200';
+        const makeLineDiv = (startIdx, endIdx) => {
+          const lineDiv = document.createElement('div');
+          lineDiv.className = 'flex flex-wrap items-center gap-1.5 text-base sm:text-lg leading-relaxed';
+          for (let pos = startIdx; pos < endIdx; pos++) {
+            const entry = blankByPos[pos];
+            if (!entry) {
+              const span = document.createElement('span');
+              span.className = (lang === 'te' ? 'telugu-serif ' : '') + 'text-indigoDeep-900 font-medium';
+              span.textContent = q.allWords[pos];
+              lineDiv.appendChild(span);
+            } else {
+              const { b, bIdx } = entry;
+              const isAct = !allDone && q.activeBlankIdx === bIdx;
+              const slotBtn = document.createElement('button');
+              slotBtn.type = 'button';
+              if (b.answeredWord === null) {
+                slotBtn.textContent = `___ ${bIdx + 1} ___`;
+                slotBtn.className = 'min-h-[38px] px-3 py-1 rounded-xl border-2 border-dashed text-sm font-bold transition ' + (
+                  isAct
+                    ? 'border-saffron-600 bg-saffron-100 text-maroon-900 ring-2 ring-saffron-500/30'
+                    : 'border-maroon-800/35 bg-white text-maroon-800/70 hover:border-saffron-500'
+                );
+                slotBtn.addEventListener('click', () => {
+                  q.activeBlankIdx = bIdx;
+                  renderMpTestMode();
+                });
+              } else if (b.isCorrect) {
+                slotBtn.innerHTML = '✓ ' + mpTestHighlightWordHtml(b.word, lang);
+                slotBtn.className = 'min-h-[38px] px-3 py-1 rounded-xl border-2 border-forest-700 bg-forest-100 text-forest-800 text-sm sm:text-base font-bold';
+              } else {
+                slotBtn.innerHTML = `✗ <span class="line-through opacity-75">${escapeHtml(b.answeredWord)}</span> <span class="text-xs font-bold text-rose-700 ml-1">• Try again</span>`;
+                slotBtn.className = 'min-h-[38px] px-3 py-1 rounded-xl border-2 border-dashed text-sm font-bold transition cursor-pointer ' + (
+                  isAct
+                    ? 'border-rose-500 bg-rose-50 text-rose-900 ring-2 ring-rose-400/40'
+                    : 'border-rose-400 bg-rose-50/70 text-rose-900 hover:border-rose-600'
+                );
+                slotBtn.title = 'Click to choose another answer for this blank';
+                slotBtn.addEventListener('click', () => {
+                  q.activeBlankIdx = bIdx;
+                  renderMpTestMode();
+                });
+              }
+              lineDiv.appendChild(slotBtn);
+            }
+          }
+          return lineDiv;
+        };
+        verseBox.appendChild(makeLineDiv(0, q.line1Len));
+        verseBox.appendChild(makeLineDiv(q.line1Len, q.allWords.length));
+        card.appendChild(verseBox);
+
+        // Prompt line (NO spoiler hint before answering!)
+        const prompt = document.createElement('div');
+        prompt.className = 'flex flex-wrap items-center justify-between gap-2 mb-2 text-xs font-semibold text-maroon-800/80';
+        if (!allDone) {
+          const curBlank = q.blanks[q.activeBlankIdx];
+          if (curBlank && curBlank.answeredWord !== null && !curBlank.isCorrect) {
+            prompt.innerHTML = `<span class="text-rose-700">Not quite — select another answer for <strong>Blank ${q.activeBlankIdx + 1}</strong>:</span>`;
+          } else {
+            prompt.innerHTML = `<span>Select the exact spelling (with or without mahāprāṇa) for <strong>Blank ${q.activeBlankIdx + 1}</strong>:</span>`;
+          }
+        } else {
+          const mpTotal = q.blanks.filter((b) => b.isMp).length;
+          prompt.textContent = `Completed — ${mpTotal} of ${q.blanks.length} blank(s) use a mahāprāṇa. Highlighted letters show mahāprāṇas.`;
+        }
+        card.appendChild(prompt);
+
+        // Options Grid (exact 4×K paired options)
+        const optGrid = document.createElement('div');
+        optGrid.className = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2';
+        q.options.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = opt.used || allDone;
+          const baseCls = 'min-h-[44px] px-3 py-2 rounded-xl border text-sm sm:text-[15px] font-semibold transition flex items-center justify-between gap-1.5 text-left ';
+          if (opt.used) {
+            btn.className = baseCls + 'bg-ivory-100 border-ivory-200 text-indigoDeep-800/40 line-through cursor-not-allowed';
+          } else if (allDone) {
+            if (opt.kind === 'correct') {
+              btn.className = baseCls + 'bg-forest-50 border-forest-700/40 text-forest-800 cursor-default';
+            } else if (opt.kind === 'correct-twin') {
+              btn.className = baseCls + 'bg-rose-50/70 border-rose-300 text-rose-800/85 cursor-default';
+            } else {
+              btn.className = baseCls + 'bg-ivory-50 border-ivory-200 text-indigoDeep-800/55 cursor-default';
+            }
+          } else {
+            btn.className = baseCls + 'bg-white border-ivory-300 text-indigoDeep-900 hover:border-saffron-500 hover:bg-saffron-50 shadow-sm cursor-pointer';
+          }
+          const txt = document.createElement('span');
+          txt.className = (lang === 'te' ? 'telugu-serif ' : '') + 'break-words';
+          txt.textContent = opt.text;
+          btn.appendChild(txt);
+
+          // Only show MP/Reg & Wrong-twin badges AFTER the śloka is completed (no spoilers!)
+          if (allDone || opt.used) {
+            const tag = document.createElement('span');
+            if (opt.kind === 'correct-twin' && allDone) {
+              tag.className = 'shrink-0 px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-900';
+              tag.textContent = 'Twin';
+            } else {
+              tag.className = opt.isMp
+                ? 'shrink-0 px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-maroon-900'
+                : 'shrink-0 px-1.5 py-0.5 rounded text-[10px] font-bold bg-ivory-200 text-indigoDeep-800/70';
+              tag.textContent = opt.isMp ? 'MP' : 'Reg';
+            }
+            btn.appendChild(tag);
+          }
+
+          btn.addEventListener('click', () => {
+            if (opt.used || allDone) return;
+            const b = q.blanks[q.activeBlankIdx];
+            if (!b || b.isCorrect) return;
+            opt.used = true;
+            b.answeredWord = opt.text;
+            b.selectedOptId = opt.id;
+            b.isCorrect = (opt.text === b.word);
+
+            if (b.isCorrect) {
+              const nextIdx = q.blanks.findIndex((bl) => !bl.isCorrect);
+              if (nextIdx !== -1) q.activeBlankIdx = nextIdx;
+              renderMpTestMode();
+              if (mpTestState.autoPlay && nextIdx === -1) {
+                playMpTestSloka(q.num);
+              }
+            } else {
+              // Keep focus on this blank so the user can immediately choose another option
+              renderMpTestMode();
+            }
+          });
+          optGrid.appendChild(btn);
+        });
+        card.appendChild(optGrid);
+        container.appendChild(card);
+      });
+    }
+
+    function bindMpTestEvents() {
+      const btn = document.getElementById('appModeMpTestBtn');
+      if (btn) btn.addEventListener('click', () => switchAppMode('mpTest'));
+
+      document.querySelectorAll('.mptest-blank-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          mpTestState.blanksPerSloka = parseInt(b.getAttribute('data-mptest-blanks'), 10) || 3;
+          generateMpTestQuestions();
+        });
+      });
+
+      const focusSel = document.getElementById('mpTestFocusSelect');
+      if (focusSel) {
+        focusSel.value = mpTestState.focusMode;
+        focusSel.addEventListener('change', () => {
+          mpTestState.focusMode = focusSel.value;
+          generateMpTestQuestions();
+        });
+      }
+
+      const autoChk = document.getElementById('mpTestAutoPlayChk');
+      if (autoChk) {
+        autoChk.checked = mpTestState.autoPlay;
+        autoChk.addEventListener('change', () => {
+          mpTestState.autoPlay = Boolean(autoChk.checked);
+        });
+      }
+
+      const genBtn = document.getElementById('mpTestGenerateBtn');
+      if (genBtn) genBtn.addEventListener('click', () => generateMpTestQuestions());
+
+      const stopBtn = document.getElementById('mpTestStopAudioBtn');
+      if (stopBtn) stopBtn.addEventListener('click', () => stopTeacherAudio());
+
+      const useRangeBtn = document.getElementById('mpTestUseRangeBtn');
+      if (useRangeBtn) {
+        useRangeBtn.addEventListener('click', () => {
+          const bounds = getActiveRangeBounds();
+          mpTestState.selectedNums = new Set();
+          for (let n = bounds.start; n <= bounds.end; n++) mpTestState.selectedNums.add(n);
+          generateMpTestQuestions();
+        });
+      }
+
+      const selAllBtn = document.getElementById('mpTestSelectAllBtn');
+      if (selAllBtn) {
+        selAllBtn.addEventListener('click', () => {
+          mpTestState.selectedNums = new Set(CHAPTER_SLOKAS.map((s) => s.number));
+          generateMpTestQuestions();
+        });
+      }
+
+      const clrBtn = document.getElementById('mpTestClearSelBtn');
+      if (clrBtn) {
+        clrBtn.addEventListener('click', () => {
+          mpTestState.selectedNums = new Set();
+          generateMpTestQuestions();
+        });
+      }
+    }
+
+    bindMpTestEvents();
+
+  
+    // ================= 13. 'S' SOUNDS TABLE & 14. 'S' SOUND TEST =================
+    const S_META = {
+      sha:  { te: 'శ', en: 'ś', label: 'శ (śa)', full: 'Palatal (తాలవ్యము)', badgeCls: 'bg-indigo-100 text-indigo-900 border-indigo-300', hlCls: 'bg-indigo-200 text-indigo-950 rounded px-0.5 font-bold' },
+      ssha: { te: 'ష', en: 'ṣ', label: 'ష (ṣa)', full: 'Retroflex (మూర్ధన్యము)', badgeCls: 'bg-amber-100 text-amber-950 border-amber-400', hlCls: 'bg-amber-200 text-amber-950 rounded px-0.5 font-bold' },
+      sa:   { te: 'స', en: 's', label: 'స (sa)', full: 'Dental (దంత్యము)', badgeCls: 'bg-emerald-100 text-emerald-900 border-emerald-300', hlCls: 'bg-emerald-200 text-emerald-950 rounded px-0.5 font-bold' },
+    };
+    const S_KEYS = ['sha', 'ssha', 'sa'];
+    const S_TE_TO_KEY = { 'శ': 'sha', 'ష': 'ssha', 'స': 'sa' };
+    const S_EN_TO_KEY = { 'ś': 'sha', 'Ś': 'sha', 'ṣ': 'ssha', 'Ṣ': 'ssha', 's': 'sa', 'S': 'sa' };
+
+    const sTableState = {
+      filter: 'all',
+      search: '',
+      scopeAll: true,
+      highlight: true,
+      playingLoop: false,
+      loopToken: 0,
+      loopIdx: 0,
+      loopList: [],
+    };
+
+    const sTestState = {
+      selectedIds: new Set(),
+      focus: 'all',
+      autoPlay: true,
+      questions: [], // [{ id, itemId, label, teWord, enWord, targetKey, targetCharIdxTe, targetCharIdxEn, options: [{key, text, isCorrect}], answeredKey: null }]
+      initialized: false,
+    };
+
+    function escapeHtmlS(str) {
+      return String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function countSVarsInTe(word) {
+      const counts = { sha: 0, ssha: 0, sa: 0 };
+      for (const ch of (word || '')) {
+        const k = S_TE_TO_KEY[ch];
+        if (k) counts[k] += 1;
+      }
+      return counts;
+    }
+
+    function highlightSWordTe(word, enabled) {
+      if (!enabled) return escapeHtmlS(word);
+      let out = '';
+      for (const ch of (word || '')) {
+        const k = S_TE_TO_KEY[ch];
+        if (k) out += `<mark class="${S_META[k].hlCls}">${escapeHtmlS(ch)}</mark>`;
+        else out += escapeHtmlS(ch);
+      }
+      return out;
+    }
+
+    function highlightSWordEn(word, enabled) {
+      if (!enabled) return escapeHtmlS(word);
+      let out = '';
+      for (const ch of (word || '')) {
+        const k = S_EN_TO_KEY[ch];
+        if (k) out += `<mark class="${S_META[k].hlCls}">${escapeHtmlS(ch)}</mark>`;
+        else out += escapeHtmlS(ch);
+      }
+      return out;
+    }
+
+    function getSWordRows() {
+      const bounds = getActiveRangeBounds();
+      const rows = [];
+      ALL_ITEMS.forEach((item) => {
+        if (!sTableState.scopeAll) {
+          if (item.kind === 'sloka' && (item.number < bounds.start || item.number > bounds.end)) return;
+          if (item.kind !== 'sloka' && !state.rangeIncludeAll) return;
+        }
+        const enObj = item.kind === 'opening'
+          ? (ENGLISH_DATA.opening || {})
+          : item.kind === 'colophon'
+            ? (ENGLISH_DATA.colophon || {})
+            : ((ENGLISH_DATA.slokas && ENGLISH_DATA.slokas[String(item.number)]) || {});
+        const teWords = `${item.line1Text || ''} ${item.line2Text || ''}`.trim().split(/\s+/).filter(Boolean);
+        const enWords = `${enObj.line1Text || ''} ${enObj.line2Text || ''}`.trim().split(/\s+/).filter(Boolean);
+        const sameLen = teWords.length === enWords.length;
+
+        teWords.forEach((tw, idx) => {
+          const counts = countSVarsInTe(tw);
+          const total = counts.sha + counts.ssha + counts.sa;
+          if (total === 0) return;
+          const ew = sameLen ? enWords[idx] : '';
+          const types = S_KEYS.filter((k) => counts[k] > 0);
+          rows.push({
+            item,
+            itemId: item.id,
+            slokaLabel: item.kind === 'opening' ? 'Open' : item.kind === 'colophon' ? 'End' : `#${item.number}`,
+            teWord: tw,
+            enWord: ew,
+            counts,
+            total,
+            types,
+          });
+        });
+      });
+      return rows;
+    }
+
+    function stopSTableLoop() {
+      sTableState.playingLoop = false;
+      sTableState.loopToken += 1;
+      const st = document.getElementById('sTablePlayStatus');
+      if (st) st.textContent = '';
+    }
+
+    function getFilteredSRows() {
+      const all = getSWordRows();
+      const q = sTableState.search.trim().toLowerCase();
+      return all.filter((r) => {
+        if (sTableState.filter === 'mixed' && r.types.length < 2) return false;
+        if (S_KEYS.includes(sTableState.filter) && r.counts[sTableState.filter] === 0) return false;
+        if (q) {
+          const hay = `${r.teWord} ${r.enWord} ${r.slokaLabel}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderSTableMode() {
+      const panel = document.getElementById('sTablePanel');
+      if (!panel) return;
+      const allRows = getSWordRows();
+      const filtered = getFilteredSRows();
+
+      const wc = document.getElementById('sTableWordCount');
+      const tc = document.getElementById('sTableTotalCount');
+      if (wc) wc.textContent = String(filtered.length);
+      if (tc) tc.textContent = String(filtered.reduce((acc, r) => acc + r.total, 0));
+
+      // Counts for filter chips
+      const filterDefs = [
+        { key: 'all',   label: 'All', count: allRows.length },
+        { key: 'sha',   label: 'శ • śa', count: allRows.filter((r) => r.counts.sha > 0).length },
+        { key: 'ssha',  label: 'ష • ṣa', count: allRows.filter((r) => r.counts.ssha > 0).length },
+        { key: 'sa',    label: 'స • sa', count: allRows.filter((r) => r.counts.sa > 0).length },
+        { key: 'mixed', label: 'Mixed (2+)', count: allRows.filter((r) => r.types.length >= 2).length },
+      ];
+      const fWrap = document.getElementById('sLetterFilters');
+      if (fWrap) {
+        fWrap.innerHTML = '';
+        filterDefs.forEach((fd) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = sTableState.filter === fd.key;
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border transition ' + (
+            active
+              ? 'bg-maroon-800 text-white border-maroon-800 shadow-sm'
+              : 'bg-white text-maroon-900 border-ivory-300 hover:bg-ivory-50'
+          );
+          btn.textContent = `${fd.label} (${fd.count})`;
+          btn.addEventListener('click', () => {
+            sTableState.filter = fd.key;
+            renderSTableMode();
+          });
+          fWrap.appendChild(btn);
+        });
+      }
+
+      const tbody = document.getElementById('sTableBody');
+      const empty = document.getElementById('sTableEmpty');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      if (filtered.length === 0) {
+        if (empty) empty.classList.remove('hidden');
+        return;
+      }
+      if (empty) empty.classList.add('hidden');
+
+      const isEn = state.language === 'en';
+      filtered.forEach((r) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-ivory-50/80 transition';
+
+        const tdSl = document.createElement('td');
+        tdSl.className = 'px-3 py-2.5 font-bold text-maroon-900 whitespace-nowrap';
+        tdSl.textContent = r.slokaLabel;
+
+        const tdMain = document.createElement('td');
+        tdMain.className = 'px-3 py-2.5 font-semibold text-base text-indigoDeep-900';
+        tdMain.innerHTML = isEn && r.enWord
+          ? highlightSWordEn(r.enWord, sTableState.highlight)
+          : highlightSWordTe(r.teWord, sTableState.highlight);
+
+        const tdAlt = document.createElement('td');
+        tdAlt.className = 'px-3 py-2.5 text-xs sm:text-sm text-indigoDeep-800/80';
+        tdAlt.innerHTML = isEn
+          ? highlightSWordTe(r.teWord, sTableState.highlight)
+          : (r.enWord ? highlightSWordEn(r.enWord, sTableState.highlight) : '—');
+
+        const tdVars = document.createElement('td');
+        tdVars.className = 'px-3 py-2.5';
+        const vWrap = document.createElement('div');
+        vWrap.className = 'flex flex-wrap gap-1';
+        S_KEYS.forEach((k) => {
+          if (r.counts[k] === 0) return;
+          const sp = document.createElement('span');
+          sp.className = `inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border ${S_META[k].badgeCls}`;
+          sp.textContent = `${S_META[k].te}/${S_META[k].en} ×${r.counts[k]}`;
+          vWrap.appendChild(sp);
+        });
+        tdVars.appendChild(vWrap);
+
+        const tdAud = document.createElement('td');
+        tdAud.className = 'px-3 py-2.5 text-right whitespace-nowrap';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-saffron-100 text-maroon-900 border border-saffron-500/40 hover:bg-saffron-500/20 transition';
+        btn.textContent = '▶ Listen';
+        btn.addEventListener('click', () => {
+          const ts = r.item.audio;
+          if (!ts) return;
+          const repInp = document.getElementById('sRepInput');
+          const reps = Math.max(1, Math.min(10, parseInt(repInp ? repInp.value : '1', 10) || 1));
+          playTeacherSegment(ts.l1Start, ts.l2End, `${r.item.label} • ${r.teWord}`, reps);
+        });
+        tdAud.appendChild(btn);
+
+        tr.appendChild(tdSl);
+        tr.appendChild(tdMain);
+        tr.appendChild(tdAlt);
+        tr.appendChild(tdVars);
+        tr.appendChild(tdAud);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function replaceCharAt(str, idx, newChar) {
+      const chars = Array.from(str);
+      if (idx < 0 || idx >= chars.length) return str;
+      chars[idx] = newChar;
+      return chars.join('');
+    }
+
+    function findTargetSIndex(str, mapObj, preferredKey = null) {
+      const chars = Array.from(str || '');
+      const candidates = [];
+      for (let i = 0; i < chars.length; i++) {
+        const k = mapObj[chars[i]];
+        if (k && (!preferredKey || k === preferredKey)) {
+          candidates.push({ idx: i, key: k });
+        }
+      }
+      if (candidates.length === 0) return null;
+      return candidates[Math.floor(Math.random() * candidates.length)];
+    }
+
+    function shuffleS(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+
+    function initSTestDefaultSelection() {
+      if (sTestState.initialized) return;
+      sTestState.initialized = true;
+      const bounds = getActiveRangeBounds();
+      const maxDefault = Math.min(bounds.end, bounds.start + 4);
+      for (let n = bounds.start; n <= maxDefault; n++) {
+        const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === n);
+        if (item) sTestState.selectedIds.add(item.id);
+      }
+    }
+
+    function buildSTestQuestions() {
+      const focusEl = document.getElementById('sTestFocusSelect');
+      sTestState.focus = focusEl ? focusEl.value : 'all';
+      const preferredKey = S_KEYS.includes(sTestState.focus) ? sTestState.focus : null;
+
+      const selectedItems = ALL_ITEMS.filter((it) => sTestState.selectedIds.has(it.id));
+      const questions = [];
+
+      selectedItems.forEach((item) => {
+        const enObj = item.kind === 'opening'
+          ? (ENGLISH_DATA.opening || {})
+          : item.kind === 'colophon'
+            ? (ENGLISH_DATA.colophon || {})
+            : ((ENGLISH_DATA.slokas && ENGLISH_DATA.slokas[String(item.number)]) || {});
+        const teWords = `${item.line1Text || ''} ${item.line2Text || ''}`.trim().split(/\s+/).filter(Boolean);
+        const enWords = `${enObj.line1Text || ''} ${enObj.line2Text || ''}`.trim().split(/\s+/).filter(Boolean);
+        const sameLen = teWords.length === enWords.length;
+
+        const matching = [];
+        teWords.forEach((tw, idx) => {
+          const counts = countSVarsInTe(tw);
+          const types = S_KEYS.filter((k) => counts[k] > 0);
+          if (types.length === 0) return;
+          if (sTestState.focus === 'mixed' && types.length < 2) return;
+          if (preferredKey && counts[preferredKey] === 0) return;
+          matching.push({ tw, ew: sameLen ? enWords[idx] : '', counts });
+        });
+        if (matching.length === 0) return;
+
+        // Pick up to 2 distinct words per śloka so test stays brisk & varied
+        const chosen = shuffleS(matching).slice(0, 2);
+        chosen.forEach((c, qSub) => {
+          const teTarget = findTargetSIndex(c.tw, S_TE_TO_KEY, preferredKey);
+          if (!teTarget) return;
+          const tKey = teTarget.key;
+          const enTarget = c.ew ? findTargetSIndex(c.ew, S_EN_TO_KEY, tKey) : null;
+
+          const options = shuffleS(S_KEYS.map((k) => ({
+            key: k,
+            teText: replaceCharAt(c.tw, teTarget.idx, S_META[k].te),
+            enText: enTarget ? replaceCharAt(c.ew, enTarget.idx, S_META[k].en) : '',
+            isCorrect: k === tKey,
+          })));
+
+          questions.push({
+            id: `${item.id}-${qSub}-${Math.random().toString(36).slice(2, 6)}`,
+            item,
+            itemId: item.id,
+            label: item.kind === 'opening' ? 'Opening Salutation' : item.kind === 'colophon' ? 'Colophon' : `Śloka ${item.number}`,
+            teWord: c.tw,
+            enWord: c.ew,
+            teBlank: replaceCharAt(c.tw, teTarget.idx, '___'),
+            enBlank: enTarget ? replaceCharAt(c.ew, enTarget.idx, '___') : '',
+            targetKey: tKey,
+            options,
+            answeredKey: null,
+          });
+        });
+      });
+
+      sTestState.questions = questions;
+      renderSTestMode();
+    }
+
+    function renderSTestMode() {
+      const panel = document.getElementById('sTestModePanel');
+      if (!panel) return;
+      initSTestDefaultSelection();
+
+      // Update picker chips
+      const picker = document.getElementById('sTestSlokaPicker');
+      const selCountEl = document.getElementById('sTestSelectedCount');
+      if (selCountEl) selCountEl.textContent = String(sTestState.selectedIds.size);
+      if (picker) {
+        picker.innerHTML = '';
+        ALL_ITEMS.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = sTestState.selectedIds.has(item.id);
+          btn.className = 'min-w-[36px] h-8 px-2 rounded-lg text-xs font-bold border transition ' + (
+            active
+              ? 'bg-maroon-800 text-white border-maroon-800'
+              : 'bg-white text-maroon-900 border-ivory-300 hover:bg-ivory-50'
+          );
+          btn.textContent = item.kind === 'opening' ? 'Open' : item.kind === 'colophon' ? 'End' : String(item.number);
+          btn.addEventListener('click', () => {
+            if (sTestState.selectedIds.has(item.id)) sTestState.selectedIds.delete(item.id);
+            else sTestState.selectedIds.add(item.id);
+            renderSTestMode();
+          });
+          picker.appendChild(btn);
+        });
+      }
+
+      // Update score
+      const answered = sTestState.questions.filter((q) => q.answeredKey !== null);
+      const correct = answered.filter((q) => q.answeredKey === q.targetKey);
+      const doneItems = new Set(answered.map((q) => q.itemId));
+      const allQItems = new Set(sTestState.questions.map((q) => q.itemId));
+      const scoreEl = document.getElementById('sTestScoreText');
+      const doneEl = document.getElementById('sTestDoneText');
+      if (scoreEl) scoreEl.textContent = `${correct.length} / ${answered.length}`;
+      if (doneEl) doneEl.textContent = `${doneItems.size} / ${allQItems.size}`;
+
+      // Render cards
+      const container = document.getElementById('sTestCardsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      if (sTestState.questions.length === 0) {
+        container.innerHTML = '<div class="rounded-2xl p-6 bg-white border border-ivory-300 text-center text-sm text-indigoDeep-800/70">Select one or more ślokas above and click <strong>🎯 Generate Test</strong> to practice <strong>శ (śa) • ష (ṣa) • స (sa)</strong> variations.</div>';
+        return;
+      }
+
+      const isEn = state.language === 'en';
+      sTestState.questions.forEach((q, idx) => {
+        const isDone = q.answeredKey !== null;
+        const isRight = isDone && q.answeredKey === q.targetKey;
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl p-4 border-2 transition ' + (
+          !isDone
+            ? 'bg-white border-ivory-300'
+            : isRight
+              ? 'bg-forest-50 border-forest-700/60'
+              : 'bg-rose-50/40 border-rose-400/80'
+        );
+
+        const hdr = document.createElement('div');
+        hdr.className = 'flex flex-wrap items-center justify-between gap-2 mb-2.5';
+        const left = document.createElement('div');
+        left.className = 'flex items-center gap-2';
+        const num = document.createElement('span');
+        num.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-maroon-800 text-white';
+        num.textContent = `Q${idx + 1} • ${q.label}`;
+        left.appendChild(num);
+        if (isDone) {
+          const badge = document.createElement('span');
+          badge.className = isRight
+            ? 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-forest-100 text-forest-800 border border-forest-700/30'
+            : 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-400/40';
+          badge.textContent = isRight ? `✓ Correct (${S_META[q.targetKey].label})` : `✗ Answer: ${S_META[q.targetKey].label}`;
+          left.appendChild(badge);
+        }
+
+        const playBtn = document.createElement('button');
+        playBtn.type = 'button';
+        playBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-100 text-maroon-900 border border-saffron-500/40 hover:bg-saffron-500/20 transition';
+        playBtn.textContent = '▶ Listen Śloka';
+        playBtn.addEventListener('click', () => {
+          const ts = q.item.audio;
+          if (ts) playTeacherSegment(ts.l1Start, ts.l2End, q.label, 1);
+        });
+        hdr.appendChild(left);
+        hdr.appendChild(playBtn);
+        card.appendChild(hdr);
+
+        const prompt = document.createElement('div');
+        prompt.className = 'mb-3';
+        const blankMain = isEn && q.enBlank ? q.enBlank : q.teBlank;
+        const blankSub = isEn ? q.teBlank : q.enBlank;
+        prompt.innerHTML = `<p class="text-xs text-indigoDeep-800/70 mb-1">Which <strong>'s'</strong> sound completes this word?</p>
+          <p class="text-lg sm:text-xl font-bold text-maroon-900 tracking-wide">${escapeHtmlS(blankMain)}</p>
+          ${blankSub ? `<p class="text-xs text-indigoDeep-800/70 mt-0.5">${escapeHtmlS(blankSub)}</p>` : ''}`;
+        card.appendChild(prompt);
+
+        const optGrid = document.createElement('div');
+        optGrid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-2';
+        q.options.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = isDone;
+          const picked = q.answeredKey === opt.key;
+          let cls = 'min-h-[48px] px-3 py-2 rounded-xl border-2 text-left transition flex flex-col justify-center ';
+          if (!isDone) {
+            cls += 'bg-ivory-50 border-ivory-300 hover:border-saffron-500 hover:bg-saffron-50 cursor-pointer';
+          } else if (opt.isCorrect) {
+            cls += 'bg-forest-100 border-forest-700 text-forest-900 font-bold';
+          } else if (picked) {
+            cls += 'bg-rose-100 border-rose-500 text-rose-900';
+          } else {
+            cls += 'bg-ivory-50/50 border-ivory-200 text-indigoDeep-800/60';
+          }
+          btn.className = cls;
+          const mainTxt = isEn && opt.enText ? opt.enText : opt.teText;
+          const subTxt = isEn ? opt.teText : opt.enText;
+          btn.innerHTML = `<span class="text-base font-bold">${escapeHtmlS(mainTxt)}</span>
+            <span class="text-[11px] opacity-80">${escapeHtmlS(S_META[opt.key].label)} • ${escapeHtmlS(S_META[opt.key].full)}${subTxt ? ' — ' + escapeHtmlS(subTxt) : ''}</span>`;
+          btn.addEventListener('click', () => {
+            q.answeredKey = opt.key;
+            if (sTestState.autoPlay && q.item.audio) {
+              playTeacherSegment(q.item.audio.l1Start, q.item.audio.l2End, q.label, 1);
+            }
+            renderSTestMode();
+          });
+          optGrid.appendChild(btn);
+        });
+        card.appendChild(optGrid);
+
+        container.appendChild(card);
+      });
+    }
+
+    function bindSModes() {
+      const sTableBtn = document.getElementById('appModeSTableBtn');
+      const sTestBtn = document.getElementById('appModeSTestBtn');
+      if (sTableBtn) sTableBtn.addEventListener('click', () => switchAppMode('sTable'));
+      if (sTestBtn) sTestBtn.addEventListener('click', () => switchAppMode('sTest'));
+
+      const searchEl = document.getElementById('sTableSearch');
+      if (searchEl) searchEl.addEventListener('input', () => { sTableState.search = searchEl.value; renderSTableMode(); });
+      const scopeEl = document.getElementById('sTableScopeAll');
+      if (scopeEl) scopeEl.addEventListener('change', () => { sTableState.scopeAll = scopeEl.checked; renderSTableMode(); });
+      const hlEl = document.getElementById('sTableHighlightToggle');
+      if (hlEl) hlEl.addEventListener('change', () => { sTableState.highlight = hlEl.checked; renderSTableMode(); });
+
+      const repInp = document.getElementById('sRepInput');
+      const repMin = document.getElementById('sRepMinusBtn');
+      const repPlus = document.getElementById('sRepPlusBtn');
+      if (repMin && repInp) repMin.addEventListener('click', () => { repInp.value = String(Math.max(1, (parseInt(repInp.value, 10) || 1) - 1)); });
+      if (repPlus && repInp) repPlus.addEventListener('click', () => { repInp.value = String(Math.min(10, (parseInt(repInp.value, 10) || 1) + 1)); });
+
+      const stopBtn = document.getElementById('sTableStopBtn');
+      if (stopBtn) stopBtn.addEventListener('click', () => { stopSTableLoop(); stopTeacherAudio(); });
+
+      const playAllBtn = document.getElementById('sTablePlayAllBtn');
+      if (playAllBtn) {
+        playAllBtn.addEventListener('click', () => {
+          const rows = getFilteredSRows();
+          if (rows.length === 0) return;
+          stopSTableLoop();
+          const token = sTableState.loopToken;
+          sTableState.playingLoop = true;
+          const uniqueItems = [];
+          const seen = new Set();
+          rows.forEach((r) => {
+            if (!seen.has(r.itemId) && r.item.audio) {
+              seen.add(r.itemId);
+              uniqueItems.push(r.item);
+            }
+          });
+          let idx = 0;
+          const status = document.getElementById('sTablePlayStatus');
+          const next = () => {
+            if (!sTableState.playingLoop || token !== sTableState.loopToken) return;
+            if (idx >= uniqueItems.length) {
+              stopSTableLoop();
+              return;
+            }
+            const it = uniqueItems[idx++];
+            const reps = Math.max(1, Math.min(10, parseInt(repInp ? repInp.value : '1', 10) || 1));
+            if (status) status.textContent = `Playing ${idx}/${uniqueItems.length}: ${it.label}`;
+            playTeacherSegment(it.audio.l1Start, it.audio.l2End, it.label, reps, () => {
+              setTimeout(next, 350);
+            });
+          };
+          next();
+        });
+      }
+
+      const genBtn = document.getElementById('sTestGenerateBtn');
+      if (genBtn) genBtn.addEventListener('click', buildSTestQuestions);
+      const stStopBtn = document.getElementById('sTestStopAudioBtn');
+      if (stStopBtn) stStopBtn.addEventListener('click', () => stopTeacherAudio());
+      const stAuto = document.getElementById('sTestAutoPlayChk');
+      if (stAuto) stAuto.addEventListener('change', () => { sTestState.autoPlay = stAuto.checked; });
+      const useRangeBtn = document.getElementById('sTestUseRangeBtn');
+      if (useRangeBtn) useRangeBtn.addEventListener('click', () => {
+        sTestState.selectedIds.clear();
+        const b = getActiveRangeBounds();
+        ALL_ITEMS.forEach((it) => {
+          if (it.kind === 'sloka' && it.number >= b.start && it.number <= b.end) sTestState.selectedIds.add(it.id);
+        });
+        renderSTestMode();
+      });
+      const selAllBtn = document.getElementById('sTestSelectAllBtn');
+      if (selAllBtn) selAllBtn.addEventListener('click', () => {
+        ALL_ITEMS.forEach((it) => sTestState.selectedIds.add(it.id));
+        renderSTestMode();
+      });
+      const clrBtn = document.getElementById('sTestClearSelBtn');
+      if (clrBtn) clrBtn.addEventListener('click', () => {
+        sTestState.selectedIds.clear();
+        renderSTestMode();
+      });
+    }
+
+    bindSModes();
 
   </script>
   <!-- Sticky Mobile Audio Bar (appears while teacher audio plays) -->
