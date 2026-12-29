@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#55141f" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
   <title>Bhagavad Gita Chapter 6 (Atma Samyama Yoga) — Sloka Assembly Trainer</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -143,10 +141,10 @@
         </div>
         <div class="flex items-center gap-2.5">
           <span id="completedTracker" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-forest-50 text-forest-800 border border-forest-700/25">
-            Completed: 0 / 31
+            Completed: 0 / 49
           </span>
           <span id="progressCounter" class="text-sm font-medium text-maroon-800/80">
-            Item 1 of 31
+            Item 1 of 49
           </span>
         </div>
       </div>
@@ -192,7 +190,6 @@
         <button id="appModeMpTableBtn" type="button" data-app-mode="mpTable" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
           <span>🔤</span><span>11. Mahāprāṇas</span>
         </button>
-        </button>
         <button id="appModeMpTestBtn" type="button" data-app-mode="mpTest" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
           <span>🎯</span><span>12. Mahāprāṇa Test</span>
         </button>
@@ -201,6 +198,7 @@
         </button>
         <button id="appModeSTestBtn" type="button" data-app-mode="sTest" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
           <span>🎧</span><span>14. 'S' Sound Test</span>
+        </button>
       </div>
     </nav>
 
@@ -9447,7 +9445,7 @@
 
   
   
-    // ================= 12. MAHĀPRĀṆA MINIMAL-PAIR TEST (CHAPTER 5 ONLY) =================
+    // ================= 12. MAHĀPRĀṆA MINIMAL-PAIR TEST (CHAPTER 6 ONLY) =================
     const mpTestState = {
       selectedNums: new Set([1, 2, 3]),
       blanksPerSloka: 3,
@@ -9918,6 +9916,13 @@
                 );
                 slotBtn.title = 'Click to choose another answer for this blank';
                 slotBtn.addEventListener('click', () => {
+                  if (b.selectedOptId) {
+                    const previous = q.options.find((opt) => opt.id === b.selectedOptId);
+                    if (previous) previous.used = false;
+                  }
+                  b.answeredWord = null;
+                  b.selectedOptId = null;
+                  b.isCorrect = null;
                   q.activeBlankIdx = bIdx;
                   renderMpTestMode();
                 });
@@ -9992,6 +9997,10 @@
             if (opt.used || allDone) return;
             const b = q.blanks[q.activeBlankIdx];
             if (!b || b.isCorrect) return;
+            if (b.selectedOptId) {
+              const previous = q.options.find((item) => item.id === b.selectedOptId);
+              if (previous) previous.used = false;
+            }
             opt.used = true;
             b.answeredWord = opt.text;
             b.selectedOptId = opt.id;
