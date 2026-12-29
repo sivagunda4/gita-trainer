@@ -2791,6 +2791,56 @@
   }
 };
 
+    const TEACHER_CHANTING_FLOW = [
+  "anāśritaḥ karmaphalaṁ|kāryaṁ karma karōti yaḥ|sa sannyāsī ca yōgī ca|na niragnirna cākriyaḥ",
+  "yaṁ sannyāsamiti prāhuḥ|yōgaṁ taṁ viddhi pāṇḍava|na hyasannyastasaṅkalpaḥ|yōgī bhavati kaścana",
+  "ārurukṣōrmunēryōgaṁ|karma kāraṇamucyatē|yōgārūḍhasya tasyaiva|śamaḥ kāraṇamucyatē",
+  "yadā hi nēndriyārthēṣu|na karmasvanuṣajjatē|sarvasaṅkalpasannyāsī|yōgārūḍhastadōcyatē",
+  "uddharēdātmanā''tmānaṁ|nātmānamavasādayēt|ātmaiva hyātmanō bandhuḥ|ātmaiva ripurātmanaḥ",
+  "bandhurātmā''tmanastasya|yēnātmaivātmanā jitaḥ|anātmanastu śatrutvē|vartētātmaiva śatruvat",
+  "jitātmanaḥ praśāntasya|paramātmā samāhitaḥ|śītōṣṇasukhaduḥkhēṣu|tathā mānāpamānayōḥ",
+  "jñānavijñānatṛptātmā|kūṭasthō vijitēndriyaḥ|yukta ityucyatē yōgī|samalōṣṭāśmakāñcanaḥ",
+  "suhṛnmitrāryudāsīna-|madhyasthadvēṣyabandhuṣu|sādhuṣvapi ca pāpēṣu|samabuddhirviśiṣyatē",
+  "yōgī yuñjīta satataṁ|ātmānaṁ rahasi sthitaḥ|ēkākī yatacittātmā|nirāśīraparigrahaḥ",
+  "śucau dēśē pratiṣṭhāpya|sthiramāsanamātmanaḥ|nātyucchritaṁ nātinīcaṁ|cailājinakuśōttaram",
+  "tatraikāgraṁ manaḥ kṛtvā|yatacittēndriyakriyaḥ|upaviśyāsanē yuñjyāt|yōgamātmaviśuddhayē",
+  "samaṁ kāyaśirōgrīvaṁ|dhārayannacalaṁ sthiraḥ|samprēkṣya nāsikāgraṁ svaṁ|diśaścānavalōkayan",
+  "praśāntātmā vigatabhīḥ|brahmacārivratē sthitaḥ|manaḥ saṁyamya maccittaḥ|yukta āsīta matparaḥ",
+  "yuñjannēvaṁ sadā''tmānaṁ|yōgī niyatamānasaḥ|śāntiṁ nirvāṇaparamāṁ|matsaṁsthāmadhigacchati",
+  "nātyaśnatastu yōgō'sti|na caikāntamanaśnataḥ|na cāti svapnaśīlasya|jāgratō naiva cārjuna",
+  "yuktāhāravihārasya|yuktacēṣṭasya karmasu|yuktasvapnāvabōdhasya|yōgō bhavati duḥkhahā",
+  "yadā viniyataṁ cittaṁ|ātmanyēvāvatiṣṭhatē|niḥspṛhaḥ sarvakāmēbhyaḥ|yukta ityucyatē tadā",
+  "yathā dīpō nivātasthaḥ|nēṅgatē sōpamā smṛtā|yōginō yatacittasya|yuñjatō yōgamātmanaḥ",
+  "yatrōparamatē cittaṁ|niruddhaṁ yōgasēvayā|yatra caivātmanā''tmānaṁ|paśyannātmani tuṣyati",
+  "sukhamātyantikaṁ yattat|buddhigrāhyamatīndriyam|vētti yatra na caivāyaṁ|sthitaścalati tattvataḥ",
+  "yaṁ labdhvā cāparaṁ lābhaṁ|manyatē nādhikaṁ tataḥ|yasmin sthitō na duḥkhēna|guruṇāpi vicālyatē",
+  "taṁ vidyāt duḥkhasaṁyōga-|viyōgaṁ yōgasañjñitam|sa niścayēna yōktavyaḥ|yōgō'nirviṇṇacētasā",
+  "saṅkalpaprabhavān kāmān|tyaktvā sarvānaśēṣataḥ|manasaivēndriyagrāmaṁ|viniyamya samantataḥ",
+  "śanaiḥ śanairuparamēt|buddhyā dhṛtigṛhītayā|ātmasaṁsthaṁ manaḥ kṛtvā|na kiñcidapi cintayēt",
+  "yatō yatō niścarati|manaścañcalamasthiram|tatastatō niyamyaitat|ātmanyēva vaśaṁ nayēt",
+  "praśāntamanasaṁ hyēnaṁ|yōginaṁ sukhamuttamam|upaiti śāntarajasaṁ|brahmabhūtamakalmaṣam",
+  "yuñjannēvaṁ sadā''tmānaṁ|yōgī vigatakalmaṣaḥ|sukhēna brahmasaṁsparśaṁ|atyantaṁ sukhamaśnutē",
+  "sarvabhūtasthamātmānaṁ|sarvabhūtāni cātmani|īkṣatē yōgayuktātmā|sarvatra samadarśanaḥ",
+  "yō māṁ paśyati sarvatra|sarvaṁ ca mayi paśyati|tasyāhaṁ na praṇaśyāmi|sa ca mē na praṇaśyati",
+  "sarvabhūtasthitaṁ yō māṁ|bhajatyēkatvamāsthitaḥ|sarvathā vartamānō'pi|sa yōgī mayi vartatē",
+  "ātmaupamyēna sarvatra|samaṁ paśyati yō'rjuna|sukhaṁ vā yadi vā duḥkhaṁ|sa yōgī paramō mataḥ",
+  "yō'yaṁ yōgastvayā prōktaḥ|sāmyēna madhusūdana|ētasyāhaṁ na paśyāmi|cañcalatvāt sthitiṁ sthirām",
+  "cañcalaṁ hi manaḥ kṛṣṇa|pramāthi balavad-dṛḍham|tasyāhaṁ nigrahaṁ manyē|vāyōriva suduṣkaram",
+  "asaṁśayaṁ mahābāhō|manō durnigrahaṁ calam|abhyāsēna tu kauntēya|vairāgyēṇa ca gṛhyatē",
+  "asaṁyatātmanā yōgaḥ|duṣprāpa iti mē matiḥ|vaśyātmanā tu yatatā|śakyō'vāptumupāyataḥ",
+  "ayatiḥ śraddhayōpētaḥ|yōgāccalitamānasaḥ|aprāpya yōgasaṁsiddhiṁ|kāṁ gatiṁ kṛṣṇa gacchati",
+  "kaccinnōbhayavibhraṣṭaḥ|chinnābhramiva naśyati|apratiṣṭhō mahābāhō|vimūḍhō brahmaṇaḥ pathi",
+  "ētanmē saṁśayaṁ kṛṣṇa|chēttumarhasyaśēṣataḥ|tvadanyaḥ saṁśayasyāsya|chēttā na hyupapadyatē",
+  "pārtha naivēha nāmutra|vināśastasya vidyatē|na hi kalyāṇakṛtkaścit|durgatiṁ tāta gacchati",
+  "prāpya puṇyakṛtāṁ lōkān|uṣitvā śāśvatīḥ samāḥ|śucīnāṁ śrīmatāṁ gēhē|yōgabhraṣṭō'bhijāyatē",
+  "athavā yōgināmēva|kulē bhavati dhīmatām|ētaddhi durlabhataraṁ|lōkē janma yadīdṛśam",
+  "tatra taṁ buddhisaṁyōgaṁ|labhatē paurvadēhikam|yatatē ca tatō bhūyaḥ|saṁsiddhau kurunandana",
+  "pūrvābhyāsēna tēnaiva|hriyatē hyavaśō'pi saḥ|jijñāsurapi yōgasya|śabdabrahmātivartatē",
+  "prayatnādyatamānastu|yōgī saṁśuddhakilbiṣaḥ|anēkajanmasaṁsiddhaḥ|tatō yāti parāṁ gatim",
+  "tapasvibhyō'dhikō yōgī|jñānibhyō'pi matō'dhikaḥ|karmibhyaścādhikō yōgī|tasmādyōgī bhavārjuna",
+  "yōgināmapi sarvēṣāṁ|madgatēnāntarātmanā|śraddhāvānbhajatē yō māṁ|sa mē yuktatamō mataḥ"
+].map((verse) => verse.split('|'));
+
     const CHAPTER_SLOKAS = [
   {
     "number": 1,
@@ -8541,7 +8591,8 @@
         if (speakerInfo && quarterTexts[0].startsWith(speakerText)) {
           quarterTexts[0] = quarterTexts[0].slice(speakerText.length).trim();
         }
-        const parts = quarterTexts.map((part) => part.trim().replace(/\s+/g, '-'));
+        const teacherParts = isEn ? TEACHER_CHANTING_FLOW[num - 1] : null;
+        const parts = (teacherParts || quarterTexts).map((part) => part.trim().replace(/\s+/g, '-'));
         const partTimings = getItemPadaTimings(item);
 
         if (flowTitle) flowTitle.textContent = isEn ? `Verse ${num} chanting flow` : `శ్లోకం ${num} పఠన క్రమం`;
