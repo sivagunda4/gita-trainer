@@ -534,7 +534,7 @@
           </div>
         </div>
 
-        <div id="learnTextFlowGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div id="learnTextFlowGrid" class="space-y-3">
         <!-- Full original verse -->
         <div id="learnWholeView">
           <div id="wholeSlokaBox" role="button" tabindex="0" class="pada-box cursor-pointer rounded-2xl p-5 sm:p-6 bg-white border-2 border-ivory-200 hover:border-saffron-500/50 shadow-sm">
@@ -620,7 +620,14 @@
           </div>
         </div>
 
-        <div id="learnExplanationGrid" class="grid grid-cols-1 md:grid-cols-[minmax(0,1.35fr)_minmax(240px,1fr)] gap-3 items-start">
+        <div id="learnExplanationGrid" class="space-y-3">
+        <div class="rounded-2xl p-4 sm:p-5 bg-forest-50/90 border border-forest-700/25">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <h3 id="learnMeaningHeading" class="text-sm font-bold text-forest-800">తెలుగు తాత్పర్యము (Telugu Meaning)</h3>
+            <span id="learnMeaningTag" class="text-xs font-semibold text-forest-700"></span>
+          </div>
+          <p id="learnMeaningText" class="telugu-text text-base sm:text-lg text-indigoDeep-900"></p>
+        </div>
         <div id="pratipadCard" class="bg-white border-2 border-saffron-500/30 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-ivory-200">
             <div>
@@ -656,13 +663,6 @@
             <div id="pratipadVerseBox"><div id="pratipadOrigLabel"></div><p id="pratipadLine1"></p><p id="pratipadLine2"></p></div>
             <div id="pratipadChantingFlowBox"><div id="pratipadFlowLabel"></div><button id="pratipadFlowPlayFullBtn" type="button"></button><div id="pratipadFlowGrid"></div></div>
           </div>
-        </div>
-        <div class="rounded-2xl p-4 sm:p-5 bg-forest-50/90 border border-forest-700/25">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <h3 id="learnMeaningHeading" class="text-sm font-bold text-forest-800">తెలుగు తాత్పర్యము (Telugu Meaning)</h3>
-            <span id="learnMeaningTag" class="text-xs font-semibold text-forest-700"></span>
-          </div>
-          <p id="learnMeaningText" class="telugu-text text-base sm:text-lg text-indigoDeep-900"></p>
         </div>
         </div>
       </section>
@@ -8474,27 +8474,6 @@
       }
     }
 
-    const CHANTING_FLOW_PREVIEW = {
-      te: {
-        speaker: 'శ్రీ-భగవానువాచ',
-        parts: [
-          'అనాశ్రితః-కర్మఫలం',
-          'కార్యం-కర్మ-కరోతి-యః',
-          'స-సన్న్యాసీ-చ-యోగీ-చ',
-          'న-నిరగ్నిర్న-చాక్రియః',
-        ],
-      },
-      en: {
-        speaker: 'śrī-bhagavānuvāca',
-        parts: [
-          'anāśritaḥ-karma-phalaṁ',
-          'kāryaṁ-karma-karōti-yaḥ',
-          'sa-sannyāsī-ca-yōgī-ca',
-          'na-niragnir-na-cākriyaḥ',
-        ],
-      },
-    };
-
     function renderPratipadMode(activeItemArg = null) {
       const pEl = getPratipadEls();
       if (!pEl.tbody) return;
@@ -8503,7 +8482,6 @@
       if (pEl.to) pEl.to.max = String(maxN);
       const isEn = state.language === 'en';
       const flowPreview = document.getElementById('chantingFlowPreview');
-      const originalView = document.getElementById('learnWholeView');
       const activeItem = activeItemArg || getCurrentItem();
       const emptyNotice = document.getElementById('pratipadEmptyNotice');
       const tableHeading = document.getElementById('pratipadTableHeading');
@@ -8520,7 +8498,6 @@
 
       if (activeItem && activeItem.kind !== 'sloka') {
         if (flowPreview) flowPreview.classList.add('hidden');
-        if (originalView) originalView.classList.add('md:col-span-2');
         if (pEl.numLabel) pEl.numLabel.textContent = activeItem.label || '';
         if (pEl.meaningLabel) pEl.meaningLabel.textContent = isEn ? 'Full Meaning' : 'తాత్పర్యము (Full Meaning)';
         const view = getItemLangView(activeItem);
@@ -8537,7 +8514,6 @@
       const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === num);
       if (!item) return;
       const view = getItemLangView(item);
-      if (originalView) originalView.classList.toggle('md:col-span-2', num !== 1);
 
       if (pEl.numLabel) pEl.numLabel.textContent = isEn ? `Verse ${num} of ${maxN}` : `శ్లోకం ${num} / ${maxN}`;
       if (pEl.theme) pEl.theme.textContent = view.theme || '';
@@ -8548,51 +8524,66 @@
       if (pEl.meaningText) pEl.meaningText.textContent = view.meaning || '';
 
       if (flowPreview) {
-        flowPreview.classList.toggle('hidden', num !== 1);
-        if (num === 1) {
-          const flow = CHANTING_FLOW_PREVIEW[state.language];
-          const flowTitle = document.getElementById('chantingFlowTitle');
-          const flowDescription = document.getElementById('chantingFlowDescription');
-          const speaker = document.getElementById('chantingFlowSpeaker');
-          const flowParts = document.getElementById('chantingFlowParts');
-          const playFullBtn = document.getElementById('chantingFlowPlayFullBtn');
-          const originalLangClass = isEn ? '' : 'telugu-serif';
-          if (flowTitle) flowTitle.textContent = isEn ? 'Verse 1 chanting flow' : 'శ్లోకం 1 పఠన క్రమం';
-          if (flowDescription) flowDescription.textContent = isEn
-            ? 'Dashes join words recited together. Part 1 includes the speaker introduction.'
-            : 'కలిపి పలికే పదాలను డాష్‌తో చూపించాం. మొదటి భాగంలో వక్త పరిచయం కూడా ఉంది.';
-          if (speaker) {
-            speaker.textContent = `${isEn ? 'Speaker:' : 'వక్త:'} ${flow.speaker}`;
-            speaker.className = `mt-2 text-sm font-semibold text-saffron-800 ${originalLangClass}`;
-          }
-          if (flowParts) {
-            flowParts.replaceChildren();
-            flow.parts.forEach((part, index) => {
-              const row = document.createElement('div');
-              row.className = 'flex min-h-[48px] items-center justify-between gap-2 rounded-lg border border-ivory-200 bg-ivory-50 px-2.5 py-2';
-              const text = document.createElement('span');
-              text.className = `text-sm sm:text-base font-semibold leading-relaxed text-indigoDeep-900 ${originalLangClass}`;
-              text.textContent = part;
-              const listenBtn = document.createElement('button');
-              listenBtn.type = 'button';
-              listenBtn.className = 'min-h-[42px] shrink-0 rounded-lg border border-saffron-500/40 bg-white px-2.5 text-xs font-bold text-maroon-900 hover:bg-saffron-100';
-              listenBtn.textContent = isEn ? `▶ Part ${index + 1}` : `▶ భాగం ${index + 1}`;
-              listenBtn.setAttribute('aria-label', isEn ? `Play chanting part ${index + 1}` : `పఠన భాగం ${index + 1} వినండి`);
-              listenBtn.addEventListener('click', () => {
-                const time = PADA_TIMESTAMPS['1'][`p${index + 1}`];
-                playTeacherSegment(time[0], time[1], `Verse 1, part ${index + 1}`, 1);
-              });
-              row.append(text, listenBtn);
-              flowParts.appendChild(row);
+        flowPreview.classList.remove('hidden');
+        const flowTitle = document.getElementById('chantingFlowTitle');
+        const flowDescription = document.getElementById('chantingFlowDescription');
+        const speaker = document.getElementById('chantingFlowSpeaker');
+        const flowParts = document.getElementById('chantingFlowParts');
+        const playFullBtn = document.getElementById('chantingFlowPlayFullBtn');
+        const originalLangClass = isEn ? '' : 'telugu-serif';
+        const speakerInfo = AUDIO_TIMESTAMPS.speakers && AUDIO_TIMESTAMPS.speakers[String(num)];
+        const speakerText = speakerInfo
+          ? (isEn
+            ? (speakerInfo.label.includes('అర్జున') ? 'arjuna uvāca' : 'śrī bhagavānuvāca')
+            : speakerInfo.label.trim())
+          : '';
+        const quarterTexts = getItemQuarterTexts(item);
+        if (speakerInfo && quarterTexts[0].startsWith(speakerText)) {
+          quarterTexts[0] = quarterTexts[0].slice(speakerText.length).trim();
+        }
+        const parts = quarterTexts.map((part) => part.trim().replace(/\s+/g, '-'));
+        const partTimings = getItemPadaTimings(item);
+
+        if (flowTitle) flowTitle.textContent = isEn ? `Verse ${num} chanting flow` : `శ్లోకం ${num} పఠన క్రమం`;
+        if (flowDescription) flowDescription.textContent = isEn
+          ? 'Dashes join words grouped in each part of the teacher recording.'
+          : 'టీచర్ ఆడియోలో ప్రతి భాగంగా కలిసి పలికే పదాలను డాష్‌తో చూపించాం.';
+        if (speaker) {
+          speaker.textContent = speakerInfo ? `${isEn ? 'Speaker:' : 'వక్త:'} ${speakerText.replace(/\s+/g, '-')}` : '';
+          speaker.className = `mt-2 text-sm font-semibold text-saffron-800 ${originalLangClass}`;
+          speaker.classList.toggle('hidden', !speakerInfo);
+        }
+        if (flowParts) {
+          flowParts.replaceChildren();
+          parts.forEach((part, index) => {
+            const row = document.createElement('div');
+            row.className = 'flex min-h-[48px] items-center justify-between gap-2 rounded-lg border border-ivory-200 bg-ivory-50 px-2.5 py-2';
+            const text = document.createElement('span');
+            text.className = `text-sm sm:text-base font-semibold leading-relaxed text-indigoDeep-900 ${originalLangClass}`;
+            text.textContent = part;
+            const listenBtn = document.createElement('button');
+            listenBtn.type = 'button';
+            listenBtn.className = 'min-h-[42px] shrink-0 rounded-lg border border-saffron-500/40 bg-white px-2.5 text-xs font-bold text-maroon-900 hover:bg-saffron-100';
+            listenBtn.textContent = isEn ? `▶ Part ${index + 1}` : `▶ భాగం ${index + 1}`;
+            listenBtn.setAttribute('aria-label', isEn ? `Play chanting part ${index + 1}` : `పఠన భాగం ${index + 1} వినండి`);
+            listenBtn.addEventListener('click', () => {
+              const time = partTimings && partTimings[index];
+              if (!time) return;
+              const repeatInput = document.getElementById('learnSegmentRepeat');
+              playTeacherSegment(time[0], time[1], `Verse ${num}, part ${index + 1}`, clampRepeat(repeatInput.value));
             });
-          }
-          if (playFullBtn) {
-            playFullBtn.textContent = isEn ? '▶ Hear full verse' : '▶ పూర్తి శ్లోకం వినండి';
-            playFullBtn.onclick = () => {
-              const time = AUDIO_TIMESTAMPS.slokas['1'];
-              playTeacherSegment(time.l1Start, time.l2End, 'Verse 1', 1);
-            };
-          }
+            row.append(text, listenBtn);
+            flowParts.appendChild(row);
+          });
+        }
+        if (playFullBtn) {
+          playFullBtn.textContent = isEn ? '▶ Hear full verse' : '▶ పూర్తి శ్లోకం వినండి';
+          playFullBtn.onclick = () => {
+            const time = AUDIO_TIMESTAMPS.slokas[String(num)];
+            if (!time) return;
+            const repeatInput = document.getElementById('learnSegmentRepeat');
+            playTeacherSegment(time.l1Start, time.l2End, `Verse ${num}`, clampRepeat(repeatInput.value));
+          };
         }
       }
 
