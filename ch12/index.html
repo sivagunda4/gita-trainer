@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#55141f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Bhagavad Gita Chapter 12 (Bhakti-Yōgaḥ) — Sloka Assembly Trainer</title>
+  <title>Bhagavad Gita Chapter 12 — Verse Practice</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -152,10 +152,10 @@
       </div>
 
       <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-maroon-900">
-        Bhagavad Gita Chapter 12 — Sloka Assembly Trainer
+        Bhagavad Gita Chapter 12 — Verse Practice
       </h1>
       <p class="mt-1 text-sm sm:text-base text-indigoDeep-800/80">
-        Includes beginning &amp; ending salutations and all 20 ślokas (with అర్జున ఉవాచ inside 1 &amp; శ్రీ భగవానువాచ inside 2) using your built-in teacher recording.
+        Practice all 20 verses with the teacher recording, clear meanings, and simple word activities.
       </p>
 
       <!-- Overall Progress Bar -->
@@ -168,39 +168,36 @@
     <nav aria-label="Study mode switcher" class="mb-4">
       <div class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-1.5 bg-white p-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="tablist">
         <button id="appModeLearnBtn" type="button" data-app-mode="learn" role="tab" aria-selected="true" class="app-mode-btn col-span-2 sm:col-span-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
-          <span>📖</span><span>1. Learn &amp; Pratipadārtham</span>
+          <span>📖</span><span>Learn</span>
         </button>
         <button id="appModeAssembleBtn" type="button" data-app-mode="assemble" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
-          <span>🧩</span><span>2. Assembler</span>
-        </button>
-        <button id="appModeMultiBtn" type="button" data-app-mode="multi" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
-          <span>📚</span><span>3. Multi-Sloka</span>
+          <span>🧩</span><span>Build Verses</span>
         </button>
         <button id="appModeMatchBtn" type="button" data-app-mode="match" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
-          <span>🔢</span><span>4. Order by #</span>
+          <span>🔢</span><span>Match Numbers</span>
         </button>
         <button id="appModeQuizBtn" type="button" data-app-mode="quiz" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
-          <span>🎲</span><span>5. Random Quiz</span>
+          <span>🎲</span><span>Verse Quiz</span>
         </button>
         <button id="appModeFillBtn" type="button" data-app-mode="fill" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition">
-          <span>🧩</span><span>6. Fill Pādas</span>
+          <span>🧩</span><span>Complete Verse</span>
         </button>
-        <button id="appModeMissingBtn" type="button" data-app-mode="missing" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>✍️</span><span>7. Missing Word</span></button>
-        <button id="appModeMistakeBtn" type="button" data-app-mode="mistake" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🔎</span><span>8. Spot Error</span></button>
-        <button id="appModeMultiFillBtn" type="button" data-app-mode="multifill" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🧺</span><span>9. Multi Fill</span></button>
-        <button id="appModeBridgeBtn" type="button" data-app-mode="bridge" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🔗</span><span>10. Pāda Bridge</span></button>
+        <button id="appModeMissingBtn" type="button" data-app-mode="missing" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>✍️</span><span>Missing Words</span></button>
+        <button id="appModeMistakeBtn" type="button" data-app-mode="mistake" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🔎</span><span>Find a Mistake</span></button>
+        <button id="appModeMultiFillBtn" type="button" data-app-mode="multifill" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🧺</span><span>Fill Several Verses</span></button>
+        <button id="appModeBridgeBtn" type="button" data-app-mode="bridge" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🔗</span><span>Connect Verses</span></button>
         <button id="appModeMpTableBtn" type="button" data-app-mode="mpTable" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
-          <span>🔤</span><span>11. Mahāprāṇas</span>
+          <span>🔤</span><span>Sound Guide</span>
         </button>
         </button>
         <button id="appModeMpTestBtn" type="button" data-app-mode="mpTest" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
-          <span>🎯</span><span>12. Mahāprāṇa Test</span>
+          <span>🎯</span><span>Practice Sounds</span>
         </button>
         <button id="appModeSTableBtn" type="button" data-app-mode="sTable" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
-          <span>〰️</span><span>13. 'S' Sounds (శ•ష•స)</span>
+          <span>〰️</span><span>Similar Sounds</span>
         </button>
         <button id="appModeSTestBtn" type="button" data-app-mode="sTest" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
-          <span>🎧</span><span>14. 'S' Sound Test</span>
+          <span>🎧</span><span>Practice Similar Sounds</span>
       </div>
     </nav>
 
@@ -228,15 +225,15 @@
 
       </div>
 
-      <div class="flex flex-wrap items-center gap-2 bg-ivory-100 px-3 py-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="group" aria-label="Custom śloka range selector">
+      <div class="flex flex-wrap items-center gap-2 bg-ivory-100 px-3 py-1.5 rounded-2xl border border-ivory-300 shadow-sm" role="group" aria-label="Custom verse range selector">
         <button id="rangeAllBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition">
           All
         </button>
         <span class="text-ivory-300 hidden sm:inline">|</span>
         <label for="rangeFromInput" class="text-xs font-semibold text-maroon-900">From:</label>
-        <input id="rangeFromInput" type="number" min="1" max="20" value="1" aria-label="Starting śloka number" class="w-14 text-center px-2 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-indigoDeep-900 border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-saffron-500/40" />
+        <input id="rangeFromInput" type="number" min="1" max="20" value="1" aria-label="Starting verse number" class="w-14 text-center px-2 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-indigoDeep-900 border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-saffron-500/40" />
         <label for="rangeToInput" class="text-xs font-semibold text-maroon-900">To:</label>
-        <input id="rangeToInput" type="number" min="1" max="20" value="20" aria-label="Ending śloka number" class="w-14 text-center px-2 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-indigoDeep-900 border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-saffron-500/40" />
+        <input id="rangeToInput" type="number" min="1" max="20" value="20" aria-label="Ending verse number" class="w-14 text-center px-2 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-indigoDeep-900 border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-saffron-500/40" />
         <button id="rangeApplyBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-saffron-600 hover:bg-saffron-700 text-white transition shadow-sm">
           Apply
         </button>
@@ -258,7 +255,7 @@
         <label for="slokaSelect" class="text-xs font-semibold uppercase tracking-wide text-maroon-800/75 shrink-0">
           Jump:
         </label>
-        <select id="slokaSelect" aria-label="Select Opening, any Śloka 1 to 20, or Colophon" class="w-full sm:w-72 px-3 py-2.5 rounded-xl text-sm font-medium bg-ivory-50 text-indigoDeep-900 border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-saffron-500/40"></select>
+        <select id="slokaSelect" aria-label="Select opening, verse 1 to 20, or closing" class="w-full sm:w-72 px-3 py-2.5 rounded-xl text-sm font-medium bg-ivory-50 text-indigoDeep-900 border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-saffron-500/40"></select>
       </div>
 
       <button id="orderToggleBtn" type="button" aria-pressed="false" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium border transition bg-ivory-50 hover:bg-ivory-100 text-maroon-900 border-ivory-300">
@@ -346,20 +343,23 @@
         </div>
       </section>
 
-      <!-- LEARNING MODE PANEL (Full text, 1/4 + 1/2 + Full synced audio, Mahāprāṇa spotlight) -->
+      <!-- LEARNING MODE PANEL (Full text, 1/4 + 1/2 + Full synced audio, special sound spotlight) -->
       
       
-      <section id="learningModePanel" class="mb-6 space-y-5">
-        <!-- Optional Continuous Range Sequence & Read-Aloud Bar (idle until explicitly clicked) -->
-        <div class="bg-ivory-100/85 border border-ivory-300 rounded-2xl p-3.5 sm:p-4 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <div>
-              <h2 class="text-base sm:text-lg font-bold text-maroon-900">1. Learn &amp; Pratipadārtham</h2>
-              <p class="text-xs text-indigoDeep-800/75">Study the original śloka, highlight Mahāprāṇas, play quarter/half/full audio, or click any word in the table to hear your teacher pronounce it. Continuous playback only runs when you start it.</p>
-            </div>
-            <span id="pratipadStatusPill" class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-white border border-ivory-300 text-maroon-900">Ready</span>
+      <section id="learningModePanel" class="mb-6 space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-maroon-900">Learn this verse</h2>
+            <p class="text-xs text-indigoDeep-800/75">Read the full verse, listen by part, and explore each word’s meaning.</p>
           </div>
+        </div>
 
+        <!-- Optional Continuous Range Sequence & Read-Aloud Bar (idle until explicitly clicked) -->
+        <details class="bg-ivory-100/85 border border-ivory-300 rounded-2xl p-3.5 sm:p-4">
+          <summary class="cursor-pointer text-sm font-bold text-maroon-900">
+            Practice a range of verses
+            <span id="pratipadStatusPill" class="ml-2 inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-white border border-ivory-300 text-maroon-900">Ready</span>
+          </summary>
           <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-ivory-300/70">
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9">
               <span>From:</span>
@@ -371,7 +371,7 @@
             </label>
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9">
               <span>Repeat each:</span>
-              <select id="pratipadRepeatSelect" aria-label="Pratipadārtham repeat per śloka" class="bg-transparent font-bold text-maroon-900 focus:outline-none">
+              <select id="pratipadRepeatSelect" aria-label="Repeat each verse" class="bg-transparent font-bold text-maroon-900 focus:outline-none">
                 <option value="1">1×</option>
                 <option value="2">2×</option>
                 <option value="3" selected>3×</option>
@@ -384,12 +384,12 @@
                 <option value="10">10×</option>
               </select>
             </label>
-            <button id="pratipadStartSeqBtn" type="button" class="px-3.5 h-9 rounded-xl text-xs font-bold bg-maroon-800 text-white hover:bg-maroon-900 shadow-sm transition">▶ Play Range Sequence</button>
-            <button id="pratipadPlayOneBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-saffron-600 text-white hover:bg-saffron-700 transition">▶ This Śloka</button>
-            <button id="pratipadReadOnlyBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-forest-100 text-forest-800 border border-forest-700/30 hover:bg-forest-50 transition">🔊 Read Meanings</button>
+            <button id="pratipadStartSeqBtn" type="button" class="px-3.5 h-9 rounded-xl text-xs font-bold bg-maroon-800 text-white hover:bg-maroon-900 shadow-sm transition">▶ Play selected verses</button>
+            <button id="pratipadPlayOneBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-saffron-600 text-white hover:bg-saffron-700 transition">▶ Play this verse</button>
+            <button id="pratipadReadOnlyBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-forest-100 text-forest-800 border border-forest-700/30 hover:bg-forest-50 transition">🔊 Hear meanings</button>
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9 cursor-pointer select-none">
               <input id="pratipadReadAloudChk" type="checkbox" checked class="accent-maroon-800 w-3.5 h-3.5" />
-              <span>Read Pratipadārtham &amp; Meaning</span>
+              <span>Read word meanings aloud</span>
             </label>
             <button id="pratipadStopBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-200 text-maroon-900 hover:bg-ivory-300 transition">■ Stop</button>
           </div>
@@ -398,34 +398,71 @@
             <button id="learnStopRangeBtn" type="button"></button>
             <span id="learnSeqStatus"></span>
           </div>
-        </div>
-        <!-- Mahāprāṇa Spotlight Card (Unforgettable) -->
-        <div class="rounded-2xl p-4 bg-gradient-to-r from-rose-50 via-amber-50 to-saffron-50 border-2 border-rose-300/70 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="learnMahapranaTitle" class="text-sm font-bold text-rose-900">మహాప్రాణ అక్షరాలు (Aspirated Letters)</span>
-              <span id="learnMahapranaCountPill" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-700 text-white shadow-sm">0</span>
-            </div>
+        </details>
+        <!-- Pronunciation sounds -->
+        <details class="rounded-2xl bg-gradient-to-r from-rose-50 via-amber-50 to-saffron-50 border border-rose-300/70 p-3">
+          <summary class="cursor-pointer text-sm font-bold text-rose-900">
+            <span id="learnMahapranaTitle">Pronunciation sounds</span>
+            <span id="learnMahapranaCountPill" class="ml-1 px-2 py-0.5 rounded-full text-xs font-extrabold bg-rose-700 text-white">0</span>
+          </summary>
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
             <label class="inline-flex items-center gap-2 text-xs font-semibold text-rose-950 cursor-pointer select-none">
               <input id="highlightMahapranaToggle" type="checkbox" checked class="w-4 h-4 accent-rose-700 rounded" />
-              <span id="highlightMahapranaLabel">Highlight Mahāprāṇas</span>
+              <span id="highlightMahapranaLabel">Highlight these sounds</span>
             </label>
+            <div id="learnMahapranaChips" class="flex flex-wrap items-center gap-1.5"></div>
           </div>
-          <div id="learnMahapranaChips" class="flex flex-wrap items-center gap-1.5"></div>
-        </div>
+        </details>
 
         <!-- Learning View Layout Choice: 1 Whole | 2 Halves | 4 Quarters -->
-        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-2xl bg-ivory-50 border border-ivory-300">
+        <div id="learnLayoutControls" class="hidden flex-wrap items-center justify-between gap-2 p-2.5 rounded-2xl bg-ivory-50 border border-ivory-300">
           <span class="text-xs font-bold uppercase tracking-wide text-maroon-800/80 pl-1">Display Layout:</span>
-          <div class="inline-flex flex-wrap items-center gap-1 bg-ivory-100 p-1 rounded-xl border border-ivory-300" role="group" aria-label="Śloka display layout">
+          <div class="inline-flex flex-wrap items-center gap-1 bg-ivory-100 p-1 rounded-xl border border-ivory-300" role="group" aria-label="Verse display layout">
             <button id="learnLayoutWholeBtn" type="button" data-layout="whole" aria-pressed="false" class="learn-layout-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">1 Whole</button>
             <button id="learnLayoutHalvesBtn" type="button" data-layout="halves" aria-pressed="false" class="learn-layout-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">2 Halves</button>
             <button id="learnLayoutQuartersBtn" type="button" data-layout="quarters" aria-pressed="true" class="learn-layout-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">4 Quarters</button>
           </div>
         </div>
 
+        <div id="learnAudioControls" class="md:sticky md:top-2 md:z-20 rounded-2xl p-3 sm:p-3.5 bg-gradient-to-r from-saffron-50 to-ivory-100 border border-saffron-500/30 shadow-md space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-10">
+              <span>Chant:</span>
+              <select id="learnSegmentSelect" aria-label="Verse section to chant" class="bg-transparent font-bold text-maroon-900 focus:outline-none">
+                <option value="full">Full verse</option>
+                <optgroup label="1/2 verse">
+                  <option value="line1">First half</option>
+                  <option value="line2">Second half</option>
+                </optgroup>
+                <optgroup label="1/4 verse">
+                  <option value="q1">Part 1</option>
+                  <option value="q2">Part 2</option>
+                  <option value="q3">Part 3</option>
+                  <option value="q4">Part 4</option>
+                </optgroup>
+              </select>
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-10">
+              <span>Repeat:</span>
+              <input id="learnSegmentRepeat" type="number" min="1" max="20" value="1" aria-label="Repeat count for selected verse section" class="w-12 bg-transparent text-center font-bold text-maroon-900 focus:outline-none" />
+              <span>×</span>
+            </label>
+            <button id="learnSegmentPlayBtn" type="button" class="min-h-[40px] px-4 rounded-xl text-xs font-bold bg-saffron-600 text-white hover:bg-saffron-700 shadow-sm transition">▶ Play</button>
+            <button id="learnStopBtn" type="button" disabled class="min-h-[40px] px-3.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition disabled:bg-ivory-200 disabled:text-indigoDeep-800/45 disabled:cursor-not-allowed disabled:shadow-none">■ Stop</button>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ivory-50 border border-ivory-300 text-xs font-semibold text-maroon-900 cursor-pointer select-none">
+              <input id="learnAutoAdvanceToggle" type="checkbox" class="accent-maroon-800 w-3.5 h-3.5" />
+              <span>Auto-advance</span>
+            </label>
+            <label for="learnRateSlider" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigoDeep-800">
+              Speed: <span id="learnRateLabel">1.00x</span>
+              <input id="learnRateSlider" type="range" min="0.6" max="1.2" step="0.05" value="1.00" class="w-20 accent-saffron-600" />
+            </label>
+            <span id="learnStatusPill" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-saffron-100 text-maroon-900 border border-saffron-500/35"></span>
+          </div>
+        </div>
+
         <!-- Unified Sync Play + Individual Repeat Controls (1–20× per Quarter, Half, or Full) -->
-        <div class="rounded-2xl p-3.5 sm:p-4 bg-gradient-to-r from-saffron-50 to-ivory-100 border border-saffron-500/30 space-y-3">
+        <div class="hidden rounded-2xl p-3.5 sm:p-4 bg-gradient-to-r from-saffron-50 to-ivory-100 border border-saffron-500/30 space-y-3">
           <!-- Row 1: 4 Quarters (Q1–Q4) each with independent Play & Repeat -->
           <div id="learnQuarterRepeatControls" class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
             <span class="col-span-2 text-[11px] font-bold uppercase tracking-wider text-maroon-800/75 sm:w-16 shrink-0">Quarters</span>
@@ -484,50 +521,63 @@
             </div>
           </div>
 
-          <!-- Row 3: Full Śloka Play + Repeat, Speed, Stop, and Live Status Pill -->
+          <!-- Row 3: Full Verse Play + Repeat, Speed, Stop, and Live Status Pill -->
           <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-saffron-500/15">
             <span class="text-[11px] font-bold uppercase tracking-wider text-maroon-800/75 w-full sm:w-16 shrink-0">Full</span>
 
             <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-saffron-600/40 shadow-sm">
-              <button id="learnPlayFullBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-saffron-600 hover:bg-saffron-700 text-white transition">▶ Full Śloka</button>
+              <button id="learnPlayFullBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-saffron-600 hover:bg-saffron-700 text-white transition">▶ Full Verse</button>
               <button id="repFDecBtn" type="button" aria-label="Decrease full repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">−</button>
-              <input id="repFInput" type="number" min="1" max="20" value="1" aria-label="Full śloka repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
+              <input id="repFInput" type="number" min="1" max="20" value="1" aria-label="Full verse repeat count" class="w-9 text-center text-xs font-bold text-indigoDeep-900 focus:outline-none" />
               <button id="repFIncBtn" type="button" aria-label="Increase full repeat" class="w-6 h-6 rounded-md bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-maroon-900">+</button>
               <span class="text-[11px] font-semibold text-indigoDeep-800/65 pr-1">×</span>
             </div>
 
-            <button id="learnStopBtn" type="button" disabled class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition disabled:bg-ivory-200 disabled:text-indigoDeep-800/45 disabled:cursor-not-allowed disabled:shadow-none">■ Stop</button>
+            <button id="legacyLearnStopBtn" type="button" disabled class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition disabled:bg-ivory-200 disabled:text-indigoDeep-800/45 disabled:cursor-not-allowed disabled:shadow-none">■ Stop</button>
                 <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ivory-50 border border-ivory-300 text-xs font-semibold text-maroon-900 cursor-pointer select-none">
-                  <input id="learnAutoAdvanceToggle" type="checkbox" checked class="accent-maroon-800 w-3.5 h-3.5" />
+                  <input id="legacyLearnAutoAdvanceToggle" type="checkbox" checked class="accent-maroon-800 w-3.5 h-3.5" />
                   <span>Auto-advance</span>
                 </label>
 
             <div class="inline-flex items-center gap-2 ml-auto flex-wrap">
-              <label for="learnRateSlider" class="text-xs font-semibold text-indigoDeep-800">Speed: <span id="learnRateLabel">1.00x</span></label>
-              <input id="learnRateSlider" type="range" min="0.6" max="1.2" step="0.05" value="1.00" class="w-24 accent-saffron-600" />
+              <label for="legacyLearnRateSlider" class="text-xs font-semibold text-indigoDeep-800">Speed: <span id="legacyLearnRateLabel">1.00x</span></label>
+              <input id="legacyLearnRateSlider" type="range" min="0.6" max="1.2" step="0.05" value="1.00" class="w-24 accent-saffron-600" />
             </div>
 
-            <span id="learnStatusPill" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-saffron-100 text-maroon-900 border border-saffron-500/35"></span>
+            <span id="legacyLearnStatusPill" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-saffron-100 text-maroon-900 border border-saffron-500/35"></span>
           </div>
         </div>
 
-        <!-- Synced 1 Whole Śloka Display -->
-        <div id="learnWholeView" class="hidden">
+        <!-- Synced 1 Whole Verse Display -->
+        <div id="learnTextFlowGrid" class="space-y-3">
+        <div id="learnWholeView">
           <div id="wholeSlokaBox" role="button" tabindex="0" class="pada-box cursor-pointer rounded-2xl p-5 sm:p-6 bg-white border-2 border-ivory-200 hover:border-saffron-500/50 shadow-sm">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Complete Śloka</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Original verse</span>
               <span id="wholeSlokaTime" class="text-[11px] font-medium text-indigoDeep-800/60"></span>
             </div>
             <p id="wholeSlokaText" class="telugu-serif text-2xl sm:text-3xl font-semibold text-maroon-900 leading-[2.0]"></p>
             <div id="wholeProgBar" class="sync-progress-bar"></div>
           </div>
         </div>
+        <section id="chantingFlowPreview" class="hidden rounded-2xl border border-saffron-500/30 bg-saffron-50/50 p-3.5 sm:p-4 space-y-3" aria-labelledby="chantingFlowTitle">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 id="chantingFlowTitle" class="text-base font-bold text-maroon-900"></h3>
+                <p id="chantingFlowDescription" class="mt-1 text-xs text-indigoDeep-800/75"></p>
+              </div>
+              <button id="chantingFlowPlayFullBtn" type="button" class="min-h-[42px] px-3 rounded-xl text-xs font-bold bg-maroon-800 text-white hover:bg-maroon-900 transition"></button>
+            </div>
+            <p id="chantingFlowSpeaker" class="text-sm font-semibold text-saffron-800"></p>
+            <div id="chantingFlowParts" class="grid gap-2 sm:grid-cols-2"></div>
+          </section>
+        </div>
 
         <!-- Synced 2 Halves (Line 1 & Line 2) Display -->
         <div id="learnHalvesView" class="hidden space-y-3">
           <div id="halfBox1" role="button" tabindex="0" class="pada-box cursor-pointer rounded-2xl p-4 sm:p-5 bg-white border-2 border-ivory-200 hover:border-saffron-500/50 shadow-sm">
             <div class="flex items-center justify-between mb-1.5">
-              <span id="halfLabel1" class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Line 1 (½ Śloka)</span>
+              <span id="halfLabel1" class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Line 1 (½ Verse)</span>
               <span id="halfTime1" class="text-[11px] font-medium text-indigoDeep-800/60"></span>
             </div>
             <p id="halfText1" class="telugu-serif text-xl sm:text-2xl font-semibold text-maroon-900 leading-relaxed"></p>
@@ -535,7 +585,7 @@
           </div>
           <div id="halfBox2" role="button" tabindex="0" class="pada-box cursor-pointer rounded-2xl p-4 sm:p-5 bg-white border-2 border-ivory-200 hover:border-saffron-500/50 shadow-sm">
             <div class="flex items-center justify-between mb-1.5">
-              <span id="halfLabel2" class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Line 2 (½ Śloka)</span>
+              <span id="halfLabel2" class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Line 2 (½ Verse)</span>
               <span id="halfTime2" class="text-[11px] font-medium text-indigoDeep-800/60"></span>
             </div>
             <p id="halfText2" class="telugu-serif text-xl sm:text-2xl font-semibold text-maroon-900 leading-relaxed"></p>
@@ -543,12 +593,12 @@
           </div>
         </div>
 
-        <!-- Synced 4-Quarter Full Śloka Display -->
-        <div id="learnQuartersView" class="space-y-3">
+        <!-- Synced 4-Quarter Full Verse Display -->
+        <div id="learnQuartersView" class="hidden space-y-3">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div id="padaBox1" role="button" tabindex="0" class="pada-box cursor-pointer rounded-2xl p-4 sm:p-5 bg-white border-2 border-ivory-200 hover:border-saffron-500/50 shadow-sm">
               <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Quarter 1 (¼ Pāda 1)</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Quarter 1 (¼ Part 1)</span>
                 <span id="padaTime1" class="text-[11px] font-medium text-indigoDeep-800/60"></span>
               </div>
               <p id="padaText1" class="telugu-serif text-xl sm:text-2xl font-semibold text-maroon-900 leading-relaxed"></p>
@@ -556,7 +606,7 @@
             </div>
             <div id="padaBox2" role="button" tabindex="0" class="pada-box cursor-pointer rounded-2xl p-4 sm:p-5 bg-white border-2 border-ivory-200 hover:border-saffron-500/50 shadow-sm">
               <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Quarter 2 (¼ Pāda 2)</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Quarter 2 (¼ Part 2)</span>
                 <span id="padaTime2" class="text-[11px] font-medium text-indigoDeep-800/60"></span>
               </div>
               <p id="padaText2" class="telugu-serif text-xl sm:text-2xl font-semibold text-maroon-900 leading-relaxed"></p>
@@ -566,7 +616,7 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div id="padaBox3" role="button" tabindex="0" class="pada-box cursor-pointer rounded-2xl p-4 sm:p-5 bg-white border-2 border-ivory-200 hover:border-saffron-500/50 shadow-sm">
               <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Quarter 3 (¼ Pāda 3)</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Quarter 3 (¼ Part 3)</span>
                 <span id="padaTime3" class="text-[11px] font-medium text-indigoDeep-800/60"></span>
               </div>
               <p id="padaText3" class="telugu-serif text-xl sm:text-2xl font-semibold text-maroon-900 leading-relaxed"></p>
@@ -574,7 +624,7 @@
             </div>
             <div id="padaBox4" role="button" tabindex="0" class="pada-box cursor-pointer rounded-2xl p-4 sm:p-5 bg-white border-2 border-ivory-200 hover:border-saffron-500/50 shadow-sm">
               <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Quarter 4 (¼ Pāda 4)</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">Quarter 4 (¼ Part 4)</span>
                 <span id="padaTime4" class="text-[11px] font-medium text-indigoDeep-800/60"></span>
               </div>
               <p id="padaText4" class="telugu-serif text-xl sm:text-2xl font-semibold text-maroon-900 leading-relaxed"></p>
@@ -583,55 +633,53 @@
           </div>
         </div>
 
+        <div id="learnExplanationGrid" class="space-y-3">
         <!-- Always-visible Meaning in Learning Mode -->
         <div class="rounded-2xl p-4 sm:p-5 bg-forest-50/90 border border-forest-700/25">
           <div class="flex items-center justify-between gap-2 mb-1.5">
-            <h3 id="learnMeaningHeading" class="text-sm font-bold text-forest-800">తెలుగు తాత్పర్యము (Telugu Meaning)</h3>
+            <h3 id="learnMeaningHeading" class="text-sm font-bold text-forest-800">Verse meaning</h3>
             <span id="learnMeaningTag" class="text-xs font-semibold text-forest-700"></span>
           </div>
           <p id="learnMeaningText" class="telugu-text text-base sm:text-lg text-indigoDeep-900"></p>
         </div>
       
-        <!-- Word-by-Word Pratipadārtham Table & Full Meaning (Synced with Śloka & Teacher Voice) -->
+        <!-- Word-by-Word Pratipadārtham Table & Full Meaning (Synced with Verse & Teacher Voice) -->
         <div id="pratipadCard" class="bg-white border-2 border-saffron-500/30 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-ivory-200">
             <div>
-              <span id="pratipadNumLabel" class="text-xs font-bold uppercase tracking-wider text-saffron-700">Śloka 1</span>
-              <h3 id="pratipadTableHeading" class="text-sm sm:text-base font-bold text-maroon-900 mt-0.5">Pratipadārtham (Click any word to hear teacher's voice)</h3>
+              <span id="pratipadNumLabel" class="text-xs font-bold uppercase tracking-wider text-saffron-700">Verse 1</span>
+              <h3 id="pratipadTableHeading" class="text-sm sm:text-base font-bold text-maroon-900 mt-0.5">Word meanings (tap a word to hear it)</h3>
             </div>
-            <span id="pratipadHintBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-saffron-50 text-saffron-900 border border-saffron-500/30">♪ Teacher voice per word</span>
+            <span id="pratipadHintBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-saffron-50 text-saffron-900 border border-saffron-500/30">♪ Tap to hear a word</span>
           </div>
 
           <div id="pratipadEmptyNotice" class="hidden rounded-xl p-3.5 bg-ivory-50 border border-ivory-200 text-sm text-indigoDeep-800/80">
-            Word-by-word Pratipadārtham is available for ślokas 1–20. Use the synced audio controls above to listen to this salutation.
+            Word meanings are available for verses 1–20. Use the audio controls above to listen.
           </div>
 
           <div id="pratipadTableWrap" class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="border-b border-ivory-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-maroon-800/75 bg-ivory-50">
-                  <th class="py-2 px-3 rounded-tl-lg w-[46%] sm:w-[42%]">Word &amp; Breakdown (పదం · పదవిభాగం)</th>
-                  <th class="py-2 px-3 rounded-tr-lg">Meaning &amp; Sub-word Meanings (అర్థం)</th>
+                  <th class="py-2 px-3 rounded-tl-lg w-[46%] sm:w-[42%]">Word &amp; parts (పదం · భాగాలు)</th>
+                  <th class="py-2 px-3 rounded-tr-lg">Meaning (అర్థం)</th>
                 </tr>
               </thead>
               <tbody id="pratipadTableBody" class="divide-y divide-ivory-200 text-sm"></tbody>
             </table>
           </div>
 
-          <!-- Full Śloka Meaning -->
-          <div class="rounded-xl p-3.5 bg-forest-50 border border-forest-700/25">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-forest-800 mb-1" id="pratipadMeaningLabel">తాత్పర్యము (Full Meaning)</div>
-            <p id="pratipadMeaningText" class="text-sm text-indigoDeep-900 leading-relaxed"></p>
-          </div>
-
           <!-- Hidden legacy IDs so references never null-crash -->
           <div class="hidden">
+            <div id="pratipadMeaningLabel"></div>
+            <p id="pratipadMeaningText"></p>
             <h3 id="pratipadThemeText"></h3>
             <button id="pratipadPrevBtn" type="button"></button>
             <button id="pratipadNextBtn" type="button"></button>
             <div id="pratipadVerseBox"><div id="pratipadOrigLabel"></div><p id="pratipadLine1"></p><p id="pratipadLine2"></p></div>
             <div id="pratipadChantingFlowBox"><div id="pratipadFlowLabel"></div><button id="pratipadFlowPlayFullBtn" type="button"></button><div id="pratipadFlowGrid"></div></div>
           </div>
+        </div>
         </div>
       </section>
 
@@ -760,15 +808,15 @@
       <section id="matchModePanel" class="hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25">
           <div>
-            <h3 class="text-sm sm:text-base font-bold text-maroon-900">Match Each Śloka to Its Number</h3>
+            <h3 class="text-sm sm:text-base font-bold text-maroon-900">Match Each Verse to Its Number</h3>
             <p class="text-xs sm:text-sm text-indigoDeep-800/80">
-              Drag a śloka card into its numbered blank slot (or click a card, then click a slot). Use the <strong>From / To</strong> selector above to pick any range of ślokas (e.g., 1–5, 8–14, or All).
+              Drag a verse card into its numbered blank slot (or click a card, then click a slot). Use the <strong>From / To</strong> selector above to pick any range of verses (e.g., 1–5, 8–14, or All).
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <label class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white text-rose-900 border border-rose-300 cursor-pointer select-none shadow-sm">
               <input id="matchHighlightMpToggle" type="checkbox" checked class="w-3.5 h-3.5 accent-rose-700 rounded" />
-              <span>Highlight Mahāprāṇas</span>
+              <span>Highlight special sounds</span>
             </label>
             <span id="matchScoreBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-white text-maroon-900 border border-ivory-300 shadow-sm">Placed: 0 / 0</span>
           </div>
@@ -787,10 +835,10 @@
 
         <!-- Two-Column Match Workspace -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
-          <!-- Jumbled Śloka Bank -->
+          <!-- Jumbled Verse Bank -->
           <div class="rounded-2xl p-4 bg-ivory-100 border border-ivory-300">
             <div class="flex items-center justify-between mb-3">
-              <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-maroon-900">Śloka Bank</h4>
+              <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-maroon-900">Verse Bank</h4>
               <span id="matchRemainingLabel" class="text-xs font-semibold text-maroon-800/75">0 remaining</span>
             </div>
             <div id="matchBankZone" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
@@ -800,7 +848,7 @@
           <div class="rounded-2xl p-4 bg-ivory-50 border border-ivory-300">
             <div class="flex items-center justify-between mb-3">
               <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-maroon-900">Numbered Blank Slots</h4>
-              <span class="text-xs text-indigoDeep-800/65">Drop matching śloka</span>
+              <span class="text-xs text-indigoDeep-800/65">Drop matching verse</span>
             </div>
             <div id="matchSlotsZone" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
           </div>
@@ -811,17 +859,17 @@
       <section id="quizModePanel" class="hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25">
           <div>
-            <h3 class="text-sm sm:text-base font-bold text-maroon-900">Find the Śloka</h3>
+            <h3 class="text-sm sm:text-base font-bold text-maroon-900">Find the Verse</h3>
             <p class="text-xs sm:text-sm text-indigoDeep-800/80">Drag the matching verse into the answer area, or tap a verse and then tap the answer area.</p>
           </div>
           <button id="quizNewQuestionBtn" type="button" disabled class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-saffron-600 hover:bg-saffron-700 text-white shadow-sm transition disabled:opacity-50 disabled:cursor-not-allowed">Next Question</button>
         </div>
 
         <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300">
-          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From śloka #
+          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From verse #
             <input id="quizRangeFromInput" type="number" min="1" max="20" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold text-maroon-900" />
           </label>
-          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To śloka #
+          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To verse #
             <input id="quizRangeToInput" type="number" min="1" max="20" value="20" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold text-maroon-900" />
           </label>
           <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions
@@ -837,8 +885,8 @@
           </div>
           <div>
             <h4 class="mb-3 text-xs font-bold uppercase tracking-wider text-maroon-900">Your Answer</h4>
-            <div id="quizAnswerZone" role="button" tabindex="0" aria-label="Drop the matching śloka here" class="min-h-[180px] rounded-2xl p-4 bg-white border-2 border-dashed border-ivory-300 flex items-center justify-center text-center text-sm text-indigoDeep-800/65 transition">
-              Drop or tap the matching śloka here
+            <div id="quizAnswerZone" role="button" tabindex="0" aria-label="Drop the matching verse here" class="min-h-[180px] rounded-2xl p-4 bg-white border-2 border-dashed border-ivory-300 flex items-center justify-center text-center text-sm text-indigoDeep-800/65 transition">
+              Drop or tap the matching verse here
             </div>
             <p id="quizFeedback" aria-live="polite" class="mt-3 min-h-6 text-sm font-semibold"></p>
             <button id="quizReplayBtn" type="button" class="hidden mt-2 px-4 py-2 rounded-xl text-sm font-semibold bg-white text-maroon-900 border border-ivory-300 hover:bg-ivory-100 transition">▶ Play Again</button>
@@ -850,7 +898,7 @@
       <section id="fillModePanel" class="hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25">
           <div>
-            <h3 class="text-sm sm:text-base font-bold text-maroon-900">Complete the Śloka</h3>
+            <h3 class="text-sm sm:text-base font-bold text-maroon-900">Complete the Verse</h3>
             <p class="text-xs sm:text-sm text-indigoDeep-800/80">One quarter is filled in. Drag the other three into their correct places, or tap a quarter and a slot.</p>
           </div>
           <div class="flex items-center gap-2">
@@ -859,10 +907,10 @@
           </div>
         </div>
         <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300">
-          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From śloka #
+          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From verse #
             <input id="fillRangeFromInput" type="number" min="1" max="20" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold text-maroon-900" />
           </label>
-          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To śloka #
+          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To verse #
             <input id="fillRangeToInput" type="number" min="1" max="20" value="20" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold text-maroon-900" />
           </label>
           <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions
@@ -881,23 +929,23 @@
 
       <section id="missingModePanel" class="hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25"><div><h3 class="text-sm sm:text-base font-bold text-maroon-900">Missing Word</h3><p class="text-xs sm:text-sm text-indigoDeep-800/80">Choose the word that completes the verse.</p></div><button id="missingNextBtn" type="button" disabled class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-saffron-600 text-white transition disabled:opacity-50 disabled:cursor-not-allowed">Next Question</button></div>
-        <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300"><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From śloka #<input id="missingFromInput" type="number" min="1" max="20" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To śloka #<input id="missingToInput" type="number" min="1" max="20" value="20" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions<input id="missingCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><button id="missingStartBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-maroon-800 text-white">Start Game</button></div>
+        <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300"><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From verse #<input id="missingFromInput" type="number" min="1" max="20" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To verse #<input id="missingToInput" type="number" min="1" max="20" value="20" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions<input id="missingCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><button id="missingStartBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-maroon-800 text-white">Start Game</button></div>
         <h4 id="missingPrompt" class="text-lg font-bold text-maroon-900"></h4><div id="missingVerse" class="p-4 rounded-xl bg-white border border-ivory-300 telugu-serif text-lg leading-relaxed text-maroon-900"></div><div id="missingChoices" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div><p id="missingFeedback" aria-live="polite" class="min-h-6 text-sm font-semibold"></p>
       </section>
 
       <section id="mistakeModePanel" class="hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25"><div><h3 class="text-sm sm:text-base font-bold text-maroon-900">Spot the Mistake</h3><p class="text-xs sm:text-sm text-indigoDeep-800/80">One word has been changed. Tap the word that doesn’t belong.</p></div><button id="mistakeNextBtn" type="button" disabled class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-saffron-600 text-white transition disabled:opacity-50 disabled:cursor-not-allowed">Next Question</button></div>
-        <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300"><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From śloka #<input id="mistakeFromInput" type="number" min="1" max="20" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To śloka #<input id="mistakeToInput" type="number" min="1" max="20" value="20" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions<input id="mistakeCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><button id="mistakeStartBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-maroon-800 text-white">Start Game</button></div>
+        <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300"><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From verse #<input id="mistakeFromInput" type="number" min="1" max="20" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To verse #<input id="mistakeToInput" type="number" min="1" max="20" value="20" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions<input id="mistakeCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><button id="mistakeStartBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-maroon-800 text-white">Start Game</button></div>
         <h4 id="mistakePrompt" class="text-lg font-bold text-maroon-900"></h4><div id="mistakeVerse" class="p-4 rounded-xl bg-white border border-ivory-300 telugu-serif text-lg leading-relaxed text-maroon-900 space-y-2"></div><p id="mistakeFeedback" aria-live="polite" class="min-h-6 text-sm font-semibold"></p>
       </section>
 
       <section id="multiFillModePanel" class="hidden space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25"><div><h3 class="text-sm sm:text-base font-bold text-maroon-900">Multi-Sloka Fill</h3><p class="text-xs sm:text-sm text-indigoDeep-800/80">Complete several partial verses using one shared word pool. Each completed verse will sing.</p></div><button id="multiFillStartBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-saffron-600 text-white">Start Set</button></div>
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25"><div><h3 class="text-sm sm:text-base font-bold text-maroon-900">Fill Several Verses</h3><p class="text-xs sm:text-sm text-indigoDeep-800/80">Complete several verses using one shared word bank. Each completed verse will play.</p></div><button id="multiFillStartBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-saffron-600 text-white">Start Set</button></div>
         <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300">
-          <div class="flex flex-col gap-1"><span class="text-xs font-semibold text-maroon-900">Ślokas</span><div class="inline-flex gap-1" role="group" aria-label="Number of slokas"><button type="button" data-multifill-count="2" class="multi-fill-count-btn px-3 py-2 rounded-lg border text-sm font-bold">2</button><button type="button" data-multifill-count="3" class="multi-fill-count-btn px-3 py-2 rounded-lg border text-sm font-bold">3</button><button type="button" data-multifill-count="4" class="multi-fill-count-btn px-3 py-2 rounded-lg border text-sm font-bold">4</button><button type="button" data-multifill-count="5" class="multi-fill-count-btn px-3 py-2 rounded-lg border text-sm font-bold">5</button></div></div>
-          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From śloka #<input id="multiFillFromInput" type="number" min="1" max="20" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label>
-          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To śloka #<input id="multiFillToInput" type="number" min="1" max="20" value="20" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label>
-          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Missing words per śloka<input id="multiFillGapCountInput" type="number" min="1" max="10" value="3" class="w-28 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label>
+          <div class="flex flex-col gap-1"><span class="text-xs font-semibold text-maroon-900">Verses</span><div class="inline-flex gap-1" role="group" aria-label="Number of slokas"><button type="button" data-multifill-count="2" class="multi-fill-count-btn px-3 py-2 rounded-lg border text-sm font-bold">2</button><button type="button" data-multifill-count="3" class="multi-fill-count-btn px-3 py-2 rounded-lg border text-sm font-bold">3</button><button type="button" data-multifill-count="4" class="multi-fill-count-btn px-3 py-2 rounded-lg border text-sm font-bold">4</button><button type="button" data-multifill-count="5" class="multi-fill-count-btn px-3 py-2 rounded-lg border text-sm font-bold">5</button></div></div>
+          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From verse #<input id="multiFillFromInput" type="number" min="1" max="20" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label>
+          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To verse #<input id="multiFillToInput" type="number" min="1" max="20" value="20" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label>
+          <label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Missing words per verse<input id="multiFillGapCountInput" type="number" min="1" max="10" value="3" class="w-28 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label>
         </div>
         <div class="bg-white border border-ivory-300 rounded-xl p-4"><div class="flex flex-wrap items-center justify-between gap-2 mb-2"><h4 class="text-xs font-bold uppercase tracking-wider text-maroon-900">Shared Word Pool (<span id="multiFillPoolCount">0</span>)</h4><div class="flex gap-2"><button id="multiFillCheckBtn" type="button" class="px-3 py-1.5 rounded-lg bg-forest-700 text-white text-xs font-semibold">Check Set</button><button id="multiFillRevealBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-ivory-300 text-xs font-semibold text-maroon-900">Show Answers</button></div></div><div id="multiFillWordPool" class="flex flex-wrap gap-2 min-h-[54px] p-2 rounded-lg bg-ivory-50 border border-dashed border-ivory-300"></div></div>
         <p id="multiFillFeedback" aria-live="polite" class="min-h-6 text-sm font-semibold"></p>
@@ -905,7 +953,7 @@
       </section>
 
       <section id="bridgeModePanel" class="hidden space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25"><div><h3 class="text-sm sm:text-base font-bold text-maroon-900">Pāda Bridge</h3><p class="text-xs sm:text-sm text-indigoDeep-800/80">Listen to the ending pāda and choose the next verse’s opening.</p></div><div class="flex gap-2"><button id="bridgeReplayBtn" type="button" disabled class="px-3 py-2 rounded-lg bg-white border border-ivory-300 text-sm font-semibold disabled:opacity-50">▶ Replay Anchor</button><button id="bridgeNextBtn" type="button" disabled class="px-4 py-2 rounded-lg bg-saffron-600 text-white font-semibold disabled:opacity-50">Next Bridge</button></div></div>
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-saffron-50 border border-saffron-500/25"><div><h3 class="text-sm sm:text-base font-bold text-maroon-900">Connect Two Verses</h3><p class="text-xs sm:text-sm text-indigoDeep-800/80">Listen to the end of one verse, then choose the beginning of the next.</p></div><div class="flex gap-2"><button id="bridgeReplayBtn" type="button" disabled class="px-3 py-2 rounded-lg bg-white border border-ivory-300 text-sm font-semibold disabled:opacity-50">▶ Listen again</button><button id="bridgeNextBtn" type="button" disabled class="px-4 py-2 rounded-lg bg-saffron-600 text-white font-semibold disabled:opacity-50">Next</button></div></div>
         <div class="flex flex-wrap items-end gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300"><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">From verse #<input id="bridgeFromInput" type="number" min="1" max="19" value="1" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">To verse #<input id="bridgeToInput" type="number" min="1" max="19" value="19" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Questions<input id="bridgeCountInput" type="number" min="1" max="100" value="10" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold" /></label><label class="flex flex-col gap-1 text-xs font-semibold text-maroon-900">Answer time<select id="bridgeTimeLimitInput" class="w-24 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-sm font-bold"><option value="15">15 s</option><option value="20">20 s</option><option value="30" selected>30 s</option><option value="45">45 s</option></select></label><button id="bridgeStartBtn" type="button" class="px-4 py-2 rounded-lg bg-maroon-800 text-white font-semibold">Start Bridges</button></div>
         <h4 id="bridgePrompt" class="text-lg font-bold text-maroon-900"></h4>
         <div class="flex items-center gap-3"><div class="h-2.5 flex-1 rounded-full bg-ivory-200 border border-ivory-300 overflow-hidden"><div id="bridgeTimerBar" class="h-full w-0 bg-saffron-600 transition-[width] duration-100"></div></div><span id="bridgeTimerLabel" class="w-12 text-right text-xs font-bold text-maroon-900">Listen…</span></div>
@@ -919,31 +967,33 @@
         <div class="bg-ivory-100/80 border border-ivory-300 rounded-2xl p-4 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-              <h2 class="text-base sm:text-lg font-bold text-maroon-900">Multi-Sloka Assembler</h2>
-              <p class="text-xs text-indigoDeep-800/75">Choose 1 to 5 ślokas and assemble all of them from one single shared collection of words.</p>
+              <h2 class="text-base sm:text-lg font-bold text-maroon-900">Build Verses</h2>
+              <p class="text-xs text-indigoDeep-800/75">Choose how many verses to build, then load them in order, at random, or by number.</p>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-xs font-bold uppercase tracking-wide text-maroon-800/75 mr-1">Ślokas:</span>
-              <button type="button" data-multi-count="1" class="multi-count-btn min-w-[38px] h-9 px-2.5 rounded-xl text-sm font-bold border transition">1</button>
-              <button type="button" data-multi-count="2" class="multi-count-btn min-w-[38px] h-9 px-2.5 rounded-xl text-sm font-bold border transition">2</button>
-              <button type="button" data-multi-count="3" class="multi-count-btn min-w-[38px] h-9 px-2.5 rounded-xl text-sm font-bold border transition">3</button>
-              <button type="button" data-multi-count="4" class="multi-count-btn min-w-[38px] h-9 px-2.5 rounded-xl text-sm font-bold border transition">4</button>
-              <button type="button" data-multi-count="5" class="multi-count-btn min-w-[38px] h-9 px-2.5 rounded-xl text-sm font-bold border transition">5</button>
+              <span class="text-xs font-bold uppercase tracking-wide text-maroon-800/75 mr-1">Verses:</span>
+              <button type="button" data-multi-count="1" aria-label="Build 1 verse" class="multi-count-btn min-w-[38px] h-9 px-2.5 rounded-xl text-sm font-bold border transition">1</button>
+              <button type="button" data-multi-count="2" aria-label="Build 2 verses" class="multi-count-btn min-w-[38px] h-9 px-2.5 rounded-xl text-sm font-bold border transition">2</button>
+              <button type="button" data-multi-count="3" aria-label="Build 3 verses" class="multi-count-btn min-w-[38px] h-9 px-2.5 rounded-xl text-sm font-bold border transition">3</button>
+              <button type="button" data-multi-count="4" aria-label="Build 4 verses" class="multi-count-btn min-w-[38px] h-9 px-2.5 rounded-xl text-sm font-bold border transition">4</button>
+              <button type="button" data-multi-count="5" aria-label="Build 5 verses" class="multi-count-btn min-w-[38px] h-9 px-2.5 rounded-xl text-sm font-bold border transition">5</button>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-ivory-300/70">
-            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900">
-              <span>Start #:</span>
+            <label id="multiStartControl" class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900">
+              <span>Start at:</span>
               <input id="multiStartInput" type="number" min="1" max="20" value="1" class="w-16 h-9 px-2 rounded-xl border border-ivory-300 bg-white text-center text-sm font-bold text-maroon-900 focus:outline-none focus:ring-2 focus:ring-saffron-500" />
             </label>
-            <button id="multiLoadSeqBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-maroon-900 hover:bg-ivory-50 transition">Load Consecutive</button>
-            <button id="multiLoadRandBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-saffron-100 border border-saffron-500/40 text-maroon-900 hover:bg-saffron-500/20 transition">🎲 Random Set</button>
+            <button id="multiLoadSeqBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-maroon-900 hover:bg-ivory-50 transition">Load in order</button>
+            <button id="multiLoadRandBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-saffron-100 border border-saffron-500/40 text-maroon-900 hover:bg-saffron-500/20 transition">🎲 Random verses</button>
+            <button id="multiChooseBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-maroon-900 hover:bg-ivory-50 transition">Choose numbers</button>
             <button id="multiNextSetBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-maroon-900 hover:bg-ivory-50 transition">Next Set →</button>
+            <button id="multiJumpBankBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-maroon-900 hover:bg-ivory-50 transition">↓ Word bank</button>
             <div class="sm:ml-auto flex flex-wrap items-center gap-1.5">
               <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9">
               <span>Listen:</span>
-              <select id="multiRepeatSelect" aria-label="Multi-Sloka repeat count" class="bg-transparent font-bold text-maroon-900 focus:outline-none">
+              <select id="multiRepeatSelect" aria-label="Verse repeat count" class="bg-transparent font-bold text-maroon-900 focus:outline-none">
                 <option value="1">1×</option>
                 <option value="2">2×</option>
                 <option value="3">3×</option>
@@ -951,29 +1001,37 @@
                 <option value="5">5×</option>
               </select>
             </label>
-            <button id="multiShuffleBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-indigoDeep-900 hover:bg-ivory-50 transition">⇄ Shuffle Pool</button>
+            <button id="multiShuffleBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-indigoDeep-900 hover:bg-ivory-50 transition">⇄ Shuffle words</button>
               <button id="multiClearBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-ivory-300 text-indigoDeep-900 hover:bg-ivory-50 transition">↺ Clear</button>
               <button id="multiRevealBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-white border border-saffron-500/40 text-saffron-700 hover:bg-saffron-50 transition">👁 Reveal</button>
               <button id="multiCheckBtn" type="button" class="px-4 h-9 rounded-xl text-xs font-bold bg-maroon-800 text-white hover:bg-maroon-900 shadow-sm transition">✓ Check All</button>
             </div>
+            <div id="multiChoosePanel" class="hidden space-y-2 border-t border-ivory-300/70 pt-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p id="multiChoosePrompt" class="text-xs font-semibold text-maroon-900">Choose the verse numbers to build.</p>
+                <button id="multiLoadSelectedBtn" type="button" class="min-h-[40px] px-3 rounded-xl text-xs font-bold bg-maroon-800 text-white hover:bg-maroon-900 transition">Build selected verses</button>
+              </div>
+              <div id="multiVersePicker" class="flex flex-wrap gap-1.5" aria-label="Verse numbers"></div>
+            </div>
+            <p id="multiSelectionFeedback" class="hidden text-xs font-semibold text-rose-800" role="status" aria-live="polite"></p>
           </div>
         </div>
 
         <div id="multiFeedbackPanel" class="hidden rounded-2xl p-3.5 text-sm font-semibold border"></div>
 
-        <!-- Shared Single Word Pool -->
-        <div class="bg-white border-2 border-saffron-500/35 rounded-2xl p-4 shadow-sm">
+        <!-- Selected verse cards -->
+        <div id="multiSlotsContainer" class="space-y-3.5"></div>
+
+        <!-- One shared word bank after all selected verses -->
+        <div id="multiWordBankSection" class="scroll-mt-4 bg-white border-2 border-saffron-500/35 rounded-2xl p-4 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-maroon-800">
               Shared Word Bank (<span id="multiPoolRemaining">0</span> remaining)
             </h3>
-            <span class="text-xs text-indigoDeep-800/70">Tap a word to add it, tap two placed words to swap, drag to reorder, or tap × to return</span>
+            <span class="text-xs text-indigoDeep-800/70">Tap a word to add it. Drag it to another verse, or tap × to return it.</span>
           </div>
           <div id="multiWordBank" class="flex flex-wrap gap-2 min-h-[56px] p-2.5 rounded-xl bg-ivory-50 border border-dashed border-ivory-300"></div>
         </div>
-
-        <!-- Selected Sloka Assembly Slots -->
-        <div id="multiSlotsContainer" class="space-y-3.5"></div>
       </section>
     
       <!-- ================= PRATIPADARTHAM (WORD-BY-WORD MEANING) MODE ================= -->
@@ -983,40 +1041,40 @@
         <div class="bg-ivory-100/80 border border-ivory-300 rounded-2xl p-4 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
-              <h2 class="text-base sm:text-lg font-bold text-maroon-900">11. Mahāprāṇa Words Table</h2>
-              <p class="text-xs text-indigoDeep-800/75">Every word containing aspirated consonants (మహాప్రాణాక్షరాలు) across this chapter, with isolated word audio (default 0.75×) and full-line context.</p>
+              <h2 class="text-base sm:text-lg font-bold text-maroon-900">11. Special Pronunciation Sounds</h2>
+              <p class="text-xs text-indigoDeep-800/75">Review words with these sounds and hear them slowly or in the full line.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 text-xs">
               <span class="px-2.5 py-1 rounded-xl bg-white border border-ivory-300 font-bold text-maroon-900">
                 Words: <span id="mpTableWordCount" class="text-saffron-700">0</span>
               </span>
               <span class="px-2.5 py-1 rounded-xl bg-white border border-ivory-300 font-bold text-maroon-900">
-                Total Mahāprāṇas: <span id="mpTableTotalCount" class="text-maroon-800">0</span>
+                Sound count: <span id="mpTableTotalCount" class="text-maroon-800">0</span>
               </span>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-ivory-300/70">
-            <input id="mpTableSearch" type="search" placeholder="Filter words or śloka..." class="flex-1 min-w-[160px] max-w-xs h-9 px-3 rounded-xl border border-ivory-300 bg-white text-sm text-indigoDeep-900 focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+            <input id="mpTableSearch" type="search" placeholder="Filter words or verse..." class="flex-1 min-w-[160px] max-w-xs h-9 px-3 rounded-xl border border-ivory-300 bg-white text-sm text-indigoDeep-900 focus:outline-none focus:ring-2 focus:ring-saffron-500" />
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9 cursor-pointer">
               <input id="mpTableScopeAll" type="checkbox" checked class="accent-maroon-800" />
               <span>Entire chapter</span>
             </label>
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-900 bg-white border border-rose-300/80 rounded-xl px-2.5 h-9 cursor-pointer select-none">
               <input id="mpTableHighlightToggle" type="checkbox" checked class="w-4 h-4 accent-rose-700 rounded" />
-              <span>Highlight Mahāprāṇas</span>
+              <span>Highlight special sounds</span>
             </label>
             <div class="inline-flex items-center gap-1 bg-white border border-ivory-300 rounded-xl px-2 h-9">
               <span class="text-xs font-bold text-maroon-900 mr-0.5">Repeat:</span>
               <button id="mpRepMinusBtn" type="button" aria-label="Decrease repeat" class="w-6 h-6 rounded-lg bg-ivory-100 hover:bg-ivory-200 font-bold text-maroon-900 text-sm transition">−</button>
-              <input id="mpRepInput" type="number" min="1" max="20" value="3" aria-label="Mahaprana repeat count 1 to 20" class="w-9 text-center text-sm font-bold text-maroon-900 bg-transparent focus:outline-none" />
+              <input id="mpRepInput" type="number" min="1" max="20" value="3" aria-label="Special pronunciation sound repeat count 1 to 20" class="w-9 text-center text-sm font-bold text-maroon-900 bg-transparent focus:outline-none" />
               <button id="mpRepPlusBtn" type="button" aria-label="Increase repeat" class="w-6 h-6 rounded-lg bg-ivory-100 hover:bg-ivory-200 font-bold text-maroon-900 text-sm transition">+</button>
               <span class="text-xs font-bold text-maroon-800/70">×</span>
             </div>
             <button id="mpTablePlayAllBtn" type="button" class="px-3.5 h-9 rounded-xl text-xs font-bold bg-saffron-600 text-white hover:bg-saffron-700 shadow-sm transition">▶ Play All</button>
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9">
               <span>Speed:</span>
-              <select id="mpTableSpeedSelect" aria-label="Mahaprana playback speed" class="bg-transparent font-bold text-maroon-900 focus:outline-none">
+              <select id="mpTableSpeedSelect" aria-label="Special pronunciation sound playback speed" class="bg-transparent font-bold text-maroon-900 focus:outline-none">
                 <option value="0.5">0.50×</option>
                 <option value="0.65">0.65×</option>
                 <option value="0.75" selected>0.75×</option>
@@ -1038,9 +1096,9 @@
               <thead>
                 <tr class="bg-maroon-800 text-ivory-50 text-xs uppercase tracking-wider">
                   <th class="py-2.5 px-3 font-bold w-10">#</th>
-                  <th class="py-2.5 px-3 font-bold whitespace-nowrap">Śloka</th>
+                  <th class="py-2.5 px-3 font-bold whitespace-nowrap">Verse</th>
                   <th class="py-2.5 px-3 font-bold">Word</th>
-                  <th class="py-2.5 px-3 font-bold whitespace-nowrap">Mahāprāṇa(s)</th>
+                  <th class="py-2.5 px-3 font-bold whitespace-nowrap">Sounds</th>
                   <th class="py-2.5 px-3 font-bold text-center whitespace-nowrap">Count</th>
                   <th class="py-2.5 px-3 font-bold text-center whitespace-nowrap">Line / Audio</th>
                 </tr>
@@ -1049,7 +1107,7 @@
             </table>
           </div>
           <div id="mpTableEmpty" class="hidden p-6 text-center text-sm text-indigoDeep-800/70">
-            No matching mahāprāṇa words found for this filter.
+            No matching words found for this filter.
           </div>
         </div>
             </section>
@@ -1059,15 +1117,15 @@
         <div class="bg-ivory-100/85 border border-ivory-300 rounded-2xl p-4 space-y-3.5">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
-              <h2 class="text-base sm:text-lg font-bold text-maroon-900">Mahāprāṇa Minimal-Pair Test (Chapter 12 Only)</h2>
-              <p class="text-xs text-indigoDeep-800/75">Every word appears twice: <strong>with</strong> and <strong>without</strong> its mahāprāṇa (e.g., <em>bhagavān / bagavān</em>). For <strong>K blanks</strong>, you get <strong>4×K options</strong>: K correct + K wrong-aspiration twins + K Chapter 12 distractors + K their twins.</p>
+              <h2 class="text-base sm:text-lg font-bold text-maroon-900">Practice Sounds</h2>
+              <p class="text-xs text-indigoDeep-800/75">Listen closely and choose the word with the correct pronunciation.</p>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
               <span class="px-2.5 py-1 rounded-xl bg-white border border-ivory-300 font-bold text-maroon-900">
                 Score: <span id="mpTestScoreText" class="text-forest-700">0 / 0</span>
               </span>
               <span class="px-2.5 py-1 rounded-xl bg-white border border-ivory-300 font-bold text-maroon-900">
-                Ślokas: <span id="mpTestDoneText" class="text-saffron-700">0 / 0</span>
+                Verses: <span id="mpTestDoneText" class="text-saffron-700">0 / 0</span>
               </span>
             </div>
           </div>
@@ -1075,7 +1133,7 @@
           <!-- Controls row -->
           <div class="flex flex-wrap items-center gap-3 pt-2.5 border-t border-ivory-300/70">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-xs font-bold uppercase tracking-wide text-maroon-800/75">Blanks / Śloka:</span>
+              <span class="text-xs font-bold uppercase tracking-wide text-maroon-800/75">Blanks / Verse:</span>
               <button type="button" data-mptest-blanks="1" class="mptest-blank-btn min-w-[34px] h-8 px-2 rounded-lg text-xs font-bold border transition">1</button>
               <button type="button" data-mptest-blanks="2" class="mptest-blank-btn min-w-[34px] h-8 px-2 rounded-lg text-xs font-bold border transition">2</button>
               <button type="button" data-mptest-blanks="3" class="mptest-blank-btn min-w-[34px] h-8 px-2 rounded-lg text-xs font-bold border transition">3</button>
@@ -1086,16 +1144,16 @@
 
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-xs font-bold uppercase tracking-wide text-maroon-800/75">Focus:</span>
-              <select id="mpTestFocusSelect" aria-label="Mahaprana focus mode" class="h-8 px-2.5 rounded-lg border border-ivory-300 bg-white text-xs font-bold text-maroon-900 focus:outline-none focus:ring-2 focus:ring-saffron-500">
-                <option value="mixed">Mix &amp; Match (Mahāprāṇa + Regular)</option>
-                <option value="mp">Mahāprāṇa Words Only</option>
-                <option value="nonmp">Non-Mahāprāṇa Words Only</option>
+              <select id="mpTestFocusSelect" aria-label="Choose pronunciation sound practice" class="h-8 px-2.5 rounded-lg border border-ivory-300 bg-white text-xs font-bold text-maroon-900 focus:outline-none focus:ring-2 focus:ring-saffron-500">
+                <option value="mixed">Mix &amp; Match (special sound + Regular)</option>
+                <option value="mp">special sound Words Only</option>
+                <option value="nonmp">Non-special sound Words Only</option>
               </select>
             </div>
 
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 cursor-pointer select-none">
               <input id="mpTestAutoPlayChk" type="checkbox" checked class="w-4 h-4 rounded accent-maroon-800" />
-              <span>Play śloka after answer</span>
+              <span>Play verse after answer</span>
             </label>
 
             <div class="sm:ml-auto flex flex-wrap items-center gap-1.5">
@@ -1104,11 +1162,11 @@
             </div>
           </div>
 
-          <!-- User Śloka Selection Chips -->
+          <!-- User Verse Selection Chips -->
           <div class="pt-2.5 border-t border-ivory-300/70 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-bold uppercase tracking-wide text-maroon-800/75">
-                Select Ślokas to Test (<span id="mpTestSelectedCount">0</span> selected):
+                Select Verses to Test (<span id="mpTestSelectedCount">0</span> selected):
               </span>
               <div class="flex flex-wrap items-center gap-1.5">
                 <button id="mpTestUseRangeBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-saffron-100 border border-saffron-500/40 text-maroon-900 hover:bg-saffron-500/20 transition">Use Top Range</button>
@@ -1129,8 +1187,8 @@
         <div class="bg-ivory-100/85 border border-ivory-300 rounded-2xl p-4 space-y-3.5">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
-              <h2 class="text-base sm:text-lg font-bold text-maroon-900">Chapter 12 'S'-Sound Words (ఊష్మములు • śa / ṣa / sa)</h2>
-              <p class="text-xs text-indigoDeep-800/75">All Chapter 12 words containing the 3 Sanskrit/Telugu sibilant variations. Filter, search, highlight, and play each word's śloka.</p>
+              <h2 class="text-base sm:text-lg font-bold text-maroon-900">Similar Sounds</h2>
+              <p class="text-xs text-indigoDeep-800/75">Practice words with three similar sounds (శ, ష, స). Use the filters and audio to compare them.</p>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
               <span class="px-2.5 py-1 rounded-xl bg-white border border-ivory-300 font-bold text-maroon-900">
@@ -1147,23 +1205,23 @@
             <div class="rounded-xl p-2.5 bg-indigo-50 border border-indigo-200 text-xs">
               <div class="flex items-center gap-1.5 font-bold text-indigo-900">
                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-indigo-200 text-indigo-950 font-bold">శ</span>
-                <span>śa — Palatal (తాలవ్యము)</span>
+                <span>శ — soft "sh" sound</span>
               </div>
-              <p class="text-[11px] text-indigo-900/80 mt-1">Soft "sh" — mid-tongue rises toward the hard palate (like <em>ship</em>).</p>
+              <p class="text-[11px] text-indigo-900/80 mt-1">A soft "sh" sound, as in <em>ship</em>.</p>
             </div>
             <div class="rounded-xl p-2.5 bg-amber-50 border border-amber-300 text-xs">
               <div class="flex items-center gap-1.5 font-bold text-amber-950">
                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-amber-200 text-amber-950 font-bold">ష</span>
-                <span>ṣa — Retroflex (మూర్ధన్యము)</span>
+                <span>ష — tongue-curled "sh" sound</span>
               </div>
-              <p class="text-[11px] text-amber-950/80 mt-1">Deep "ṣh" — curl tongue tip slightly back toward the roof of the mouth.</p>
+              <p class="text-[11px] text-amber-950/80 mt-1">Curl the tongue slightly back for this "sh" sound.</p>
             </div>
             <div class="rounded-xl p-2.5 bg-emerald-50 border border-emerald-200 text-xs">
               <div class="flex items-center gap-1.5 font-bold text-emerald-950">
                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-emerald-200 text-emerald-950 font-bold">స</span>
-                <span>sa — Dental (దంత్యము)</span>
+                <span>స — clear "s" sound</span>
               </div>
-              <p class="text-[11px] text-emerald-950/80 mt-1">Crisp plain "s" — tongue tip rests lightly behind upper teeth.</p>
+              <p class="text-[11px] text-emerald-950/80 mt-1">A clear "s" sound, as in <em>sun</em>.</p>
             </div>
           </div>
 
@@ -1199,7 +1257,7 @@
             <table class="w-full text-left border-collapse text-sm">
               <thead class="bg-ivory-100 text-maroon-900 text-xs uppercase tracking-wider border-b border-ivory-300">
                 <tr>
-                  <th class="px-3 py-2.5 w-20">Śloka</th>
+                  <th class="px-3 py-2.5 w-20">Verse</th>
                   <th class="px-3 py-2.5">Word</th>
                   <th class="px-3 py-2.5">Transliteration / Script</th>
                   <th class="px-3 py-2.5">'S' Variations</th>
@@ -1218,15 +1276,15 @@
         <div class="bg-ivory-100/85 border border-ivory-300 rounded-2xl p-4 space-y-3.5">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
-              <h2 class="text-base sm:text-lg font-bold text-maroon-900">'S'-Sound Variation Test (శ • ష • స — Chapter 12)</h2>
-              <p class="text-xs text-indigoDeep-800/75">Every word is shown with all <strong>3 's' variations</strong> (palatal <strong>శ / ś</strong>, retroflex <strong>ష / ṣ</strong>, dental <strong>స / s</strong>). Listen to the teacher's chanting and pick the exact correct spelling.</p>
+              <h2 class="text-base sm:text-lg font-bold text-maroon-900">Practice Similar Sounds</h2>
+              <p class="text-xs text-indigoDeep-800/75">Listen to the teacher's chanting and choose the correct spelling of the word.</p>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
               <span class="px-2.5 py-1 rounded-xl bg-white border border-ivory-300 font-bold text-maroon-900">
                 Score: <span id="sTestScoreText" class="text-forest-700">0 / 0</span>
               </span>
               <span class="px-2.5 py-1 rounded-xl bg-white border border-ivory-300 font-bold text-maroon-900">
-                Ślokas: <span id="sTestDoneText" class="text-saffron-700">0 / 0</span>
+                Verses: <span id="sTestDoneText" class="text-saffron-700">0 / 0</span>
               </span>
             </div>
           </div>
@@ -1235,16 +1293,16 @@
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9">
               <span>Focus:</span>
               <select id="sTestFocusSelect" class="bg-transparent font-bold text-maroon-900 focus:outline-none">
-                <option value="all">All 3 (శ • ష • స)</option>
-                <option value="sha">శ (śa — Palatal)</option>
-                <option value="ssha">ష (ṣa — Retroflex)</option>
-                <option value="sa">స (sa — Dental)</option>
-                <option value="mixed">Mixed (2+ types in word)</option>
+                <option value="all">All three sounds</option>
+                <option value="sha">శ (soft "sh")</option>
+                <option value="ssha">ష (tongue-curled "sh")</option>
+                <option value="sa">స (clear "s")</option>
+                <option value="mixed">Mixed sounds</option>
               </select>
             </label>
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9 cursor-pointer">
               <input id="sTestAutoPlayChk" type="checkbox" checked class="accent-maroon-800" />
-              <span>Auto-play śloka</span>
+              <span>Auto-play verse</span>
             </label>
             <button id="sTestGenerateBtn" type="button" class="px-4 h-9 rounded-xl text-xs font-bold bg-maroon-800 text-white hover:bg-maroon-900 shadow-sm transition">🎯 Generate Test</button>
             <button id="sTestStopAudioBtn" type="button" class="px-3 h-9 rounded-xl text-xs font-bold bg-ivory-200 text-maroon-900 hover:bg-ivory-300 transition">■ Stop Audio</button>
@@ -1252,7 +1310,7 @@
 
           <div class="space-y-2 pt-2 border-t border-ivory-300/70">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="font-bold text-maroon-900">Select Ślokas (<span id="sTestSelectedCount">0</span> selected)</span>
+              <span class="font-bold text-maroon-900">Select Verses (<span id="sTestSelectedCount">0</span> selected)</span>
               <div class="flex flex-wrap items-center gap-1.5">
                 <button id="sTestUseRangeBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-ivory-300 font-semibold text-maroon-900 hover:bg-ivory-50 transition">Use Range</button>
                 <button id="sTestSelectAllBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-ivory-300 font-semibold text-maroon-900 hover:bg-ivory-50 transition">Select All</button>
@@ -1267,7 +1325,7 @@
     </main>
 
     <footer class="mt-6 text-center text-xs text-maroon-800/65">
-      Tip: Use <strong>Repeat (1×–20×)</strong> to loop any line, speaker introduction, salutation, or full śloka with your teacher recording.
+      Tip: Use <strong>Repeat (1×–20×)</strong> to loop any line, speaker introduction, salutation, or full verse with your teacher recording.
     </footer>
   </div>
 
@@ -2110,8 +2168,8 @@
           ...s,
           id: `sloka-${s.number}`,
           kind: 'sloka',
-          label: `Śloka ${s.number}`,
-          shortLabel: `Śloka ${s.number}: ${s.line1Text.trim().split(/\s+/)[0] || ''}`,
+          label: `Verse ${s.number}`,
+          shortLabel: `Verse ${s.number}: ${s.line1Text.trim().split(/\s+/)[0] || ''}`,
           speaker,
           line1Label: 'Line 1 (ప్రథమ పాదము)',
           line2Label: 'Line 2 (ద్వితీయ పాదము)',
@@ -2149,7 +2207,7 @@
         themeEn: en.theme,
         meaningEn: en.meaning,
         shortLabelEn: item.kind === 'sloka'
-          ? `Śloka ${item.number}: ${en.line1Text.trim().split(/\s+/)[0] || ''}`
+          ? `Verse ${item.number}: ${en.line1Text.trim().split(/\s+/)[0] || ''}`
           : en.shortLabel,
         speakerEn,
         line1LabelEn: item.kind === 'opening'
@@ -2256,13 +2314,13 @@
 
     const state = {
       appMode: 'learn', // 'learn' | 'assemble' | 'match'
-      learnLayout: 'quarters', // 'whole' | 'halves' | 'quarters'
+      learnLayout: 'whole', // Keep the full original verse visible while listening to parts.
       language: 'te', // 'te' | 'en'
       highlightMahapranas: true,
       rangeIncludeAll: true,
       rangeFrom: 1,
-      rangeTo: 29,
-      learnAutoAdvance: true,
+      rangeTo: CHAPTER_SLOKAS.length,
+      learnAutoAdvance: false,
       bankMode: 'combined',
       match: {
         rangeKey: null,
@@ -2742,7 +2800,7 @@
             }
           };
 
-          // Hard-stop safety timer so playback ALWAYS stops at the end of this śloka
+          // Hard-stop safety timer so playback ALWAYS stops at the end of this verse
           // even when backgrounded or inside a throttled iframe (e.g. Google Sites).
           const expectedMs = Math.max(250, ((safeEnd - safeStart) / rate) * 1000);
           audioEngine.endTimerId = setTimeout(() => {
@@ -3517,8 +3575,8 @@
       const info = analyzeMahapranas(fullStr, state.language);
       el.mahapranaHeaderBadge.textContent =
         state.language === 'en'
-          ? `Mahāprāṇas: ${info.total}`
-          : `మహాప్రాణాలు: ${info.total}`;
+          ? `Special sounds: ${info.total}`
+          : `ప్రత్యేక ఉచ్చారణలు: ${info.total}`;
       return info;
     }
 
@@ -3533,7 +3591,7 @@
           state.currentPosition += 1;
           const nextItem = getCurrentItem();
           renderAll();
-          // Brief pause before auto-playing next śloka in the selected range
+          // Brief pause before auto-playing next verse in the selected range
           audioEngine.pauseTimerId = setTimeout(() => {
             if (state.appMode === 'learn' && getCurrentItem().id === nextItem.id) {
               playLearningFullWithAdvance(nextItem);
@@ -3547,6 +3605,13 @@
     function renderLearningMode(item) {
       const quartersAvailable = item.kind === 'sloka';
       if (!quartersAvailable && state.learnLayout === 'quarters') state.learnLayout = 'halves';
+      const quarterOptions = document.querySelector('#learnSegmentSelect optgroup[label="1/4 verse"]');
+      if (quarterOptions) {
+        quarterOptions.disabled = !quartersAvailable;
+        if (!quartersAvailable && document.getElementById('learnSegmentSelect').value.startsWith('q')) {
+          document.getElementById('learnSegmentSelect').value = 'full';
+        }
+      }
       const quarterRepeatControls = document.getElementById('learnQuarterRepeatControls');
       if (quarterRepeatControls) quarterRepeatControls.classList.toggle('hidden', !quartersAvailable);
       el.learnLayoutQuartersBtn.classList.toggle('hidden', !quartersAvailable);
@@ -3554,17 +3619,17 @@
       const info = renderMahapranaBadge(item);
       el.learnMahapranaTitle.textContent =
         state.language === 'en'
-          ? 'Mahāprāṇa (Aspirated) Letters in This Verse'
-          : 'ఈ శ్లోకంలోని మహాప్రాణ అక్షరాలు';
+          ? 'Pronunciation sounds in this verse'
+          : 'ఈ శ్లోకంలోని ప్రత్యేక ఉచ్చారణలు';
       el.learnMahapranaCountPill.textContent = String(info.total);
       el.highlightMahapranaLabel.textContent =
-        state.language === 'en' ? 'Highlight Mahāprāṇas' : 'మహాప్రాణాలను హైలైట్ చేయండి';
+        state.language === 'en' ? 'Highlight these sounds' : 'ఈ అక్షరాలను హైలైట్ చేయండి';
       el.highlightMahapranaToggle.checked = state.highlightMahapranas;
 
       el.learnMahapranaChips.innerHTML = '';
       const entries = Object.entries(info.counts).sort((a, b) => b[1] - a[1]);
       if (entries.length === 0) {
-        el.learnMahapranaChips.innerHTML = `<span class="text-xs text-rose-900/70 italic">${state.language === 'en' ? 'No mahāprāṇa letters in this item.' : 'ఈ భాగంలో మహాప్రాణ అక్షరాలు లేవు.'}</span>`;
+        el.learnMahapranaChips.innerHTML = `<span class="text-xs text-rose-900/70 italic">${state.language === 'en' ? 'No special sound letters in this item.' : 'ఈ భాగంలో మహాప్రాణ అక్షరాలు లేవు.'}</span>`;
       } else {
         entries.forEach(([ch, cnt]) => {
           const chip = document.createElement('span');
@@ -3582,7 +3647,7 @@
       });
 
       el.learnMeaningHeading.textContent =
-        state.language === 'en' ? 'English Meaning' : 'తెలుగు తాత్పర్యము (Telugu Meaning)';
+        state.language === 'en' ? 'Verse meaning' : 'శ్లోక భావం';
       el.learnMeaningTag.textContent =
         state.language === 'en' ? `${item.label} • Chapter 12` : `${item.label} • అధ్యాయము 12`;
       el.learnMeaningText.textContent = view.meaning;
@@ -3600,17 +3665,17 @@
       el.learnLayoutQuartersBtn.classList.toggle('hidden', !quartersAvailable);
       el.learnLayoutQuartersBtn.disabled = !quartersAvailable;
 
-      el.learnWholeView.classList.toggle('hidden', state.learnLayout !== 'whole');
-      el.learnHalvesView.classList.toggle('hidden', state.learnLayout !== 'halves');
-      el.learnQuartersView.classList.toggle('hidden', !quartersAvailable || state.learnLayout !== 'quarters');
+      el.learnWholeView.classList.remove('hidden');
+      el.learnHalvesView.classList.add('hidden');
+      el.learnQuartersView.classList.add('hidden');
 
-      // Populate Whole Śloka view
+      // Populate Whole Verse view
       el.wholeSlokaText.innerHTML = `${renderSyncedWordsHtml(view.line1Text, state.language)}<br/>${renderSyncedWordsHtml(view.line2Text, state.language)}`;
       el.wholeSlokaTime.textContent = `${formatTime(item.audio.l1Start)}–${formatTime(item.audio.l2End)}`;
 
       // Populate 2 Halves view
-      el.halfLabel1.textContent = `${view.line1Label} (½ Śloka)`;
-      el.halfLabel2.textContent = `${view.line2Label} (½ Śloka)`;
+      el.halfLabel1.textContent = `${view.line1Label} (½ Verse)`;
+      el.halfLabel2.textContent = `${view.line2Label} (½ Verse)`;
       el.halfTime1.textContent = `${formatTime(item.audio.l1Start)}–${formatTime(item.audio.l1End)}`;
       el.halfTime2.textContent = `${formatTime(item.audio.l2Start)}–${formatTime(item.audio.l2End)}`;
       el.halfText1.innerHTML = renderSyncedWordsHtml(view.line1Text, state.language);
@@ -3634,13 +3699,30 @@
     function getH2Repeat() { return clampRepeat(el.repH2Input ? el.repH2Input.value : 2); }
     function getFullRepeat() { return clampRepeat(el.repFInput ? el.repFInput.value : 1); }
 
-    function playLearningQuarter(qIdx) {
+    function playLearningQuarter(qIdx, repeatOverride = null) {
       const item = getCurrentItem();
       if (!item || item.kind !== 'sloka') return;
       const pTimings = getItemPadaTimings(item);
       if (!pTimings || !pTimings[qIdx]) return;
       const [s, e] = pTimings[qIdx];
-      playTeacherSegment(s, e, `${item.label} Q${qIdx + 1}`, getQRepeat(qIdx));
+      const reps = repeatOverride === null ? getQRepeat(qIdx) : clampRepeat(repeatOverride);
+      playTeacherSegment(s, e, `${item.label}, part ${qIdx + 1}`, reps);
+    }
+
+    function playSelectedLearningSegment() {
+      const segment = document.getElementById('learnSegmentSelect').value;
+      const repeatInput = document.getElementById('learnSegmentRepeat');
+      const reps = Math.min(20, clampRepeat(repeatInput.value));
+      repeatInput.value = String(reps);
+      document.getElementById('repFInput').value = String(reps);
+
+      if (segment.startsWith('q')) {
+        playLearningQuarter(Number(segment.slice(1)) - 1, reps);
+      } else if (segment === 'full') {
+        playLearningFullWithAdvance(getCurrentItem());
+      } else {
+        playItemPart(segment, getCurrentItem(), reps);
+      }
     }
 
     // ── FILL-IN-THE-BLANK MATCH BY NUMBER MODE ──
@@ -3715,10 +3797,10 @@
         el.matchFeedbackPanel.classList.remove('hidden');
         if (correctCount === nums.length) {
           el.matchFeedbackPanel.className = 'rounded-2xl p-4 border text-sm font-bold bg-forest-50 border-forest-700/30 text-forest-800';
-          el.matchFeedbackPanel.textContent = `Excellent! All ${nums.length} ślokas match their exact numbers!`;
+          el.matchFeedbackPanel.textContent = `Excellent! All ${nums.length} verses match their exact numbers!`;
         } else {
           el.matchFeedbackPanel.className = 'rounded-2xl p-4 border text-sm font-bold bg-rose-50 border-rose-400/40 text-rose-900';
-          el.matchFeedbackPanel.textContent = `${correctCount} of ${nums.length} ślokas are in the right numbered slot. Green slots match; red slots need moving.`;
+          el.matchFeedbackPanel.textContent = `${correctCount} of ${nums.length} verses are in the right numbered slot. Green slots match; red slots need moving.`;
         }
       } else {
         el.matchFeedbackPanel.classList.add('hidden');
@@ -3729,7 +3811,7 @@
       // Render Bank
       el.matchBankZone.innerHTML = '';
       if (state.match.bankNumbers.length === 0) {
-        el.matchBankZone.innerHTML = `<p class="text-center py-8 text-xs text-indigoDeep-800/50">All ślokas placed! Click <strong>Check Matches</strong> above.</p>`;
+        el.matchBankZone.innerHTML = `<p class="text-center py-8 text-xs text-indigoDeep-800/50">All verses placed! Click <strong>Check Matches</strong> above.</p>`;
       } else {
         state.match.bankNumbers.forEach((sNum) => {
           const item = itemByNum(sNum);
@@ -3751,7 +3833,7 @@
               <button type="button" class="match-listen-btn shrink-0 px-2 py-1 rounded-lg text-[11px] font-bold bg-saffron-50 hover:bg-saffron-100 text-maroon-800 border border-saffron-500/30" title="Listen to teacher audio">▶</button>
             </div>
             <div class="mt-1.5 flex items-center justify-between text-[11px] text-rose-800/80 font-semibold">
-              <span>${state.language === 'en' ? `Mahāprāṇas: ${mp.total}` : `మహాప్రాణాలు: ${mp.total}`}</span>
+              <span>${state.language === 'en' ? `special sounds: ${mp.total}` : `మహాప్రాణాలు: ${mp.total}`}</span>
               <span class="text-indigoDeep-800/50">${isSelected ? 'Selected — click a numbered slot' : 'Drag or tap to select'}</span>
             </div>
           `;
@@ -3795,10 +3877,10 @@
         const header = document.createElement('div');
         header.className = 'flex items-center justify-between gap-2 mb-1.5';
         const badgeText = state.match.checked && placedNum !== null
-          ? (placedNum === slotNum ? '✓ Correct' : `✗ That's Śloka ${placedNum}`)
+          ? (placedNum === slotNum ? '✓ Correct' : `✗ That's Verse ${placedNum}`)
           : '';
         header.innerHTML = `
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-maroon-800 text-white">Śloka ${slotNum}</span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-maroon-800 text-white">Verse ${slotNum}</span>
           ${badgeText ? `<span class="text-xs font-bold ${placedNum === slotNum ? 'text-emerald-800' : 'text-rose-800'}">${badgeText}</span>` : ''}
         `;
         slot.appendChild(header);
@@ -3824,7 +3906,7 @@
         } else {
           const emptyP = document.createElement('p');
           emptyP.className = 'py-2 text-xs text-indigoDeep-800/45 text-center border border-dashed border-ivory-300 rounded-lg cursor-pointer';
-          emptyP.textContent = state.match.selectedNum !== null ? 'Tap here to place selected śloka' : 'Blank — drag or tap a śloka here';
+          emptyP.textContent = state.match.selectedNum !== null ? 'Tap here to place selected verse' : 'Blank — drag or tap a verse here';
           slot.appendChild(emptyP);
         }
 
@@ -3866,7 +3948,7 @@
       if (candidates.length < 4) {
         randomQuizState.targetNum = null;
         randomQuizState.optionNums = [];
-        randomQuizState.feedback = 'Choose a range containing at least four ślokas.';
+        randomQuizState.feedback = 'Choose a range containing at least four verses.';
         return;
       }
       if (randomQuizState.targetPool.length === 0) randomQuizState.targetPool = shuffleArray(candidates.map((item) => item.number));
@@ -3924,8 +4006,8 @@
         randomQuizState.questionsCompleted = randomQuizState.questionNumber;
         randomQuizState.finished = randomQuizState.questionsCompleted >= randomQuizState.questionTotal;
         randomQuizState.feedback = randomQuizState.finished
-          ? `Quiz complete! ${randomQuizState.questionTotal} ${randomQuizState.questionTotal === 1 ? 'question' : 'questions'} answered. Singing Śloka ${num}.`
-          : `Correct! Singing Śloka ${num}.`;
+          ? `Quiz complete! ${randomQuizState.questionTotal} ${randomQuizState.questionTotal === 1 ? 'question' : 'questions'} answered. Singing Verse ${num}.`
+          : `Correct! Singing Verse ${num}.`;
         renderRandomQuiz();
         const item = ALL_ITEMS.find((entry) => entry.kind === 'sloka' && entry.number === num);
         if (item) playItemPart('full', item, 1);
@@ -3948,7 +4030,7 @@
         ? 'Set a valid range and start the quiz.'
         : state.language === 'te'
           ? `ప్రశ్న ${randomQuizState.questionNumber} / ${randomQuizState.questionTotal} • శ్లోకము ${randomQuizState.targetNum} ఏది?`
-          : `Question ${randomQuizState.questionNumber} of ${randomQuizState.questionTotal}: Which verse is Śloka ${randomQuizState.targetNum}?`;
+          : `Question ${randomQuizState.questionNumber} of ${randomQuizState.questionTotal}: Which verse is Verse ${randomQuizState.targetNum}?`;
       optionsZone.innerHTML = '';
       randomQuizState.optionNums.forEach((num, index) => {
         const item = ALL_ITEMS.find((entry) => entry.kind === 'sloka' && entry.number === num);
@@ -3986,12 +4068,12 @@
         const view = item && getItemLangView(item);
         const verse = document.createElement('p');
         verse.className = 'whitespace-pre-line telugu-serif text-sm sm:text-base font-medium leading-relaxed text-maroon-900';
-        verse.textContent = view ? `${view.line1Text}\n${view.line2Text}` : `Śloka ${randomQuizState.targetNum}`;
+        verse.textContent = view ? `${view.line1Text}\n${view.line2Text}` : `Verse ${randomQuizState.targetNum}`;
         answerZone.appendChild(verse);
       } else {
         answerZone.textContent = randomQuizState.selectedNum === null
-          ? 'Drop or tap the matching śloka here'
-          : 'Tap here to place the selected śloka';
+          ? 'Drop or tap the matching verse here'
+          : 'Tap here to place the selected verse';
       }
       feedback.textContent = randomQuizState.feedback;
       feedback.className = `mt-3 min-h-6 text-sm font-semibold ${randomQuizState.solved ? 'text-emerald-800' : 'text-rose-800'}`;
@@ -4096,8 +4178,8 @@
         fillPadasState.questionsCompleted = fillPadasState.questionNumber;
         fillPadasState.finished = fillPadasState.questionsCompleted >= fillPadasState.questionTotal;
         fillPadasState.feedback = fillPadasState.finished
-          ? `Session complete! ${fillPadasState.questionTotal} ${fillPadasState.questionTotal === 1 ? 'puzzle' : 'puzzles'} finished. Singing the complete śloka.`
-          : 'Correct! Singing the complete śloka.';
+          ? `Session complete! ${fillPadasState.questionTotal} ${fillPadasState.questionTotal === 1 ? 'puzzle' : 'puzzles'} finished. Singing the complete verse.`
+          : 'Correct! Singing the complete verse.';
       } else {
         fillPadasState.feedback = allPlaced ? 'All quarters placed. Some are out of order.' : '';
       }
@@ -4120,7 +4202,7 @@
       const replayBtn = document.getElementById('fillReplayBtn');
       prompt.textContent = state.language === 'te'
         ? `ప్రశ్న ${fillPadasState.questionNumber} / ${fillPadasState.questionTotal} • శ్లోకాన్ని పూర్తిచేయండి.`
-        : `Question ${fillPadasState.questionNumber} of ${fillPadasState.questionTotal}: Arrange the pādas to complete the verse.`;
+        : `Question ${fillPadasState.questionNumber} of ${fillPadasState.questionTotal}: Arrange the parts to complete the verse.`;
       const allPlaced = fillPadasState.placements.every((index) => index !== null);
       slotsZone.innerHTML = '';
       fillPadasState.placements.forEach((padaIndex, slotIndex) => {
@@ -4314,8 +4396,8 @@
       session.questionsCompleted = session.questionNumber;
       session.finished = session.questionsCompleted >= session.questionTotal;
       session.feedback = session.finished
-        ? `Session complete! ${session.questionTotal} ${session.questionTotal === 1 ? 'question' : 'questions'} finished. Singing the śloka.`
-        : 'Correct! Singing the śloka.';
+        ? `Session complete! ${session.questionTotal} ${session.questionTotal === 1 ? 'question' : 'questions'} finished. Singing the verse.`
+        : 'Correct! Singing the verse.';
       render();
       const item = ALL_ITEMS.find((entry) => entry.kind === 'sloka' && entry.number === session.slokaNum);
       if (item) playItemPart('full', item, 1);
@@ -4478,14 +4560,14 @@
       const count = Math.max(2, Math.min(5, multiFillState.count));
       const candidates = ALL_ITEMS.filter((item) => item.kind === 'sloka' && item.number >= from && item.number <= to);
       if (candidates.length < count) {
-        multiFillState.feedback = `Select a range containing at least ${count} ślokas.`;
+        multiFillState.feedback = `Select a range containing at least ${count} verses.`;
         renderMultiFillMode();
         return;
       }
       const nums = shuffleArr(candidates.map((item) => item.number)).slice(0, count);
       const shortestVerseLength = Math.min(...nums.map((num) => getMultiFillWords(num).length));
       if (!Number.isInteger(gapCount) || gapCount < 1 || gapCount >= shortestVerseLength) {
-        multiFillState.feedback = `Choose 1 to ${Math.max(1, shortestVerseLength - 1)} missing words per śloka.`;
+        multiFillState.feedback = `Choose 1 to ${Math.max(1, shortestVerseLength - 1)} missing words per verse.`;
         renderMultiFillMode();
         return;
       }
@@ -4528,10 +4610,10 @@
         if (item) playItemPart('full', item, 1);
         const allSolved = multiFillState.slokaNums.every((num) => multiFillState.verses[num].solved);
         multiFillState.feedback = allSolved
-          ? `Set complete! ${multiFillState.slokaNums.length} ślokas completed.`
-          : `Śloka ${targetNum} complete. Singing now.`;
+          ? `Set complete! ${multiFillState.slokaNums.length} verses completed.`
+          : `Verse ${targetNum} complete. Singing now.`;
       } else {
-        multiFillState.feedback = allFilled ? 'Some words are in the wrong blanks. Move them to finish this śloka.' : '';
+        multiFillState.feedback = allFilled ? 'Some words are in the wrong blanks. Move them to finish this verse.' : '';
       }
       renderMultiFillMode();
     }
@@ -4651,7 +4733,7 @@
         heading.className = 'flex items-center justify-between gap-2 mb-3';
         const title = document.createElement('h4');
         title.className = 'text-sm font-bold text-maroon-900';
-        title.textContent = `Śloka ${num}`;
+        title.textContent = `Verse ${num}`;
         const progress = document.createElement('span');
         progress.className = 'text-xs font-semibold text-indigoDeep-800/70';
         const placedCount = verseState.gapIndices.filter((index) => verseState.placements[index]).length;
@@ -4813,7 +4895,7 @@
       const playbackRate = parseFloat(el.rateSlider.value) || 1;
       const fallbackDelay = Math.max(1500, ((timing[1] - timing[0]) / playbackRate) * 1000 + 1200);
       bridgeState.anchorFallbackId = setTimeout(startChoiceWindow, fallbackDelay);
-      playTeacherSegment(timing[0], timing[1], `Śloka ${bridgeState.fromNum} final pāda`, 1, startChoiceWindow);
+      playTeacherSegment(timing[0], timing[1], `Verse ${bridgeState.fromNum} final part`, 1, startChoiceWindow);
     }
 
     function startBridgeTimer() {
@@ -4887,7 +4969,7 @@
     function chooseBridge(text) {
       if (bridgeState.solved || bridgeState.expired || !bridgeState.acceptingInput || bridgeState.fromNum === null) return;
       if (normalizePracticeWord(text) !== normalizePracticeWord(bridgeState.answerText)) {
-        bridgeState.feedback = 'Not that pāda. Keep the rhythm and try again.';
+        bridgeState.feedback = 'Not that part. Keep the rhythm and try again.';
         renderBridgeMode();
         return;
       }
@@ -4896,7 +4978,7 @@
       bridgeState.acceptingInput = false;
       bridgeState.questionsCompleted = bridgeState.questionNumber;
       bridgeState.finished = bridgeState.questionsCompleted >= bridgeState.questionTotal;
-      bridgeState.feedback = `Correct! Singing Śloka ${bridgeState.fromNum} into ${bridgeState.toNum}.`;
+      bridgeState.feedback = `Correct! Singing Verse ${bridgeState.fromNum} into ${bridgeState.toNum}.`;
       playBridgeTransition();
     }
 
@@ -4905,7 +4987,7 @@
       const toTiming = getBridgeTiming(bridgeState.toNum, 0);
       renderBridgeMode();
       if (fromTiming && toTiming) {
-        playTeacherSegment(fromTiming[0], toTiming[1], `Śloka ${bridgeState.fromNum} → ${bridgeState.toNum}`, 1, () => {
+        playTeacherSegment(fromTiming[0], toTiming[1], `Verse ${bridgeState.fromNum} → ${bridgeState.toNum}`, 1, () => {
           bridgeState.feedback = 'Bridge recording finished. Use Replay Bridge to hear it again.';
           renderBridgeMode();
         });
@@ -4934,8 +5016,8 @@
         anchorLabel.textContent = '';
         anchorText.textContent = '';
       } else {
-        prompt.textContent = `Question ${bridgeState.questionNumber} of ${bridgeState.questionTotal}: Which pāda begins Śloka ${bridgeState.toNum}?`;
-        anchorLabel.textContent = `Śloka ${bridgeState.fromNum} • Final pāda`;
+        prompt.textContent = `Question ${bridgeState.questionNumber} of ${bridgeState.questionTotal}: Which part begins Verse ${bridgeState.toNum}?`;
+        anchorLabel.textContent = `Verse ${bridgeState.fromNum} • Final part`;
         anchorText.textContent = bridgeState.anchorText;
       }
       choices.innerHTML = '';
@@ -4979,7 +5061,7 @@
       const multiBtn = document.getElementById('appModeMultiBtn');
       if (multiBtn) setBtn(multiBtn, m === 'multi');
       const multiPanel = document.getElementById('multiModePanel');
-      if (multiPanel) multiPanel.classList.toggle('hidden', m !== 'multi');
+      if (multiPanel) multiPanel.classList.toggle('hidden', m !== 'assemble' && m !== 'multi');
       setBtn(el.appModeMatchBtn, m === 'match');
       const quizBtn = document.getElementById('appModeQuizBtn');
       if (quizBtn) setBtn(quizBtn, m === 'quiz');
@@ -5007,18 +5089,18 @@
       if (bridgePanel) bridgePanel.classList.toggle('hidden', m !== 'bridge');
 
       el.learningModePanel.classList.toggle('hidden', m !== 'learn');
-      el.assemblerModePanel.classList.toggle('hidden', m !== 'assemble');
+      el.assemblerModePanel.classList.add('hidden');
       el.matchModePanel.classList.toggle('hidden', m !== 'match');
-      el.bankModeToggleGroup.classList.toggle('hidden', m !== 'assemble');
-      const hideSingleChrome = (m === 'pratipad' || m === 'match' || m === 'multi' || m === 'quiz' || m === 'fill' || m === 'missing' || m === 'mistake' || m === 'multifill' || m === 'bridge' || m === 'mpTable' || m === 'mpTest' || m === 'sTable' || m === 'sTest');
+      el.bankModeToggleGroup.classList.add('hidden');
+      const hideSingleChrome = (m === 'assemble' || m === 'pratipad' || m === 'match' || m === 'multi' || m === 'quiz' || m === 'fill' || m === 'missing' || m === 'mistake' || m === 'multifill' || m === 'bridge' || m === 'mpTable' || m === 'mpTest' || m === 'sTable' || m === 'sTest');
       el.singleItemNavBar.classList.toggle('hidden', hideSingleChrome);
       el.mahapranaHeaderBadge.classList.toggle('hidden', hideSingleChrome);
       const audioSection = document.querySelector('section[aria-label="Teacher recording audio controls"]');
-      if (audioSection) audioSection.classList.toggle('hidden', m !== 'assemble');
+      if (audioSection) audioSection.classList.add('hidden');
       const headerWrap = el.slokaNumberLabel.closest('div.pb-4');
       if (headerWrap) headerWrap.classList.toggle('hidden', hideSingleChrome);
-      if (el.autoPlayToggleWrapper) el.autoPlayToggleWrapper.classList.toggle('hidden', m !== 'assemble');
-      if (el.assemblerRepeatControls) el.assemblerRepeatControls.classList.toggle('hidden', m !== 'assemble');
+      if (el.autoPlayToggleWrapper) el.autoPlayToggleWrapper.classList.add('hidden');
+      if (el.assemblerRepeatControls) el.assemblerRepeatControls.classList.add('hidden');
           const mpBtn = document.getElementById('appModeMpTableBtn');
       if (mpBtn) setBtn(mpBtn, m === 'mpTable');
       const mpTestBtn = document.getElementById('appModeMpTestBtn');
@@ -5055,6 +5137,9 @@
       stopTeacherAudio();
       state.appMode = nextMode;
       renderAll();
+      if (nextMode === 'assemble') {
+        document.getElementById('multiModePanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
     function renderAll() {
@@ -5069,7 +5154,7 @@
       if (state.appMode === 'pratipad') state.appMode = 'learn'; else if (state.appMode === 'learn') {
         renderLearningMode(curItem);
       } else if (state.appMode === 'assemble') {
-        renderWorkspace();
+        renderMultiMode();
       } else if (state.appMode === 'match') {
         renderMatchMode();
       } else if (state.appMode === 'quiz') {
@@ -5324,6 +5409,16 @@
       state.highlightMahapranas = e.target.checked;
       renderLearningMode(getCurrentItem());
     });
+    const learnAutoAdvEl = document.getElementById('learnAutoAdvanceToggle');
+    learnAutoAdvEl.checked = Boolean(state.learnAutoAdvance);
+    learnAutoAdvEl.addEventListener('change', () => {
+      state.learnAutoAdvance = learnAutoAdvEl.checked;
+    });
+    document.getElementById('learnSegmentPlayBtn').addEventListener('click', playSelectedLearningSegment);
+    document.getElementById('learnSegmentRepeat').addEventListener('change', (e) => {
+      e.target.value = String(Math.min(20, clampRepeat(e.target.value)));
+      document.getElementById('repFInput').value = e.target.value;
+    });
     el.learnPlayQ1Btn.addEventListener('click', () => playLearningQuarter(0));
     el.learnPlayQ2Btn.addEventListener('click', () => playLearningQuarter(1));
     el.learnPlayQ3Btn.addEventListener('click', () => playLearningQuarter(2));
@@ -5396,8 +5491,10 @@
   
     // ================= MULTI-SLOKA ASSEMBLER STATE & LOGIC =================
     const multiState = {
-      count: 2,
+      count: 1,
       startNum: 1,
+      selectionMode: 'consecutive',
+      manualNums: new Set(),
       slokaNums: [],
       activeNum: null,
       tilesById: {},
@@ -5416,11 +5513,19 @@
     function getMultiEls() {
       return {
         panel: document.getElementById('multiModePanel'),
-        btn: document.getElementById('appModeMultiBtn'),
         startInput: document.getElementById('multiStartInput'),
+        startControl: document.getElementById('multiStartControl'),
         loadSeqBtn: document.getElementById('multiLoadSeqBtn'),
         loadRandBtn: document.getElementById('multiLoadRandBtn'),
+        chooseBtn: document.getElementById('multiChooseBtn'),
+        choosePanel: document.getElementById('multiChoosePanel'),
+        choosePrompt: document.getElementById('multiChoosePrompt'),
+        versePicker: document.getElementById('multiVersePicker'),
+        loadSelectedBtn: document.getElementById('multiLoadSelectedBtn'),
+        selectionFeedback: document.getElementById('multiSelectionFeedback'),
         nextSetBtn: document.getElementById('multiNextSetBtn'),
+        jumpBankBtn: document.getElementById('multiJumpBankBtn'),
+        wordBankSection: document.getElementById('multiWordBankSection'),
         shuffleBtn: document.getElementById('multiShuffleBtn'),
         clearBtn: document.getElementById('multiClearBtn'),
         revealBtn: document.getElementById('multiRevealBtn'),
@@ -5488,6 +5593,7 @@
         mEl.feedback.classList.add('hidden');
         mEl.feedback.textContent = '';
       }
+      if (mEl.selectionFeedback) mEl.selectionFeedback.classList.add('hidden');
       renderMultiMode();
     }
 
@@ -5497,6 +5603,7 @@
       let start = startOverride !== null ? startOverride : parseInt(mEl.startInput.value, 10);
       if (Number.isNaN(start)) start = 1;
       start = Math.max(1, Math.min(maxN - multiState.count + 1, start));
+      multiState.selectionMode = 'consecutive';
       const nums = [];
       for (let i = 0; i < multiState.count; i++) nums.push(start + i);
       initMultiSet(nums);
@@ -5508,9 +5615,61 @@
       const hi = Math.min(getMultiMaxNum(), maxNum);
       const avail = [];
       for (let n = lo; n <= hi; n++) avail.push(n);
-      const pickFrom = avail.length >= multiState.count ? avail : Array.from({ length: getMultiMaxNum() }, (_, i) => i + 1);
-      const chosen = shuffleArr(pickFrom).slice(0, multiState.count).sort((a, b) => a - b);
+      if (avail.length < multiState.count) {
+        const mEl = getMultiEls();
+        mEl.selectionFeedback.textContent = `Choose at least ${multiState.count} verses in the range above before loading a random set.`;
+        mEl.selectionFeedback.classList.remove('hidden');
+        return;
+      }
+      multiState.selectionMode = 'random';
+      const chosen = shuffleArr(avail).slice(0, multiState.count).sort((a, b) => a - b);
       initMultiSet(chosen);
+    }
+
+    function renderMultiVersePicker() {
+      const mEl = getMultiEls();
+      if (!mEl.versePicker) return;
+      mEl.choosePanel.classList.toggle('hidden', multiState.selectionMode !== 'choose');
+      mEl.startControl.classList.toggle('hidden', multiState.selectionMode !== 'consecutive');
+      mEl.nextSetBtn.classList.toggle('hidden', multiState.selectionMode === 'choose');
+      mEl.loadSeqBtn.setAttribute('aria-pressed', String(multiState.selectionMode === 'consecutive'));
+      mEl.loadRandBtn.setAttribute('aria-pressed', String(multiState.selectionMode === 'random'));
+      mEl.chooseBtn.setAttribute('aria-pressed', String(multiState.selectionMode === 'choose'));
+      mEl.loadSeqBtn.classList.toggle('ring-2', multiState.selectionMode === 'consecutive');
+      mEl.loadSeqBtn.classList.toggle('ring-saffron-500', multiState.selectionMode === 'consecutive');
+      mEl.loadRandBtn.classList.toggle('ring-2', multiState.selectionMode === 'random');
+      mEl.loadRandBtn.classList.toggle('ring-saffron-500', multiState.selectionMode === 'random');
+      mEl.chooseBtn.classList.toggle('ring-2', multiState.selectionMode === 'choose');
+      mEl.chooseBtn.classList.toggle('ring-saffron-500', multiState.selectionMode === 'choose');
+      mEl.nextSetBtn.textContent = multiState.selectionMode === 'random' ? 'New random set →' : 'Next Set →';
+      mEl.choosePrompt.textContent = `Choose ${multiState.count} verse${multiState.count === 1 ? '' : 's'} (${multiState.manualNums.size} selected).`;
+      mEl.versePicker.replaceChildren();
+      CHAPTER_SLOKAS.forEach(({ number }) => {
+        const selected = multiState.manualNums.has(number);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = String(number);
+        button.setAttribute('aria-pressed', String(selected));
+        button.setAttribute('aria-label', `Verse ${number}${selected ? ', selected' : ''}`);
+        button.className = selected
+          ? 'min-w-[40px] min-h-[40px] rounded-lg border border-maroon-800 bg-maroon-800 px-2 text-xs font-bold text-white'
+          : 'min-w-[40px] min-h-[40px] rounded-lg border border-ivory-300 bg-white px-2 text-xs font-bold text-maroon-900 hover:border-saffron-500';
+        button.addEventListener('click', () => {
+          if (selected) {
+            multiState.manualNums.delete(number);
+            mEl.selectionFeedback.classList.add('hidden');
+          } else if (multiState.manualNums.size < multiState.count) {
+            multiState.manualNums.add(number);
+            mEl.selectionFeedback.classList.add('hidden');
+          } else {
+            mEl.selectionFeedback.textContent = `Choose up to ${multiState.count} verses.`;
+            mEl.selectionFeedback.classList.remove('hidden');
+            return;
+          }
+          renderMultiVersePicker();
+        });
+        mEl.versePicker.appendChild(button);
+      });
     }
 
     function placeMultiTile(tileId, targetNum, fromNum = null) {
@@ -5554,7 +5713,7 @@
         const ts = (item && item.audio) || AUDIO_TIMESTAMPS.slokas[String(targetNum)];
         if (ts) {
           const reps = Math.max(1, Math.min(5, multiState.repeatCount || 1));
-          playTeacherSegment(ts.l1Start, ts.l2End, `Śloka ${targetNum}`, reps);
+          playTeacherSegment(ts.l1Start, ts.l2End, `Verse ${targetNum}`, reps);
         }
       }
     }
@@ -5591,7 +5750,7 @@
         const ts = (item && item.audio) || AUDIO_TIMESTAMPS.slokas[String(num)];
         if (ts) {
           const reps = Math.max(1, Math.min(5, multiState.repeatCount || 1));
-          playTeacherSegment(ts.l1Start, ts.l2End, `Śloka ${num}`, reps);
+          playTeacherSegment(ts.l1Start, ts.l2End, `Verse ${num}`, reps);
         }
       }
     }
@@ -5663,6 +5822,7 @@
           ? 'multi-count-btn min-w-[38px] h-9 px-2.5 rounded-xl text-sm font-bold border transition bg-maroon-800 text-white border-maroon-800 shadow-sm'
           : 'multi-count-btn min-w-[38px] h-9 px-2.5 rounded-xl text-sm font-bold border transition bg-white text-maroon-900 border-ivory-300 hover:bg-ivory-50';
       });
+      renderMultiVersePicker();
 
       // Render shared word pool
       mEl.poolRemaining.textContent = String(multiState.poolOrder.length);
@@ -5753,7 +5913,7 @@
         left.className = 'flex flex-wrap items-center gap-2';
         const numBadge = document.createElement('span');
         numBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold ' + (isActive ? 'bg-saffron-600 text-white' : 'bg-maroon-800 text-white');
-        numBadge.textContent = `Śloka ${num}`;
+        numBadge.textContent = `Verse ${num}`;
         const countBadge = document.createElement('span');
         countBadge.className = 'text-xs font-semibold text-indigoDeep-800/70';
         countBadge.textContent = `${placedIds.length} / ${targetWords.length} words`;
@@ -5787,7 +5947,7 @@
           const ts = item.audio || AUDIO_TIMESTAMPS.slokas[String(num)];
           if (ts) {
             const reps = Math.max(1, Math.min(5, multiState.repeatCount || 1));
-            playTeacherSegment(ts.l1Start, ts.l2End, `Śloka ${num}`, reps);
+            playTeacherSegment(ts.l1Start, ts.l2End, `Verse ${num}`, reps);
           }
         });
         const stopBtn = document.createElement('button');
@@ -5915,16 +6075,41 @@
       if (!mEl.panel) return;
       document.querySelectorAll('.multi-count-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          multiState.count = parseInt(btn.getAttribute('data-multi-count'), 10) || 2;
-          loadMultiConsecutive(multiState.startNum);
+          multiState.count = parseInt(btn.getAttribute('data-multi-count'), 10) || 1;
+          if (multiState.selectionMode === 'random') loadMultiRandom();
+          else if (multiState.selectionMode === 'consecutive') loadMultiConsecutive(multiState.startNum);
+          else renderMultiMode();
         });
       });
       mEl.loadSeqBtn.addEventListener('click', () => loadMultiConsecutive());
       mEl.loadRandBtn.addEventListener('click', () => loadMultiRandom());
+      mEl.chooseBtn.addEventListener('click', () => {
+        if (multiState.selectionMode !== 'choose' && multiState.manualNums.size === 0) {
+          multiState.manualNums = new Set(multiState.slokaNums.slice(0, multiState.count));
+        }
+        multiState.selectionMode = 'choose';
+        renderMultiMode();
+      });
+      mEl.loadSelectedBtn.addEventListener('click', () => {
+        if (multiState.manualNums.size !== multiState.count) {
+          mEl.selectionFeedback.textContent = `Choose exactly ${multiState.count} verse${multiState.count === 1 ? '' : 's'} to continue.`;
+          mEl.selectionFeedback.classList.remove('hidden');
+          return;
+        }
+        mEl.selectionFeedback.classList.add('hidden');
+        initMultiSet(Array.from(multiState.manualNums).sort((a, b) => a - b));
+      });
       mEl.nextSetBtn.addEventListener('click', () => {
+        if (multiState.selectionMode === 'random') {
+          loadMultiRandom();
+          return;
+        }
         const nextStart = multiState.startNum + multiState.count;
         const maxStart = Math.max(1, getMultiMaxNum() - multiState.count + 1);
         loadMultiConsecutive(nextStart > maxStart ? 1 : nextStart);
+      });
+      mEl.jumpBankBtn.addEventListener('click', () => {
+        mEl.wordBankSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
       const repSel = document.getElementById('multiRepeatSelect');
       if (repSel) {
@@ -5951,7 +6136,7 @@
         renderMultiMode();
         mEl.feedback.classList.remove('hidden');
         mEl.feedback.className = 'rounded-2xl p-3.5 text-sm font-semibold border bg-saffron-50 border-saffron-500/40 text-maroon-900';
-        mEl.feedback.textContent = `Solution revealed for Ślokas ${multiState.slokaNums.join(', ')}. Click "Clear" to try again.`;
+        mEl.feedback.textContent = `Answers shown for verses ${multiState.slokaNums.join(', ')}. Click "Clear" to try again.`;
       });
       mEl.checkBtn.addEventListener('click', () => {
         multiState.checked = true;
@@ -5977,10 +6162,9 @@
           ? 'rounded-2xl p-3.5 text-sm font-semibold border bg-forest-50 border-forest-700/50 text-forest-800'
           : 'rounded-2xl p-3.5 text-sm font-semibold border bg-saffron-50 border-saffron-500/50 text-maroon-900';
         mEl.feedback.textContent = allPerfect
-          ? `All ${exactCount} śloka(s) exact! (${correctWords}/${totalWords} words correct)`
-          : `${exactCount} / ${multiState.slokaNums.length} ślokas exact • ${correctWords} / ${totalWords} words in the right spot.`;
+          ? `All ${exactCount} verse(s) exact! (${correctWords}/${totalWords} words correct)`
+          : `${exactCount} / ${multiState.slokaNums.length} verses exact • ${correctWords} / ${totalWords} words in the right spot.`;
       });
-      if (mEl.btn) mEl.btn.addEventListener('click', () => switchAppMode('multi'));
     }
 
     bindMultiEvents();
@@ -6157,7 +6341,7 @@
       stopTeacherAudio();
       const slice = getTeacherSliceForPratipadWord(num, wordText, rowIdx, totalEntries);
       if (!slice) {
-        setPratipadStatus(`Audio slice unavailable for Śloka ${num}`, false);
+        setPratipadStatus(`Audio slice unavailable for Verse ${num}`, false);
         return;
       }
       const token = seqEngine.runToken;
@@ -6165,7 +6349,7 @@
       seqEngine.mode = 'word';
       highlightPratipadRow(rowIdx);
       highlightSlokaWordForPratipad(wordText, rowIdx, totalEntries);
-      setPratipadStatus(`Śloka ${num} • Teacher voice: ${wordText}`, true);
+      setPratipadStatus(`Verse ${num} • Teacher voice: ${wordText}`, true);
       await playTeacherWordSlice(slice.start, slice.end, token);
       if (token === seqEngine.runToken) {
         seqEngine.active = false;
@@ -6176,6 +6360,31 @@
       }
     }
 
+    function splitSingleFlowToken(token) {
+      const segmenter = typeof Intl.Segmenter === 'function'
+        ? new Intl.Segmenter(state.language === 'en' ? 'en' : 'te', { granularity: 'grapheme' })
+        : null;
+      const graphemes = segmenter
+        ? Array.from(segmenter.segment(token), ({ segment }) => segment)
+        : Array.from(token);
+      if (graphemes.length < 2) return [token, ''];
+
+      let splitAt = Math.ceil(graphemes.length / 2);
+      if (state.language === 'en') {
+        const total = countSanskritSyllables(token);
+        let bestDiff = Infinity;
+        for (let index = 1; index < graphemes.length; index += 1) {
+          if (['a', 'A'].includes(graphemes[index - 1]) && ['i', 'u', 'I', 'U'].includes(graphemes[index])) continue;
+          const diff = Math.abs(countSanskritSyllables(graphemes.slice(0, index).join('')) - total / 2);
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            splitAt = index;
+          }
+        }
+      }
+      return [graphemes.slice(0, splitAt).join(''), graphemes.slice(splitAt).join('')];
+    }
+
     function renderPratipadMode(activeItemArg = null) {
       const pEl = getPratipadEls();
       if (!pEl.tbody) return;
@@ -6184,20 +6393,22 @@
       if (pEl.to) pEl.to.max = String(maxN);
       const isEn = state.language === 'en';
       const activeItem = activeItemArg || getCurrentItem();
+      const flowPreview = document.getElementById('chantingFlowPreview');
       const emptyNotice = document.getElementById('pratipadEmptyNotice');
       const tableHeading = document.getElementById('pratipadTableHeading');
       const hintBadge = document.getElementById('pratipadHintBadge');
 
       if (tableHeading) {
         tableHeading.textContent = isEn
-          ? 'Pratipadārtham (Click any word to hear teacher voice)'
-          : 'ప్రతిపదార్థము (గురువుగారి స్వరంలో వినడానికి ఏదైనా పదంపై క్లిక్ చేయండి)';
+          ? 'Word meanings (tap a word to hear it)'
+          : 'పదాల అర్థాలు (వినడానికి పదాన్ని నొక్కండి)';
       }
       if (hintBadge) {
-        hintBadge.textContent = isEn ? '♪ Teacher voice per word' : '♪ ప్రతి పదానికి గురువు స్వరం';
+        hintBadge.textContent = isEn ? '♪ Tap to hear a word' : '♪ పదాన్ని నొక్కి వినండి';
       }
 
       if (activeItem && activeItem.kind !== 'sloka') {
+        if (flowPreview) flowPreview.classList.add('hidden');
         if (pEl.numLabel) pEl.numLabel.textContent = activeItem.label || '';
         if (pEl.meaningLabel) pEl.meaningLabel.textContent = isEn ? 'Full Meaning' : 'తాత్పర్యము (Full Meaning)';
         const view = getItemLangView(activeItem);
@@ -6215,13 +6426,84 @@
       if (!item) return;
       const view = getItemLangView(item);
 
-      if (pEl.numLabel) pEl.numLabel.textContent = isEn ? `Śloka ${num} of ${maxN}` : `శ్లోకము ${num} / ${maxN}`;
+      if (pEl.numLabel) pEl.numLabel.textContent = isEn ? `Verse ${num} of ${maxN}` : `శ్లోకం ${num} / ${maxN}`;
       if (pEl.theme) pEl.theme.textContent = view.theme || '';
-      if (pEl.origLabel) pEl.origLabel.textContent = isEn ? 'Original Śloka' : 'మూల శ్లోకము (Original Śloka)';
+      if (pEl.origLabel) pEl.origLabel.textContent = isEn ? 'Original Verse' : 'మూల శ్లోకము (Original Verse)';
       if (pEl.line1) pEl.line1.textContent = view.line1Text || '';
       if (pEl.line2) pEl.line2.textContent = view.line2Text || '';
       if (pEl.meaningLabel) pEl.meaningLabel.textContent = isEn ? 'Full Meaning' : 'తాత్పర్యము (Full Meaning)';
       if (pEl.meaningText) pEl.meaningText.textContent = view.meaning || '';
+
+      if (flowPreview) {
+        flowPreview.classList.remove('hidden');
+        const flowTitle = document.getElementById('chantingFlowTitle');
+        const flowDescription = document.getElementById('chantingFlowDescription');
+        const speaker = document.getElementById('chantingFlowSpeaker');
+        const flowParts = document.getElementById('chantingFlowParts');
+        const playFullBtn = document.getElementById('chantingFlowPlayFullBtn');
+        const originalLangClass = isEn ? '' : 'telugu-serif';
+        const speakerInfo = AUDIO_TIMESTAMPS.speakers && AUDIO_TIMESTAMPS.speakers[String(num)];
+        const speakerText = speakerInfo
+          ? (isEn
+            ? (speakerInfo.label.includes('అర్జున') ? 'arjuna uvāca' : 'śrī bhagavānuvāca')
+            : speakerInfo.label.trim())
+          : '';
+        const quarterTexts = getItemQuarterTexts(item);
+        if (speakerInfo && quarterTexts[0].startsWith(speakerText)) {
+          quarterTexts[0] = quarterTexts[0].slice(speakerText.length).trim();
+        }
+        for (let index = 0; index < quarterTexts.length; index += 2) {
+          if (quarterTexts[index].trim() && !quarterTexts[index + 1].trim()) {
+            const tokens = quarterTexts[index].trim().split(/\s+/);
+            quarterTexts[index] = '';
+            [quarterTexts[index], quarterTexts[index + 1]] = tokens.length === 1
+              ? splitSingleFlowToken(tokens[0])
+              : splitWordsInHalf(tokens);
+          }
+        }
+        const parts = quarterTexts.map((part) => part.trim().replace(/\s+/g, '-'));
+        const partTimings = getItemPadaTimings(item);
+
+        if (flowTitle) flowTitle.textContent = isEn ? `Verse ${num} chanting flow` : `శ్లోకము ${num} పఠన క్రమం`;
+        if (flowDescription) flowDescription.textContent = isEn
+          ? 'Dashes join words grouped in each part of the teacher recording.'
+          : 'టీచర్ ఆడియోలో ప్రతి భాగంగా కలిసి పలికే పదాలను డాష్‌తో చూపించాం.';
+        if (speaker) {
+          speaker.textContent = speakerInfo ? `${isEn ? 'Speaker:' : 'వక్త:'} ${speakerText.replace(/\s+/g, '-')}` : '';
+          speaker.className = `mt-2 text-sm font-semibold text-saffron-800 ${originalLangClass}`;
+          speaker.classList.toggle('hidden', !speakerInfo);
+        }
+        if (flowParts) {
+          flowParts.replaceChildren();
+          parts.forEach((part, index) => {
+            const row = document.createElement('div');
+            row.className = 'flex min-h-[48px] items-center justify-between gap-2 rounded-lg border border-ivory-200 bg-ivory-50 px-2.5 py-2';
+            const text = document.createElement('span');
+            text.className = `text-sm sm:text-base font-semibold leading-relaxed text-indigoDeep-900 ${originalLangClass}`;
+            text.textContent = part;
+            const listenBtn = document.createElement('button');
+            listenBtn.type = 'button';
+            listenBtn.className = 'min-h-[42px] shrink-0 rounded-lg border border-saffron-500/40 bg-white px-2.5 text-xs font-bold text-maroon-900 hover:bg-saffron-100';
+            listenBtn.textContent = isEn ? `▶ Part ${index + 1}` : `▶ భాగం ${index + 1}`;
+            listenBtn.setAttribute('aria-label', isEn ? `Play chanting part ${index + 1}` : `పఠన భాగం ${index + 1} వినండి`);
+            listenBtn.addEventListener('click', () => {
+              const time = partTimings && partTimings[index];
+              if (!time) return;
+              playTeacherSegment(time[0], time[1], `Verse ${num}, part ${index + 1}`, getQRepeat(index));
+            });
+            row.append(text, listenBtn);
+            flowParts.appendChild(row);
+          });
+        }
+        if (playFullBtn) {
+          playFullBtn.textContent = isEn ? '▶ Hear full verse' : '▶ పూర్తి శ్లోకం వినండి';
+          playFullBtn.onclick = () => {
+            const time = AUDIO_TIMESTAMPS.slokas[String(num)];
+            if (!time) return;
+            playTeacherSegment(time.l1Start, time.l2End, `Verse ${num}`, getFullRepeat());
+          };
+        }
+      }
 
       const entries = (typeof PRATIPADARTHA_DATA !== 'undefined' && PRATIPADARTHA_DATA[String(num)]) || [];
       pEl.tbody.innerHTML = '';
@@ -6492,7 +6774,7 @@
         const word = isEn ? wEn : wTe;
         const meaning = isEn ? mEn : mTe;
         highlightPratipadRow(i);
-        setPratipadStatus(`Śloka ${num} • ${word}`);
+        setPratipadStatus(`Verse ${num} • ${word}`);
         const wordSlice = getTeacherSliceForPratipadWord(num, word, i, entries.length);
         if (wordSlice) {
           await playTeacherWordSlice(wordSlice.start, wordSlice.end, token);
@@ -6506,7 +6788,7 @@
       if (view.meaning && seqEngine.active && token === seqEngine.runToken) {
         const mBox = pEl.meaningText ? pEl.meaningText.closest('div') : null;
         if (mBox) mBox.classList.add('ring-2', 'ring-saffron-500', 'bg-saffron-50');
-        setPratipadStatus(`Śloka ${num} • ${isEn ? 'Full Meaning' : 'తాత్పర్యము'}`);
+        setPratipadStatus(`Verse ${num} • ${isEn ? 'Full Meaning' : 'తాత్పర్యము'}`);
         await speakPratipadPromise(view.meaning, langCode, token);
         if (mBox) mBox.classList.remove('ring-2', 'ring-saffron-500', 'bg-saffron-50');
         await waitSeqPause(450, token);
@@ -6541,7 +6823,7 @@
           pratipadState.currentNum = num;
           renderPratipadMode();
           const pEl = getPratipadEls();
-          setPratipadStatus(`Śloka ${num} • Rep ${seqEngine.rep}/${seqEngine.repsPerSloka}`);
+          setPratipadStatus(`Verse ${num} • Rep ${seqEngine.rep}/${seqEngine.repsPerSloka}`);
           if (pEl.verseBox) pEl.verseBox.classList.add('ring-2', 'ring-saffron-500', 'bg-saffron-50');
         } else if (mode === 'learn') {
           const itemIdx = ALL_ITEMS.findIndex((it) => it.kind === 'sloka' && it.number === num);
@@ -6550,7 +6832,7 @@
             renderAll();
           }
           const lPill = document.getElementById('learnSeqStatus');
-          if (lPill) lPill.textContent = `Playing Śloka ${num} • Rep ${seqEngine.rep}/${seqEngine.repsPerSloka} (${seqEngine.idx + 1}/${seqEngine.nums.length})`;
+          if (lPill) lPill.textContent = `Playing Verse ${num} • Rep ${seqEngine.rep}/${seqEngine.repsPerSloka} (${seqEngine.idx + 1}/${seqEngine.nums.length})`;
         }
 
         const audio = el.teacherAudioEl;
@@ -6596,7 +6878,7 @@
         if (mode === 'pratipad') {
           if (pEl.verseBox) pEl.verseBox.classList.remove('ring-2', 'ring-saffron-500', 'bg-saffron-50');
           if (pEl.readChk && pEl.readChk.checked) {
-            setPratipadStatus(`Śloka ${num} • Reading meanings (${seqEngine.rep}/${seqEngine.repsPerSloka})`);
+            setPratipadStatus(`Verse ${num} • Reading meanings (${seqEngine.rep}/${seqEngine.repsPerSloka})`);
             await readPratipadAndMeaningForSloka(num, token);
             if (!seqEngine.active || token !== seqEngine.runToken) return;
           }
@@ -6661,7 +6943,7 @@
         renderPratipadMode();
         const count = hi - lo + 1;
         setPratipadStatus(
-          count === 1 ? `✓ Loaded Śloka ${lo}` : `✓ Loaded Ślokas ${lo}–${hi} (${count} ślokas)`,
+          count === 1 ? `✓ Loaded Verse ${lo}` : `✓ Loaded Verses ${lo}–${hi} (${count} verses)`,
           true
         );
       };
@@ -6689,7 +6971,7 @@
           if (el.rangeFromInput) el.rangeFromInput.value = String(lo);
           if (el.rangeToInput) el.rangeToInput.value = String(hi);
           pratipadState.currentNum = lo;
-          setPratipadStatus(lo === hi ? `Selected Śloka ${lo}` : `Selected Ślokas ${lo}–${hi} (${hi - lo + 1} ślokas)`, true);
+          setPratipadStatus(lo === hi ? `Selected Verse ${lo}` : `Selected Verses ${lo}–${hi} (${hi - lo + 1} verses)`, true);
         }
       };
       if (pEl.from) {
@@ -6714,7 +6996,7 @@
           const reps = Math.max(1, Math.min(10, pratipadState.repeatCount || 1));
           for (let r = 1; r <= reps; r++) {
             if (!seqEngine.active || token !== seqEngine.runToken) return;
-            setPratipadStatus(`Śloka ${num} • Reading (${r}/${reps})`);
+            setPratipadStatus(`Verse ${num} • Reading (${r}/${reps})`);
             await readPratipadAndMeaningForSloka(num, token);
             if (!seqEngine.active || token !== seqEngine.runToken) return;
             if (r < reps) {
@@ -6738,7 +7020,7 @@
           stopRangeSequence(); stopTeacherAudio();
           pratipadState.currentNum -= 1;
           renderPratipadMode();
-          setPratipadStatus(`Showing Śloka ${pratipadState.currentNum}`, true);
+          setPratipadStatus(`Showing Verse ${pratipadState.currentNum}`, true);
         }
       });
       pEl.nextBtn.addEventListener('click', () => {
@@ -6746,7 +7028,7 @@
           stopRangeSequence(); stopTeacherAudio();
           pratipadState.currentNum += 1;
           renderPratipadMode();
-          setPratipadStatus(`Showing Śloka ${pratipadState.currentNum}`, true);
+          setPratipadStatus(`Showing Verse ${pratipadState.currentNum}`, true);
         }
       });
       pEl.stopBtn.addEventListener('click', () => {
@@ -6774,7 +7056,7 @@
         switchAppMode('pratipad');
         const count = hi - lo + 1;
         setPratipadStatus(
-          count === 1 ? `✓ Loaded Śloka ${lo}` : `✓ Loaded Ślokas ${lo}–${hi} (${count} ślokas)`,
+          count === 1 ? `✓ Loaded Verse ${lo}` : `✓ Loaded Verses ${lo}–${hi} (${count} verses)`,
           true
         );
       });
@@ -6863,7 +7145,7 @@
           ? 'Opening'
           : item.kind === 'colophon'
             ? 'Colophon'
-            : `Śloka ${item.number}`;
+            : `Verse ${item.number}`;
         const lines = [
           { label: 'L1', text: view.line1Text || '', start: item.audio ? item.audio.l1Start : null, end: item.audio ? item.audio.l1End : null },
           { label: 'L2', text: view.line2Text || '', start: item.audio ? item.audio.l2Start : null, end: item.audio ? item.audio.l2End : null },
@@ -6896,7 +7178,7 @@
     }
 
     
-    // ---- Enhanced Word Playback (1–20×) & Play All for Mahāprāṇas Tab ----
+    // ---- Enhanced Word Playback (1–20×) & Play All for special sounds Tab ----
     const mpPlayState = {
       repeatCount: 3,
       playingAll: false,
@@ -7184,7 +7466,7 @@
         sBtn.type = 'button';
         sBtn.className = 'px-2 py-0.5 rounded-lg text-xs font-bold bg-saffron-100 text-maroon-900 border border-saffron-500/30 hover:bg-saffron-500/20 transition';
         sBtn.textContent = r.slokaBadge;
-        sBtn.title = 'Open this śloka in Learning Mode';
+        sBtn.title = 'Open this verse in Learning Mode';
         sBtn.addEventListener('click', () => {
           state.selectedItemId = r.item.id;
           switchAppMode('learn');
@@ -7347,7 +7629,7 @@
 
     /**
      * Build the minimal-pair twin of a word:
-     * - If the word has a mahāprāṇa stop, remove aspiration on the first one (e.g., bhagavān -> bagavān).
+     * - If the word has a special sound stop, remove aspiration on the first one (e.g., bhagavān -> bagavān).
      * - Otherwise, add aspiration on the first unaspirated stop (e.g., karma -> kharma).
      * Returns null if the word has no toggleable stop consonant.
      */
@@ -7435,7 +7717,7 @@
       const allWords = l1.concat(l2);
       if (allWords.length === 0) return null;
 
-      // Only pick blank positions that can form a distinct minimal-pair twin (with vs without mahāprāṇa)
+      // Only pick blank positions that can form a distinct minimal-pair twin (with vs without special sound)
       const mpPositions = [];
       const nonMpPositions = [];
       const fallbackPositions = [];
@@ -7592,7 +7874,7 @@
       const item = ALL_ITEMS.find((it) => it.kind === 'sloka' && it.number === num);
       const ts = (item && item.audio) || AUDIO_TIMESTAMPS.slokas[String(num)];
       if (ts) {
-        playTeacherSegment(ts.l1Start, ts.l2End, `Śloka ${num}`, 1);
+        playTeacherSegment(ts.l1Start, ts.l2End, `Verse ${num}`, 1);
       }
     }
 
@@ -7674,7 +7956,7 @@
       if (mpTestState.questions.length === 0) {
         const empty = document.createElement('div');
         empty.className = 'rounded-2xl p-8 text-center bg-white border border-dashed border-ivory-300 text-sm text-indigoDeep-800/75';
-        empty.textContent = 'Select one or more śloka numbers above to start the Mahāprāṇa test.';
+        empty.textContent = 'Select one or more verse numbers above to start the special sound test.';
         container.appendChild(empty);
         return;
       }
@@ -7703,7 +7985,7 @@
         left.className = 'flex flex-wrap items-center gap-2';
         const numBadge = document.createElement('span');
         numBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-maroon-800 text-white';
-        numBadge.textContent = `Śloka ${q.num}`;
+        numBadge.textContent = `Verse ${q.num}`;
         const progBadge = document.createElement('span');
         progBadge.className = 'text-xs font-semibold text-indigoDeep-800/75';
         progBadge.textContent = `${correctCount}/${q.blanks.length} correct • ${q.options.length} options`;
@@ -7723,7 +8005,7 @@
         const playBtn = document.createElement('button');
         playBtn.type = 'button';
         playBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-saffron-100 text-maroon-900 border border-saffron-500/40 hover:bg-saffron-500/20 transition';
-        playBtn.textContent = '▶ Play Śloka';
+        playBtn.textContent = '▶ Play Verse';
         playBtn.addEventListener('click', () => playMpTestSloka(q.num));
         const stopBtn = document.createElement('button');
         stopBtn.type = 'button';
@@ -7799,11 +8081,11 @@
           if (curBlank && curBlank.answeredWord !== null && !curBlank.isCorrect) {
             prompt.innerHTML = `<span class="text-rose-700">Not quite — select another answer for <strong>Blank ${q.activeBlankIdx + 1}</strong>:</span>`;
           } else {
-            prompt.innerHTML = `<span>Select the exact spelling (with or without mahāprāṇa) for <strong>Blank ${q.activeBlankIdx + 1}</strong>:</span>`;
+            prompt.innerHTML = `<span>Select the exact spelling (with or without special sound) for <strong>Blank ${q.activeBlankIdx + 1}</strong>:</span>`;
           }
         } else {
           const mpTotal = q.blanks.filter((b) => b.isMp).length;
-          prompt.textContent = `Completed — ${mpTotal} of ${q.blanks.length} blank(s) use a mahāprāṇa. Highlighted letters show mahāprāṇas.`;
+          prompt.textContent = `Completed — ${mpTotal} of ${q.blanks.length} blank(s) use a special sound. Highlighted letters show special sounds.`;
         }
         card.appendChild(prompt);
 
@@ -7833,7 +8115,7 @@
           txt.textContent = opt.text;
           btn.appendChild(txt);
 
-          // Only show MP/Reg & Wrong-twin badges AFTER the śloka is completed (no spoilers!)
+          // Only show MP/Reg & Wrong-twin badges AFTER the verse is completed (no spoilers!)
           if (allDone || opt.used) {
             const tag = document.createElement('span');
             if (opt.kind === 'correct-twin' && allDone) {
@@ -7942,9 +8224,9 @@
   
     // ================= 13. 'S' SOUNDS TABLE & 14. 'S' SOUND TEST =================
     const S_META = {
-      sha:  { te: 'శ', en: 'ś', label: 'శ (śa)', full: 'Palatal (తాలవ్యము)', badgeCls: 'bg-indigo-100 text-indigo-900 border-indigo-300', hlCls: 'bg-indigo-200 text-indigo-950 rounded px-0.5 font-bold' },
-      ssha: { te: 'ష', en: 'ṣ', label: 'ష (ṣa)', full: 'Retroflex (మూర్ధన్యము)', badgeCls: 'bg-amber-100 text-amber-950 border-amber-400', hlCls: 'bg-amber-200 text-amber-950 rounded px-0.5 font-bold' },
-      sa:   { te: 'స', en: 's', label: 'స (sa)', full: 'Dental (దంత్యము)', badgeCls: 'bg-emerald-100 text-emerald-900 border-emerald-300', hlCls: 'bg-emerald-200 text-emerald-950 rounded px-0.5 font-bold' },
+      sha:  { te: 'శ', en: 'ś', label: 'శ (soft sh)', full: 'Soft "sh" sound', badgeCls: 'bg-indigo-100 text-indigo-900 border-indigo-300', hlCls: 'bg-indigo-200 text-indigo-950 rounded px-0.5 font-bold' },
+      ssha: { te: 'ష', en: 'ṣ', label: 'ష (curled sh)', full: 'Tongue-curled "sh" sound', badgeCls: 'bg-amber-100 text-amber-950 border-amber-400', hlCls: 'bg-amber-200 text-amber-950 rounded px-0.5 font-bold' },
+      sa:   { te: 'స', en: 's', label: 'స (clear s)', full: 'Clear "s" sound', badgeCls: 'bg-emerald-100 text-emerald-900 border-emerald-300', hlCls: 'bg-emerald-200 text-emerald-950 rounded px-0.5 font-bold' },
     };
     const S_KEYS = ['sha', 'ssha', 'sa'];
     const S_TE_TO_KEY = { 'శ': 'sha', 'ష': 'ssha', 'స': 'sa' };
@@ -8240,7 +8522,7 @@
         });
         if (matching.length === 0) return;
 
-        // Pick up to 2 distinct words per śloka so test stays brisk & varied
+        // Pick up to 2 distinct words per verse so test stays brisk & varied
         const chosen = shuffleS(matching).slice(0, 2);
         chosen.forEach((c, qSub) => {
           const teTarget = findTargetSIndex(c.tw, S_TE_TO_KEY, preferredKey);
@@ -8259,7 +8541,7 @@
             id: `${item.id}-${qSub}-${Math.random().toString(36).slice(2, 6)}`,
             item,
             itemId: item.id,
-            label: item.kind === 'opening' ? 'Opening Salutation' : item.kind === 'colophon' ? 'Colophon' : `Śloka ${item.number}`,
+            label: item.kind === 'opening' ? 'Opening Salutation' : item.kind === 'colophon' ? 'Colophon' : `Verse ${item.number}`,
             teWord: c.tw,
             enWord: c.ew,
             teBlank: replaceCharAt(c.tw, teTarget.idx, '___'),
@@ -8320,7 +8602,7 @@
       if (!container) return;
       container.innerHTML = '';
       if (sTestState.questions.length === 0) {
-        container.innerHTML = '<div class="rounded-2xl p-6 bg-white border border-ivory-300 text-center text-sm text-indigoDeep-800/70">Select one or more ślokas above and click <strong>🎯 Generate Test</strong> to practice <strong>శ (śa) • ష (ṣa) • స (sa)</strong> variations.</div>';
+        container.innerHTML = '<div class="rounded-2xl p-6 bg-white border border-ivory-300 text-center text-sm text-indigoDeep-800/70">Select one or more verses above and click <strong>🎯 Generate Test</strong> to practice <strong>శ (śa) • ష (ṣa) • స (sa)</strong> variations.</div>';
         return;
       }
 
@@ -8357,7 +8639,7 @@
         const playBtn = document.createElement('button');
         playBtn.type = 'button';
         playBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-100 text-maroon-900 border border-saffron-500/40 hover:bg-saffron-500/20 transition';
-        playBtn.textContent = '▶ Listen Śloka';
+        playBtn.textContent = '▶ Listen Verse';
         playBtn.addEventListener('click', () => {
           const ts = q.item.audio;
           if (ts) playTeacherSegment(ts.l1Start, ts.l2End, q.label, 1);
