@@ -124,6 +124,9 @@
     #mobileStickyBar {
       padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
     }
+    .pacer-word { padding: 2px 6px; border-radius: 6px; transition: background-color 80ms; }
+    .pacer-word.active { background-color: #ffedd0; color: #6e1d2a; font-weight: 700; box-shadow: 0 0 0 1px #d97706; }
+    .pacer-mic-active { background-color: #dceedf !important; color: #174730 !important; font-weight: 700; }
   </style>
 </head>
 <body class="min-h-screen bg-ivory-50 text-indigoDeep-900 antialiased">
@@ -195,6 +198,9 @@
         </button>
         <button id="appModeSTestBtn" type="button" data-app-mode="sTest" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
           <span>🎧</span><span>Practice Similar Sounds</span>
+        </button>
+        <button id="appModePacerBtn" type="button" data-app-mode="pacer" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
+          <span>🎤</span><span>Silent Pacer</span>
         </button>
       </div>
     </nav>
@@ -1037,11 +1043,16 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-ivory-300/70">
-            <input id="mpTableSearch" type="search" placeholder="Filter words or śloka..." class="flex-1 min-w-[160px] max-w-xs h-9 px-3 rounded-xl border border-ivory-300 bg-white text-sm text-indigoDeep-900 focus:outline-none focus:ring-2 focus:ring-saffron-500" />
-            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-900 bg-white border border-ivory-300 rounded-xl px-2.5 h-9 cursor-pointer">
-              <input id="mpTableScopeAll" type="checkbox" checked class="accent-maroon-800" />
-              <span>Entire chapter</span>
-            </label>
+            <input id="mpTableSearch" type="search" placeholder="Filter words or verse..." class="flex-1 min-w-[160px] max-w-xs h-9 px-3 rounded-xl border border-ivory-300 bg-white text-sm text-indigoDeep-900 focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+            <div class="inline-flex items-center gap-1.5 rounded-xl border border-ivory-300 bg-white px-2.5 h-9 text-xs font-semibold text-maroon-900">
+              <label for="mpTableFromVerse">Verses:</label>
+              <input id="mpTableFromVerse" type="number" min="1" max="47" value="1" aria-label="First verse to show in sound guide" class="w-12 rounded border border-ivory-300 px-1 py-1 text-center">
+              <span>to</span>
+              <input id="mpTableToVerse" type="number" min="1" max="47" value="47" aria-label="Last verse to show in sound guide" class="w-12 rounded border border-ivory-300 px-1 py-1 text-center">
+              <button id="mpTableApplyRangeBtn" type="button" class="rounded-lg bg-saffron-100 px-2 py-1 font-bold text-maroon-900 hover:bg-saffron-200">Apply</button>
+              <button id="mpTableAllVersesBtn" type="button" class="rounded-lg bg-ivory-100 px-2 py-1 font-bold text-maroon-900 hover:bg-ivory-200">All</button>
+            </div>
+            <span id="mpTableRangeStatus" class="text-xs font-medium text-indigoDeep-800" role="status" aria-live="polite"></span>
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-900 bg-white border border-rose-300/80 rounded-xl px-2.5 h-9 cursor-pointer select-none">
               <input id="mpTableHighlightToggle" type="checkbox" checked class="w-4 h-4 accent-rose-700 rounded" />
               <span>Highlight special sounds</span>
@@ -1304,6 +1315,54 @@
         </div>
 
         <div id="sTestCardsContainer" class="space-y-4"></div>
+      </section>
+
+      <section id="silent-pacer-section" class="hidden mt-8 rounded-2xl border-2 border-ivory-300 bg-ivory-50 p-4 shadow-sm sm:p-6" aria-labelledby="silent-pacer-title">
+      <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <h2 id="silent-pacer-title" class="text-xl font-bold text-maroon-800">🎤 Silent Karaoke Pacer &amp; Flow Check</h2>
+        <span id="pacer-strike-badge" class="rounded-full bg-maroon-700 px-3 py-1 text-sm font-bold text-white" aria-live="polite">Hesitations: 0 / 5</span>
+      </div>
+      <p class="mb-4 text-sm text-indigoDeep-800">
+        Chant along with the moving highlight while the teacher’s audio is muted. Your microphone flags pauses longer than 0.85 seconds. Microphone audio is analyzed in your browser and is not recorded.
+      </p>
+
+      <div class="mb-4 flex flex-wrap items-center gap-4 rounded-xl border border-ivory-200 bg-ivory-100 p-3 text-sm">
+        <label class="font-medium text-indigoDeep-900">From verse #: <input type="number" id="pacer-from" value="1" min="1" max="47" class="w-16 rounded border border-ivory-300 bg-white px-2 py-1"></label>
+        <label class="font-medium text-indigoDeep-900">To verse #: <input type="number" id="pacer-to" value="18" min="1" max="47" class="w-16 rounded border border-ivory-300 bg-white px-2 py-1"></label>
+        <label class="font-medium text-indigoDeep-900">Speed:
+          <select id="pacer-speed" class="rounded border border-ivory-300 bg-white px-2 py-1">
+            <option value="0.75">0.75×</option>
+            <option value="0.85">0.85×</option>
+            <option value="1" selected>1.00×</option>
+            <option value="1.15">1.15×</option>
+          </select>
+        </label>
+        <label class="flex cursor-pointer items-center gap-1.5 font-medium text-maroon-800">
+          <input type="checkbox" id="pacer-blind-q1" class="rounded text-saffron-600">
+          Blind Part 1 (test verse transitions)
+        </label>
+        <label class="flex cursor-pointer items-center gap-1.5 font-medium text-indigoDeep-900">
+          <input type="checkbox" id="pacer-strict-exam" checked class="rounded text-maroon-700">
+          Auto-stop at 5 hesitations
+        </label>
+      </div>
+
+      <div class="mb-4 flex flex-wrap items-center gap-3">
+        <button id="pacer-start-btn" type="button" class="cursor-pointer rounded-lg bg-saffron-600 px-4 py-2 font-semibold text-white transition hover:bg-saffron-700">▶ Start Silent Pacer</button>
+        <button id="pacer-stop-btn" type="button" disabled class="cursor-pointer rounded-lg bg-ivory-200 px-4 py-2 font-semibold text-indigoDeep-900 transition disabled:opacity-50">■ Stop</button>
+        <span id="pacer-mic-badge" class="rounded-lg bg-ivory-200 px-3 py-1.5 text-sm font-medium text-indigoDeep-800">Mic: Off</span>
+      </div>
+      <p id="pacer-status" class="mb-3 text-sm font-medium text-indigoDeep-800" role="status" aria-live="polite">Choose a verse range and start when ready.</p>
+
+      <div id="pacer-teleprompter" class="min-h-[120px] rounded-xl border border-ivory-300 bg-white p-5 text-2xl leading-relaxed text-indigoDeep-900 font-teluguSerif" aria-live="off">
+        <span class="font-sans text-base text-indigoDeep-800">Click <strong>Start Silent Pacer</strong> and allow microphone access to begin.</span>
+      </div>
+
+      <div class="mt-4">
+        <h3 class="mb-2 text-sm font-bold text-maroon-800">Flagged pauses &amp; transitions</h3>
+        <ul id="pacer-hesitation-log" class="space-y-1.5 text-sm text-maroon-700"></ul>
+      </div>
+      </section>
     </main>
 
     <footer class="mt-6 text-center text-xs text-maroon-800/65">
@@ -6146,6 +6205,10 @@
       if (sTestBtn) setBtn(sTestBtn, m === 'sTest');
       const sTestPanel = document.getElementById('sTestModePanel');
       if (sTestPanel) sTestPanel.classList.toggle('hidden', m !== 'sTest');
+      const pacerBtn = document.getElementById('appModePacerBtn');
+      if (pacerBtn) setBtn(pacerBtn, m === 'pacer');
+      const pacerPanel = document.getElementById('silent-pacer-section');
+      if (pacerPanel) pacerPanel.classList.toggle('hidden', m !== 'pacer');
       const multiFillPanel = document.getElementById('multiFillModePanel');
       if (multiFillPanel) multiFillPanel.classList.toggle('hidden', m !== 'multifill');
       const bridgeBtn = document.getElementById('appModeBridgeBtn');
@@ -6157,7 +6220,7 @@
       el.assemblerModePanel.classList.add('hidden');
       el.matchModePanel.classList.toggle('hidden', m !== 'match');
       el.bankModeToggleGroup.classList.add('hidden');
-      const hideSingleChrome = (m === 'assemble' || m === 'match' || m === 'multi' || m === 'quiz' || m === 'fill' || m === 'missing' || m === 'mistake' || m === 'multifill' || m === 'bridge' || m === 'mpTable' || m === 'mpTest' || m === 'sTable' || m === 'sTest');
+      const hideSingleChrome = (m === 'assemble' || m === 'match' || m === 'multi' || m === 'quiz' || m === 'fill' || m === 'missing' || m === 'mistake' || m === 'multifill' || m === 'bridge' || m === 'mpTable' || m === 'mpTest' || m === 'sTable' || m === 'sTest' || m === 'pacer');
       el.singleItemNavBar.classList.toggle('hidden', (hideSingleChrome) || m === 'mpTable');
       el.mahapranaHeaderBadge.classList.toggle('hidden', (hideSingleChrome) || m === 'mpTable');
       const audioSection = document.querySelector('section[aria-label="Teacher recording audio controls"]');
@@ -6171,12 +6234,15 @@
     function switchAppMode(nextMode) {
       if (state.appMode === nextMode) return;
       if (nextMode !== 'bridge') stopBridgeTimer();
+      if (state.appMode === 'pacer' && typeof window.stopSilentPacer === 'function') window.stopSilentPacer('Pacer stopped.');
       if (typeof stopRangeSequence === 'function') stopRangeSequence();
       stopTeacherAudio();
       state.appMode = nextMode;
       renderAll();
       if (nextMode === 'assemble') {
         document.getElementById('multiModePanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (nextMode === 'pacer') {
+        document.getElementById('silent-pacer-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
 
@@ -6247,7 +6313,11 @@
       state.rangeTo = hi;
       updateRangeDisplayOrder(null);
       initMatchForRange(true);
-      if (typeof mpTableState !== 'undefined') mpTableState.entireChapter = false;
+      if (typeof mpTableState !== 'undefined') {
+        mpTableState.entireChapter = false;
+        mpTableState.rangeFrom = lo;
+        mpTableState.rangeTo = hi;
+      }
       if (typeof sTableState !== 'undefined') sTableState.scopeAll = false;
       if (typeof mpTestState !== 'undefined') {
         mpTestState.selectedNums = new Set();
@@ -6282,7 +6352,11 @@
       state.rangeTo = CHAPTER_SLOKAS.length;
       updateRangeDisplayOrder(null);
       initMatchForRange(true);
-      if (typeof mpTableState !== 'undefined') mpTableState.entireChapter = true;
+      if (typeof mpTableState !== 'undefined') {
+        mpTableState.entireChapter = true;
+        mpTableState.rangeFrom = 1;
+        mpTableState.rangeTo = CHAPTER_SLOKAS.length;
+      }
       if (typeof sTableState !== 'undefined') sTableState.scopeAll = true;
       if (typeof mpTestState !== 'undefined') {
         mpTestState.selectedNums = new Set();
@@ -6393,6 +6467,7 @@
     el.appModeLearnBtn.addEventListener('click', () => switchAppMode('learn'));
     el.appModeAssembleBtn.addEventListener('click', () => switchAppMode('assemble'));
     el.appModeMatchBtn.addEventListener('click', () => switchAppMode('match'));
+    document.getElementById('appModePacerBtn').addEventListener('click', () => switchAppMode('pacer'));
     document.getElementById('appModeBridgeBtn').addEventListener('click', () => switchAppMode('bridge'));
     document.getElementById('bridgeStartBtn').addEventListener('click', () => {
       stopTeacherAudio();
@@ -9224,6 +9299,8 @@
       selectedLetter: 'ALL',
       search: '',
       entireChapter: true,
+      rangeFrom: 1,
+      rangeTo: CHAPTER_SLOKAS.length,
       highlight: true,
       speed: 0.75,
     };
@@ -9235,7 +9312,11 @@
         wordCount: document.getElementById('mpTableWordCount'),
         totalCount: document.getElementById('mpTableTotalCount'),
         search: document.getElementById('mpTableSearch'),
-        scopeAll: document.getElementById('mpTableScopeAll'),
+        rangeFrom: document.getElementById('mpTableFromVerse'),
+        rangeTo: document.getElementById('mpTableToVerse'),
+        applyRange: document.getElementById('mpTableApplyRangeBtn'),
+        allVerses: document.getElementById('mpTableAllVersesBtn'),
+        rangeStatus: document.getElementById('mpTableRangeStatus'),
         speedSelect: document.getElementById('mpTableSpeedSelect'),
         stopBtn: document.getElementById('mpTableStopBtn'),
         filters: document.getElementById('mpLetterFilters'),
@@ -9268,13 +9349,11 @@
 
     function collectChapterMahapranaRows() {
       const lang = state.language;
-      const bounds = getActiveRangeBounds();
       const rows = [];
       const letterTotals = {};
       ALL_ITEMS.forEach((item) => {
         if (!mpTableState.entireChapter) {
-          if (item.kind === 'sloka' && (item.number < bounds.start || item.number > bounds.end)) return;
-          if (item.kind !== 'sloka' && !state.rangeIncludeAll) return;
+          if (item.kind !== 'sloka' || item.number < mpTableState.rangeFrom || item.number > mpTableState.rangeTo) return;
         }
         const view = getItemLangView(item);
         const slokaBadge = item.kind === 'opening'
@@ -9449,71 +9528,17 @@
       highlightActiveMpRow(idx);
       const totalReps = Math.max(1, Math.min(20, reps || 1));
       const st = document.getElementById('mpTablePlayStatus');
-
-      try {
-        if (el.teacherAudioEl.readyState === 0) el.teacherAudioEl.load();
-      } catch (_) {}
-
-      const playRep = (repNum) => {
+      if (st) {
+        st.classList.remove('hidden');
+        st.textContent = `Playing: ${row.word} (1/${totalReps})`;
+      }
+      playTeacherSegment(slice.start, slice.end, row.word, totalReps, () => {
         if (myToken !== mpPlayState.runToken) return;
-        const audio = el.teacherAudioEl;
-        audio.playbackRate = mpTableState.speed || 0.75;
-
-        if (st) {
-          st.classList.remove('hidden');
-          st.textContent = `Playing: ${row.word} (${repNum}/${totalReps})`;
-        }
-        audioEngine.playing = true;
-        audioEngine.activeLabel = `${row.word}`;
-        audioEngine.currentRep = repNum;
-        audioEngine.totalReps = totalReps;
-        updateAudioUi();
-
-        const watch = () => {
-          if (myToken !== mpPlayState.runToken) return;
-          const p = audio.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(() => { if (myToken === mpPlayState.runToken) stopMpLoop(); });
-          }
-          const tick = () => {
-            if (myToken !== mpPlayState.runToken) return;
-            if (audio.currentTime >= slice.end - 0.02 || audio.ended) {
-              audio.pause();
-              if (repNum < totalReps) {
-                audioEngine.pauseTimerId = setTimeout(() => playRep(repNum + 1), 360);
-              } else if (typeof onDone === 'function') {
-                onDone();
-              } else {
-                mpPlayState.activeIdx = -1;
-                highlightActiveMpRow(-1);
-                if (st) st.classList.add('hidden');
-              }
-              return;
-            }
-            audioEngine.rafId = requestAnimationFrame(tick);
-          };
-          audioEngine.rafId = requestAnimationFrame(tick);
-        };
-
-        if (Math.abs(audio.currentTime - slice.start) > 0.06) {
-          let started = false;
-          let fallbackId = null;
-          const runOnce = () => {
-            if (started) return;
-            started = true;
-            if (fallbackId) clearTimeout(fallbackId);
-            audio.removeEventListener('seeked', runOnce);
-            watch();
-          };
-          audio.addEventListener('seeked', runOnce, { once: true });
-          fallbackId = setTimeout(runOnce, 450);
-          try { audio.currentTime = slice.start; } catch (_) { runOnce(); }
-        } else {
-          watch();
-        }
-      };
-
-      playRep(1);
+        mpPlayState.activeIdx = -1;
+        highlightActiveMpRow(-1);
+        if (st) st.classList.add('hidden');
+        if (typeof onDone === 'function') onDone();
+      }, mpTableState.speed || 0.75);
     }
 
     function playAllMpRows() {
@@ -9538,6 +9563,13 @@
       if (!mEl.panel) return;
       const lang = state.language;
       const { rows, letterTotals } = collectChapterMahapranaRows();
+      if (mEl.rangeFrom) mEl.rangeFrom.value = String(mpTableState.rangeFrom);
+      if (mEl.rangeTo) mEl.rangeTo.value = String(mpTableState.rangeTo);
+      if (mEl.rangeStatus) {
+        mEl.rangeStatus.textContent = mpTableState.entireChapter
+          ? 'Showing all verses'
+          : `Showing verses ${mpTableState.rangeFrom}–${mpTableState.rangeTo}`;
+      }
 
       // Render filter chips
       const letters = Object.keys(letterTotals).sort((a, b) => letterTotals[b] - letterTotals[a]);
@@ -9611,7 +9643,22 @@
 
         const tdWord = document.createElement('td');
         tdWord.className = 'py-2 px-3 text-base font-semibold text-indigoDeep-900' + (lang === 'te' ? ' telugu-serif' : '');
-        if (mpTableState.highlight) { tdWord.innerHTML = highlightWordMpForce(r.word, lang); } else { tdWord.textContent = r.word; }
+        const wordLabel = document.createElement('span');
+        if (mpTableState.highlight) { wordLabel.innerHTML = highlightWordMpForce(r.word, lang); } else { wordLabel.textContent = r.word; }
+        tdWord.appendChild(wordLabel);
+        if (r.start !== null && r.end !== null) {
+          const wordBtn = document.createElement('button');
+          wordBtn.type = 'button';
+          wordBtn.className = 'ml-2 inline-flex min-h-8 items-center rounded-lg bg-saffron-600 px-2.5 py-1 text-xs font-bold text-white transition hover:bg-saffron-700';
+          wordBtn.textContent = '▶ Word';
+          wordBtn.title = `Play the exact word "${r.word}" in the teacher’s voice`;
+          wordBtn.setAttribute('aria-label', `Play exact word ${r.word} in the teacher’s voice`);
+          wordBtn.addEventListener('click', () => {
+            mpPlayState.playingAll = false;
+            playMpRowWord(r, idx, getMpRepeatCount(), null);
+          });
+          tdWord.appendChild(wordBtn);
+        }
 
         const tdMps = document.createElement('td');
         tdMps.className = 'py-2 px-3 whitespace-nowrap';
@@ -9629,18 +9676,6 @@
         const tdAudio = document.createElement('td');
         tdAudio.className = 'py-2 px-3 text-center whitespace-nowrap';
         if (r.start !== null && r.end !== null) {
-          const wrapBtns = document.createElement('div');
-          wrapBtns.className = 'inline-flex items-center gap-1';
-          const repsNow = getMpRepeatCount();
-          const wBtn = document.createElement('button');
-          wBtn.type = 'button';
-          wBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-saffron-600 text-white hover:bg-saffron-700 transition';
-          wBtn.textContent = repsNow > 1 ? `▶ Word (${repsNow}×)` : '▶ Word';
-          wBtn.title = `Play word "${r.word}" in teacher's voice (${repsNow}×)`;
-          wBtn.addEventListener('click', () => {
-            mpPlayState.playingAll = false;
-            playMpRowWord(r, idx, getMpRepeatCount(), null);
-          });
           const pBtn = document.createElement('button');
           pBtn.type = 'button';
           pBtn.className = 'px-2 py-1 rounded-lg text-[11px] font-bold bg-ivory-100 text-maroon-900 border border-ivory-300 hover:bg-ivory-200 transition';
@@ -9650,9 +9685,7 @@
             stopMpLoop();
             playTeacherSegment(r.start, r.end, `${r.slokaBadge} ${r.lineLabel} (${(mpTableState.speed || 0.75).toFixed(2)}×)`, 1, null, mpTableState.speed || 0.75);
           });
-          wrapBtns.appendChild(wBtn);
-          wrapBtns.appendChild(pBtn);
-          tdAudio.appendChild(wrapBtns);
+          tdAudio.appendChild(pBtn);
         } else {
           tdAudio.textContent = r.lineLabel;
         }
@@ -9677,9 +9710,26 @@
           renderMahapranaTable();
         });
       }
-      if (mEl.scopeAll) {
-        mEl.scopeAll.addEventListener('change', () => {
-          mpTableState.entireChapter = mEl.scopeAll.checked;
+      const applyVerseRange = () => {
+        const from = Number(mEl.rangeFrom.value);
+        const to = Number(mEl.rangeTo.value);
+        if (!Number.isInteger(from) || !Number.isInteger(to) || from < 1 || to > CHAPTER_SLOKAS.length || from > to) {
+          mEl.rangeStatus.textContent = `Enter a verse range from 1 to ${CHAPTER_SLOKAS.length}, with From no greater than To.`;
+          return;
+        }
+        mpTableState.rangeFrom = from;
+        mpTableState.rangeTo = to;
+        mpTableState.entireChapter = false;
+        renderMahapranaTable();
+      };
+      if (mEl.applyRange) mEl.applyRange.addEventListener('click', applyVerseRange);
+      if (mEl.rangeFrom) mEl.rangeFrom.addEventListener('keydown', (event) => { if (event.key === 'Enter') applyVerseRange(); });
+      if (mEl.rangeTo) mEl.rangeTo.addEventListener('keydown', (event) => { if (event.key === 'Enter') applyVerseRange(); });
+      if (mEl.allVerses) {
+        mEl.allVerses.addEventListener('click', () => {
+          mpTableState.entireChapter = true;
+          mpTableState.rangeFrom = 1;
+          mpTableState.rangeTo = CHAPTER_SLOKAS.length;
           renderMahapranaTable();
         });
       }
@@ -10927,6 +10977,243 @@
 
     bindSModes();
 
+  </script>
+  <script>
+    (() => {
+      const startButton = document.getElementById('pacer-start-btn');
+      const stopButton = document.getElementById('pacer-stop-btn');
+      const micBadge = document.getElementById('pacer-mic-badge');
+      const status = document.getElementById('pacer-status');
+      const teleprompter = document.getElementById('pacer-teleprompter');
+      const strikeBadge = document.getElementById('pacer-strike-badge');
+      const strikeLog = document.getElementById('pacer-hesitation-log');
+      const controlIds = ['pacer-from', 'pacer-to', 'pacer-speed', 'pacer-blind-q1', 'pacer-strict-exam', 'langTeBtn', 'langEnBtn'];
+      let isRunning = false;
+      let animId = null;
+      let audioCtx = null;
+      let analyser = null;
+      let micStream = null;
+      let virtualTimeSec = 0;
+      let lastFrameTime = 0;
+      let lastSpokeTime = 0;
+      let strikes = [];
+      let strikeCooldown = false;
+      let activeSegments = [];
+      let originalAudioMuted = false;
+      let hasSavedMuteState = false;
+
+      const SILENCE_THRESHOLD = 14;
+      const MAX_PAUSE_MS = 850;
+
+      function getPacerSegments() {
+        return CHAPTER_SLOKAS.flatMap((sourceVerse) => {
+          const number = sourceVerse.number;
+          const item = ALL_ITEMS.find((entry) => entry.kind === 'sloka' && entry.number === number);
+          const timestamps = PADA_TIMESTAMPS[String(number)];
+          if (!item || !timestamps) return [];
+
+          const speakerInfo = AUDIO_TIMESTAMPS.speakers && AUDIO_TIMESTAMPS.speakers[String(number)];
+          const speakerText = speakerInfo
+            ? (state.language === 'en'
+              ? (speakerInfo.label.includes('అర్జున') ? 'arjuna uvāca' : 'śrī bhagavānuvāca')
+              : speakerInfo.label.trim())
+            : '';
+          const parts = state.language === 'en'
+            ? TEACHER_CHANTING_FLOW[number - 1].slice()
+            : getItemQuarterTexts(item).map((part) => part.trim());
+          if (speakerText && parts[0].startsWith(speakerText)) {
+            parts[0] = parts[0].slice(speakerText.length).trim();
+          }
+
+          return parts.flatMap((text, index) => {
+            const timing = timestamps[`p${index + 1}`];
+            if (!timing || !Number.isFinite(timing[0]) || !Number.isFinite(timing[1]) || timing[1] <= timing[0]) return [];
+            return [{
+              sloka: number,
+              part: index + 1,
+              start: timing[0],
+              end: timing[1],
+              text,
+            }];
+          });
+        }).sort((a, b) => a.start - b.start);
+      }
+
+      function setControlsDisabled(disabled) {
+        controlIds.forEach((id) => { document.getElementById(id).disabled = disabled; });
+        startButton.disabled = disabled;
+        stopButton.disabled = !disabled;
+      }
+
+      function stopPacer(message = '') {
+        isRunning = false;
+        if (animId !== null) cancelAnimationFrame(animId);
+        animId = null;
+        if (micStream) micStream.getTracks().forEach((track) => track.stop());
+        micStream = null;
+        activeSegments = [];
+        analyser = null;
+        if (audioCtx) {
+          audioCtx.close().catch((error) => console.error('Unable to close microphone audio context:', error));
+          audioCtx = null;
+        }
+        if (hasSavedMuteState) {
+          el.teacherAudioEl.muted = originalAudioMuted;
+          hasSavedMuteState = false;
+        }
+        setControlsDisabled(false);
+        micBadge.textContent = 'Mic: Off';
+        micBadge.classList.remove('pacer-mic-active');
+        if (message) status.textContent = message;
+      }
+
+      async function initMicrophone() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error('Microphone access is not available in this browser or page context.');
+        }
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) throw new Error('Web Audio is not available in this browser.');
+
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        audioCtx.createMediaStreamSource(micStream).connect(analyser);
+      }
+
+      function getMicLevel() {
+        if (!analyser) return 0;
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        analyser.getByteFrequencyData(data);
+        return data.reduce((sum, value) => sum + value, 0) / data.length;
+      }
+
+      function logStrike(segment) {
+        strikes.push(segment);
+        strikeBadge.textContent = `Hesitations: ${strikes.length} / 5`;
+
+        const row = document.createElement('li');
+        row.className = 'flex flex-wrap items-center gap-2';
+        const label = document.createElement('span');
+        label.append('Paused at ');
+        const strong = document.createElement('strong');
+        strong.textContent = `Verse ${segment.sloka} • Part ${segment.part}`;
+        label.append(strong);
+
+        const playButton = document.createElement('button');
+        playButton.type = 'button';
+        playButton.className = 'cursor-pointer rounded bg-saffron-100 px-2 py-0.5 text-xs font-semibold text-saffron-700 transition hover:bg-saffron-500 hover:text-white';
+        playButton.textContent = '▶ Hear Teacher';
+        playButton.addEventListener('click', () => window.pacerPlayTeacherSegment(segment.start, segment.end, segment.sloka, segment.part));
+        row.append(label, playButton);
+        strikeLog.appendChild(row);
+
+        if (document.getElementById('pacer-strict-exam').checked && strikes.length >= 5) {
+          stopPacer('Five hesitations reached. Review the flagged transitions before restarting.');
+        }
+      }
+
+      function tick(now) {
+        if (!isRunning) return;
+        const speed = Number(document.getElementById('pacer-speed').value) || 1;
+        virtualTimeSec += ((now - lastFrameTime) / 1000) * speed;
+        lastFrameTime = now;
+
+        const endLimit = activeSegments[activeSegments.length - 1].end;
+        if (virtualTimeSec > endLimit) {
+          stopPacer(`Completed verses ${activeSegments[0].sloka}–${activeSegments[activeSegments.length - 1].sloka} with ${strikes.length} hesitation(s).`);
+          return;
+        }
+
+        let currentSegment = activeSegments.find((segment) => virtualTimeSec >= segment.start && virtualTimeSec <= segment.end);
+        if (!currentSegment) {
+          const nextIndex = activeSegments.findIndex((segment) => virtualTimeSec < segment.start);
+          if (nextIndex > 0) currentSegment = activeSegments[nextIndex - 1];
+        }
+
+        const level = getMicLevel();
+        const isSpeaking = level > SILENCE_THRESHOLD;
+        micBadge.textContent = isSpeaking ? 'Mic: Chanting' : 'Mic: Silent';
+        micBadge.classList.toggle('pacer-mic-active', isSpeaking);
+        if (isSpeaking) {
+          lastSpokeTime = now;
+          strikeCooldown = false;
+        } else if (currentSegment && now - lastSpokeTime > MAX_PAUSE_MS && !strikeCooldown) {
+          logStrike(currentSegment);
+          strikeCooldown = true;
+          if (!isRunning) return;
+        }
+
+        if (currentSegment) {
+          const isHidden = document.getElementById('pacer-blind-q1').checked && currentSegment.part === 1;
+          const words = (isHidden ? ['???', '(Recite', 'Part', '1', 'from', 'memory!)', '???'] : currentSegment.text.split(/\s+/)).filter(Boolean);
+          const progress = (virtualTimeSec - currentSegment.start) / Math.max(0.1, currentSegment.end - currentSegment.start);
+          const activeIndex = Math.min(words.length - 1, Math.max(0, Math.floor(progress * words.length)));
+          const wrapper = document.createElement('div');
+          const heading = document.createElement('div');
+          heading.className = 'mb-1 font-sans text-xs font-bold uppercase tracking-wide text-saffron-700';
+          heading.textContent = `Verse ${currentSegment.sloka} • Part ${currentSegment.part}`;
+          wrapper.appendChild(heading);
+          words.forEach((word, index) => {
+            const span = document.createElement('span');
+            span.className = `pacer-word${index === activeIndex ? ' active' : ''}`;
+            span.textContent = word;
+            wrapper.appendChild(span);
+          });
+          teleprompter.replaceChildren(wrapper);
+        }
+        animId = requestAnimationFrame(tick);
+      }
+
+      window.stopSilentPacer = stopPacer;
+      window.pacerPlayTeacherSegment = (startSec, endSec, sloka, part) => {
+        if (isRunning) stopPacer('Pacer stopped to play the teacher recording.');
+        playTeacherSegment(startSec, endSec, `Verse ${sloka}, part ${part}`, 1);
+      };
+
+      startButton.addEventListener('click', async () => {
+        if (isRunning) return;
+        const fromSloka = Number(document.getElementById('pacer-from').value);
+        const toSloka = Number(document.getElementById('pacer-to').value);
+        if (!Number.isInteger(fromSloka) || !Number.isInteger(toSloka) || fromSloka < 1 || toSloka > CHAPTER_SLOKAS.length || fromSloka > toSloka) {
+          status.textContent = `Choose a whole-number verse range from 1 to ${CHAPTER_SLOKAS.length}, with the first verse no greater than the last.`;
+          return;
+        }
+
+        activeSegments = getPacerSegments().filter((segment) => segment.sloka >= fromSloka && segment.sloka <= toSloka);
+        if (!activeSegments.length) {
+          activeSegments = [];
+          status.textContent = 'No teacher timestamp segments are available in that verse range.';
+          return;
+        }
+
+        setControlsDisabled(true);
+        status.textContent = 'Requesting microphone access…';
+        stopTeacherAudio();
+        originalAudioMuted = el.teacherAudioEl.muted;
+        hasSavedMuteState = true;
+        el.teacherAudioEl.muted = true;
+        try {
+          await initMicrophone();
+          strikes = [];
+          strikeCooldown = false;
+          strikeLog.replaceChildren();
+          strikeBadge.textContent = 'Hesitations: 0 / 5';
+          virtualTimeSec = activeSegments[0].start;
+          lastFrameTime = performance.now();
+          lastSpokeTime = lastFrameTime;
+          isRunning = true;
+          status.textContent = 'Pacing silently. Chant along with the highlighted word.';
+          animId = requestAnimationFrame(tick);
+        } catch (error) {
+          stopPacer(`Could not start the pacer: ${error.message}`);
+        }
+      });
+
+      stopButton.addEventListener('click', () => stopPacer('Stopped.'));
+      window.addEventListener('pagehide', () => stopPacer());
+    })();
   </script>
   <!-- Sticky Mobile Audio Bar (appears while teacher audio plays) -->
   <div id="mobileStickyBar" class="hidden fixed bottom-0 inset-x-0 z-50 bg-maroon-900/95 backdrop-blur text-white px-4 pt-3 pb-3 shadow-2xl border-t border-saffron-500/40 sm:hidden">
