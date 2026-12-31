@@ -6248,6 +6248,7 @@
       verseNum: 1,
       language: null,
       words: [],
+      line1WordCount: 0,
       assemblyPool: [],
       assembledWordIndexes: [],
       blankQuestion: 1,
@@ -6266,15 +6267,17 @@
       return ALL_ITEMS.find((item) => item.kind === 'sloka' && item.number === guidedPracticeState.verseNum);
     }
 
-    function getGuidedPracticeWords(item) {
+    function getGuidedPracticeWordLines(item) {
       const view = getItemLangView(item);
-      return `${view.line1Text || ''} ${view.line2Text || ''}`.trim().split(/\s+/).filter(Boolean);
+      return [view.line1Text || '', view.line2Text || ''].map((line) => line.trim().split(/\s+/).filter(Boolean));
     }
 
     function resetGuidedPractice(item) {
       guidedPracticeState.verseNum = item.number;
       guidedPracticeState.language = state.language;
-      guidedPracticeState.words = getGuidedPracticeWords(item);
+      const [line1Words, line2Words] = getGuidedPracticeWordLines(item);
+      guidedPracticeState.line1WordCount = line1Words.length;
+      guidedPracticeState.words = line1Words.concat(line2Words);
       guidedPracticeState.blankQuestion = 1;
       guidedPracticeState.blankQuizComplete = false;
       guidedPracticeState.assemblyUnlocked = false;
@@ -6363,7 +6366,7 @@
       const missingCount = guidedPracticeState.blankIndexes.length;
       progress.textContent = state.language === 'en'
         ? `Question ${guidedPracticeState.blankQuestion} of ${GUIDED_BLANK_QUESTION_COUNT} • ${missingCount} ${missingCount === 1 ? 'word' : 'words'} hidden`
-        : `ప్రశ్న ${guidedPracticeState.blankQuestion} / ${GUIDED_BLANK_QUESTION_COUNT} • ${missingCount} ${missingCount === 1 ? 'పదం' : 'పదాలు'} దాచబడ్డాయి`;
+        : `ప్రశ్న ${guidedPracticeState.blankQuestion} / ${GUIDED_BLANK_QUESTION_COUNT} • ${missingCount === 1 ? '1 పదం దాచబడింది' : `${missingCount} పదాలు దాచబడ్డాయి`}`;
       nextButton.classList.toggle('hidden', !guidedPracticeState.blankQuestionSolved || guidedPracticeState.blankQuizComplete);
       nextButton.textContent = state.language === 'en' ? 'Next question →' : 'తదుపరి ప్రశ్న →';
       checkButton.disabled = guidedPracticeState.blankQuestionSolved;
@@ -6395,7 +6398,11 @@
         } else {
           verse.appendChild(document.createTextNode(word));
         }
-        if (index < guidedPracticeState.words.length - 1) verse.appendChild(document.createTextNode(' '));
+        if (index + 1 === guidedPracticeState.line1WordCount) {
+          verse.appendChild(document.createElement('br'));
+        } else if (index < guidedPracticeState.words.length - 1) {
+          verse.appendChild(document.createTextNode(' '));
+        }
       });
     }
 
