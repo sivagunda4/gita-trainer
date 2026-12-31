@@ -998,7 +998,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="font-bold text-maroon-900">1. Recall with growing gaps</h3>
-              <p class="text-xs text-indigoDeep-800/75">Five rounds: each round hides one more randomly chosen word from this verse.</p>
+              <p class="text-xs text-indigoDeep-800/75">Five rounds: each round hides one more word. After every correct answer, the teacher recording plays.</p>
             </div>
             <span id="guidedBlankProgress" class="rounded-full bg-saffron-100 px-3 py-1 text-xs font-bold text-maroon-900" aria-live="polite"></span>
           </div>
@@ -3955,6 +3955,7 @@
         const audio = el.teacherAudioEl;
         const rate = (rateOverride !== null && rateOverride > 0) ? rateOverride : (parseFloat(el.rateSlider.value) || 1.0);
         audio.playbackRate = rate;
+        try { audio.pause(); } catch (_) {}
 
         let repFinished = false;
         const finishRep = () => {
@@ -3974,8 +3975,8 @@
 
         const beginWatch = () => {
           if (token !== audioEngine.runToken) return;
-          // Ensure we actually started near safeStart (guards against stale seek)
-          if (audio.currentTime >= safeEnd - 0.05 || audio.currentTime < safeStart - 0.5) {
+          // Confirm the exact segment start immediately before playback.
+          if (Math.abs(audio.currentTime - safeStart) > 0.08) {
             try { audio.currentTime = safeStart; } catch (_) {}
           }
           updatePadaHighlightForTime(safeStart + 0.05, getCurrentItem());
@@ -4025,21 +4026,29 @@
 
         const seekAndStart = () => {
           if (token !== audioEngine.runToken) return;
-          if (Math.abs(audio.currentTime - safeStart) > 0.08) {
-            const onSeeked = () => {
-              if (audioEngine.onSeeked === onSeeked) audioEngine.onSeeked = null;
-              beginWatch();
-            };
-            audioEngine.onSeeked = onSeeked;
-            audio.addEventListener('seeked', onSeeked, { once: true });
-            try {
-              audio.currentTime = safeStart;
-            } catch (_) {
-              audio.removeEventListener('seeked', onSeeked);
-              if (audioEngine.onSeeked === onSeeked) audioEngine.onSeeked = null;
-              beginWatch();
-            }
-          } else {
+          try { audio.pause(); } catch (_) {}
+
+          const startAfterSeek = () => {
+            if (token !== audioEngine.runToken) return;
+            if (audioEngine.onSeeked === onSeeked) audioEngine.onSeeked = null;
+            try { audio.currentTime = safeStart; } catch (_) {}
+            beginWatch();
+          };
+          const onSeeked = () => startAfterSeek();
+
+          if (Math.abs(audio.currentTime - safeStart) <= 0.08) {
+            try { audio.currentTime = safeStart; } catch (_) {}
+            beginWatch();
+            return;
+          }
+
+          audioEngine.onSeeked = onSeeked;
+          audio.addEventListener('seeked', onSeeked, { once: true });
+          try {
+            audio.currentTime = safeStart;
+          } catch (_) {
+            audio.removeEventListener('seeked', onSeeked);
+            if (audioEngine.onSeeked === onSeeked) audioEngine.onSeeked = null;
             beginWatch();
           }
         };
@@ -6267,6 +6276,25 @@
       return ALL_ITEMS.find((item) => item.kind === 'sloka' && item.number === guidedPracticeState.verseNum);
     }
 
+    function getGuidedPracticeTiming() {
+      const item = getGuidedPracticeItem();
+      const timing = item && item.audio
+        ? item.audio
+        : (AUDIO_TIMESTAMPS.slokas && AUDIO_TIMESTAMPS.slokas[String(guidedPracticeState.verseNum)]);
+      if (!timing || !Number.isFinite(timing.l1Start) || !Number.isFinite(timing.l2End) || timing.l2End <= timing.l1Start) {
+        return null;
+      }
+      return timing;
+    }
+
+    function playGuidedPracticeVerse(onComplete = null) {
+      const timing = getGuidedPracticeTiming();
+      if (!timing) return false;
+      const reps = clampRepeat(document.getElementById('guidedRepeatSelect').value);
+      playTeacherSegment(timing.l1Start, timing.l2End, `Śloka ${guidedPracticeState.verseNum}`, reps, onComplete);
+      return true;
+    }
+
     function getGuidedPracticeWordLines(item) {
       const view = getItemLangView(item);
       return [view.line1Text || '', view.line2Text || ''].map((line) => line.trim().split(/\s+/).filter(Boolean));
@@ -6433,28 +6461,52 @@
       guidedPracticeState.blankQuestionSolved = true;
       document.querySelectorAll('#guidedBlankVerse select').forEach((select) => { select.disabled = true; });
       document.getElementById('guidedBlankCheckBtn').disabled = true;
+      nextButton.disabled = false;
+
+      const timing = getGuidedPracticeTiming();
+      const verseFeedback = guidedPracticeState.blankQuestion >= GUIDED_BLANK_QUESTION_COUNT
+        ? (state.language === 'en'
+          ? 'All five rounds complete. The teacher is chanting the verse, then you can assemble it.'
+          : 'ఐదు ప్రశ్నలూ పూర్తయ్యాయి. గురువు శ్లోకాన్ని పాడుతున్నారు; ఆ తర్వాత అమర్చవచ్చు.')
+        : (state.language === 'en'
+          ? `Correct — question ${guidedPracticeState.blankQuestion} complete. The teacher is chanting the verse.`
+          : `సరైనది — ${guidedPracticeState.blankQuestion}వ ప్రశ్న పూర్తయింది. గురువు శ్లోకాన్ని పాడుతున్నారు.`);
+      feedback.textContent = verseFeedback;
+      feedback.className = 'mt-2 min-h-6 text-sm font-semibold text-forest-800';
+
       if (guidedPracticeState.blankQuestion >= GUIDED_BLANK_QUESTION_COUNT) {
-        guidedPracticeState.blankQuizComplete = true;
-        guidedPracticeState.assemblyUnlocked = true;
-        nextButton.classList.add('hidden');
-        feedback.textContent = state.language === 'en'
-          ? 'All five rounds complete. Now assemble the verse; the teacher recording will play when you get it right.'
-          : 'ఐదు ప్రశ్నలూ పూర్తయ్యాయి. ఇప్పుడు శ్లోకాన్ని అమర్చండి; సరిగ్గా అమర్చినప్పుడు గురువు ఆడియో వినిపిస్తుంది.';
-        feedback.className = 'mt-2 min-h-6 text-sm font-semibold text-forest-800';
-        document.getElementById('guidedAssemblyPanel').classList.remove('hidden');
-        document.getElementById('guidedAssemblyPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (timing) {
+          playGuidedPracticeVerse(() => {
+            guidedPracticeState.blankQuizComplete = true;
+            guidedPracticeState.assemblyUnlocked = true;
+            nextButton.classList.add('hidden');
+            feedback.textContent = state.language === 'en'
+              ? 'All five rounds complete. Now assemble the verse; the teacher recording will play when you get it right.'
+              : 'ఐదు ప్రశ్నలూ పూర్తయ్యాయి. ఇప్పుడు శ్లోకాన్ని అమర్చండి; సరిగ్గా అమర్చినప్పుడు గురువు ఆడియో వినిపిస్తుంది.';
+            document.getElementById('guidedAssemblyPanel').classList.remove('hidden');
+            document.getElementById('guidedAssemblyPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        } else {
+          guidedPracticeState.blankQuizComplete = true;
+          guidedPracticeState.assemblyUnlocked = true;
+          nextButton.classList.add('hidden');
+          feedback.textContent = state.language === 'en'
+            ? 'All five rounds complete. Now assemble the verse.'
+            : 'ఐదు ప్రశ్నలూ పూర్తయ్యాయి. ఇప్పుడు శ్లోకాన్ని అమర్చండి.';
+          document.getElementById('guidedAssemblyPanel').classList.remove('hidden');
+        }
         return;
       }
 
       nextButton.classList.remove('hidden');
-      feedback.textContent = state.language === 'en'
-        ? `Correct — question ${guidedPracticeState.blankQuestion} complete. Listen again before the next round if you like.`
-        : `సరైనది — ${guidedPracticeState.blankQuestion}వ ప్రశ్న పూర్తయింది. తదుపరి ప్రశ్నకు ముందు మళ్లీ వినవచ్చు.`;
-      feedback.className = 'mt-2 min-h-6 text-sm font-semibold text-forest-800';
+      if (timing) {
+        playGuidedPracticeVerse();
+      }
     }
 
     function advanceGuidedBlankQuestion() {
       if (!guidedPracticeState.blankQuestionSolved || guidedPracticeState.blankQuizComplete) return;
+      stopTeacherAudio();
       guidedPracticeState.blankQuestion += 1;
       createGuidedBlank();
       renderGuidedBlank();
@@ -6858,10 +6910,7 @@
       renderPracticeMode();
     });
     document.getElementById('guidedListenBtn').addEventListener('click', () => {
-      const timing = AUDIO_TIMESTAMPS.slokas[String(guidedPracticeState.verseNum)];
-      if (!timing) return;
-      const reps = clampRepeat(document.getElementById('guidedRepeatSelect').value);
-      playTeacherSegment(timing.l1Start, timing.l2End, `Verse ${guidedPracticeState.verseNum}`, reps);
+      playGuidedPracticeVerse();
     });
     document.getElementById('guidedStopBtn').addEventListener('click', stopTeacherAudio);
     document.getElementById('guidedAssemblyResetBtn').addEventListener('click', () => {
@@ -6886,11 +6935,7 @@
       feedback.className = `mt-2 min-h-6 text-sm font-semibold ${guidedPracticeState.assemblySolved ? 'text-forest-800' : 'text-rose-800'}`;
       renderGuidedAssembly();
       if (guidedPracticeState.assemblySolved) {
-        const timing = AUDIO_TIMESTAMPS.slokas[String(guidedPracticeState.verseNum)];
-        if (timing) {
-          const reps = clampRepeat(document.getElementById('guidedRepeatSelect').value);
-          playTeacherSegment(timing.l1Start, timing.l2End, `Verse ${guidedPracticeState.verseNum}`, reps);
-        }
+        playGuidedPracticeVerse();
       }
     });
     document.getElementById('guidedBlankCheckBtn').addEventListener('click', checkGuidedBlankQuestion);
