@@ -998,7 +998,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="font-bold text-maroon-900">1. Recall with growing gaps</h3>
-              <p class="text-xs text-indigoDeep-800/75">Five rounds: each round hides one more word. After every correct answer, the teacher recording plays.</p>
+              <p class="text-xs text-indigoDeep-800/75">Each round hides one more word until the whole śloka is hidden. After every correct answer, the teacher recording plays.</p>
             </div>
             <span id="guidedBlankProgress" class="rounded-full bg-saffron-100 px-3 py-1 text-xs font-bold text-maroon-900" aria-live="polite"></span>
           </div>
@@ -1007,6 +1007,7 @@
           <div class="mt-2 flex flex-wrap gap-2">
             <button id="guidedBlankCheckBtn" type="button" class="rounded-lg bg-forest-700 px-3 py-2 text-xs font-bold text-white hover:bg-forest-800">Check answers</button>
             <button id="guidedBlankNextBtn" type="button" class="hidden rounded-lg border border-ivory-300 px-3 py-2 text-xs font-bold text-maroon-900 hover:bg-ivory-50">Next question →</button>
+            <button id="guidedSkipToAssemblyBtn" type="button" class="rounded-lg border border-saffron-500/50 bg-saffron-50 px-3 py-2 text-xs font-bold text-maroon-900 hover:bg-saffron-100">Confident? Skip recall and assemble →</button>
           </div>
         </div>
 
@@ -6270,10 +6271,12 @@
       assemblySolved: false,
     };
 
-    const GUIDED_BLANK_QUESTION_COUNT = 5;
-
     function getGuidedPracticeItem() {
       return ALL_ITEMS.find((item) => item.kind === 'sloka' && item.number === guidedPracticeState.verseNum);
+    }
+
+    function getGuidedBlankQuestionCount() {
+      return guidedPracticeState.words.length;
     }
 
     function getGuidedPracticeTiming() {
@@ -6327,7 +6330,7 @@
         guidedPracticeState.blankIndexes = [];
         return;
       }
-      const blankCount = Math.min(guidedPracticeState.blankQuestion, Math.max(1, words.length - 1));
+      const blankCount = Math.min(guidedPracticeState.blankQuestion, words.length);
       guidedPracticeState.blankIndexes = shuffleArray(words.map((_, index) => index)).slice(0, blankCount).sort((a, b) => a - b);
       guidedPracticeState.blankOptions = {};
       guidedPracticeState.blankSelections = {};
@@ -6387,16 +6390,22 @@
       const progress = document.getElementById('guidedBlankProgress');
       const checkButton = document.getElementById('guidedBlankCheckBtn');
       const nextButton = document.getElementById('guidedBlankNextBtn');
-      if (!verse || !feedback || !progress || !checkButton || !nextButton) return;
+      const skipButton = document.getElementById('guidedSkipToAssemblyBtn');
+      if (!verse || !feedback || !progress || !checkButton || !nextButton || !skipButton) return;
       verse.replaceChildren();
       feedback.textContent = '';
       const blankSet = new Set(guidedPracticeState.blankIndexes);
       const missingCount = guidedPracticeState.blankIndexes.length;
+      const questionCount = getGuidedBlankQuestionCount();
       progress.textContent = state.language === 'en'
-        ? `Question ${guidedPracticeState.blankQuestion} of ${GUIDED_BLANK_QUESTION_COUNT} • ${missingCount} ${missingCount === 1 ? 'word' : 'words'} hidden`
-        : `ప్రశ్న ${guidedPracticeState.blankQuestion} / ${GUIDED_BLANK_QUESTION_COUNT} • ${missingCount === 1 ? '1 పదం దాచబడింది' : `${missingCount} పదాలు దాచబడ్డాయి`}`;
-      nextButton.classList.toggle('hidden', !guidedPracticeState.blankQuestionSolved || guidedPracticeState.blankQuizComplete);
+        ? `Question ${guidedPracticeState.blankQuestion} of ${questionCount} • ${missingCount} ${missingCount === 1 ? 'word' : 'words'} hidden`
+        : `ప్రశ్న ${guidedPracticeState.blankQuestion} / ${questionCount} • ${missingCount === 1 ? '1 పదం దాచబడింది' : `${missingCount} పదాలు దాచబడ్డాయి`}`;
+      nextButton.classList.toggle('hidden', !guidedPracticeState.blankQuestionSolved || guidedPracticeState.blankQuizComplete || guidedPracticeState.blankQuestion >= questionCount);
       nextButton.textContent = state.language === 'en' ? 'Next question →' : 'తదుపరి ప్రశ్న →';
+      skipButton.classList.toggle('hidden', guidedPracticeState.blankQuizComplete || guidedPracticeState.blankQuestion >= questionCount);
+      skipButton.textContent = state.language === 'en'
+        ? 'Confident? Skip recall and assemble →'
+        : 'నమ్మకంగా ఉందా? జ్ఞాపక సాధనను దాటి అమర్చండి →';
       checkButton.disabled = guidedPracticeState.blankQuestionSolved;
       checkButton.textContent = state.language === 'en' ? 'Check answers' : 'సమాధానాలు తనిఖీ చేయండి';
       guidedPracticeState.words.forEach((word, index) => {
@@ -6464,35 +6473,35 @@
       nextButton.disabled = false;
 
       const timing = getGuidedPracticeTiming();
-      const verseFeedback = guidedPracticeState.blankQuestion >= GUIDED_BLANK_QUESTION_COUNT
+      const questionCount = getGuidedBlankQuestionCount();
+      const verseFeedback = guidedPracticeState.blankQuestion >= questionCount
         ? (state.language === 'en'
-          ? 'All five rounds complete. The teacher is chanting the verse, then you can assemble it.'
-          : 'ఐదు ప్రశ్నలూ పూర్తయ్యాయి. గురువు శ్లోకాన్ని పాడుతున్నారు; ఆ తర్వాత అమర్చవచ్చు.')
+          ? `All ${questionCount} rounds complete. The teacher is chanting the verse, then you can assemble it.`
+          : `మొత్తం ${questionCount} ప్రశ్నలూ పూర్తయ్యాయి. గురువు శ్లోకాన్ని పాడుతున్నారు; ఆ తర్వాత అమర్చవచ్చు.`)
         : (state.language === 'en'
           ? `Correct — question ${guidedPracticeState.blankQuestion} complete. The teacher is chanting the verse.`
           : `సరైనది — ${guidedPracticeState.blankQuestion}వ ప్రశ్న పూర్తయింది. గురువు శ్లోకాన్ని పాడుతున్నారు.`);
       feedback.textContent = verseFeedback;
       feedback.className = 'mt-2 min-h-6 text-sm font-semibold text-forest-800';
 
-      if (guidedPracticeState.blankQuestion >= GUIDED_BLANK_QUESTION_COUNT) {
+      if (guidedPracticeState.blankQuestion >= questionCount) {
+        nextButton.classList.add('hidden');
         if (timing) {
           playGuidedPracticeVerse(() => {
             guidedPracticeState.blankQuizComplete = true;
             guidedPracticeState.assemblyUnlocked = true;
-            nextButton.classList.add('hidden');
             feedback.textContent = state.language === 'en'
-              ? 'All five rounds complete. Now assemble the verse; the teacher recording will play when you get it right.'
-              : 'ఐదు ప్రశ్నలూ పూర్తయ్యాయి. ఇప్పుడు శ్లోకాన్ని అమర్చండి; సరిగ్గా అమర్చినప్పుడు గురువు ఆడియో వినిపిస్తుంది.';
+              ? `All ${questionCount} rounds complete. Now assemble the verse; the teacher recording will play when you get it right.`
+              : `మొత్తం ${questionCount} ప్రశ్నలూ పూర్తయ్యాయి. ఇప్పుడు శ్లోకాన్ని అమర్చండి; సరిగ్గా అమర్చినప్పుడు గురువు ఆడియో వినిపిస్తుంది.`;
             document.getElementById('guidedAssemblyPanel').classList.remove('hidden');
             document.getElementById('guidedAssemblyPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
           });
         } else {
           guidedPracticeState.blankQuizComplete = true;
           guidedPracticeState.assemblyUnlocked = true;
-          nextButton.classList.add('hidden');
           feedback.textContent = state.language === 'en'
-            ? 'All five rounds complete. Now assemble the verse.'
-            : 'ఐదు ప్రశ్నలూ పూర్తయ్యాయి. ఇప్పుడు శ్లోకాన్ని అమర్చండి.';
+            ? `All ${questionCount} rounds complete. Now assemble the verse.`
+            : `మొత్తం ${questionCount} ప్రశ్నలూ పూర్తయ్యాయి. ఇప్పుడు శ్లోకాన్ని అమర్చండి.`;
           document.getElementById('guidedAssemblyPanel').classList.remove('hidden');
         }
         return;
@@ -6510,6 +6519,25 @@
       guidedPracticeState.blankQuestion += 1;
       createGuidedBlank();
       renderGuidedBlank();
+    }
+
+    function skipGuidedRecall() {
+      if (guidedPracticeState.blankQuizComplete) return;
+      stopTeacherAudio();
+      guidedPracticeState.blankQuizComplete = true;
+      guidedPracticeState.assemblyUnlocked = true;
+      document.querySelectorAll('#guidedBlankVerse select').forEach((select) => { select.disabled = true; });
+      document.getElementById('guidedBlankCheckBtn').disabled = true;
+      document.getElementById('guidedBlankNextBtn').classList.add('hidden');
+      document.getElementById('guidedSkipToAssemblyBtn').classList.add('hidden');
+      const feedback = document.getElementById('guidedBlankFeedback');
+      feedback.textContent = state.language === 'en'
+        ? 'Recall skipped. You can assemble the verse now.'
+        : 'జ్ఞాపక సాధనను దాటారు. ఇప్పుడు శ్లోకాన్ని అమర్చవచ్చు.';
+      feedback.className = 'mt-2 min-h-6 text-sm font-semibold text-forest-800';
+      const assemblyPanel = document.getElementById('guidedAssemblyPanel');
+      assemblyPanel.classList.remove('hidden');
+      assemblyPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function renderGuidedMeanings() {
@@ -6940,6 +6968,7 @@
     });
     document.getElementById('guidedBlankCheckBtn').addEventListener('click', checkGuidedBlankQuestion);
     document.getElementById('guidedBlankNextBtn').addEventListener('click', advanceGuidedBlankQuestion);
+    document.getElementById('guidedSkipToAssemblyBtn').addEventListener('click', skipGuidedRecall);
     document.getElementById('guidedReferenceDetails').addEventListener('toggle', (event) => {
       if (event.target.open) renderGuidedMeanings();
     });
