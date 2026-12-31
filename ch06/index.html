@@ -188,6 +188,7 @@
         <button id="appModeMistakeBtn" type="button" data-app-mode="mistake" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🔎</span><span>Find a Mistake</span></button>
         <button id="appModeMultiFillBtn" type="button" data-app-mode="multifill" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🧺</span><span>Fill Several Verses</span></button>
         <button id="appModeBridgeBtn" type="button" data-app-mode="bridge" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🔗</span><span>Connect Verses</span></button>
+        <button id="appModePracticeBtn" type="button" data-app-mode="practice" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🌱</span><span>Practice Mode</span></button>
         <button id="appModeMpTableBtn" type="button" data-app-mode="mpTable" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
           <span>🔤</span><span>Sound Guide</span>
         </button>
@@ -951,6 +952,77 @@
         <div id="bridgeAnchor" class="rounded-xl p-4 bg-white border-2 border-maroon-800/20"><div id="bridgeAnchorLabel" class="mb-1 text-xs font-bold uppercase tracking-wider text-saffron-700"></div><p id="bridgeAnchorText" class="telugu-serif text-lg sm:text-xl font-semibold text-maroon-900"></p></div>
         <div id="bridgeChoices" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
         <p id="bridgeFeedback" aria-live="polite" class="min-h-6 text-sm font-semibold"></p>
+      </section>
+
+      <section id="practiceModePanel" class="hidden space-y-5">
+        <div class="rounded-2xl border border-saffron-500/30 bg-gradient-to-r from-saffron-50 to-ivory-100 p-4">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-maroon-900">Practice one verse</h2>
+              <p class="mt-1 text-sm text-indigoDeep-800/80">Listen, build the verse, then recall a missing word. Your progress resets when you choose another verse.</p>
+            </div>
+            <label for="guidedVerseSelect" class="flex items-center gap-2 text-sm font-semibold text-maroon-900">
+              <span>Verse</span>
+              <select id="guidedVerseSelect" class="min-h-[40px] rounded-xl border border-ivory-300 bg-white px-3 font-bold text-maroon-900"></select>
+            </label>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <label for="guidedRepeatSelect" class="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-ivory-300 bg-white px-3 text-xs font-semibold text-maroon-900">
+              <span>Teacher repeats</span>
+              <select id="guidedRepeatSelect" class="bg-transparent font-bold focus:outline-none" aria-label="Teacher audio repetitions">
+                <option value="1">1×</option><option value="2">2×</option><option value="3" selected>3×</option><option value="5">5×</option><option value="10">10×</option>
+              </select>
+            </label>
+            <button id="guidedListenBtn" type="button" class="min-h-[40px] rounded-xl bg-saffron-600 px-4 text-sm font-bold text-white hover:bg-saffron-700">▶ Listen to verse</button>
+            <button id="guidedStopBtn" type="button" class="min-h-[40px] rounded-xl border border-ivory-300 bg-white px-4 text-sm font-bold text-maroon-900 hover:bg-ivory-50">■ Stop</button>
+          </div>
+        </div>
+
+        <details id="guidedReferenceDetails" class="rounded-2xl border border-ivory-300 bg-white p-4">
+          <summary class="cursor-pointer font-bold text-maroon-900">Show verse and word-by-word meanings</summary>
+          <p id="guidedVerseText" class="mt-3 rounded-xl border border-ivory-300 bg-ivory-50 p-3 text-base font-semibold leading-relaxed text-maroon-900 telugu-serif"></p>
+          <div class="mt-3 rounded-xl border border-forest-700/20 bg-forest-50 p-3">
+            <h3 id="guidedThemeLabel" class="text-xs font-bold uppercase tracking-wide text-forest-800">Short summary</h3>
+            <p id="guidedThemeText" class="mt-1 text-sm font-medium leading-relaxed text-indigoDeep-900"></p>
+          </div>
+          <p class="mt-3 text-xs text-indigoDeep-800/75">Tap ▶ to hear a word in the teacher’s voice.</p>
+          <div class="mt-2 overflow-x-auto">
+            <table class="w-full min-w-[360px] text-left text-sm">
+              <thead><tr class="border-b border-ivory-300 text-xs uppercase tracking-wide text-maroon-800"><th class="px-2 py-2">Word</th><th class="px-2 py-2">Meaning</th></tr></thead>
+              <tbody id="guidedMeaningRows"></tbody>
+            </table>
+          </div>
+        </details>
+
+        <div class="rounded-2xl border border-ivory-300 bg-white p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-maroon-900">1. Assemble the verse</h3>
+              <p class="text-xs text-indigoDeep-800/75">Tap words in order. Tap a placed word to undo from that point.</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="guidedAssemblyResetBtn" type="button" class="rounded-lg border border-ivory-300 px-3 py-2 text-xs font-bold text-maroon-900 hover:bg-ivory-50">↺ Restart</button>
+              <button id="guidedAssemblyCheckBtn" type="button" class="rounded-lg bg-forest-700 px-3 py-2 text-xs font-bold text-white hover:bg-forest-800">Check</button>
+            </div>
+          </div>
+          <div id="guidedAssemblyAnswer" class="mt-3 flex min-h-12 flex-wrap gap-2 rounded-xl border border-dashed border-ivory-300 bg-ivory-50 p-2" aria-label="Assembled verse words"></div>
+          <div id="guidedAssemblyBank" class="mt-2 flex flex-wrap gap-2" aria-label="Available verse words"></div>
+          <p id="guidedAssemblyFeedback" class="mt-2 min-h-6 text-sm font-semibold" aria-live="polite"></p>
+        </div>
+
+        <div class="rounded-2xl border border-ivory-300 bg-white p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-maroon-900">2. Recall a missing word</h3>
+              <p class="text-xs text-indigoDeep-800/75">Choose the word that completes the verse. Continue for another blank when ready.</p>
+            </div>
+            <button id="guidedNewBlankBtn" type="button" class="rounded-lg border border-ivory-300 px-3 py-2 text-xs font-bold text-maroon-900 hover:bg-ivory-50">New blank</button>
+          </div>
+          <p id="guidedBlankVerse" class="mt-3 rounded-xl bg-ivory-50 p-3 text-base font-semibold leading-relaxed text-maroon-900 telugu-serif"></p>
+          <div id="guidedBlankChoices" class="mt-2 flex flex-wrap gap-2"></div>
+          <p id="guidedBlankFeedback" class="mt-2 min-h-6 text-sm font-semibold" aria-live="polite"></p>
+        </div>
+
       </section>
     
       <!-- ================= MULTI-SLOKA ASSEMBLER MODE ================= -->
@@ -6169,6 +6241,191 @@
       next.textContent = bridgeState.finished ? 'Session Complete' : 'Next Bridge';
     }
 
+    const guidedPracticeState = {
+      verseNum: 1,
+      language: null,
+      words: [],
+      assemblyPool: [],
+      assembledWordIndexes: [],
+      blankIndex: null,
+      seenBlankIndexes: new Set(),
+      blankAnswered: false,
+      assemblySolved: false,
+    };
+
+    function getGuidedPracticeItem() {
+      return ALL_ITEMS.find((item) => item.kind === 'sloka' && item.number === guidedPracticeState.verseNum);
+    }
+
+    function getGuidedPracticeWords(item) {
+      const view = getItemLangView(item);
+      return `${view.line1Text || ''} ${view.line2Text || ''}`.trim().split(/\s+/).filter(Boolean);
+    }
+
+    function resetGuidedPractice(item) {
+      guidedPracticeState.verseNum = item.number;
+      guidedPracticeState.language = state.language;
+      guidedPracticeState.words = getGuidedPracticeWords(item);
+      guidedPracticeState.assemblyPool = shuffleArray(guidedPracticeState.words.map((_, index) => index));
+      guidedPracticeState.assembledWordIndexes = [];
+      guidedPracticeState.seenBlankIndexes = new Set();
+      guidedPracticeState.assemblySolved = false;
+      guidedPracticeState.blankAnswered = false;
+      const assemblyFeedback = document.getElementById('guidedAssemblyFeedback');
+      if (assemblyFeedback) assemblyFeedback.textContent = '';
+      createGuidedBlank();
+    }
+
+    function createGuidedBlank() {
+      const words = guidedPracticeState.words;
+      if (!words.length) {
+        guidedPracticeState.blankIndex = null;
+        return;
+      }
+      if (guidedPracticeState.seenBlankIndexes.size >= words.length) {
+        guidedPracticeState.seenBlankIndexes.clear();
+      }
+      const available = words.map((_, index) => index).filter((index) => !guidedPracticeState.seenBlankIndexes.has(index));
+      const index = available[Math.floor(Math.random() * available.length)];
+      guidedPracticeState.blankIndex = index;
+      guidedPracticeState.seenBlankIndexes.add(index);
+      guidedPracticeState.blankAnswered = false;
+    }
+
+    function renderGuidedAssembly() {
+      const answer = document.getElementById('guidedAssemblyAnswer');
+      const bank = document.getElementById('guidedAssemblyBank');
+      const feedback = document.getElementById('guidedAssemblyFeedback');
+      if (!answer || !bank || !feedback) return;
+      answer.replaceChildren();
+      bank.replaceChildren();
+      guidedPracticeState.assembledWordIndexes.forEach((wordIndex, position) => {
+        const placed = document.createElement('button');
+        placed.type = 'button';
+        placed.textContent = guidedPracticeState.words[wordIndex];
+        placed.setAttribute('aria-label', `Undo from word ${position + 1}: ${guidedPracticeState.words[wordIndex]}`);
+        placed.className = 'rounded-lg border border-saffron-500/50 bg-saffron-100 px-3 py-2 text-sm font-semibold text-maroon-900';
+        placed.disabled = guidedPracticeState.assemblySolved;
+        placed.addEventListener('click', () => {
+          guidedPracticeState.assembledWordIndexes = guidedPracticeState.assembledWordIndexes.slice(0, position);
+          guidedPracticeState.assemblySolved = false;
+          feedback.textContent = '';
+          renderGuidedAssembly();
+        });
+        answer.appendChild(placed);
+      });
+
+      guidedPracticeState.assemblyPool.forEach((wordIndex) => {
+        if (guidedPracticeState.assembledWordIndexes.includes(wordIndex)) return;
+        const word = document.createElement('button');
+        word.type = 'button';
+        word.textContent = guidedPracticeState.words[wordIndex];
+        word.className = 'rounded-lg border border-ivory-300 bg-white px-3 py-2 text-sm font-semibold text-maroon-900 hover:border-saffron-500';
+        word.disabled = guidedPracticeState.assemblySolved;
+        word.addEventListener('click', () => {
+          if (guidedPracticeState.assemblySolved) return;
+          guidedPracticeState.assembledWordIndexes.push(wordIndex);
+          feedback.textContent = '';
+          renderGuidedAssembly();
+        });
+        bank.appendChild(word);
+      });
+    }
+
+    function renderGuidedBlank() {
+      const verse = document.getElementById('guidedBlankVerse');
+      const choices = document.getElementById('guidedBlankChoices');
+      const feedback = document.getElementById('guidedBlankFeedback');
+      if (!verse || !choices || !feedback) return;
+      choices.replaceChildren();
+      feedback.textContent = '';
+      const blankIndex = guidedPracticeState.blankIndex;
+      if (!Number.isInteger(blankIndex)) {
+        verse.textContent = '';
+        return;
+      }
+      const blankLabel = state.language === 'en' ? '________' : '＿＿＿＿';
+      verse.textContent = guidedPracticeState.words.map((word, index) => index === blankIndex ? blankLabel : word).join(' ');
+      const answer = guidedPracticeState.words[blankIndex];
+      const distractors = Array.from(new Set(guidedPracticeState.words.filter((word) => word !== answer)));
+      const options = shuffleArray([answer, ...shuffleArray(distractors).slice(0, 3)]);
+      options.forEach((option) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = option;
+        button.className = 'rounded-lg border border-ivory-300 bg-white px-3 py-2 text-sm font-semibold text-maroon-900 hover:border-saffron-500';
+        button.disabled = guidedPracticeState.blankAnswered;
+        button.addEventListener('click', () => {
+          if (guidedPracticeState.blankAnswered) return;
+          guidedPracticeState.blankAnswered = true;
+          const correct = option === answer;
+          renderGuidedBlank();
+          feedback.textContent = correct
+            ? (state.language === 'en' ? 'Correct — say the complete verse aloud, then try another blank.' : 'సరైన సమాధానం — పూర్తి శ్లోకాన్ని పలికి, తర్వాత మరో ఖాళీని ప్రయత్నించండి.')
+            : (state.language === 'en' ? `Not quite. The word is “${answer}”.` : `కాదు. సరైన పదం “${answer}”.`);
+          feedback.className = `mt-2 min-h-6 text-sm font-semibold ${correct ? 'text-forest-800' : 'text-rose-800'}`;
+        });
+        choices.appendChild(button);
+      });
+    }
+
+    function renderGuidedMeanings() {
+      const tbody = document.getElementById('guidedMeaningRows');
+      if (!tbody) return;
+      const entries = PRATIPADARTHA_DATA[String(guidedPracticeState.verseNum)] || [];
+      tbody.replaceChildren();
+      entries.forEach((row, rowIndex) => {
+        const [wordTe, wordEn, meaningTe, meaningEn] = row;
+        const word = state.language === 'en' ? wordEn : wordTe;
+        const tr = document.createElement('tr');
+        tr.className = 'border-b border-ivory-200';
+        const wordCell = document.createElement('td');
+        wordCell.className = `px-2 py-2 font-semibold text-maroon-900 ${state.language === 'en' ? '' : 'telugu-serif'}`;
+        const play = document.createElement('button');
+        play.type = 'button';
+        play.textContent = '▶';
+        play.className = 'mr-2 inline-flex h-7 w-7 items-center justify-center rounded-full border border-saffron-500/40 bg-saffron-100 text-xs';
+        play.setAttribute('aria-label', `Play teacher pronunciation for ${word}`);
+        play.addEventListener('click', () => playSinglePratipadWordInTeacherVoice(guidedPracticeState.verseNum, rowIndex, word, entries.length));
+        wordCell.append(play, document.createTextNode(word));
+        const meaningCell = document.createElement('td');
+        meaningCell.className = 'px-2 py-2 text-indigoDeep-900';
+        meaningCell.textContent = state.language === 'en' ? meaningEn : meaningTe;
+        tr.append(wordCell, meaningCell);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderPracticeMode() {
+      const select = document.getElementById('guidedVerseSelect');
+      if (!select) return;
+      if (!select.options.length) {
+        CHAPTER_SLOKAS.forEach(({ number }) => {
+          const option = document.createElement('option');
+          option.value = String(number);
+          option.textContent = `Verse ${number}`;
+          select.appendChild(option);
+        });
+      }
+      select.value = String(guidedPracticeState.verseNum);
+      const item = getGuidedPracticeItem();
+      if (!item) return;
+      if (guidedPracticeState.language !== state.language || !guidedPracticeState.words.length) resetGuidedPractice(item);
+      const view = getItemLangView(item);
+      const verseText = document.getElementById('guidedVerseText');
+      if (verseText) {
+        verseText.textContent = view.fullText || `${view.line1Text || ''} ${view.line2Text || ''}`;
+        verseText.classList.toggle('telugu-serif', state.language !== 'en');
+      }
+      const themeLabel = document.getElementById('guidedThemeLabel');
+      if (themeLabel) themeLabel.textContent = state.language === 'en' ? 'Short summary' : 'సంక్షిప్త సారాంశం';
+      const themeText = document.getElementById('guidedThemeText');
+      if (themeText) themeText.textContent = view.theme || '';
+      renderGuidedAssembly();
+      renderGuidedBlank();
+      renderGuidedMeanings();
+    }
+
     function renderAppModeTabs() {
       const m = state.appMode;
       const setBtn = (btn, active) => {
@@ -6233,12 +6490,16 @@
       if (bridgeBtn) setBtn(bridgeBtn, m === 'bridge');
       const bridgePanel = document.getElementById('bridgeModePanel');
       if (bridgePanel) bridgePanel.classList.toggle('hidden', m !== 'bridge');
+      const practiceBtn = document.getElementById('appModePracticeBtn');
+      if (practiceBtn) setBtn(practiceBtn, m === 'practice');
+      const practicePanel = document.getElementById('practiceModePanel');
+      if (practicePanel) practicePanel.classList.toggle('hidden', m !== 'practice');
 
       el.learningModePanel.classList.toggle('hidden', m !== 'learn');
       el.assemblerModePanel.classList.add('hidden');
       el.matchModePanel.classList.toggle('hidden', m !== 'match');
       el.bankModeToggleGroup.classList.add('hidden');
-      const hideSingleChrome = (m === 'assemble' || m === 'match' || m === 'multi' || m === 'quiz' || m === 'fill' || m === 'missing' || m === 'mistake' || m === 'multifill' || m === 'bridge' || m === 'mpTable' || m === 'mpTest' || m === 'sTable' || m === 'sTest' || m === 'pacer');
+      const hideSingleChrome = (m === 'assemble' || m === 'match' || m === 'multi' || m === 'quiz' || m === 'fill' || m === 'missing' || m === 'mistake' || m === 'multifill' || m === 'bridge' || m === 'practice' || m === 'mpTable' || m === 'mpTest' || m === 'sTable' || m === 'sTest' || m === 'pacer');
       el.singleItemNavBar.classList.toggle('hidden', (hideSingleChrome) || m === 'mpTable');
       el.mahapranaHeaderBadge.classList.toggle('hidden', (hideSingleChrome) || m === 'mpTable');
       const audioSection = document.querySelector('section[aria-label="Teacher recording audio controls"]');
@@ -6264,6 +6525,8 @@
         document.getElementById('multiModePanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else if (nextMode === 'pacer') {
         document.getElementById('silent-pacer-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (nextMode === 'practice') {
+        document.getElementById('practiceModePanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
 
@@ -6279,6 +6542,8 @@
       if (state.appMode === 'pratipad') state.appMode = 'learn';
       if (state.appMode === 'learn') {
         renderLearningMode(curItem);
+      } else if (state.appMode === 'practice') {
+        renderPracticeMode();
       } else if (state.appMode === 'assemble') {
         renderMultiMode();
       } else if (state.appMode === 'match') {
@@ -6488,6 +6753,56 @@
     el.appModeLearnBtn.addEventListener('click', () => switchAppMode('learn'));
     el.appModeAssembleBtn.addEventListener('click', () => switchAppMode('assemble'));
     el.appModeMatchBtn.addEventListener('click', () => switchAppMode('match'));
+    document.getElementById('appModePracticeBtn').addEventListener('click', () => switchAppMode('practice'));
+    document.getElementById('guidedVerseSelect').addEventListener('change', (event) => {
+      const verseNum = Number(event.target.value);
+      const item = ALL_ITEMS.find((entry) => entry.kind === 'sloka' && entry.number === verseNum);
+      if (!item) return;
+      stopTeacherAudio();
+      guidedPracticeState.verseNum = verseNum;
+      resetGuidedPractice(item);
+      document.getElementById('guidedReferenceDetails').open = false;
+      document.getElementById('guidedAssemblyFeedback').textContent = '';
+      renderPracticeMode();
+    });
+    document.getElementById('guidedListenBtn').addEventListener('click', () => {
+      const timing = AUDIO_TIMESTAMPS.slokas[String(guidedPracticeState.verseNum)];
+      if (!timing) return;
+      const reps = clampRepeat(document.getElementById('guidedRepeatSelect').value);
+      playTeacherSegment(timing.l1Start, timing.l2End, `Verse ${guidedPracticeState.verseNum}`, reps);
+    });
+    document.getElementById('guidedStopBtn').addEventListener('click', stopTeacherAudio);
+    document.getElementById('guidedAssemblyResetBtn').addEventListener('click', () => {
+      const item = getGuidedPracticeItem();
+      if (!item) return;
+      resetGuidedPractice(item);
+      document.getElementById('guidedAssemblyFeedback').textContent = '';
+      renderPracticeMode();
+    });
+    document.getElementById('guidedAssemblyCheckBtn').addEventListener('click', () => {
+      const feedback = document.getElementById('guidedAssemblyFeedback');
+      const placed = guidedPracticeState.assembledWordIndexes;
+      if (placed.length !== guidedPracticeState.words.length) {
+        feedback.textContent = state.language === 'en'
+          ? `Place all ${guidedPracticeState.words.length} words before checking.`
+          : `తనిఖీ చేయడానికి ముందుగా మొత్తం ${guidedPracticeState.words.length} పదాలను అమర్చండి.`;
+        feedback.className = 'mt-2 min-h-6 text-sm font-semibold text-saffron-800';
+        return;
+      }
+      guidedPracticeState.assemblySolved = placed.every((wordIndex, position) => guidedPracticeState.words[wordIndex] === guidedPracticeState.words[position]);
+      feedback.textContent = guidedPracticeState.assemblySolved
+        ? (state.language === 'en' ? 'Correct — verse assembled in order!' : 'సరైనది — శ్లోకాన్ని క్రమంగా అమర్చారు!')
+        : (state.language === 'en' ? 'Some words are out of order. Tap a placed word to undo from there.' : 'కొన్ని పదాలు క్రమంలో లేవు. ఆ స్థానం నుంచి సరిచేయడానికి అమర్చిన పదాన్ని నొక్కండి.');
+      feedback.className = `mt-2 min-h-6 text-sm font-semibold ${guidedPracticeState.assemblySolved ? 'text-forest-800' : 'text-rose-800'}`;
+      renderGuidedAssembly();
+    });
+    document.getElementById('guidedNewBlankBtn').addEventListener('click', () => {
+      createGuidedBlank();
+      renderGuidedBlank();
+    });
+    document.getElementById('guidedReferenceDetails').addEventListener('toggle', (event) => {
+      if (event.target.open) renderGuidedMeanings();
+    });
     document.getElementById('appModePacerBtn').addEventListener('click', () => switchAppMode('pacer'));
     document.getElementById('appModeBridgeBtn').addEventListener('click', () => switchAppMode('bridge'));
     document.getElementById('bridgeStartBtn').addEventListener('click', () => {
