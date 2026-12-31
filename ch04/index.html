@@ -6480,8 +6480,12 @@
           } else if (multiState.manualNums.size < multiState.count) {
             multiState.manualNums.add(number);
             mEl.selectionFeedback.classList.add('hidden');
+          } else if (multiState.count === 1) {
+            multiState.manualNums.clear();
+            multiState.manualNums.add(number);
+            mEl.selectionFeedback.classList.add('hidden');
           } else {
-            mEl.selectionFeedback.textContent = `Choose up to ${multiState.count} verses.`;
+            mEl.selectionFeedback.textContent = `Deselect a verse first to choose a different one. Select up to ${multiState.count} verses.`;
             mEl.selectionFeedback.classList.remove('hidden');
             return;
           }
@@ -6895,6 +6899,9 @@
       document.querySelectorAll('.multi-count-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           multiState.count = parseInt(btn.getAttribute('data-multi-count'), 10) || 1;
+          if (multiState.manualNums.size > multiState.count) {
+            multiState.manualNums = new Set(Array.from(multiState.manualNums).sort((a, b) => a - b).slice(0, multiState.count));
+          }
           if (multiState.selectionMode === 'random') loadMultiRandom();
           else if (multiState.selectionMode === 'consecutive') loadMultiConsecutive(multiState.startNum);
           else renderMultiMode();

@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#55141f" />
   <title>Bhagavad Gita Chapter 6 — Verse Practice</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/meyda@5.6.3/dist/web/meyda.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -1323,7 +1324,7 @@
         <span id="pacer-strike-badge" class="rounded-full bg-maroon-700 px-3 py-1 text-sm font-bold text-white" aria-live="polite">Hesitations: 0 / 5</span>
       </div>
       <p class="mb-4 text-sm text-indigoDeep-800">
-        Chant along with the moving highlight while the teacher’s audio is muted. Your microphone flags pauses longer than 0.85 seconds. Microphone audio is analyzed in your browser and is not recorded.
+        Chant along with the moving highlight while the teacher’s audio is muted. Silent Pacer checks for pauses in your browser without saving microphone audio. The comparison tool below records only when you choose to record.
       </p>
 
       <div class="mb-4 flex flex-wrap items-center gap-4 rounded-xl border border-ivory-200 bg-ivory-100 p-3 text-sm">
@@ -1357,6 +1358,23 @@
       <div id="pacer-teleprompter" class="min-h-[120px] rounded-xl border border-ivory-300 bg-white p-5 text-2xl leading-relaxed text-indigoDeep-900 font-teluguSerif" aria-live="off">
         <span class="font-sans text-base text-indigoDeep-800">Click <strong>Start Silent Pacer</strong> and allow microphone access to begin.</span>
       </div>
+
+      <section class="mt-5 rounded-xl border border-ivory-300 bg-white p-4" aria-labelledby="pronunciation-check-title">
+        <h3 id="pronunciation-check-title" class="text-lg font-bold text-maroon-800">Check your pronunciation</h3>
+        <p class="mt-1 text-sm text-indigoDeep-800">
+          Record one verse to see which words sound most different from the teacher. Word timings are estimated, so these are words to review—not a diagnosis of the exact sound. Your voice, microphone, and background noise can affect the result. Your recording stays in this browser and is cleared when you leave the page.
+        </p>
+        <div class="mt-3 flex flex-wrap items-end gap-2">
+          <label for="pronunciation-verse" class="text-sm font-semibold text-maroon-900">Verse</label>
+          <input id="pronunciation-verse" type="number" min="1" max="47" value="1" class="w-16 rounded border border-ivory-300 px-2 py-1.5 text-center" aria-label="Verse to compare">
+          <button id="pronunciation-record-btn" type="button" class="rounded-lg bg-saffron-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-saffron-700">● Record your verse</button>
+          <button id="pronunciation-stop-btn" type="button" disabled class="rounded-lg bg-ivory-200 px-3 py-2 text-sm font-semibold text-indigoDeep-900 transition disabled:opacity-50">■ Stop recording</button>
+          <button id="pronunciation-compare-btn" type="button" disabled class="rounded-lg bg-maroon-800 px-3 py-2 text-sm font-semibold text-white transition hover:bg-maroon-900 disabled:opacity-50">Compare with teacher</button>
+          <button id="pronunciation-clear-btn" type="button" disabled class="rounded-lg border border-ivory-300 px-3 py-2 text-sm font-semibold text-maroon-900 transition hover:bg-ivory-100 disabled:opacity-50">Clear recording</button>
+        </div>
+        <p id="pronunciation-status" class="mt-2 text-sm text-indigoDeep-800" role="status" aria-live="polite">Allow microphone access when asked, then record the selected verse.</p>
+        <div id="pronunciation-results" class="mt-3 hidden rounded-lg bg-ivory-50 p-3" aria-live="polite"></div>
+      </section>
 
       <div class="mt-4">
         <h3 class="mb-2 text-sm font-bold text-maroon-800">Flagged pauses &amp; transitions</h3>
@@ -6234,7 +6252,10 @@
     function switchAppMode(nextMode) {
       if (state.appMode === nextMode) return;
       if (nextMode !== 'bridge') stopBridgeTimer();
-      if (state.appMode === 'pacer' && typeof window.stopSilentPacer === 'function') window.stopSilentPacer('Pacer stopped.');
+      if (state.appMode === 'pacer') {
+        if (typeof window.stopSilentPacer === 'function') window.stopSilentPacer('Pacer stopped.');
+        if (typeof window.stopPronunciationRecording === 'function') window.stopPronunciationRecording();
+      }
       if (typeof stopRangeSequence === 'function') stopRangeSequence();
       stopTeacherAudio();
       state.appMode = nextMode;
@@ -6773,8 +6794,12 @@
           } else if (multiState.manualNums.size < multiState.count) {
             multiState.manualNums.add(number);
             mEl.selectionFeedback.classList.add('hidden');
+          } else if (multiState.count === 1) {
+            multiState.manualNums.clear();
+            multiState.manualNums.add(number);
+            mEl.selectionFeedback.classList.add('hidden');
           } else {
-            mEl.selectionFeedback.textContent = `Choose up to ${multiState.count} verses.`;
+            mEl.selectionFeedback.textContent = `Deselect a verse first to choose a different one. Select up to ${multiState.count} verses.`;
             mEl.selectionFeedback.classList.remove('hidden');
             return;
           }
@@ -7188,6 +7213,9 @@
       document.querySelectorAll('.multi-count-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           multiState.count = parseInt(btn.getAttribute('data-multi-count'), 10) || 1;
+          if (multiState.manualNums.size > multiState.count) {
+            multiState.manualNums = new Set(Array.from(multiState.manualNums).sort((a, b) => a - b).slice(0, multiState.count));
+          }
           if (multiState.selectionMode === 'random') loadMultiRandom();
           else if (multiState.selectionMode === 'consecutive') loadMultiConsecutive(multiState.startNum);
           else renderMultiMode();
@@ -10980,6 +11008,254 @@
   </script>
   <script>
     (() => {
+      class PronunciationComparer {
+        constructor() {
+          this.sampleRate = 16000;
+          this.frameSize = 512;
+          this.hopSize = 256;
+        }
+
+        async decodeMonoSamples(audioContext, arrayBuffer, startSec, endSec) {
+          const decoded = await audioContext.decodeAudioData(arrayBuffer.slice(0));
+          const safeStart = Math.max(0, Math.min(decoded.duration, startSec));
+          const safeEnd = Math.max(safeStart, Math.min(decoded.duration, endSec));
+          if (safeEnd - safeStart < 0.1) throw new Error('The selected audio segment is too short to compare.');
+          const OfflineAudioContextClass = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+          if (!OfflineAudioContextClass) throw new Error('Audio resampling is not supported in this browser.');
+          const offline = new OfflineAudioContextClass(1, Math.ceil((safeEnd - safeStart) * this.sampleRate), this.sampleRate);
+          const source = offline.createBufferSource();
+          source.buffer = decoded;
+          source.connect(offline.destination);
+          source.start(0, safeStart, safeEnd - safeStart);
+          const rendered = await offline.startRendering();
+          return rendered.getChannelData(0);
+        }
+
+        async resampleMicrophoneSamples(samples, sourceSampleRate) {
+          if (!samples || samples.length < 1 || !Number.isFinite(sourceSampleRate) || sourceSampleRate <= 0) {
+            throw new Error('There was not enough microphone audio to compare.');
+          }
+          const OfflineAudioContextClass = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+          if (!OfflineAudioContextClass) throw new Error('Audio resampling is not supported in this browser.');
+          const outputLength = Math.ceil((samples.length / sourceSampleRate) * this.sampleRate);
+          const offline = new OfflineAudioContextClass(1, outputLength, this.sampleRate);
+          const input = offline.createBuffer(1, samples.length, sourceSampleRate);
+          input.copyToChannel(samples, 0);
+          const source = offline.createBufferSource();
+          source.buffer = input;
+          source.connect(offline.destination);
+          source.start();
+          const rendered = await offline.startRendering();
+          return rendered.getChannelData(0);
+        }
+
+        trimSilence(samples) {
+          if (samples.length < this.frameSize) throw new Error('There was not enough clear speech to compare. Try recording the verse again.');
+          const windowSize = Math.round(this.sampleRate * 0.02);
+          let peak = 0;
+          for (let offset = 0; offset < samples.length; offset += windowSize) {
+            let energy = 0;
+            const end = Math.min(samples.length, offset + windowSize);
+            for (let i = offset; i < end; i++) energy += samples[i] * samples[i];
+            peak = Math.max(peak, Math.sqrt(energy / Math.max(1, end - offset)));
+          }
+          if (peak < 0.004) throw new Error('No clear speech was detected. Check your microphone and try recording again.');
+          const threshold = Math.max(0.008, peak * 0.035);
+          const active = (offset) => {
+            let energy = 0;
+            const end = Math.min(samples.length, offset + windowSize);
+            for (let i = offset; i < end; i++) energy += samples[i] * samples[i];
+            return Math.sqrt(energy / Math.max(1, end - offset)) >= threshold;
+          };
+          let first = 0;
+          let last = Math.max(0, samples.length - windowSize);
+          while (first < last && !active(first)) first += windowSize;
+          while (last > first && !active(last)) last -= windowSize;
+          const margin = Math.round(this.sampleRate * 0.08);
+          const start = Math.max(0, first - margin);
+          const end = Math.min(samples.length, last + windowSize + margin);
+          return { samples: samples.slice(start, end), offsetSec: start / this.sampleRate };
+        }
+
+        extractFeatures(samples) {
+          if (!window.Meyda || typeof window.Meyda.extract !== 'function') {
+            throw new Error('The sound analysis library did not load. Check your internet connection and reload this page.');
+          }
+          window.Meyda.sampleRate = this.sampleRate;
+          window.Meyda.bufferSize = this.frameSize;
+          window.Meyda.numberOfMFCCCoefficients = 13;
+          const sequence = [];
+          for (let i = 0; i + this.frameSize <= samples.length; i += this.hopSize) {
+            const mfcc = window.Meyda.extract('mfcc', samples.subarray(i, i + this.frameSize));
+            if (!mfcc || mfcc.length < 2) continue;
+            const shape = Array.from(mfcc).slice(1);
+            const magnitude = Math.sqrt(shape.reduce((sum, value) => sum + value * value, 0)) || 1;
+            sequence.push(shape.map((value) => value / magnitude));
+          }
+          return sequence;
+        }
+
+        cosineDistance(first, second) {
+          let dot = 0;
+          for (let i = 0; i < Math.min(first.length, second.length); i++) dot += first[i] * second[i];
+          return 1 - Math.max(-1, Math.min(1, dot));
+        }
+
+        compareFeatures(teacher, user, verseStart, trimOffset, timestamps, wordTimings = []) {
+          const n = teacher.length;
+          const m = user.length;
+          if (!n || !m) throw new Error('There was not enough clear speech to compare. Try recording the verse again.');
+          if (n * m > 6000000) throw new Error('That recording is too long to compare. Please record one verse, up to 30 seconds.');
+
+          const directions = new Uint8Array(n * m);
+          let previous = new Float64Array(m).fill(Infinity);
+          let current = new Float64Array(m).fill(Infinity);
+          const alignmentBand = Math.max(4, Math.ceil(Math.max(n, m) * 0.02));
+          for (let i = 0; i < n; i++) {
+            current.fill(Infinity);
+            const expectedJ = n === 1 ? 0 : (i * (m - 1)) / (n - 1);
+            const firstJ = Math.max(0, Math.floor(expectedJ - alignmentBand));
+            const lastJ = Math.min(m - 1, Math.ceil(expectedJ + alignmentBand));
+            for (let j = firstJ; j <= lastJ; j++) {
+              const distance = this.cosineDistance(teacher[i], user[j]);
+              const cell = i * m + j;
+              if (i === 0 && j === 0) {
+                current[j] = distance;
+              } else {
+                const diagonal = i > 0 && j > 0 ? previous[j - 1] : Infinity;
+                const up = i > 0 ? previous[j] : Infinity;
+                const left = j > 0 ? current[j - 1] : Infinity;
+                if (diagonal <= up && diagonal <= left) {
+                  current[j] = distance + diagonal;
+                  directions[cell] = 0;
+                } else if (up <= left) {
+                  current[j] = distance + up;
+                  directions[cell] = 1;
+                } else {
+                  current[j] = distance + left;
+                  directions[cell] = 2;
+                }
+              }
+            }
+            [previous, current] = [current, previous];
+          }
+          if (!Number.isFinite(previous[m - 1])) {
+            throw new Error('The recordings were too different in length to align. Record the full verse once at a natural pace.');
+          }
+
+          const path = [];
+          const frameDistanceTotals = new Float64Array(n);
+          const frameDistanceCounts = new Uint16Array(n);
+          let i = n - 1;
+          let j = m - 1;
+          while (true) {
+            const distance = this.cosineDistance(teacher[i], user[j]);
+            path.push({ frame: i, distance });
+            frameDistanceTotals[i] += distance;
+            frameDistanceCounts[i] += 1;
+            if (i === 0 && j === 0) break;
+            const direction = directions[i * m + j];
+            if (direction === 0 && i > 0 && j > 0) { i--; j--; }
+            else if (direction === 1 && i > 0) i--;
+            else if (j > 0) j--;
+            else i--;
+          }
+          path.reverse();
+
+          const frameSeconds = this.hopSize / this.sampleRate;
+          const threshold = 0.38;
+          const windows = [];
+          let active = null;
+          let totalDistance = 0;
+          const saveWindow = () => {
+            if (!active || active.end - active.start < 0.12) return;
+            const startTime = verseStart + trimOffset + active.start;
+            const endTime = verseStart + trimOffset + active.end + this.frameSize / this.sampleRate;
+            const partIndex = timestamps.findIndex((part) => endTime >= part[0] && startTime <= part[1]);
+            windows.push({
+              startTime,
+              endTime,
+              severity: active.peak > 0.55 ? 'Larger difference' : 'Possible difference',
+              part: partIndex >= 0 ? partIndex + 1 : null,
+            });
+          };
+          path.forEach((step) => {
+            totalDistance += step.distance;
+            const time = step.frame * frameSeconds;
+            if (step.distance > threshold) {
+              if (!active) active = { start: time, end: time, peak: step.distance };
+              else {
+                if (time - active.end > 0.09) { saveWindow(); active = { start: time, end: time, peak: step.distance }; }
+                else { active.end = time; active.peak = Math.max(active.peak, step.distance); }
+              }
+            } else if (active) {
+              saveWindow();
+              active = null;
+            }
+          });
+          saveWindow();
+
+          const averageDistance = totalDistance / path.length;
+          const wordDifferences = wordTimings.map((word) => {
+            const firstFrame = Math.max(0, Math.floor((word.start - verseStart - trimOffset) / frameSeconds));
+            const lastFrame = Math.min(n - 1, Math.ceil((word.end - verseStart - trimOffset) / frameSeconds));
+            let distanceTotal = 0;
+            let frameCount = 0;
+            for (let frame = firstFrame; frame <= lastFrame; frame++) {
+              if (!frameDistanceCounts[frame]) continue;
+              distanceTotal += frameDistanceTotals[frame] / frameDistanceCounts[frame];
+              frameCount += 1;
+            }
+            return frameCount ? { ...word, distance: distanceTotal / frameCount } : null;
+          }).filter((word) => word && word.distance > threshold)
+            .sort((first, second) => second.distance - first.distance)
+            .slice(0, 5);
+          const mergedWindows = [];
+          windows.forEach((windowResult) => {
+            const previousWindow = mergedWindows[mergedWindows.length - 1];
+            if (previousWindow && previousWindow.part === windowResult.part && windowResult.startTime - previousWindow.endTime <= 0.25) {
+              previousWindow.endTime = windowResult.endTime;
+              if (windowResult.severity === 'Larger difference') previousWindow.severity = windowResult.severity;
+            } else {
+              mergedWindows.push({ ...windowResult });
+            }
+          });
+          return {
+            similarity: Math.max(0, Math.min(100, Math.round((1 - averageDistance) * 100))),
+            wordDifferences,
+            windows: mergedWindows.slice(0, 5),
+          };
+        }
+
+        async compare(teacherUrl, startSec, endSec, userSamples, userSampleRate, timestamps, wordTimings = []) {
+          const response = await fetch(teacherUrl);
+          if (!response.ok) throw new Error(`Could not load the teacher recording (HTTP ${response.status}).`);
+          const teacherBytes = await response.arrayBuffer();
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          const OfflineAudioContextClass = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+          if (!AudioContextClass || !OfflineAudioContextClass) {
+            throw new Error('Audio comparison is not supported in this browser.');
+          }
+          const context = new AudioContextClass();
+          try {
+            const [teacherRaw, userRaw] = await Promise.all([
+              this.decodeMonoSamples(context, teacherBytes, startSec, endSec),
+              this.resampleMicrophoneSamples(userSamples, userSampleRate),
+            ]);
+            const cleanTeacher = this.trimSilence(teacherRaw);
+            const cleanUser = this.trimSilence(userRaw);
+            const teacherFeatures = this.extractFeatures(cleanTeacher.samples);
+            const userFeatures = this.extractFeatures(cleanUser.samples);
+            return this.compareFeatures(teacherFeatures, userFeatures, startSec, cleanTeacher.offsetSec, timestamps, wordTimings);
+          } catch (error) {
+            if (error instanceof Error) throw error;
+            throw new Error('The recordings could not be analyzed.');
+          } finally {
+            await context.close();
+          }
+        }
+      }
+
       const startButton = document.getElementById('pacer-start-btn');
       const stopButton = document.getElementById('pacer-stop-btn');
       const micBadge = document.getElementById('pacer-mic-badge');
@@ -10987,6 +11263,13 @@
       const teleprompter = document.getElementById('pacer-teleprompter');
       const strikeBadge = document.getElementById('pacer-strike-badge');
       const strikeLog = document.getElementById('pacer-hesitation-log');
+      const pronunciationVerse = document.getElementById('pronunciation-verse');
+      const pronunciationRecordButton = document.getElementById('pronunciation-record-btn');
+      const pronunciationStopButton = document.getElementById('pronunciation-stop-btn');
+      const pronunciationCompareButton = document.getElementById('pronunciation-compare-btn');
+      const pronunciationClearButton = document.getElementById('pronunciation-clear-btn');
+      const pronunciationStatus = document.getElementById('pronunciation-status');
+      const pronunciationResults = document.getElementById('pronunciation-results');
       const controlIds = ['pacer-from', 'pacer-to', 'pacer-speed', 'pacer-blind-q1', 'pacer-strict-exam', 'langTeBtn', 'langEnBtn'];
       let isRunning = false;
       let animId = null;
@@ -11001,6 +11284,23 @@
       let activeSegments = [];
       let originalAudioMuted = false;
       let hasSavedMuteState = false;
+      let pronunciationStream = null;
+      let pronunciationContext = null;
+      let pronunciationSource = null;
+      let pronunciationProcessor = null;
+      let pronunciationMute = null;
+      let pronunciationChunks = [];
+      let pronunciationSamples = null;
+      let pronunciationSampleRate = 0;
+      let pronunciationIsRecording = false;
+      let pronunciationStopPending = false;
+      let pronunciationStopWasAutomatic = false;
+      let pronunciationProcessorType = '';
+      let pronunciationTimer = null;
+      let pronunciationSeconds = 0;
+      let pronunciationBusy = false;
+      let pronunciationStartToken = 0;
+      const pronunciationComparer = new PronunciationComparer();
 
       const SILENCE_THRESHOLD = 14;
       const MAX_PAUSE_MS = 850;
@@ -11171,6 +11471,356 @@
         if (isRunning) stopPacer('Pacer stopped to play the teacher recording.');
         playTeacherSegment(startSec, endSec, `Verse ${sloka}, part ${part}`, 1);
       };
+
+      function getPronunciationVerseRange(number) {
+        const parts = PADA_TIMESTAMPS[String(number)];
+        if (!parts) return null;
+        const timestamps = ['p1', 'p2', 'p3', 'p4'].map((key) => parts[key]);
+        if (timestamps.some((part) => !part || !Number.isFinite(part[0]) || !Number.isFinite(part[1]) || part[1] <= part[0])) return null;
+        return { start: timestamps[0][0], end: timestamps[3][1], timestamps };
+      }
+
+      function getPronunciationWordTimings(number, timestamps) {
+        const item = ALL_ITEMS.find((entry) => entry.kind === 'sloka' && entry.number === number);
+        if (!item) return [];
+        const language = state.language === 'en' ? 'en' : 'te';
+        const parts = getItemQuarterTexts(item).map((part) => part.trim());
+        const speakerInfo = AUDIO_TIMESTAMPS.speakers && AUDIO_TIMESTAMPS.speakers[String(number)];
+        const speakerText = speakerInfo
+          ? (language === 'en'
+            ? (speakerInfo.label.includes('అర్జున') ? 'arjuna uvāca' : 'śrī bhagavānuvāca')
+            : speakerInfo.label.trim())
+          : '';
+        if (speakerText && parts[0].startsWith(speakerText)) {
+          parts[0] = parts[0].slice(speakerText.length).trim();
+        }
+        return parts.flatMap((part, partIndex) => {
+          const words = part.split(/\s+/).filter(Boolean);
+          const [start, end] = timestamps[partIndex] || [];
+          if (!words.length || !Number.isFinite(start) || !Number.isFinite(end) || end <= start) return [];
+          const weights = words.map((word) => estimateSyllableWeight(word, language));
+          const totalWeight = weights.reduce((sum, weight) => sum + weight, 0) || 1;
+          let elapsedWeight = 0;
+          return words.map((word, wordIndex) => {
+            const wordStart = start + (elapsedWeight / totalWeight) * (end - start);
+            elapsedWeight += weights[wordIndex];
+            return {
+              text: word.replace(/[|,।॥"'()—\-]+$/g, ''),
+              part: partIndex + 1,
+              start: wordStart,
+              end: start + (elapsedWeight / totalWeight) * (end - start),
+            };
+          });
+        });
+      }
+
+      function releasePronunciationStream() {
+        if (pronunciationStream) pronunciationStream.getTracks().forEach((track) => track.stop());
+        pronunciationStream = null;
+      }
+
+      function clearPronunciationRecording() {
+        pronunciationSamples = null;
+        pronunciationSampleRate = 0;
+        pronunciationChunks = [];
+        pronunciationVerse.disabled = false;
+        pronunciationCompareButton.disabled = true;
+        pronunciationClearButton.disabled = true;
+        pronunciationResults.replaceChildren();
+        pronunciationResults.classList.add('hidden');
+        pronunciationStatus.textContent = 'Recording cleared. Choose a verse and record again.';
+      }
+
+      function finishPronunciationRecording(autoStopped) {
+        pronunciationStopPending = false;
+        pronunciationProcessorType = '';
+        pronunciationSampleRate = pronunciationContext.sampleRate;
+        const sampleCount = pronunciationChunks.reduce((count, chunk) => count + chunk.length, 0);
+        pronunciationSamples = new Float32Array(sampleCount);
+        let offset = 0;
+        pronunciationChunks.forEach((chunk) => {
+          pronunciationSamples.set(chunk, offset);
+          offset += chunk.length;
+        });
+        pronunciationChunks = [];
+        if (pronunciationProcessor) {
+          if (pronunciationProcessor.port) {
+            pronunciationProcessor.port.onmessage = null;
+            pronunciationProcessor.port.close();
+          } else {
+            pronunciationProcessor.onaudioprocess = null;
+          }
+          pronunciationSource.disconnect();
+          pronunciationProcessor.disconnect();
+          pronunciationMute.disconnect();
+        }
+        releasePronunciationStream();
+        pronunciationContext.close().catch((error) => console.error('Unable to close pronunciation recording context:', error));
+        pronunciationContext = null;
+        pronunciationSource = null;
+        pronunciationProcessor = null;
+        pronunciationMute = null;
+        pronunciationRecordButton.disabled = false;
+        pronunciationStopButton.disabled = true;
+        if (!sampleCount) {
+          pronunciationSamples = null;
+          pronunciationSampleRate = 0;
+          pronunciationVerse.disabled = false;
+          pronunciationStatus.textContent = 'No audio was captured. Check your microphone and try again.';
+          return;
+        }
+        pronunciationVerse.disabled = true;
+        pronunciationCompareButton.disabled = false;
+        pronunciationClearButton.disabled = false;
+        pronunciationStatus.textContent = autoStopped
+          ? 'Reached the 30-second limit. Recording ready to compare.'
+          : 'Recording ready. Compare it with the teacher, or clear it to record again.';
+      }
+
+      function stopPronunciationRecording(autoStopped = false) {
+        pronunciationStartToken += 1;
+        if (pronunciationTimer) clearInterval(pronunciationTimer);
+        pronunciationTimer = null;
+        if (pronunciationIsRecording) {
+          pronunciationIsRecording = false;
+          pronunciationStopButton.disabled = true;
+          if (pronunciationProcessorType === 'worklet') {
+            pronunciationStopPending = true;
+            pronunciationStopWasAutomatic = autoStopped;
+            pronunciationStatus.textContent = autoStopped ? 'Reached the 30-second limit. Preparing your recording…' : 'Preparing your recording…';
+            pronunciationProcessor.port.postMessage('flush');
+          } else {
+            finishPronunciationRecording(autoStopped);
+          }
+          return;
+        }
+        if (!pronunciationStopPending) releasePronunciationStream();
+      }
+
+      async function createPronunciationProcessor() {
+        if (pronunciationContext.audioWorklet && typeof window.AudioWorkletNode === 'function') {
+          const source = 'class VerseMicRecorder extends AudioWorkletProcessor {' +
+            'constructor(){super();this.buffer=new Float32Array(4096);this.offset=0;this.port.onmessage=(event)=>{if(event.data==="flush"){this.flush();this.port.postMessage({type:"flushed"});}};}' +
+            'flush(){if(!this.offset)return;const chunk=this.buffer.slice(0,this.offset);this.port.postMessage(chunk,[chunk.buffer]);this.buffer=new Float32Array(4096);this.offset=0;}' +
+            'process(inputs,outputs){for(const channel of outputs[0]||[])channel.fill(0);const input=inputs[0]&&inputs[0][0];if(input){let sourceOffset=0;while(sourceOffset<input.length){const count=Math.min(this.buffer.length-this.offset,input.length-sourceOffset);this.buffer.set(input.subarray(sourceOffset,sourceOffset+count),this.offset);this.offset+=count;sourceOffset+=count;if(this.offset===this.buffer.length){const chunk=this.buffer;this.port.postMessage(chunk,[chunk.buffer]);this.buffer=new Float32Array(4096);this.offset=0;}}}return true;}}' +
+            'registerProcessor("verse-mic-recorder",VerseMicRecorder);';
+          const moduleUrl = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+          try {
+            await pronunciationContext.audioWorklet.addModule(moduleUrl);
+          } finally {
+            URL.revokeObjectURL(moduleUrl);
+          }
+          const processor = new window.AudioWorkletNode(pronunciationContext, 'verse-mic-recorder', {
+            numberOfInputs: 1,
+            numberOfOutputs: 1,
+            channelCount: 1,
+            outputChannelCount: [1],
+          });
+          processor.port.onmessage = (event) => {
+            if (event.data && event.data.type === 'flushed') {
+              if (pronunciationStopPending) finishPronunciationRecording(pronunciationStopWasAutomatic);
+            } else if (event.data instanceof Float32Array) {
+              pronunciationChunks.push(event.data);
+            }
+          };
+          pronunciationProcessorType = 'worklet';
+          return processor;
+        }
+        if (typeof pronunciationContext.createScriptProcessor === 'function') {
+          const processor = pronunciationContext.createScriptProcessor(4096, 1, 1);
+          processor.onaudioprocess = (event) => {
+            pronunciationChunks.push(new Float32Array(event.inputBuffer.getChannelData(0)));
+          };
+          pronunciationProcessorType = 'script';
+          return processor;
+        }
+        throw new Error('Live microphone sampling is not supported in this browser.');
+      }
+
+      async function startPronunciationRecording() {
+        if (pronunciationBusy || pronunciationIsRecording) return;
+        const number = Number(pronunciationVerse.value);
+        if (!Number.isInteger(number) || number < 1 || number > CHAPTER_SLOKAS.length) {
+          pronunciationStatus.textContent = `Choose a whole-number verse from 1 to ${CHAPTER_SLOKAS.length}.`;
+          return;
+        }
+        if (!getPronunciationVerseRange(number)) {
+          pronunciationStatus.textContent = 'Teacher timing is not available for this verse yet.';
+          return;
+        }
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !AudioContextClass) {
+          pronunciationStatus.textContent = 'Recording is not available in this browser. Try a recent browser on localhost or a secure website.';
+          return;
+        }
+        if (isRunning) stopPacer('Silent pacer stopped to record your verse.');
+        clearPronunciationRecording();
+        const requestToken = ++pronunciationStartToken;
+        pronunciationRecordButton.disabled = true;
+        pronunciationStatus.textContent = 'Requesting microphone access…';
+        stopTeacherAudio();
+        try {
+          pronunciationStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          if (requestToken !== pronunciationStartToken || state.appMode !== 'pacer') {
+            releasePronunciationStream();
+            pronunciationRecordButton.disabled = false;
+            return;
+          }
+          pronunciationContext = new AudioContextClass();
+          if (pronunciationContext.state === 'suspended') await pronunciationContext.resume();
+          if (requestToken !== pronunciationStartToken || state.appMode !== 'pacer') {
+            releasePronunciationStream();
+            await pronunciationContext.close();
+            pronunciationContext = null;
+            pronunciationRecordButton.disabled = false;
+            return;
+          }
+          pronunciationProcessor = await createPronunciationProcessor();
+          if (requestToken !== pronunciationStartToken || state.appMode !== 'pacer') {
+            if (pronunciationProcessor.port) pronunciationProcessor.port.close();
+            pronunciationProcessor.disconnect();
+            releasePronunciationStream();
+            await pronunciationContext.close();
+            pronunciationContext = null;
+            pronunciationProcessor = null;
+            pronunciationRecordButton.disabled = false;
+            return;
+          }
+          pronunciationSource = pronunciationContext.createMediaStreamSource(pronunciationStream);
+          pronunciationMute = pronunciationContext.createGain();
+          pronunciationMute.gain.value = 0;
+          pronunciationChunks = [];
+          pronunciationSource.connect(pronunciationProcessor);
+          pronunciationProcessor.connect(pronunciationMute);
+          pronunciationMute.connect(pronunciationContext.destination);
+          pronunciationIsRecording = true;
+          pronunciationVerse.disabled = true;
+          pronunciationRecordButton.disabled = true;
+          pronunciationStopButton.disabled = false;
+          pronunciationCompareButton.disabled = true;
+          pronunciationClearButton.disabled = true;
+          pronunciationResults.replaceChildren();
+          pronunciationResults.classList.add('hidden');
+          pronunciationSeconds = 0;
+          pronunciationStatus.textContent = 'Recording… 0 seconds (30-second limit).';
+          pronunciationTimer = setInterval(() => {
+            pronunciationSeconds += 1;
+            pronunciationStatus.textContent = `Recording… ${pronunciationSeconds} seconds (30-second limit).`;
+            if (pronunciationSeconds >= 30) stopPronunciationRecording(true);
+          }, 1000);
+        } catch (error) {
+          releasePronunciationStream();
+          pronunciationIsRecording = false;
+          if (pronunciationContext) {
+            pronunciationContext.close().catch((closeError) => console.error('Unable to close pronunciation recording context:', closeError));
+          }
+          pronunciationContext = null;
+          pronunciationSource = null;
+          pronunciationProcessor = null;
+          pronunciationMute = null;
+          pronunciationVerse.disabled = false;
+          pronunciationRecordButton.disabled = false;
+          pronunciationStopButton.disabled = true;
+          pronunciationStatus.textContent = `Could not start recording: ${error instanceof Error ? error.message : 'microphone access was denied'}`;
+        }
+      }
+
+      function renderPronunciationResults(number, result) {
+        pronunciationResults.replaceChildren();
+        pronunciationResults.classList.remove('hidden');
+        const score = document.createElement('p');
+        score.className = 'font-bold text-maroon-900';
+        score.textContent = `Estimated similarity: ${result.similarity}% (not a grade)`;
+        pronunciationResults.appendChild(score);
+        if (!result.wordDifferences.length && !result.windows.length) {
+          const clear = document.createElement('p');
+          clear.className = 'mt-2 text-sm text-indigoDeep-800';
+          clear.textContent = 'No strong differences were found. Listen to your verse again to double-check.';
+          pronunciationResults.appendChild(clear);
+          return;
+        }
+        const heading = document.createElement('p');
+        heading.className = 'mt-2 text-sm font-semibold text-indigoDeep-900';
+        heading.textContent = result.wordDifferences.length ? 'Words to review:' : 'Parts to review:';
+        pronunciationResults.appendChild(heading);
+        const list = document.createElement('ul');
+        list.className = 'mt-1 space-y-2';
+        const suggestions = result.wordDifferences.length
+          ? result.wordDifferences.map((word) => ({
+            startTime: word.start,
+            endTime: word.end,
+            label: `${word.text} · Part ${word.part}`,
+          }))
+          : result.windows.map((windowResult) => ({
+            startTime: windowResult.startTime,
+            endTime: windowResult.endTime,
+            label: `${windowResult.severity} · Part ${windowResult.part || '?'}`,
+          }));
+        suggestions.forEach((suggestion) => {
+          const item = document.createElement('li');
+          item.className = 'flex flex-wrap items-center gap-2 text-sm';
+          const label = document.createElement('span');
+          label.textContent = `${suggestion.label} · teacher recording near ${suggestion.startTime.toFixed(1)}s`;
+          const playButton = document.createElement('button');
+          playButton.type = 'button';
+          playButton.className = 'rounded bg-saffron-100 px-2 py-1 text-xs font-semibold text-maroon-900 hover:bg-saffron-500 hover:text-white';
+          playButton.textContent = result.wordDifferences.length ? '▶ Hear word' : '▶ Hear part';
+          playButton.addEventListener('click', () => {
+            window.pacerPlayTeacherSegment(suggestion.startTime, suggestion.endTime, number, suggestion.label);
+          });
+          item.append(label, playButton);
+          list.appendChild(item);
+        });
+        pronunciationResults.appendChild(list);
+      }
+
+      async function comparePronunciation() {
+        if (!pronunciationSamples || pronunciationBusy) return;
+        const number = Number(pronunciationVerse.value);
+        const verseRange = getPronunciationVerseRange(number);
+        if (!verseRange) {
+          pronunciationStatus.textContent = 'Teacher timing is not available for this verse yet.';
+          return;
+        }
+        pronunciationBusy = true;
+        pronunciationCompareButton.disabled = true;
+        pronunciationRecordButton.disabled = true;
+        pronunciationClearButton.disabled = true;
+        pronunciationStatus.textContent = 'Comparing your recording with the teacher…';
+        pronunciationResults.replaceChildren();
+        pronunciationResults.classList.add('hidden');
+        try {
+          const wordTimings = getPronunciationWordTimings(number, verseRange.timestamps);
+          const result = await pronunciationComparer.compare(
+            new URL('audio.mp3', window.location.href).href,
+            verseRange.start,
+            verseRange.end,
+            pronunciationSamples,
+            pronunciationSampleRate,
+            verseRange.timestamps,
+            wordTimings
+          );
+          renderPronunciationResults(number, result);
+          pronunciationStatus.textContent = 'Comparison complete. Treat highlighted places as listening suggestions.';
+        } catch (error) {
+          pronunciationStatus.textContent = `Could not compare the recordings: ${error instanceof Error ? error.message : 'unexpected audio error'}`;
+        } finally {
+          pronunciationBusy = false;
+          pronunciationCompareButton.disabled = !pronunciationSamples;
+          pronunciationRecordButton.disabled = false;
+          pronunciationClearButton.disabled = !pronunciationSamples;
+        }
+      }
+
+      pronunciationRecordButton.addEventListener('click', startPronunciationRecording);
+      pronunciationStopButton.addEventListener('click', () => stopPronunciationRecording());
+      pronunciationCompareButton.addEventListener('click', comparePronunciation);
+      pronunciationClearButton.addEventListener('click', clearPronunciationRecording);
+      window.stopPronunciationRecording = () => stopPronunciationRecording();
+      window.addEventListener('pagehide', () => {
+        stopPronunciationRecording();
+        releasePronunciationStream();
+      });
 
       startButton.addEventListener('click', async () => {
         if (isRunning) return;
