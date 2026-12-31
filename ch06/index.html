@@ -997,30 +997,33 @@
         <div class="rounded-2xl border border-ivory-300 bg-white p-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="font-bold text-maroon-900">1. Assemble the verse</h3>
-              <p class="text-xs text-indigoDeep-800/75">Tap words in order. Tap a placed word to undo from that point.</p>
+              <h3 class="font-bold text-maroon-900">1. Recall with growing gaps</h3>
+              <p class="text-xs text-indigoDeep-800/75">Five rounds: each round hides one more randomly chosen word from this verse.</p>
+            </div>
+            <span id="guidedBlankProgress" class="rounded-full bg-saffron-100 px-3 py-1 text-xs font-bold text-maroon-900" aria-live="polite"></span>
+          </div>
+          <div id="guidedBlankVerse" class="mt-3 rounded-xl bg-ivory-50 p-3 text-base font-semibold leading-relaxed text-maroon-900 telugu-serif"></div>
+          <p id="guidedBlankFeedback" class="mt-2 min-h-6 text-sm font-semibold" aria-live="polite"></p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <button id="guidedBlankCheckBtn" type="button" class="rounded-lg bg-forest-700 px-3 py-2 text-xs font-bold text-white hover:bg-forest-800">Check answers</button>
+            <button id="guidedBlankNextBtn" type="button" class="hidden rounded-lg border border-ivory-300 px-3 py-2 text-xs font-bold text-maroon-900 hover:bg-ivory-50">Next question →</button>
+          </div>
+        </div>
+
+        <div id="guidedAssemblyPanel" class="hidden rounded-2xl border border-ivory-300 bg-white p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-maroon-900">2. Assemble the verse</h3>
+              <p class="text-xs text-indigoDeep-800/75">Tap words in order. A correct assembly plays the teacher recording using the repeat count above.</p>
             </div>
             <div class="flex gap-2">
-              <button id="guidedAssemblyResetBtn" type="button" class="rounded-lg border border-ivory-300 px-3 py-2 text-xs font-bold text-maroon-900 hover:bg-ivory-50">↺ Restart</button>
-              <button id="guidedAssemblyCheckBtn" type="button" class="rounded-lg bg-forest-700 px-3 py-2 text-xs font-bold text-white hover:bg-forest-800">Check</button>
+              <button id="guidedAssemblyResetBtn" type="button" class="rounded-lg border border-ivory-300 px-3 py-2 text-xs font-bold text-maroon-900 hover:bg-ivory-50">↺ Restart assembly</button>
+              <button id="guidedAssemblyCheckBtn" type="button" class="rounded-lg bg-forest-700 px-3 py-2 text-xs font-bold text-white hover:bg-forest-800">Check assembly</button>
             </div>
           </div>
           <div id="guidedAssemblyAnswer" class="mt-3 flex min-h-12 flex-wrap gap-2 rounded-xl border border-dashed border-ivory-300 bg-ivory-50 p-2" aria-label="Assembled verse words"></div>
           <div id="guidedAssemblyBank" class="mt-2 flex flex-wrap gap-2" aria-label="Available verse words"></div>
           <p id="guidedAssemblyFeedback" class="mt-2 min-h-6 text-sm font-semibold" aria-live="polite"></p>
-        </div>
-
-        <div class="rounded-2xl border border-ivory-300 bg-white p-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="font-bold text-maroon-900">2. Recall a missing word</h3>
-              <p class="text-xs text-indigoDeep-800/75">Choose the word that completes the verse. Continue for another blank when ready.</p>
-            </div>
-            <button id="guidedNewBlankBtn" type="button" class="rounded-lg border border-ivory-300 px-3 py-2 text-xs font-bold text-maroon-900 hover:bg-ivory-50">New blank</button>
-          </div>
-          <p id="guidedBlankVerse" class="mt-3 rounded-xl bg-ivory-50 p-3 text-base font-semibold leading-relaxed text-maroon-900 telugu-serif"></p>
-          <div id="guidedBlankChoices" class="mt-2 flex flex-wrap gap-2"></div>
-          <p id="guidedBlankFeedback" class="mt-2 min-h-6 text-sm font-semibold" aria-live="polite"></p>
         </div>
 
       </section>
@@ -6247,11 +6250,17 @@
       words: [],
       assemblyPool: [],
       assembledWordIndexes: [],
-      blankIndex: null,
-      seenBlankIndexes: new Set(),
-      blankAnswered: false,
+      blankQuestion: 1,
+      blankIndexes: [],
+      blankOptions: {},
+      blankSelections: {},
+      blankQuestionSolved: false,
+      blankQuizComplete: false,
+      assemblyUnlocked: false,
       assemblySolved: false,
     };
+
+    const GUIDED_BLANK_QUESTION_COUNT = 5;
 
     function getGuidedPracticeItem() {
       return ALL_ITEMS.find((item) => item.kind === 'sloka' && item.number === guidedPracticeState.verseNum);
@@ -6266,30 +6275,37 @@
       guidedPracticeState.verseNum = item.number;
       guidedPracticeState.language = state.language;
       guidedPracticeState.words = getGuidedPracticeWords(item);
+      guidedPracticeState.blankQuestion = 1;
+      guidedPracticeState.blankQuizComplete = false;
+      guidedPracticeState.assemblyUnlocked = false;
+      resetGuidedAssembly();
+      createGuidedBlank();
+    }
+
+    function resetGuidedAssembly() {
       guidedPracticeState.assemblyPool = shuffleArray(guidedPracticeState.words.map((_, index) => index));
       guidedPracticeState.assembledWordIndexes = [];
-      guidedPracticeState.seenBlankIndexes = new Set();
       guidedPracticeState.assemblySolved = false;
-      guidedPracticeState.blankAnswered = false;
-      const assemblyFeedback = document.getElementById('guidedAssemblyFeedback');
-      if (assemblyFeedback) assemblyFeedback.textContent = '';
-      createGuidedBlank();
+      const feedback = document.getElementById('guidedAssemblyFeedback');
+      if (feedback) feedback.textContent = '';
     }
 
     function createGuidedBlank() {
       const words = guidedPracticeState.words;
       if (!words.length) {
-        guidedPracticeState.blankIndex = null;
+        guidedPracticeState.blankIndexes = [];
         return;
       }
-      if (guidedPracticeState.seenBlankIndexes.size >= words.length) {
-        guidedPracticeState.seenBlankIndexes.clear();
-      }
-      const available = words.map((_, index) => index).filter((index) => !guidedPracticeState.seenBlankIndexes.has(index));
-      const index = available[Math.floor(Math.random() * available.length)];
-      guidedPracticeState.blankIndex = index;
-      guidedPracticeState.seenBlankIndexes.add(index);
-      guidedPracticeState.blankAnswered = false;
+      const blankCount = Math.min(guidedPracticeState.blankQuestion, Math.max(1, words.length - 1));
+      guidedPracticeState.blankIndexes = shuffleArray(words.map((_, index) => index)).slice(0, blankCount).sort((a, b) => a - b);
+      guidedPracticeState.blankOptions = {};
+      guidedPracticeState.blankSelections = {};
+      guidedPracticeState.blankQuestionSolved = false;
+      guidedPracticeState.blankIndexes.forEach((index) => {
+        const answer = words[index];
+        const distractors = Array.from(new Set(words.filter((word) => word !== answer)));
+        guidedPracticeState.blankOptions[index] = shuffleArray([answer, ...shuffleArray(distractors).slice(0, 3)]);
+      });
     }
 
     function renderGuidedAssembly() {
@@ -6297,6 +6313,8 @@
       const bank = document.getElementById('guidedAssemblyBank');
       const feedback = document.getElementById('guidedAssemblyFeedback');
       if (!answer || !bank || !feedback) return;
+      const checkButton = document.getElementById('guidedAssemblyCheckBtn');
+      if (checkButton) checkButton.disabled = guidedPracticeState.assemblySolved;
       answer.replaceChildren();
       bank.replaceChildren();
       guidedPracticeState.assembledWordIndexes.forEach((wordIndex, position) => {
@@ -6334,39 +6352,105 @@
 
     function renderGuidedBlank() {
       const verse = document.getElementById('guidedBlankVerse');
-      const choices = document.getElementById('guidedBlankChoices');
       const feedback = document.getElementById('guidedBlankFeedback');
-      if (!verse || !choices || !feedback) return;
-      choices.replaceChildren();
+      const progress = document.getElementById('guidedBlankProgress');
+      const checkButton = document.getElementById('guidedBlankCheckBtn');
+      const nextButton = document.getElementById('guidedBlankNextBtn');
+      if (!verse || !feedback || !progress || !checkButton || !nextButton) return;
+      verse.replaceChildren();
       feedback.textContent = '';
-      const blankIndex = guidedPracticeState.blankIndex;
-      if (!Number.isInteger(blankIndex)) {
-        verse.textContent = '';
+      const blankSet = new Set(guidedPracticeState.blankIndexes);
+      const missingCount = guidedPracticeState.blankIndexes.length;
+      progress.textContent = state.language === 'en'
+        ? `Question ${guidedPracticeState.blankQuestion} of ${GUIDED_BLANK_QUESTION_COUNT} • ${missingCount} ${missingCount === 1 ? 'word' : 'words'} hidden`
+        : `ప్రశ్న ${guidedPracticeState.blankQuestion} / ${GUIDED_BLANK_QUESTION_COUNT} • ${missingCount} ${missingCount === 1 ? 'పదం' : 'పదాలు'} దాచబడ్డాయి`;
+      nextButton.classList.toggle('hidden', !guidedPracticeState.blankQuestionSolved || guidedPracticeState.blankQuizComplete);
+      nextButton.textContent = state.language === 'en' ? 'Next question →' : 'తదుపరి ప్రశ్న →';
+      checkButton.disabled = guidedPracticeState.blankQuestionSolved;
+      checkButton.textContent = state.language === 'en' ? 'Check answers' : 'సమాధానాలు తనిఖీ చేయండి';
+      guidedPracticeState.words.forEach((word, index) => {
+        if (blankSet.has(index)) {
+          const select = document.createElement('select');
+          select.setAttribute('aria-label', state.language === 'en' ? `Choose missing word ${guidedPracticeState.blankIndexes.indexOf(index) + 1}` : `దాచిన పదం ${guidedPracticeState.blankIndexes.indexOf(index) + 1} ఎంచుకోండి`);
+          select.dataset.guidedBlankIndex = String(index);
+          select.className = 'mx-1 max-w-full rounded-lg border border-saffron-500/50 bg-white px-2 py-1 text-sm font-semibold text-maroon-900';
+          const placeholder = document.createElement('option');
+          placeholder.value = '';
+          placeholder.textContent = state.language === 'en' ? 'Choose…' : 'ఎంచుకోండి…';
+          select.appendChild(placeholder);
+          guidedPracticeState.blankOptions[index].forEach((optionWord) => {
+            const option = document.createElement('option');
+            option.value = optionWord;
+            option.textContent = optionWord;
+            select.appendChild(option);
+          });
+          select.value = guidedPracticeState.blankSelections[index] || '';
+          select.disabled = guidedPracticeState.blankQuestionSolved;
+          select.addEventListener('change', () => {
+            guidedPracticeState.blankSelections[index] = select.value;
+            select.classList.remove('border-rose-500', 'border-forest-700');
+            feedback.textContent = '';
+          });
+          verse.appendChild(select);
+        } else {
+          verse.appendChild(document.createTextNode(word));
+        }
+        if (index < guidedPracticeState.words.length - 1) verse.appendChild(document.createTextNode(' '));
+      });
+    }
+
+    function checkGuidedBlankQuestion() {
+      if (guidedPracticeState.blankQuestionSolved) return;
+      const feedback = document.getElementById('guidedBlankFeedback');
+      const nextButton = document.getElementById('guidedBlankNextBtn');
+      let correctCount = 0;
+      guidedPracticeState.blankIndexes.forEach((index) => {
+        const select = document.querySelector(`#guidedBlankVerse select[data-guided-blank-index="${index}"]`);
+        const correct = Boolean(select && select.value === guidedPracticeState.words[index]);
+        if (correct) correctCount += 1;
+        if (select) {
+          select.classList.toggle('border-forest-700', correct);
+          select.classList.toggle('border-rose-500', !correct);
+        }
+      });
+
+      const total = guidedPracticeState.blankIndexes.length;
+      if (correctCount !== total) {
+        feedback.textContent = state.language === 'en'
+          ? `${correctCount} of ${total} correct. Adjust the highlighted answers and check again.`
+          : `${total}లో ${correctCount} సరైనవి. గుర్తించిన సమాధానాలను సరిచేసి మళ్లీ తనిఖీ చేయండి.`;
+        feedback.className = 'mt-2 min-h-6 text-sm font-semibold text-rose-800';
         return;
       }
-      const blankLabel = state.language === 'en' ? '________' : '＿＿＿＿';
-      verse.textContent = guidedPracticeState.words.map((word, index) => index === blankIndex ? blankLabel : word).join(' ');
-      const answer = guidedPracticeState.words[blankIndex];
-      const distractors = Array.from(new Set(guidedPracticeState.words.filter((word) => word !== answer)));
-      const options = shuffleArray([answer, ...shuffleArray(distractors).slice(0, 3)]);
-      options.forEach((option) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.textContent = option;
-        button.className = 'rounded-lg border border-ivory-300 bg-white px-3 py-2 text-sm font-semibold text-maroon-900 hover:border-saffron-500';
-        button.disabled = guidedPracticeState.blankAnswered;
-        button.addEventListener('click', () => {
-          if (guidedPracticeState.blankAnswered) return;
-          guidedPracticeState.blankAnswered = true;
-          const correct = option === answer;
-          renderGuidedBlank();
-          feedback.textContent = correct
-            ? (state.language === 'en' ? 'Correct — say the complete verse aloud, then try another blank.' : 'సరైన సమాధానం — పూర్తి శ్లోకాన్ని పలికి, తర్వాత మరో ఖాళీని ప్రయత్నించండి.')
-            : (state.language === 'en' ? `Not quite. The word is “${answer}”.` : `కాదు. సరైన పదం “${answer}”.`);
-          feedback.className = `mt-2 min-h-6 text-sm font-semibold ${correct ? 'text-forest-800' : 'text-rose-800'}`;
-        });
-        choices.appendChild(button);
-      });
+
+      guidedPracticeState.blankQuestionSolved = true;
+      document.querySelectorAll('#guidedBlankVerse select').forEach((select) => { select.disabled = true; });
+      document.getElementById('guidedBlankCheckBtn').disabled = true;
+      if (guidedPracticeState.blankQuestion >= GUIDED_BLANK_QUESTION_COUNT) {
+        guidedPracticeState.blankQuizComplete = true;
+        guidedPracticeState.assemblyUnlocked = true;
+        nextButton.classList.add('hidden');
+        feedback.textContent = state.language === 'en'
+          ? 'All five rounds complete. Now assemble the verse; the teacher recording will play when you get it right.'
+          : 'ఐదు ప్రశ్నలూ పూర్తయ్యాయి. ఇప్పుడు శ్లోకాన్ని అమర్చండి; సరిగ్గా అమర్చినప్పుడు గురువు ఆడియో వినిపిస్తుంది.';
+        feedback.className = 'mt-2 min-h-6 text-sm font-semibold text-forest-800';
+        document.getElementById('guidedAssemblyPanel').classList.remove('hidden');
+        document.getElementById('guidedAssemblyPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      nextButton.classList.remove('hidden');
+      feedback.textContent = state.language === 'en'
+        ? `Correct — question ${guidedPracticeState.blankQuestion} complete. Listen again before the next round if you like.`
+        : `సరైనది — ${guidedPracticeState.blankQuestion}వ ప్రశ్న పూర్తయింది. తదుపరి ప్రశ్నకు ముందు మళ్లీ వినవచ్చు.`;
+      feedback.className = 'mt-2 min-h-6 text-sm font-semibold text-forest-800';
+    }
+
+    function advanceGuidedBlankQuestion() {
+      if (!guidedPracticeState.blankQuestionSolved || guidedPracticeState.blankQuizComplete) return;
+      guidedPracticeState.blankQuestion += 1;
+      createGuidedBlank();
+      renderGuidedBlank();
     }
 
     function renderGuidedMeanings() {
@@ -6421,6 +6505,7 @@
       if (themeLabel) themeLabel.textContent = state.language === 'en' ? 'Short summary' : 'సంక్షిప్త సారాంశం';
       const themeText = document.getElementById('guidedThemeText');
       if (themeText) themeText.textContent = view.theme || '';
+      document.getElementById('guidedAssemblyPanel').classList.toggle('hidden', !guidedPracticeState.assemblyUnlocked);
       renderGuidedAssembly();
       renderGuidedBlank();
       renderGuidedMeanings();
@@ -6773,11 +6858,9 @@
     });
     document.getElementById('guidedStopBtn').addEventListener('click', stopTeacherAudio);
     document.getElementById('guidedAssemblyResetBtn').addEventListener('click', () => {
-      const item = getGuidedPracticeItem();
-      if (!item) return;
-      resetGuidedPractice(item);
-      document.getElementById('guidedAssemblyFeedback').textContent = '';
-      renderPracticeMode();
+      if (!guidedPracticeState.assemblyUnlocked) return;
+      resetGuidedAssembly();
+      renderGuidedAssembly();
     });
     document.getElementById('guidedAssemblyCheckBtn').addEventListener('click', () => {
       const feedback = document.getElementById('guidedAssemblyFeedback');
@@ -6795,11 +6878,16 @@
         : (state.language === 'en' ? 'Some words are out of order. Tap a placed word to undo from there.' : 'కొన్ని పదాలు క్రమంలో లేవు. ఆ స్థానం నుంచి సరిచేయడానికి అమర్చిన పదాన్ని నొక్కండి.');
       feedback.className = `mt-2 min-h-6 text-sm font-semibold ${guidedPracticeState.assemblySolved ? 'text-forest-800' : 'text-rose-800'}`;
       renderGuidedAssembly();
+      if (guidedPracticeState.assemblySolved) {
+        const timing = AUDIO_TIMESTAMPS.slokas[String(guidedPracticeState.verseNum)];
+        if (timing) {
+          const reps = clampRepeat(document.getElementById('guidedRepeatSelect').value);
+          playTeacherSegment(timing.l1Start, timing.l2End, `Verse ${guidedPracticeState.verseNum}`, reps);
+        }
+      }
     });
-    document.getElementById('guidedNewBlankBtn').addEventListener('click', () => {
-      createGuidedBlank();
-      renderGuidedBlank();
-    });
+    document.getElementById('guidedBlankCheckBtn').addEventListener('click', checkGuidedBlankQuestion);
+    document.getElementById('guidedBlankNextBtn').addEventListener('click', advanceGuidedBlankQuestion);
     document.getElementById('guidedReferenceDetails').addEventListener('toggle', (event) => {
       if (event.target.open) renderGuidedMeanings();
     });
