@@ -126,6 +126,10 @@
     #mobileStickyBar {
       padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
     }
+    .recitation-verse-active { background-color: #fff3d6 !important; border-color: #c25914 !important; box-shadow: 0 0 0 3px rgba(194, 89, 20, 0.18); }
+    .recitation-word { display: inline-block; border-radius: 4px; padding: 0 2px; transition: background-color 100ms, color 100ms, box-shadow 100ms; }
+    .recitation-word.sync-word-active { background-color: #9e440d; color: #fff; box-shadow: 0 0 0 2px #9e440d; font-weight: 700; }
+    .recitation-quarter-active { outline: 2px solid rgba(110, 29, 42, 0.4); outline-offset: 2px; }
   </style>
 </head>
 <body class="min-h-screen bg-ivory-50 text-indigoDeep-900 antialiased">
@@ -186,6 +190,8 @@
         <button id="appModeMistakeBtn" type="button" data-app-mode="mistake" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🔎</span><span>Find a Mistake</span></button>
         <button id="appModeMultiFillBtn" type="button" data-app-mode="multifill" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🧺</span><span>Fill Several Verses</span></button>
         <button id="appModeBridgeBtn" type="button" data-app-mode="bridge" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🔗</span><span>Connect Verses</span></button>
+        <button id="appModePracticeBtn" type="button" data-app-mode="practice" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🌱</span><span>Practice Mode</span></button>
+        <button id="appModeRecitationBtn" type="button" data-app-mode="recitation" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🎶</span><span>Recitation</span></button>
         <button id="appModeMpTableBtn" type="button" data-app-mode="mpTable" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
           <span>🔤</span><span>Sound Guide</span>
         </button>
@@ -962,6 +968,123 @@
         <p id="bridgeFeedback" aria-live="polite" class="min-h-6 text-sm font-semibold"></p>
       </section>
     
+      <section id="practiceModePanel" class="hidden space-y-5">
+        <div class="rounded-2xl border border-saffron-500/30 bg-gradient-to-r from-saffron-50 to-ivory-100 p-4">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-maroon-900">Practice one verse</h2>
+              <p class="mt-1 text-sm text-indigoDeep-800/80">Listen, build the verse, then recall a missing word. Your progress resets when you choose another verse.</p>
+            </div>
+            <label for="guidedVerseSelect" class="flex items-center gap-2 text-sm font-semibold text-maroon-900">
+              <span>Verse</span>
+              <select id="guidedVerseSelect" class="min-h-[40px] rounded-xl border border-ivory-300 bg-white px-3 font-bold text-maroon-900"></select>
+            </label>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <label for="guidedRepeatSelect" class="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-ivory-300 bg-white px-3 text-xs font-semibold text-maroon-900">
+              <span>Teacher repeats</span>
+              <select id="guidedRepeatSelect" class="bg-transparent font-bold focus:outline-none" aria-label="Teacher audio repetitions">
+                <option value="1">1×</option><option value="2">2×</option><option value="3" selected>3×</option><option value="5">5×</option><option value="10">10×</option>
+              </select>
+            </label>
+            <button id="guidedListenBtn" type="button" class="min-h-[40px] rounded-xl bg-saffron-600 px-4 text-sm font-bold text-white hover:bg-saffron-700">▶ Listen to verse</button>
+            <button id="guidedStopBtn" type="button" class="min-h-[40px] rounded-xl border border-ivory-300 bg-white px-4 text-sm font-bold text-maroon-900 hover:bg-ivory-50">■ Stop</button>
+          </div>
+        </div>
+
+        <details id="guidedReferenceDetails" class="rounded-2xl border border-ivory-300 bg-white p-4">
+          <summary class="cursor-pointer font-bold text-maroon-900">Show verse and word-by-word meanings</summary>
+          <p id="guidedVerseText" class="mt-3 rounded-xl border border-ivory-300 bg-ivory-50 p-3 text-base font-semibold leading-relaxed text-maroon-900 telugu-serif"></p>
+          <div class="mt-3 rounded-xl border border-forest-700/20 bg-forest-50 p-3">
+            <h3 id="guidedThemeLabel" class="text-xs font-bold uppercase tracking-wide text-forest-800">Short summary</h3>
+            <p id="guidedThemeText" class="mt-1 text-sm font-medium leading-relaxed text-indigoDeep-900"></p>
+          </div>
+          <p class="mt-3 text-xs text-indigoDeep-800/75">Tap ▶ to hear a word in the teacher’s voice.</p>
+          <div class="mt-2 overflow-x-auto">
+            <table class="w-full min-w-[360px] text-left text-sm">
+              <thead><tr class="border-b border-ivory-300 text-xs uppercase tracking-wide text-maroon-800"><th class="px-2 py-2">Word</th><th class="px-2 py-2">Meaning</th></tr></thead>
+              <tbody id="guidedMeaningRows"></tbody>
+            </table>
+          </div>
+        </details>
+
+        <div class="rounded-2xl border border-ivory-300 bg-white p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-maroon-900">1. Recall with growing gaps</h3>
+              <p class="text-xs text-indigoDeep-800/75">Each round hides one more word until the whole śloka is hidden. After every correct answer, the teacher recording plays.</p>
+            </div>
+            <span id="guidedBlankProgress" class="rounded-full bg-saffron-100 px-3 py-1 text-xs font-bold text-maroon-900" aria-live="polite"></span>
+          </div>
+          <div id="guidedBlankVerse" class="mt-3 rounded-xl bg-ivory-50 p-3 text-base font-semibold leading-relaxed text-maroon-900 telugu-serif"></div>
+          <p id="guidedBlankFeedback" class="mt-2 min-h-6 text-sm font-semibold" aria-live="polite"></p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <button id="guidedBlankCheckBtn" type="button" class="rounded-lg bg-forest-700 px-3 py-2 text-xs font-bold text-white hover:bg-forest-800">Check answers</button>
+            <button id="guidedBlankNextBtn" type="button" class="hidden rounded-lg border border-ivory-300 px-3 py-2 text-xs font-bold text-maroon-900 hover:bg-ivory-50">Next question →</button>
+            <button id="guidedSkipToAssemblyBtn" type="button" class="rounded-lg border border-saffron-500/50 bg-saffron-50 px-3 py-2 text-xs font-bold text-maroon-900 hover:bg-saffron-100">Confident? Skip recall and assemble →</button>
+          </div>
+        </div>
+
+        <div id="guidedAssemblyPanel" class="hidden rounded-2xl border border-ivory-300 bg-white p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-maroon-900">2. Assemble the verse</h3>
+              <p class="text-xs text-indigoDeep-800/75">Tap words in order. A correct assembly plays the teacher recording using the repeat count above.</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="guidedAssemblyResetBtn" type="button" class="rounded-lg border border-ivory-300 px-3 py-2 text-xs font-bold text-maroon-900 hover:bg-ivory-50">↺ Restart assembly</button>
+              <button id="guidedAssemblyCheckBtn" type="button" class="rounded-lg bg-forest-700 px-3 py-2 text-xs font-bold text-white hover:bg-forest-800">Check assembly</button>
+            </div>
+          </div>
+          <div id="guidedAssemblyAnswer" class="mt-3 flex min-h-12 flex-wrap gap-2 rounded-xl border border-dashed border-ivory-300 bg-ivory-50 p-2" aria-label="Assembled verse words"></div>
+          <div id="guidedAssemblyBank" class="mt-2 flex flex-wrap gap-2" aria-label="Available verse words"></div>
+          <p id="guidedAssemblyFeedback" class="mt-2 min-h-6 text-sm font-semibold" aria-live="polite"></p>
+        </div>
+
+      </section>
+
+      <section id="chapterRecitationPanel" class="hidden space-y-4">
+        <div class="rounded-2xl border border-ivory-300 bg-white p-4 sm:p-5">
+          <div>
+            <h2 class="text-lg font-bold text-maroon-900">Chapter recitation</h2>
+            <p class="mt-1 text-sm text-indigoDeep-800/75">Follow along with the teacher. Choose where to begin and end; the current word and quarter are highlighted.</p>
+          </div>
+          <div class="mt-4 rounded-2xl border border-ivory-300 bg-ivory-50 p-3 sm:p-4">
+            <div class="flex flex-wrap items-end gap-3">
+              <label for="chapterRecitationFrom" class="flex min-w-[145px] flex-1 flex-col gap-1 text-xs font-bold text-maroon-900">
+                Start from
+                <select id="chapterRecitationFrom" class="min-h-10 rounded-xl border border-ivory-300 bg-white px-3 text-sm font-semibold"></select>
+              </label>
+              <label for="chapterRecitationTo" class="flex min-w-[145px] flex-1 flex-col gap-1 text-xs font-bold text-maroon-900">
+                End after
+                <select id="chapterRecitationTo" class="min-h-10 rounded-xl border border-ivory-300 bg-white px-3 text-sm font-semibold"></select>
+              </label>
+              <label for="chapterRecitationSpeed" class="flex min-w-[170px] flex-1 flex-col gap-1 text-xs font-bold text-maroon-900">
+                Speed <span id="chapterRecitationSpeedValue" class="font-semibold text-indigoDeep-800">1.00×</span>
+                <input id="chapterRecitationSpeed" type="range" min="0.6" max="1.2" step="0.05" value="1" aria-label="Recitation playback speed" class="h-10 accent-saffron-600" />
+              </label>
+              <div class="flex flex-wrap gap-2">
+                <button id="chapterRecitationStartBtn" type="button" class="min-h-10 rounded-xl bg-saffron-600 px-4 text-sm font-bold text-white hover:bg-saffron-700">▶ Start</button>
+                <button id="chapterRecitationPauseBtn" type="button" disabled class="min-h-10 rounded-xl border border-ivory-300 bg-white px-4 text-sm font-bold text-maroon-900 disabled:cursor-not-allowed disabled:opacity-40">Ⅱ Pause</button>
+                <button id="chapterRecitationStopBtn" type="button" disabled class="min-h-10 rounded-xl border border-ivory-300 bg-white px-4 text-sm font-bold text-maroon-900 disabled:cursor-not-allowed disabled:opacity-40">■ Stop</button>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-saffron-50 px-3 py-2">
+            <p class="text-xs font-bold uppercase tracking-wide text-maroon-900">Now chanting</p>
+            <p id="chapterRecitationCurrent" class="min-h-5 text-sm font-bold text-maroon-900" aria-live="polite">Select a range and start recitation</p>
+            <span id="chapterRecitationStatus" class="text-xs font-medium text-indigoDeep-800/75" role="status" aria-live="polite">Ready</span>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold text-indigoDeep-800/80" aria-label="Quarter color guide">
+            <span class="rounded-md bg-saffron-50 px-2 py-1 text-maroon-900">Q1</span>
+            <span class="rounded-md bg-forest-50 px-2 py-1 text-forest-800">Q2</span>
+            <span class="rounded-md bg-indigoDeep-800/10 px-2 py-1 text-indigoDeep-900">Q3</span>
+            <span class="rounded-md bg-rose-50 px-2 py-1 text-rose-900">Q4</span>
+          </div>
+          <div id="chapterRecitationList" class="mt-2 max-h-[34rem] space-y-3 overflow-y-auto overscroll-contain rounded-xl border border-ivory-200 bg-ivory-50 p-2 sm:p-3" aria-label="Chapter opening, ślokas, and closing"></div>
+        </div>
+      </section>
+
       <!-- ================= MULTI-SLOKA ASSEMBLER MODE ================= -->
       <section id="multiModePanel" class="hidden space-y-5">
         <div class="bg-ivory-100/80 border border-ivory-300 rounded-2xl p-4 space-y-3">
@@ -2549,6 +2672,21 @@
       runToken: 0,
     };
 
+    const chapterRecitationState = {
+      activeItemId: null,
+      active: false,
+      endTime: null,
+      startTime: null,
+      playing: false,
+      paused: false,
+      runToken: 0,
+      rafId: null,
+      onTimeUpdate: null,
+      onEnded: null,
+      onSeeked: null,
+      onLoadedMetadata: null,
+    };
+
     function formatTime(sec) {
       if (!Number.isFinite(sec) || sec < 0) return '0:00';
       const m = Math.floor(sec / 60);
@@ -2602,7 +2740,375 @@
       }
     }
 
+    function clearChapterRecitationListeners() {
+      const audio = el.teacherAudioEl;
+      if (!audio) return;
+      if (chapterRecitationState.rafId) {
+        cancelAnimationFrame(chapterRecitationState.rafId);
+        chapterRecitationState.rafId = null;
+      }
+      if (chapterRecitationState.onTimeUpdate) {
+        audio.removeEventListener('timeupdate', chapterRecitationState.onTimeUpdate);
+        chapterRecitationState.onTimeUpdate = null;
+      }
+      if (chapterRecitationState.onEnded) {
+        audio.removeEventListener('ended', chapterRecitationState.onEnded);
+        chapterRecitationState.onEnded = null;
+      }
+      if (chapterRecitationState.onSeeked) {
+        audio.removeEventListener('seeked', chapterRecitationState.onSeeked);
+        chapterRecitationState.onSeeked = null;
+      }
+      if (chapterRecitationState.onLoadedMetadata) {
+        audio.removeEventListener('loadedmetadata', chapterRecitationState.onLoadedMetadata);
+        chapterRecitationState.onLoadedMetadata = null;
+      }
+    }
+
+    function stopChapterRecitation(resetPosition = true) {
+      const audio = el.teacherAudioEl;
+      chapterRecitationState.runToken += 1;
+      clearChapterRecitationListeners();
+      chapterRecitationState.playing = false;
+      chapterRecitationState.paused = false;
+      chapterRecitationState.active = false;
+      if (audio) {
+        audio.pause();
+        if (resetPosition && chapterRecitationState.startTime !== null) {
+          try { audio.currentTime = chapterRecitationState.startTime; } catch (_) {}
+        }
+      }
+      const status = document.getElementById('chapterRecitationStatus');
+      if (status) status.textContent = 'Stopped';
+      updateChapterRecitationControls();
+      highlightChapterRecitationVerse(null, false);
+      document.querySelectorAll('#chapterRecitationList .sync-word-active, #chapterRecitationList .recitation-quarter-active').forEach((el) => {
+        el.classList.remove('sync-word-active', 'recitation-quarter-active');
+      });
+      const current = document.getElementById('chapterRecitationCurrent');
+      if (current) current.textContent = 'Select a range and start recitation';
+    }
+
+    function updateChapterRecitationControls() {
+      const start = document.getElementById('chapterRecitationStartBtn');
+      const pause = document.getElementById('chapterRecitationPauseBtn');
+      const stop = document.getElementById('chapterRecitationStopBtn');
+      if (!start || !pause || !stop) return;
+      start.textContent = chapterRecitationState.paused ? '▶ Resume' : '▶ Start';
+      pause.disabled = !chapterRecitationState.playing;
+      stop.disabled = !chapterRecitationState.active;
+    }
+
+    function getChapterRecitationItems() {
+      return ALL_ITEMS.filter((item) => item.kind === 'opening' || item.kind === 'sloka' || item.kind === 'colophon');
+    }
+
+    function highlightChapterRecitationVerse(itemId, scrollToActive = true) {
+      const list = document.getElementById('chapterRecitationList');
+      if (!list) return;
+      list.querySelectorAll('[data-recitation-verse]').forEach((row) => {
+        const active = row.dataset.recitationVerse === itemId;
+        row.classList.toggle('recitation-verse-active', active);
+        row.setAttribute('aria-current', active ? 'true' : 'false');
+        if (active && scrollToActive) row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+      chapterRecitationState.activeItemId = itemId;
+    }
+
+    function renderChapterRecitationList() {
+      const list = document.getElementById('chapterRecitationList');
+      const fromSelect = document.getElementById('chapterRecitationFrom');
+      const toSelect = document.getElementById('chapterRecitationTo');
+      if (!list || !fromSelect || !toSelect) return;
+
+      const selectedFrom = fromSelect.options.length ? fromSelect.value : OPENING_ITEM.id;
+      const selectedTo = toSelect.options.length ? toSelect.value : COLOPHON_ITEM.id;
+      const recitationItems = getChapterRecitationItems();
+      [fromSelect, toSelect].forEach((select) => {
+        if (!select.options.length) {
+          recitationItems.forEach((item) => {
+            const option = document.createElement('option');
+            option.value = item.id;
+            option.textContent = item.kind === 'opening'
+              ? 'Opening — Om Śrī Paramātmanē Namaḥ'
+              : item.kind === 'colophon'
+                ? 'Closing — Om Tat Sat'
+                : `Śloka ${item.number}`;
+            select.appendChild(option);
+          });
+        }
+      });
+      fromSelect.value = selectedFrom;
+      toSelect.value = selectedTo;
+
+      list.replaceChildren();
+      recitationItems.forEach((item) => {
+        const view = getItemLangView(item);
+        const row = document.createElement('article');
+        row.dataset.recitationVerse = item.id;
+        row.className = 'rounded-xl border border-ivory-300 bg-white p-3 sm:p-4 transition';
+        const label = document.createElement('h3');
+        label.className = 'mb-2 inline-flex rounded-full bg-ivory-100 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-maroon-800';
+        label.textContent = item.kind === 'opening'
+          ? (state.language === 'en' ? 'Opening • Om Śrī Paramātmanē Namaḥ' : 'ప్రారంభం • ఓం శ్రీ పరమాత్మనే నమః')
+          : item.kind === 'colophon'
+            ? (state.language === 'en' ? 'Closing • Om Tat Sat' : 'ముగింపు • ఓం తత్సదితి')
+            : `Śloka ${item.number}`;
+        const quarters = getItemQuarterTexts(item);
+        const quarterColors = [
+          'border-saffron-300 bg-saffron-50 text-maroon-900',
+          'border-forest-700/25 bg-forest-50 text-forest-800',
+          'border-indigoDeep-800/20 bg-indigoDeep-800/10 text-indigoDeep-900',
+          'border-rose-300 bg-rose-50 text-rose-900',
+        ];
+        const line1 = document.createElement('p');
+        line1.className = `flex flex-wrap items-baseline gap-x-2 gap-y-2 text-lg font-semibold leading-relaxed sm:text-xl ${state.language === 'en' ? '' : 'telugu-serif'}`;
+        const line2 = document.createElement('p');
+        line2.className = `mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-2 text-lg font-semibold leading-relaxed sm:text-xl ${state.language === 'en' ? '' : 'telugu-serif'}`;
+        quarters.forEach((quarter, index) => {
+          const quarterSpan = document.createElement('span');
+          quarterSpan.dataset.recitationQuarter = String(index + 1);
+          quarterSpan.title = `Quarter ${index + 1}`;
+          quarterSpan.className = `inline rounded-lg border px-2 py-1 leading-[2] ${quarterColors[index]}`;
+          quarter.trim().split(/\s+/).filter(Boolean).forEach((word, wordIndex, words) => {
+            const wordSpan = document.createElement('span');
+            wordSpan.className = 'sync-word recitation-word';
+            wordSpan.textContent = word;
+            quarterSpan.appendChild(wordSpan);
+            if (wordIndex < words.length - 1) quarterSpan.appendChild(document.createTextNode(' '));
+          });
+          (index < 2 ? line1 : line2).appendChild(quarterSpan);
+        });
+        row.append(label, line1, line2);
+        list.appendChild(row);
+      });
+      highlightChapterRecitationVerse(chapterRecitationState.activeItemId, false);
+    }
+
+    function updateChapterRecitationWordHighlight(time, item) {
+      const list = document.getElementById('chapterRecitationList');
+      if (!list) return;
+      list.querySelectorAll('.sync-word-active').forEach((word) => word.classList.remove('sync-word-active'));
+      list.querySelectorAll('.recitation-quarter-active').forEach((quarter) => quarter.classList.remove('recitation-quarter-active'));
+      const timings = getItemPadaTimings(item);
+      if (!timings) return null;
+      for (let index = 0; index < timings.length; index += 1) {
+        const [start, end] = timings[index];
+        const startWithPause = start - (index === 0 ? 0.15 : 0.05);
+        const endWithPause = index < timings.length - 1 ? timings[index + 1][0] - 0.05 : end + 0.15;
+        if (time < startWithPause || time > endWithPause) continue;
+        const quarter = list.querySelector(`[data-recitation-verse="${item.id}"] [data-recitation-quarter="${index + 1}"]`);
+        if (quarter) {
+          quarter.classList.add('recitation-quarter-active');
+          highlightWordAtFraction(quarter, (time - start) / Math.max(0.1, end - start));
+        }
+        return index;
+      }
+      return null;
+    }
+
+    function updateChapterRecitationHighlight() {
+      const time = el.teacherAudioEl.currentTime;
+      const recitationItems = getChapterRecitationItems();
+      const active = recitationItems.find((item) => {
+        const timing = item.audio;
+        return timing && time >= timing.l1Start && time <= timing.l2End;
+      });
+      if (active && chapterRecitationState.activeItemId !== active.id) {
+        highlightChapterRecitationVerse(active.id);
+      } else if (!active && chapterRecitationState.activeItemId !== null) {
+        highlightChapterRecitationVerse(null, false);
+      }
+      const quarterIndex = active ? updateChapterRecitationWordHighlight(time, active) : null;
+      if (!active) {
+        document.querySelectorAll('#chapterRecitationList .sync-word-active, #chapterRecitationList .recitation-quarter-active').forEach((el) => {
+          el.classList.remove('sync-word-active', 'recitation-quarter-active');
+        });
+      }
+      const current = document.getElementById('chapterRecitationCurrent');
+      if (current) {
+        const itemLabel = !active
+          ? 'Between verses'
+          : active.kind === 'opening'
+            ? 'Opening'
+            : active.kind === 'colophon'
+              ? 'Closing'
+              : `Śloka ${active.number}`;
+        const label = quarterIndex === null ? itemLabel : `${itemLabel} · Q${quarterIndex + 1}`;
+        if (current.textContent !== label) current.textContent = label;
+      }
+    }
+
+    function playChapterRecitation() {
+      const audio = el.teacherAudioEl;
+      const fromSelect = document.getElementById('chapterRecitationFrom');
+      const toSelect = document.getElementById('chapterRecitationTo');
+      const status = document.getElementById('chapterRecitationStatus');
+      if (!audio || !fromSelect || !toSelect || !status) return;
+
+      if (chapterRecitationState.paused) {
+        const token = chapterRecitationState.runToken;
+        audio.playbackRate = Number(document.getElementById('chapterRecitationSpeed').value) || 1;
+        audio.play().then(() => {
+          if (token !== chapterRecitationState.runToken) return;
+          chapterRecitationState.playing = true;
+          chapterRecitationState.paused = false;
+          status.textContent = 'Reciting…';
+          updateChapterRecitationControls();
+        }).catch((error) => {
+          status.textContent = `Unable to resume audio: ${error.message}`;
+        });
+        return;
+      }
+
+      const recitationItems = getChapterRecitationItems();
+      const fromIndex = recitationItems.findIndex((item) => item.id === fromSelect.value);
+      const toIndex = recitationItems.findIndex((item) => item.id === toSelect.value);
+      if (fromIndex === -1 || toIndex === -1 || fromIndex > toIndex) {
+        status.textContent = 'Choose a valid start and end śloka.';
+        return;
+      }
+      const fromItem = recitationItems[fromIndex];
+      const toItem = recitationItems[toIndex];
+      const firstTiming = fromItem.audio;
+      const lastTiming = toItem.audio;
+      if (!firstTiming || !lastTiming || lastTiming.l2End <= firstTiming.l1Start) {
+        status.textContent = 'Audio timing is unavailable for that range.';
+        return;
+      }
+
+      stopChapterRecitation(false);
+      stopRangeSequence();
+      stopTeacherAudio();
+      const token = ++chapterRecitationState.runToken;
+      chapterRecitationState.active = true;
+      updateChapterRecitationControls();
+      chapterRecitationState.startTime = firstTiming.l1Start;
+      chapterRecitationState.endTime = lastTiming.l2End;
+      chapterRecitationState.playing = false;
+      chapterRecitationState.paused = false;
+      audio.playbackRate = Number(document.getElementById('chapterRecitationSpeed').value) || 1;
+      status.textContent = `Preparing ${fromSelect.selectedOptions[0].textContent}–${toSelect.selectedOptions[0].textContent}…`;
+
+      const finish = () => {
+        if (token !== chapterRecitationState.runToken) return;
+        audio.pause();
+        clearChapterRecitationListeners();
+        chapterRecitationState.playing = false;
+        chapterRecitationState.paused = false;
+        chapterRecitationState.active = false;
+        status.textContent = `Recitation complete: ${fromSelect.selectedOptions[0].textContent}–${toSelect.selectedOptions[0].textContent}.`;
+        updateChapterRecitationControls();
+      };
+      const checkEnd = () => {
+        if (token !== chapterRecitationState.runToken) return;
+        updateChapterRecitationHighlight();
+        if (audio.currentTime >= chapterRecitationState.endTime - 0.03 || audio.ended) finish();
+      };
+      const tick = () => {
+        if (token !== chapterRecitationState.runToken || !chapterRecitationState.playing) return;
+        checkEnd();
+        if (chapterRecitationState.playing) chapterRecitationState.rafId = requestAnimationFrame(tick);
+      };
+      const begin = () => {
+        if (token !== chapterRecitationState.runToken) return;
+        const onSeeked = chapterRecitationState.onSeeked;
+        if (onSeeked) audio.removeEventListener('seeked', onSeeked);
+        chapterRecitationState.onSeeked = null;
+        audio.currentTime = chapterRecitationState.startTime;
+        chapterRecitationState.onTimeUpdate = checkEnd;
+        chapterRecitationState.onEnded = finish;
+        audio.addEventListener('timeupdate', checkEnd);
+        audio.addEventListener('ended', finish);
+        updateChapterRecitationHighlight();
+        audio.play().then(() => {
+          if (token !== chapterRecitationState.runToken) return;
+          chapterRecitationState.playing = true;
+          status.textContent = `Reciting ${fromSelect.selectedOptions[0].textContent}–${toSelect.selectedOptions[0].textContent}…`;
+          updateChapterRecitationControls();
+          chapterRecitationState.rafId = requestAnimationFrame(tick);
+        }).catch((error) => {
+          if (token !== chapterRecitationState.runToken) return;
+          clearChapterRecitationListeners();
+          chapterRecitationState.playing = false;
+          chapterRecitationState.active = false;
+          status.textContent = `Unable to play audio: ${error.message}`;
+          updateChapterRecitationControls();
+        });
+      };
+
+      audio.pause();
+      if (audio.readyState < 1) {
+        chapterRecitationState.onLoadedMetadata = () => {
+          const handler = chapterRecitationState.onLoadedMetadata;
+          if (handler) audio.removeEventListener('loadedmetadata', handler);
+          chapterRecitationState.onLoadedMetadata = null;
+          seek();
+        };
+        audio.addEventListener('loadedmetadata', chapterRecitationState.onLoadedMetadata, { once: true });
+        audio.load();
+      } else {
+        seek();
+      }
+
+      function seek() {
+        if (token !== chapterRecitationState.runToken) return;
+        if (Math.abs(audio.currentTime - chapterRecitationState.startTime) <= 0.08) {
+          begin();
+          return;
+        }
+        chapterRecitationState.onSeeked = begin;
+        audio.addEventListener('seeked', begin, { once: true });
+        audio.currentTime = chapterRecitationState.startTime;
+      }
+    }
+
+    function pauseChapterRecitation() {
+      if (!chapterRecitationState.playing) return;
+      el.teacherAudioEl.pause();
+      chapterRecitationState.playing = false;
+      chapterRecitationState.paused = true;
+      const status = document.getElementById('chapterRecitationStatus');
+      const activeItem = ALL_ITEMS.find((item) => item.id === chapterRecitationState.activeItemId);
+      if (status) status.textContent = `Paused at ${activeItem ? activeItem.label : 'current position'}.`;
+      updateChapterRecitationControls();
+    }
+
+    function updateAudioUi() {
+      const playing = audioEngine.playing;
+      el.stopAudioBtn.disabled = !playing;
+      if (el.learnStopBtn) el.learnStopBtn.disabled = !playing;
+      if (el.matchStopBtn) el.matchStopBtn.disabled = !playing;
+
+      const msg = playing
+        ? (audioEngine.totalReps > 1
+            ? `${audioEngine.activeLabel} • Rep ${audioEngine.currentRep} / ${audioEngine.totalReps}`
+            : `${audioEngine.activeLabel} • Playing`)
+        : '';
+
+      if (playing) {
+        el.playbackStatusPill.classList.remove('hidden');
+        el.playbackStatusPill.textContent = msg;
+        if (el.learnStatusPill) {
+          el.learnStatusPill.classList.remove('hidden');
+          el.learnStatusPill.textContent = msg;
+        }
+      } else {
+        el.playbackStatusPill.classList.add('hidden');
+        el.playbackStatusPill.textContent = '';
+        if (el.learnStatusPill) {
+          el.learnStatusPill.classList.add('hidden');
+          el.learnStatusPill.textContent = '';
+        }
+      }
+      if (el.mobileStickyBar) {
+        el.mobileStickyBar.classList.toggle('hidden', !playing);
+        if (el.mobileStickyStatus) el.mobileStickyStatus.textContent = msg || 'Playing…';
+      }
+    }
+
     function stopTeacherAudio() {
+      if (chapterRecitationState.active) stopChapterRecitation();
       audioEngine.runToken += 1;
       audioEngine.playing = false;
       if (audioEngine.rafId) {
@@ -5043,6 +5549,350 @@
       if (document.hidden) stopBridgeTimer();
     });
 
+    const guidedPracticeState = {
+      verseNum: 1,
+      language: null,
+      words: [],
+      line1WordCount: 0,
+      assemblyPool: [],
+      assembledWordIndexes: [],
+      blankQuestion: 1,
+      blankIndexes: [],
+      blankOptions: {},
+      blankSelections: {},
+      blankQuestionSolved: false,
+      blankQuizComplete: false,
+      assemblyUnlocked: false,
+      assemblySolved: false,
+    };
+
+    function getGuidedPracticeItem() {
+      return ALL_ITEMS.find((item) => item.kind === 'sloka' && item.number === guidedPracticeState.verseNum);
+    }
+
+    function getGuidedBlankQuestionCount() {
+      return guidedPracticeState.words.length;
+    }
+
+    function getGuidedPracticeTiming() {
+      const item = getGuidedPracticeItem();
+      const timing = item && item.audio
+        ? item.audio
+        : (AUDIO_TIMESTAMPS.slokas && AUDIO_TIMESTAMPS.slokas[String(guidedPracticeState.verseNum)]);
+      if (!timing || !Number.isFinite(timing.l1Start) || !Number.isFinite(timing.l2End) || timing.l2End <= timing.l1Start) {
+        return null;
+      }
+      return timing;
+    }
+
+    function playGuidedPracticeVerse(onComplete = null) {
+      const timing = getGuidedPracticeTiming();
+      if (!timing) return false;
+      const reps = clampRepeat(document.getElementById('guidedRepeatSelect').value);
+      playTeacherSegment(timing.l1Start, timing.l2End, `Śloka ${guidedPracticeState.verseNum}`, reps, onComplete);
+      return true;
+    }
+
+    function getGuidedPracticeWordLines(item) {
+      const view = getItemLangView(item);
+      return [view.line1Text || '', view.line2Text || ''].map((line) => line.trim().split(/\s+/).filter(Boolean));
+    }
+
+    function resetGuidedPractice(item) {
+      guidedPracticeState.verseNum = item.number;
+      guidedPracticeState.language = state.language;
+      const [line1Words, line2Words] = getGuidedPracticeWordLines(item);
+      guidedPracticeState.line1WordCount = line1Words.length;
+      guidedPracticeState.words = line1Words.concat(line2Words);
+      guidedPracticeState.blankQuestion = 1;
+      guidedPracticeState.blankQuizComplete = false;
+      guidedPracticeState.assemblyUnlocked = false;
+      resetGuidedAssembly();
+      createGuidedBlank();
+    }
+
+    function resetGuidedAssembly() {
+      guidedPracticeState.assemblyPool = shuffleArray(guidedPracticeState.words.map((_, index) => index));
+      guidedPracticeState.assembledWordIndexes = [];
+      guidedPracticeState.assemblySolved = false;
+      const feedback = document.getElementById('guidedAssemblyFeedback');
+      if (feedback) feedback.textContent = '';
+    }
+
+    function createGuidedBlank() {
+      const words = guidedPracticeState.words;
+      if (!words.length) {
+        guidedPracticeState.blankIndexes = [];
+        return;
+      }
+      const blankCount = Math.min(guidedPracticeState.blankQuestion, words.length);
+      guidedPracticeState.blankIndexes = shuffleArray(words.map((_, index) => index)).slice(0, blankCount).sort((a, b) => a - b);
+      guidedPracticeState.blankOptions = {};
+      guidedPracticeState.blankSelections = {};
+      guidedPracticeState.blankQuestionSolved = false;
+      guidedPracticeState.blankIndexes.forEach((index) => {
+        const answer = words[index];
+        const distractors = Array.from(new Set(words.filter((word) => word !== answer)));
+        guidedPracticeState.blankOptions[index] = shuffleArray([answer, ...shuffleArray(distractors).slice(0, 3)]);
+      });
+    }
+
+    function renderGuidedAssembly() {
+      const answer = document.getElementById('guidedAssemblyAnswer');
+      const bank = document.getElementById('guidedAssemblyBank');
+      const feedback = document.getElementById('guidedAssemblyFeedback');
+      if (!answer || !bank || !feedback) return;
+      const checkButton = document.getElementById('guidedAssemblyCheckBtn');
+      if (checkButton) checkButton.disabled = guidedPracticeState.assemblySolved;
+      answer.replaceChildren();
+      bank.replaceChildren();
+      guidedPracticeState.assembledWordIndexes.forEach((wordIndex, position) => {
+        const placed = document.createElement('button');
+        placed.type = 'button';
+        placed.textContent = guidedPracticeState.words[wordIndex];
+        placed.setAttribute('aria-label', `Undo from word ${position + 1}: ${guidedPracticeState.words[wordIndex]}`);
+        placed.className = 'rounded-lg border border-saffron-500/50 bg-saffron-100 px-3 py-2 text-sm font-semibold text-maroon-900';
+        placed.disabled = guidedPracticeState.assemblySolved;
+        placed.addEventListener('click', () => {
+          guidedPracticeState.assembledWordIndexes = guidedPracticeState.assembledWordIndexes.slice(0, position);
+          guidedPracticeState.assemblySolved = false;
+          feedback.textContent = '';
+          renderGuidedAssembly();
+        });
+        answer.appendChild(placed);
+      });
+
+      guidedPracticeState.assemblyPool.forEach((wordIndex) => {
+        if (guidedPracticeState.assembledWordIndexes.includes(wordIndex)) return;
+        const word = document.createElement('button');
+        word.type = 'button';
+        word.textContent = guidedPracticeState.words[wordIndex];
+        word.className = 'rounded-lg border border-ivory-300 bg-white px-3 py-2 text-sm font-semibold text-maroon-900 hover:border-saffron-500';
+        word.disabled = guidedPracticeState.assemblySolved;
+        word.addEventListener('click', () => {
+          if (guidedPracticeState.assemblySolved) return;
+          guidedPracticeState.assembledWordIndexes.push(wordIndex);
+          feedback.textContent = '';
+          renderGuidedAssembly();
+        });
+        bank.appendChild(word);
+      });
+    }
+
+    function renderGuidedBlank() {
+      const verse = document.getElementById('guidedBlankVerse');
+      const feedback = document.getElementById('guidedBlankFeedback');
+      const progress = document.getElementById('guidedBlankProgress');
+      const checkButton = document.getElementById('guidedBlankCheckBtn');
+      const nextButton = document.getElementById('guidedBlankNextBtn');
+      const skipButton = document.getElementById('guidedSkipToAssemblyBtn');
+      if (!verse || !feedback || !progress || !checkButton || !nextButton || !skipButton) return;
+      verse.replaceChildren();
+      feedback.textContent = '';
+      const blankSet = new Set(guidedPracticeState.blankIndexes);
+      const missingCount = guidedPracticeState.blankIndexes.length;
+      const questionCount = getGuidedBlankQuestionCount();
+      progress.textContent = state.language === 'en'
+        ? `Question ${guidedPracticeState.blankQuestion} of ${questionCount} • ${missingCount} ${missingCount === 1 ? 'word' : 'words'} hidden`
+        : `ప్రశ్న ${guidedPracticeState.blankQuestion} / ${questionCount} • ${missingCount === 1 ? '1 పదం దాచబడింది' : `${missingCount} పదాలు దాచబడ్డాయి`}`;
+      nextButton.classList.toggle('hidden', !guidedPracticeState.blankQuestionSolved || guidedPracticeState.blankQuizComplete || guidedPracticeState.blankQuestion >= questionCount);
+      nextButton.textContent = state.language === 'en' ? 'Next question →' : 'తదుపరి ప్రశ్న →';
+      skipButton.classList.toggle('hidden', guidedPracticeState.blankQuizComplete || guidedPracticeState.blankQuestion >= questionCount);
+      skipButton.textContent = state.language === 'en'
+        ? 'Confident? Skip recall and assemble →'
+        : 'నమ్మకంగా ఉందా? జ్ఞాపక సాధనను దాటి అమర్చండి →';
+      checkButton.disabled = guidedPracticeState.blankQuestionSolved;
+      checkButton.textContent = state.language === 'en' ? 'Check answers' : 'సమాధానాలు తనిఖీ చేయండి';
+      guidedPracticeState.words.forEach((word, index) => {
+        if (blankSet.has(index)) {
+          const select = document.createElement('select');
+          select.setAttribute('aria-label', state.language === 'en' ? `Choose missing word ${guidedPracticeState.blankIndexes.indexOf(index) + 1}` : `దాచిన పదం ${guidedPracticeState.blankIndexes.indexOf(index) + 1} ఎంచుకోండి`);
+          select.dataset.guidedBlankIndex = String(index);
+          select.className = 'mx-1 max-w-full rounded-lg border border-saffron-500/50 bg-white px-2 py-1 text-sm font-semibold text-maroon-900';
+          const placeholder = document.createElement('option');
+          placeholder.value = '';
+          placeholder.textContent = state.language === 'en' ? 'Choose…' : 'ఎంచుకోండి…';
+          select.appendChild(placeholder);
+          guidedPracticeState.blankOptions[index].forEach((optionWord) => {
+            const option = document.createElement('option');
+            option.value = optionWord;
+            option.textContent = optionWord;
+            select.appendChild(option);
+          });
+          select.value = guidedPracticeState.blankSelections[index] || '';
+          select.disabled = guidedPracticeState.blankQuestionSolved;
+          select.addEventListener('change', () => {
+            guidedPracticeState.blankSelections[index] = select.value;
+            select.classList.remove('border-rose-500', 'border-forest-700');
+            feedback.textContent = '';
+          });
+          verse.appendChild(select);
+        } else {
+          verse.appendChild(document.createTextNode(word));
+        }
+        if (index + 1 === guidedPracticeState.line1WordCount) {
+          verse.appendChild(document.createElement('br'));
+        } else if (index < guidedPracticeState.words.length - 1) {
+          verse.appendChild(document.createTextNode(' '));
+        }
+      });
+    }
+
+    function checkGuidedBlankQuestion() {
+      if (guidedPracticeState.blankQuestionSolved) return;
+      const feedback = document.getElementById('guidedBlankFeedback');
+      const nextButton = document.getElementById('guidedBlankNextBtn');
+      let correctCount = 0;
+      guidedPracticeState.blankIndexes.forEach((index) => {
+        const select = document.querySelector(`#guidedBlankVerse select[data-guided-blank-index="${index}"]`);
+        const correct = Boolean(select && select.value === guidedPracticeState.words[index]);
+        if (correct) correctCount += 1;
+        if (select) {
+          select.classList.toggle('border-forest-700', correct);
+          select.classList.toggle('border-rose-500', !correct);
+        }
+      });
+
+      const total = guidedPracticeState.blankIndexes.length;
+      if (correctCount !== total) {
+        feedback.textContent = state.language === 'en'
+          ? `${correctCount} of ${total} correct. Adjust the highlighted answers and check again.`
+          : `${total}లో ${correctCount} సరైనవి. గుర్తించిన సమాధానాలను సరిచేసి మళ్లీ తనిఖీ చేయండి.`;
+        feedback.className = 'mt-2 min-h-6 text-sm font-semibold text-rose-800';
+        return;
+      }
+
+      guidedPracticeState.blankQuestionSolved = true;
+      document.querySelectorAll('#guidedBlankVerse select').forEach((select) => { select.disabled = true; });
+      document.getElementById('guidedBlankCheckBtn').disabled = true;
+      nextButton.disabled = false;
+
+      const timing = getGuidedPracticeTiming();
+      const questionCount = getGuidedBlankQuestionCount();
+      const verseFeedback = guidedPracticeState.blankQuestion >= questionCount
+        ? (state.language === 'en'
+          ? `All ${questionCount} rounds complete. The teacher is chanting the verse, then you can assemble it.`
+          : `మొత్తం ${questionCount} ప్రశ్నలూ పూర్తయ్యాయి. గురువు శ్లోకాన్ని పాడుతున్నారు; ఆ తర్వాత అమర్చవచ్చు.`)
+        : (state.language === 'en'
+          ? `Correct — question ${guidedPracticeState.blankQuestion} complete. The teacher is chanting the verse.`
+          : `సరైనది — ${guidedPracticeState.blankQuestion}వ ప్రశ్న పూర్తయింది. గురువు శ్లోకాన్ని పాడుతున్నారు.`);
+      feedback.textContent = verseFeedback;
+      feedback.className = 'mt-2 min-h-6 text-sm font-semibold text-forest-800';
+
+      if (guidedPracticeState.blankQuestion >= questionCount) {
+        nextButton.classList.add('hidden');
+        if (timing) {
+          playGuidedPracticeVerse(() => {
+            guidedPracticeState.blankQuizComplete = true;
+            guidedPracticeState.assemblyUnlocked = true;
+            feedback.textContent = state.language === 'en'
+              ? `All ${questionCount} rounds complete. Now assemble the verse; the teacher recording will play when you get it right.`
+              : `మొత్తం ${questionCount} ప్రశ్నలూ పూర్తయ్యాయి. ఇప్పుడు శ్లోకాన్ని అమర్చండి; సరిగ్గా అమర్చినప్పుడు గురువు ఆడియో వినిపిస్తుంది.`;
+            document.getElementById('guidedAssemblyPanel').classList.remove('hidden');
+            document.getElementById('guidedAssemblyPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        } else {
+          guidedPracticeState.blankQuizComplete = true;
+          guidedPracticeState.assemblyUnlocked = true;
+          feedback.textContent = state.language === 'en'
+            ? `All ${questionCount} rounds complete. Now assemble the verse.`
+            : `మొత్తం ${questionCount} ప్రశ్నలూ పూర్తయ్యాయి. ఇప్పుడు శ్లోకాన్ని అమర్చండి.`;
+          document.getElementById('guidedAssemblyPanel').classList.remove('hidden');
+        }
+        return;
+      }
+
+      nextButton.classList.remove('hidden');
+      if (timing) {
+        playGuidedPracticeVerse();
+      }
+    }
+
+    function advanceGuidedBlankQuestion() {
+      if (!guidedPracticeState.blankQuestionSolved || guidedPracticeState.blankQuizComplete) return;
+      stopTeacherAudio();
+      guidedPracticeState.blankQuestion += 1;
+      createGuidedBlank();
+      renderGuidedBlank();
+    }
+
+    function skipGuidedRecall() {
+      if (guidedPracticeState.blankQuizComplete) return;
+      stopTeacherAudio();
+      guidedPracticeState.blankQuizComplete = true;
+      guidedPracticeState.assemblyUnlocked = true;
+      document.querySelectorAll('#guidedBlankVerse select').forEach((select) => { select.disabled = true; });
+      document.getElementById('guidedBlankCheckBtn').disabled = true;
+      document.getElementById('guidedBlankNextBtn').classList.add('hidden');
+      document.getElementById('guidedSkipToAssemblyBtn').classList.add('hidden');
+      const feedback = document.getElementById('guidedBlankFeedback');
+      feedback.textContent = state.language === 'en'
+        ? 'Recall skipped. You can assemble the verse now.'
+        : 'జ్ఞాపక సాధనను దాటారు. ఇప్పుడు శ్లోకాన్ని అమర్చవచ్చు.';
+      feedback.className = 'mt-2 min-h-6 text-sm font-semibold text-forest-800';
+      const assemblyPanel = document.getElementById('guidedAssemblyPanel');
+      assemblyPanel.classList.remove('hidden');
+      assemblyPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderGuidedMeanings() {
+      const tbody = document.getElementById('guidedMeaningRows');
+      if (!tbody) return;
+      const entries = PRATIPADARTHA_DATA[String(guidedPracticeState.verseNum)] || [];
+      tbody.replaceChildren();
+      entries.forEach((row, rowIndex) => {
+        const [wordTe, wordEn, meaningTe, meaningEn] = row;
+        const word = state.language === 'en' ? wordEn : wordTe;
+        const tr = document.createElement('tr');
+        tr.className = 'border-b border-ivory-200';
+        const wordCell = document.createElement('td');
+        wordCell.className = `px-2 py-2 font-semibold text-maroon-900 ${state.language === 'en' ? '' : 'telugu-serif'}`;
+        const play = document.createElement('button');
+        play.type = 'button';
+        play.textContent = '▶';
+        play.className = 'mr-2 inline-flex h-7 w-7 items-center justify-center rounded-full border border-saffron-500/40 bg-saffron-100 text-xs';
+        play.setAttribute('aria-label', `Play teacher pronunciation for ${word}`);
+        play.addEventListener('click', () => playSinglePratipadWordInTeacherVoice(guidedPracticeState.verseNum, rowIndex, word, entries.length));
+        wordCell.append(play, document.createTextNode(word));
+        const meaningCell = document.createElement('td');
+        meaningCell.className = 'px-2 py-2 text-indigoDeep-900';
+        meaningCell.textContent = state.language === 'en' ? meaningEn : meaningTe;
+        tr.append(wordCell, meaningCell);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderPracticeMode() {
+      const select = document.getElementById('guidedVerseSelect');
+      if (!select) return;
+      if (!select.options.length) {
+        CHAPTER_SLOKAS.forEach(({ number }) => {
+          const option = document.createElement('option');
+          option.value = String(number);
+          option.textContent = `Verse ${number}`;
+          select.appendChild(option);
+        });
+      }
+      select.value = String(guidedPracticeState.verseNum);
+      const item = getGuidedPracticeItem();
+      if (!item) return;
+      if (guidedPracticeState.language !== state.language || !guidedPracticeState.words.length) resetGuidedPractice(item);
+      const view = getItemLangView(item);
+      const verseText = document.getElementById('guidedVerseText');
+      if (verseText) {
+        verseText.textContent = view.fullText || `${view.line1Text || ''} ${view.line2Text || ''}`;
+        verseText.classList.toggle('telugu-serif', state.language !== 'en');
+      }
+      const themeLabel = document.getElementById('guidedThemeLabel');
+      if (themeLabel) themeLabel.textContent = state.language === 'en' ? 'Short summary' : 'సంక్షిప్త సారాంశం';
+      const themeText = document.getElementById('guidedThemeText');
+      if (themeText) themeText.textContent = view.theme || '';
+      document.getElementById('guidedAssemblyPanel').classList.toggle('hidden', !guidedPracticeState.assemblyUnlocked);
+      renderGuidedAssembly();
+      renderGuidedBlank();
+      renderGuidedMeanings();
+    }
+
     function renderAppModeTabs() {
       const m = state.appMode;
       const setBtn = (btn, active) => {
@@ -5087,12 +5937,20 @@
       if (bridgeBtn) setBtn(bridgeBtn, m === 'bridge');
       const bridgePanel = document.getElementById('bridgeModePanel');
       if (bridgePanel) bridgePanel.classList.toggle('hidden', m !== 'bridge');
+      const practiceBtn = document.getElementById('appModePracticeBtn');
+      if (practiceBtn) setBtn(practiceBtn, m === 'practice');
+      const practicePanel = document.getElementById('practiceModePanel');
+      if (practicePanel) practicePanel.classList.toggle('hidden', m !== 'practice');
+      const recitationBtn = document.getElementById('appModeRecitationBtn');
+      if (recitationBtn) setBtn(recitationBtn, m === 'recitation');
+      const recitationPanel = document.getElementById('chapterRecitationPanel');
+      if (recitationPanel) recitationPanel.classList.toggle('hidden', m !== 'recitation');
 
       el.learningModePanel.classList.toggle('hidden', m !== 'learn');
       el.assemblerModePanel.classList.add('hidden');
       el.matchModePanel.classList.toggle('hidden', m !== 'match');
       el.bankModeToggleGroup.classList.add('hidden');
-      const hideSingleChrome = (m === 'assemble' || m === 'pratipad' || m === 'match' || m === 'multi' || m === 'quiz' || m === 'fill' || m === 'missing' || m === 'mistake' || m === 'multifill' || m === 'bridge' || m === 'mpTable' || m === 'mpTest' || m === 'sTable' || m === 'sTest');
+      const hideSingleChrome = (m === 'assemble' || m === 'pratipad' || m === 'match' || m === 'multi' || m === 'quiz' || m === 'fill' || m === 'missing' || m === 'mistake' || m === 'multifill' || m === 'bridge' || m === 'practice' || m === 'recitation' || m === 'mpTable' || m === 'mpTest' || m === 'sTable' || m === 'sTest');
       el.singleItemNavBar.classList.toggle('hidden', hideSingleChrome);
       el.mahapranaHeaderBadge.classList.toggle('hidden', hideSingleChrome);
       const audioSection = document.querySelector('section[aria-label="Teacher recording audio controls"]');
@@ -5139,6 +5997,10 @@
       renderAll();
       if (nextMode === 'assemble') {
         document.getElementById('multiModePanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (nextMode === 'practice') {
+        document.getElementById('practiceModePanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (nextMode === 'recitation') {
+        document.getElementById('chapterRecitationPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
 
@@ -5153,6 +6015,10 @@
       renderMahapranaBadge(curItem);
       if (state.appMode === 'pratipad') state.appMode = 'learn'; else if (state.appMode === 'learn') {
         renderLearningMode(curItem);
+      } else if (state.appMode === 'practice') {
+        renderPracticeMode();
+      } else if (state.appMode === 'recitation') {
+        renderChapterRecitationList();
       } else if (state.appMode === 'assemble') {
         renderMultiMode();
       } else if (state.appMode === 'match') {
@@ -5189,6 +6055,67 @@
     }
 
     // Listeners
+    document.getElementById('appModePracticeBtn').addEventListener('click', () => switchAppMode('practice'));
+    document.getElementById('appModeRecitationBtn').addEventListener('click', () => switchAppMode('recitation'));
+    document.getElementById('guidedVerseSelect').addEventListener('change', (event) => {
+      const verseNum = Number(event.target.value);
+      const item = ALL_ITEMS.find((entry) => entry.kind === 'sloka' && entry.number === verseNum);
+      if (!item) return;
+      stopTeacherAudio();
+      guidedPracticeState.verseNum = verseNum;
+      resetGuidedPractice(item);
+      document.getElementById('guidedReferenceDetails').open = false;
+      document.getElementById('guidedAssemblyFeedback').textContent = '';
+      renderPracticeMode();
+    });
+    document.getElementById('guidedListenBtn').addEventListener('click', () => {
+      playGuidedPracticeVerse();
+    });
+    document.getElementById('guidedStopBtn').addEventListener('click', stopTeacherAudio);
+    document.getElementById('guidedAssemblyResetBtn').addEventListener('click', () => {
+      if (!guidedPracticeState.assemblyUnlocked) return;
+      resetGuidedAssembly();
+      renderGuidedAssembly();
+    });
+    document.getElementById('guidedAssemblyCheckBtn').addEventListener('click', () => {
+      const feedback = document.getElementById('guidedAssemblyFeedback');
+      const placed = guidedPracticeState.assembledWordIndexes;
+      if (placed.length !== guidedPracticeState.words.length) {
+        feedback.textContent = state.language === 'en'
+          ? `Place all ${guidedPracticeState.words.length} words before checking.`
+          : `తనిఖీ చేయడానికి ముందుగా మొత్తం ${guidedPracticeState.words.length} పదాలను అమర్చండి.`;
+        feedback.className = 'mt-2 min-h-6 text-sm font-semibold text-saffron-800';
+        return;
+      }
+      guidedPracticeState.assemblySolved = placed.every((wordIndex, position) => guidedPracticeState.words[wordIndex] === guidedPracticeState.words[position]);
+      feedback.textContent = guidedPracticeState.assemblySolved
+        ? (state.language === 'en' ? 'Correct — verse assembled in order!' : 'సరైనది — శ్లోకాన్ని క్రమంగా అమర్చారు!')
+        : (state.language === 'en' ? 'Some words are out of order. Tap a placed word to undo from there.' : 'కొన్ని పదాలు క్రమంలో లేవు. ఆ స్థానం నుంచి సరిచేయడానికి అమర్చిన పదాన్ని నొక్కండి.');
+      feedback.className = `mt-2 min-h-6 text-sm font-semibold ${guidedPracticeState.assemblySolved ? 'text-forest-800' : 'text-rose-800'}`;
+      renderGuidedAssembly();
+      if (guidedPracticeState.assemblySolved) {
+        playGuidedPracticeVerse();
+      }
+    });
+    document.getElementById('guidedBlankCheckBtn').addEventListener('click', checkGuidedBlankQuestion);
+    document.getElementById('guidedBlankNextBtn').addEventListener('click', advanceGuidedBlankQuestion);
+    document.getElementById('guidedSkipToAssemblyBtn').addEventListener('click', skipGuidedRecall);
+    document.getElementById('chapterRecitationStartBtn').addEventListener('click', playChapterRecitation);
+    document.getElementById('chapterRecitationPauseBtn').addEventListener('click', pauseChapterRecitation);
+    document.getElementById('chapterRecitationStopBtn').addEventListener('click', () => stopChapterRecitation());
+    document.getElementById('chapterRecitationSpeed').addEventListener('input', (event) => {
+      const speed = Number(event.target.value) || 1;
+      document.getElementById('chapterRecitationSpeedValue').textContent = `${speed.toFixed(2)}×`;
+      el.teacherAudioEl.playbackRate = speed;
+    });
+    ['chapterRecitationFrom', 'chapterRecitationTo'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', () => {
+        if (chapterRecitationState.playing || chapterRecitationState.paused) stopChapterRecitation();
+      });
+    });
+    document.getElementById('guidedReferenceDetails').addEventListener('toggle', (event) => {
+      if (event.target.open) renderGuidedMeanings();
+    });
     el.langTeBtn.addEventListener('click', () => switchLanguage('te'));
     el.langEnBtn.addEventListener('click', () => switchLanguage('en'));
     el.modeCombinedBtn.addEventListener('click', () => switchBankMode('combined'));
