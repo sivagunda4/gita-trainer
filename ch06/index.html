@@ -128,6 +128,10 @@
     .pacer-word { padding: 2px 6px; border-radius: 6px; transition: background-color 80ms; }
     .pacer-word.active { background-color: #ffedd0; color: #6e1d2a; font-weight: 700; box-shadow: 0 0 0 1px #d97706; }
     .pacer-mic-active { background-color: #dceedf !important; color: #174730 !important; font-weight: 700; }
+    .recitation-verse-active { background-color: #fff3d6 !important; border-color: #c25914 !important; box-shadow: 0 0 0 3px rgba(194, 89, 20, 0.18); }
+    .recitation-word { display: inline-block; border-radius: 4px; padding: 0 2px; transition: background-color 100ms, color 100ms, box-shadow 100ms; }
+    .recitation-word.sync-word-active { background-color: #9e440d; color: #fff; box-shadow: 0 0 0 2px #9e440d; font-weight: 700; }
+    .recitation-quarter-active { outline: 2px solid rgba(110, 29, 42, 0.4); outline-offset: 2px; }
   </style>
 </head>
 <body class="min-h-screen bg-ivory-50 text-indigoDeep-900 antialiased">
@@ -189,6 +193,7 @@
         <button id="appModeMultiFillBtn" type="button" data-app-mode="multifill" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🧺</span><span>Fill Several Verses</span></button>
         <button id="appModeBridgeBtn" type="button" data-app-mode="bridge" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🔗</span><span>Connect Verses</span></button>
         <button id="appModePracticeBtn" type="button" data-app-mode="practice" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🌱</span><span>Practice Mode</span></button>
+        <button id="appModeRecitationBtn" type="button" data-app-mode="recitation" role="tab" aria-selected="false" class="app-mode-btn flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-xl text-[11px] font-bold leading-tight text-center transition"><span>🎶</span><span>Recitation</span></button>
         <button id="appModeMpTableBtn" type="button" data-app-mode="mpTable" role="tab" aria-selected="false" class="app-mode-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition">
           <span>🔤</span><span>Sound Guide</span>
         </button>
@@ -1027,6 +1032,48 @@
           <p id="guidedAssemblyFeedback" class="mt-2 min-h-6 text-sm font-semibold" aria-live="polite"></p>
         </div>
 
+      </section>
+
+      <section id="chapterRecitationPanel" class="hidden space-y-4">
+        <div class="rounded-2xl border border-ivory-300 bg-white p-4 sm:p-5">
+          <div>
+            <h2 class="text-lg font-bold text-maroon-900">Chapter recitation</h2>
+            <p class="mt-1 text-sm text-indigoDeep-800/75">Follow along with the teacher. Choose where to begin and end; the current word and quarter are highlighted.</p>
+          </div>
+          <div class="mt-4 rounded-2xl border border-ivory-300 bg-ivory-50 p-3 sm:p-4">
+            <div class="flex flex-wrap items-end gap-3">
+              <label for="chapterRecitationFrom" class="flex min-w-[145px] flex-1 flex-col gap-1 text-xs font-bold text-maroon-900">
+                Start from
+                <select id="chapterRecitationFrom" class="min-h-10 rounded-xl border border-ivory-300 bg-white px-3 text-sm font-semibold"></select>
+              </label>
+              <label for="chapterRecitationTo" class="flex min-w-[145px] flex-1 flex-col gap-1 text-xs font-bold text-maroon-900">
+                End after
+                <select id="chapterRecitationTo" class="min-h-10 rounded-xl border border-ivory-300 bg-white px-3 text-sm font-semibold"></select>
+              </label>
+              <label for="chapterRecitationSpeed" class="flex min-w-[170px] flex-1 flex-col gap-1 text-xs font-bold text-maroon-900">
+                Speed <span id="chapterRecitationSpeedValue" class="font-semibold text-indigoDeep-800">1.00×</span>
+                <input id="chapterRecitationSpeed" type="range" min="0.6" max="1.2" step="0.05" value="1" aria-label="Recitation playback speed" class="h-10 accent-saffron-600" />
+              </label>
+              <div class="flex flex-wrap gap-2">
+                <button id="chapterRecitationStartBtn" type="button" class="min-h-10 rounded-xl bg-saffron-600 px-4 text-sm font-bold text-white hover:bg-saffron-700">▶ Start</button>
+                <button id="chapterRecitationPauseBtn" type="button" disabled class="min-h-10 rounded-xl border border-ivory-300 bg-white px-4 text-sm font-bold text-maroon-900 disabled:cursor-not-allowed disabled:opacity-40">Ⅱ Pause</button>
+                <button id="chapterRecitationStopBtn" type="button" disabled class="min-h-10 rounded-xl border border-ivory-300 bg-white px-4 text-sm font-bold text-maroon-900 disabled:cursor-not-allowed disabled:opacity-40">■ Stop</button>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-saffron-50 px-3 py-2">
+            <p class="text-xs font-bold uppercase tracking-wide text-maroon-900">Now chanting</p>
+            <p id="chapterRecitationCurrent" class="min-h-5 text-sm font-bold text-maroon-900" aria-live="polite">Select a range and start recitation</p>
+            <span id="chapterRecitationStatus" class="text-xs font-medium text-indigoDeep-800/75" role="status" aria-live="polite">Ready</span>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold text-indigoDeep-800/80" aria-label="Quarter color guide">
+            <span class="rounded-md bg-saffron-50 px-2 py-1 text-maroon-900">Q1</span>
+            <span class="rounded-md bg-forest-50 px-2 py-1 text-forest-800">Q2</span>
+            <span class="rounded-md bg-indigoDeep-800/10 px-2 py-1 text-indigoDeep-900">Q3</span>
+            <span class="rounded-md bg-rose-50 px-2 py-1 text-rose-900">Q4</span>
+          </div>
+          <div id="chapterRecitationList" class="mt-2 max-h-[34rem] space-y-3 overflow-y-auto overscroll-contain rounded-xl border border-ivory-200 bg-ivory-50 p-2 sm:p-3" aria-label="Chapter 6 opening, ślokas, and closing"></div>
+        </div>
       </section>
     
       <!-- ================= MULTI-SLOKA ASSEMBLER MODE ================= -->
@@ -3748,6 +3795,20 @@
       runToken: 0,
     };
 
+    const chapterRecitationState = {
+      activeItemId: null,
+      endTime: null,
+      startTime: null,
+      playing: false,
+      paused: false,
+      runToken: 0,
+      rafId: null,
+      onTimeUpdate: null,
+      onEnded: null,
+      onSeeked: null,
+      onLoadedMetadata: null,
+    };
+
     function formatTime(sec) {
       if (!Number.isFinite(sec) || sec < 0) return '0:00';
       const m = Math.floor(sec / 60);
@@ -3766,6 +3827,335 @@
       el.repeatCountInput.value = String(clamped);
       el.repeatSlider.value = String(clamped);
       el.repeatLabel.textContent = `${clamped}×`;
+    }
+
+    function clearChapterRecitationListeners() {
+      const audio = el.teacherAudioEl;
+      if (!audio) return;
+      if (chapterRecitationState.rafId) {
+        cancelAnimationFrame(chapterRecitationState.rafId);
+        chapterRecitationState.rafId = null;
+      }
+      if (chapterRecitationState.onTimeUpdate) {
+        audio.removeEventListener('timeupdate', chapterRecitationState.onTimeUpdate);
+        chapterRecitationState.onTimeUpdate = null;
+      }
+      if (chapterRecitationState.onEnded) {
+        audio.removeEventListener('ended', chapterRecitationState.onEnded);
+        chapterRecitationState.onEnded = null;
+      }
+      if (chapterRecitationState.onSeeked) {
+        audio.removeEventListener('seeked', chapterRecitationState.onSeeked);
+        chapterRecitationState.onSeeked = null;
+      }
+      if (chapterRecitationState.onLoadedMetadata) {
+        audio.removeEventListener('loadedmetadata', chapterRecitationState.onLoadedMetadata);
+        chapterRecitationState.onLoadedMetadata = null;
+      }
+    }
+
+    function stopChapterRecitation(resetPosition = true) {
+      const audio = el.teacherAudioEl;
+      chapterRecitationState.runToken += 1;
+      clearChapterRecitationListeners();
+      chapterRecitationState.playing = false;
+      chapterRecitationState.paused = false;
+      if (audio) {
+        audio.pause();
+        if (resetPosition && chapterRecitationState.startTime !== null) {
+          try { audio.currentTime = chapterRecitationState.startTime; } catch (_) {}
+        }
+      }
+      const status = document.getElementById('chapterRecitationStatus');
+      if (status) status.textContent = 'Stopped';
+      updateChapterRecitationControls();
+      highlightChapterRecitationVerse(null, false);
+      document.querySelectorAll('#chapterRecitationList .sync-word-active, #chapterRecitationList .recitation-quarter-active').forEach((el) => {
+        el.classList.remove('sync-word-active', 'recitation-quarter-active');
+      });
+      const current = document.getElementById('chapterRecitationCurrent');
+      if (current) current.textContent = 'Select a range and start recitation';
+    }
+
+    function updateChapterRecitationControls() {
+      const start = document.getElementById('chapterRecitationStartBtn');
+      const pause = document.getElementById('chapterRecitationPauseBtn');
+      const stop = document.getElementById('chapterRecitationStopBtn');
+      if (!start || !pause || !stop) return;
+      start.textContent = chapterRecitationState.paused ? '▶ Resume' : '▶ Start';
+      pause.disabled = !chapterRecitationState.playing;
+      stop.disabled = !chapterRecitationState.playing && !chapterRecitationState.paused;
+    }
+
+    function getChapterRecitationItems() {
+      return ALL_ITEMS.filter((item) => item.kind === 'opening' || item.kind === 'sloka' || item.kind === 'colophon');
+    }
+
+    function highlightChapterRecitationVerse(itemId, scrollToActive = true) {
+      const list = document.getElementById('chapterRecitationList');
+      if (!list) return;
+      list.querySelectorAll('[data-recitation-verse]').forEach((row) => {
+        const active = row.dataset.recitationVerse === itemId;
+        row.classList.toggle('recitation-verse-active', active);
+        row.setAttribute('aria-current', active ? 'true' : 'false');
+        if (active && scrollToActive) row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+      chapterRecitationState.activeItemId = itemId;
+    }
+
+    function renderChapterRecitationList() {
+      const list = document.getElementById('chapterRecitationList');
+      const fromSelect = document.getElementById('chapterRecitationFrom');
+      const toSelect = document.getElementById('chapterRecitationTo');
+      if (!list || !fromSelect || !toSelect) return;
+
+      const selectedFrom = fromSelect.options.length ? fromSelect.value : OPENING_ITEM.id;
+      const selectedTo = toSelect.options.length ? toSelect.value : COLOPHON_ITEM.id;
+      const recitationItems = getChapterRecitationItems();
+      [fromSelect, toSelect].forEach((select) => {
+        if (!select.options.length) {
+          recitationItems.forEach((item) => {
+            const option = document.createElement('option');
+            option.value = item.id;
+            option.textContent = item.kind === 'opening'
+              ? 'Opening — Om Śrī Paramātmanē Namaḥ'
+              : item.kind === 'colophon'
+                ? 'Closing — Om Tat Sat'
+                : `Śloka ${item.number}`;
+            select.appendChild(option);
+          });
+        }
+      });
+      fromSelect.value = selectedFrom;
+      toSelect.value = selectedTo;
+
+      list.replaceChildren();
+      recitationItems.forEach((item) => {
+        const view = getItemLangView(item);
+        const row = document.createElement('article');
+        row.dataset.recitationVerse = item.id;
+        row.className = 'rounded-xl border border-ivory-300 bg-white p-3 sm:p-4 transition';
+        const label = document.createElement('h3');
+        label.className = 'mb-2 inline-flex rounded-full bg-ivory-100 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-maroon-800';
+        label.textContent = item.kind === 'opening'
+          ? (state.language === 'en' ? 'Opening • Om Śrī Paramātmanē Namaḥ' : 'ప్రారంభం • ఓం శ్రీ పరమాత్మనే నమః')
+          : item.kind === 'colophon'
+            ? (state.language === 'en' ? 'Closing • Om Tat Sat' : 'ముగింపు • ఓం తత్సదితి')
+            : `Śloka ${item.number}`;
+        const quarters = getItemQuarterTexts(item);
+        const quarterColors = [
+          'border-saffron-300 bg-saffron-50 text-maroon-900',
+          'border-forest-700/25 bg-forest-50 text-forest-800',
+          'border-indigoDeep-800/20 bg-indigoDeep-800/10 text-indigoDeep-900',
+          'border-rose-300 bg-rose-50 text-rose-900',
+        ];
+        const line1 = document.createElement('p');
+        line1.className = `flex flex-wrap items-baseline gap-x-2 gap-y-2 text-lg font-semibold leading-relaxed sm:text-xl ${state.language === 'en' ? '' : 'telugu-serif'}`;
+        const line2 = document.createElement('p');
+        line2.className = `mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-2 text-lg font-semibold leading-relaxed sm:text-xl ${state.language === 'en' ? '' : 'telugu-serif'}`;
+        quarters.forEach((quarter, index) => {
+          const quarterSpan = document.createElement('span');
+          quarterSpan.dataset.recitationQuarter = String(index + 1);
+          quarterSpan.title = `Quarter ${index + 1}`;
+          quarterSpan.className = `inline rounded-lg border px-2 py-1 leading-[2] ${quarterColors[index]}`;
+          quarter.trim().split(/\s+/).filter(Boolean).forEach((word, wordIndex, words) => {
+            const wordSpan = document.createElement('span');
+            wordSpan.className = 'sync-word recitation-word';
+            wordSpan.textContent = word;
+            quarterSpan.appendChild(wordSpan);
+            if (wordIndex < words.length - 1) quarterSpan.appendChild(document.createTextNode(' '));
+          });
+          (index < 2 ? line1 : line2).appendChild(quarterSpan);
+        });
+        row.append(label, line1, line2);
+        list.appendChild(row);
+      });
+      highlightChapterRecitationVerse(chapterRecitationState.activeItemId, false);
+    }
+
+    function updateChapterRecitationWordHighlight(time, item) {
+      const list = document.getElementById('chapterRecitationList');
+      if (!list) return;
+      list.querySelectorAll('.sync-word-active').forEach((word) => word.classList.remove('sync-word-active'));
+      list.querySelectorAll('.recitation-quarter-active').forEach((quarter) => quarter.classList.remove('recitation-quarter-active'));
+      const timings = getItemPadaTimings(item);
+      if (!timings) return null;
+      for (let index = 0; index < timings.length; index += 1) {
+        const [start, end] = timings[index];
+        const startWithPause = start - (index === 0 ? 0.15 : 0.05);
+        const endWithPause = index < timings.length - 1 ? timings[index + 1][0] - 0.05 : end + 0.15;
+        if (time < startWithPause || time > endWithPause) continue;
+        const quarter = list.querySelector(`[data-recitation-verse="${item.id}"] [data-recitation-quarter="${index + 1}"]`);
+        if (quarter) {
+          quarter.classList.add('recitation-quarter-active');
+          highlightWordAtFraction(quarter, (time - start) / Math.max(0.1, end - start));
+        }
+        return index;
+      }
+      return null;
+    }
+
+    function updateChapterRecitationHighlight() {
+      const time = el.teacherAudioEl.currentTime;
+      const recitationItems = getChapterRecitationItems();
+      const active = recitationItems.find((item) => {
+        const timing = item.audio;
+        return timing && time >= timing.l1Start && time <= timing.l2End;
+      });
+      if (active && chapterRecitationState.activeItemId !== active.id) {
+        highlightChapterRecitationVerse(active.id);
+      } else if (!active && chapterRecitationState.activeItemId !== null) {
+        highlightChapterRecitationVerse(null, false);
+      }
+      const quarterIndex = active ? updateChapterRecitationWordHighlight(time, active) : null;
+      if (!active) {
+        document.querySelectorAll('#chapterRecitationList .sync-word-active, #chapterRecitationList .recitation-quarter-active').forEach((el) => {
+          el.classList.remove('sync-word-active', 'recitation-quarter-active');
+        });
+      }
+      const current = document.getElementById('chapterRecitationCurrent');
+      if (current) {
+        const itemLabel = !active
+          ? 'Between verses'
+          : active.kind === 'opening'
+            ? 'Opening'
+            : active.kind === 'colophon'
+              ? 'Closing'
+              : `Śloka ${active.number}`;
+        const label = quarterIndex === null ? itemLabel : `${itemLabel} · Q${quarterIndex + 1}`;
+        if (current.textContent !== label) current.textContent = label;
+      }
+    }
+
+    function playChapterRecitation() {
+      const audio = el.teacherAudioEl;
+      const fromSelect = document.getElementById('chapterRecitationFrom');
+      const toSelect = document.getElementById('chapterRecitationTo');
+      const status = document.getElementById('chapterRecitationStatus');
+      if (!audio || !fromSelect || !toSelect || !status) return;
+
+      if (chapterRecitationState.paused) {
+        const token = chapterRecitationState.runToken;
+        audio.playbackRate = Number(document.getElementById('chapterRecitationSpeed').value) || 1;
+        audio.play().then(() => {
+          if (token !== chapterRecitationState.runToken) return;
+          chapterRecitationState.playing = true;
+          chapterRecitationState.paused = false;
+          status.textContent = 'Reciting…';
+          updateChapterRecitationControls();
+        }).catch((error) => {
+          status.textContent = `Unable to resume audio: ${error.message}`;
+        });
+        return;
+      }
+
+      const recitationItems = getChapterRecitationItems();
+      const fromIndex = recitationItems.findIndex((item) => item.id === fromSelect.value);
+      const toIndex = recitationItems.findIndex((item) => item.id === toSelect.value);
+      if (fromIndex === -1 || toIndex === -1 || fromIndex > toIndex) {
+        status.textContent = 'Choose a valid start and end śloka.';
+        return;
+      }
+      const fromItem = recitationItems[fromIndex];
+      const toItem = recitationItems[toIndex];
+      const firstTiming = fromItem.audio;
+      const lastTiming = toItem.audio;
+      if (!firstTiming || !lastTiming || lastTiming.l2End <= firstTiming.l1Start) {
+        status.textContent = 'Audio timing is unavailable for that range.';
+        return;
+      }
+
+      stopChapterRecitation(false);
+      stopRangeSequence();
+      stopTeacherAudio();
+      const token = ++chapterRecitationState.runToken;
+      chapterRecitationState.startTime = firstTiming.l1Start;
+      chapterRecitationState.endTime = lastTiming.l2End;
+      chapterRecitationState.playing = false;
+      chapterRecitationState.paused = false;
+      audio.playbackRate = Number(document.getElementById('chapterRecitationSpeed').value) || 1;
+      status.textContent = `Preparing ${fromSelect.selectedOptions[0].textContent}–${toSelect.selectedOptions[0].textContent}…`;
+
+      const finish = () => {
+        if (token !== chapterRecitationState.runToken) return;
+        audio.pause();
+        clearChapterRecitationListeners();
+        chapterRecitationState.playing = false;
+        chapterRecitationState.paused = false;
+        status.textContent = `Recitation complete: ${fromSelect.selectedOptions[0].textContent}–${toSelect.selectedOptions[0].textContent}.`;
+        updateChapterRecitationControls();
+      };
+      const checkEnd = () => {
+        if (token !== chapterRecitationState.runToken) return;
+        updateChapterRecitationHighlight();
+        if (audio.currentTime >= chapterRecitationState.endTime - 0.03 || audio.ended) finish();
+      };
+      const tick = () => {
+        if (token !== chapterRecitationState.runToken || !chapterRecitationState.playing) return;
+        checkEnd();
+        if (chapterRecitationState.playing) chapterRecitationState.rafId = requestAnimationFrame(tick);
+      };
+      const begin = () => {
+        if (token !== chapterRecitationState.runToken) return;
+        const onSeeked = chapterRecitationState.onSeeked;
+        if (onSeeked) audio.removeEventListener('seeked', onSeeked);
+        chapterRecitationState.onSeeked = null;
+        audio.currentTime = chapterRecitationState.startTime;
+        chapterRecitationState.onTimeUpdate = checkEnd;
+        chapterRecitationState.onEnded = finish;
+        audio.addEventListener('timeupdate', checkEnd);
+        audio.addEventListener('ended', finish);
+        updateChapterRecitationHighlight();
+        audio.play().then(() => {
+          if (token !== chapterRecitationState.runToken) return;
+          chapterRecitationState.playing = true;
+          status.textContent = `Reciting ${fromSelect.selectedOptions[0].textContent}–${toSelect.selectedOptions[0].textContent}…`;
+          updateChapterRecitationControls();
+          chapterRecitationState.rafId = requestAnimationFrame(tick);
+        }).catch((error) => {
+          if (token !== chapterRecitationState.runToken) return;
+          clearChapterRecitationListeners();
+          chapterRecitationState.playing = false;
+          status.textContent = `Unable to play audio: ${error.message}`;
+          updateChapterRecitationControls();
+        });
+      };
+
+      audio.pause();
+      if (audio.readyState < 1) {
+        chapterRecitationState.onLoadedMetadata = () => {
+          const handler = chapterRecitationState.onLoadedMetadata;
+          if (handler) audio.removeEventListener('loadedmetadata', handler);
+          chapterRecitationState.onLoadedMetadata = null;
+          seek();
+        };
+        audio.addEventListener('loadedmetadata', chapterRecitationState.onLoadedMetadata, { once: true });
+        audio.load();
+      } else {
+        seek();
+      }
+
+      function seek() {
+        if (token !== chapterRecitationState.runToken) return;
+        if (Math.abs(audio.currentTime - chapterRecitationState.startTime) <= 0.08) {
+          begin();
+          return;
+        }
+        chapterRecitationState.onSeeked = begin;
+        audio.addEventListener('seeked', begin, { once: true });
+        audio.currentTime = chapterRecitationState.startTime;
+      }
+    }
+
+    function pauseChapterRecitation() {
+      if (!chapterRecitationState.playing) return;
+      el.teacherAudioEl.pause();
+      chapterRecitationState.playing = false;
+      chapterRecitationState.paused = true;
+      const status = document.getElementById('chapterRecitationStatus');
+      const activeItem = ALL_ITEMS.find((item) => item.id === chapterRecitationState.activeItemId);
+      if (status) status.textContent = `Paused at ${activeItem ? activeItem.label : 'current position'}.`;
+      updateChapterRecitationControls();
     }
 
     function updateAudioUi() {
@@ -3802,6 +4192,7 @@
     }
 
     function stopTeacherAudio() {
+      if (chapterRecitationState.playing || chapterRecitationState.paused) stopChapterRecitation();
       audioEngine.runToken += 1;
       audioEngine.playing = false;
       if (audioEngine.rafId) {
@@ -6666,12 +7057,16 @@
       if (practiceBtn) setBtn(practiceBtn, m === 'practice');
       const practicePanel = document.getElementById('practiceModePanel');
       if (practicePanel) practicePanel.classList.toggle('hidden', m !== 'practice');
+      const recitationBtn = document.getElementById('appModeRecitationBtn');
+      if (recitationBtn) setBtn(recitationBtn, m === 'recitation');
+      const recitationPanel = document.getElementById('chapterRecitationPanel');
+      if (recitationPanel) recitationPanel.classList.toggle('hidden', m !== 'recitation');
 
       el.learningModePanel.classList.toggle('hidden', m !== 'learn');
       el.assemblerModePanel.classList.add('hidden');
       el.matchModePanel.classList.toggle('hidden', m !== 'match');
       el.bankModeToggleGroup.classList.add('hidden');
-      const hideSingleChrome = (m === 'assemble' || m === 'match' || m === 'multi' || m === 'quiz' || m === 'fill' || m === 'missing' || m === 'mistake' || m === 'multifill' || m === 'bridge' || m === 'practice' || m === 'mpTable' || m === 'mpTest' || m === 'sTable' || m === 'sTest' || m === 'pacer');
+      const hideSingleChrome = (m === 'assemble' || m === 'match' || m === 'multi' || m === 'quiz' || m === 'fill' || m === 'missing' || m === 'mistake' || m === 'multifill' || m === 'bridge' || m === 'practice' || m === 'recitation' || m === 'mpTable' || m === 'mpTest' || m === 'sTable' || m === 'sTest' || m === 'pacer');
       el.singleItemNavBar.classList.toggle('hidden', (hideSingleChrome) || m === 'mpTable');
       el.mahapranaHeaderBadge.classList.toggle('hidden', (hideSingleChrome) || m === 'mpTable');
       const audioSection = document.querySelector('section[aria-label="Teacher recording audio controls"]');
@@ -6699,6 +7094,8 @@
         document.getElementById('silent-pacer-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else if (nextMode === 'practice') {
         document.getElementById('practiceModePanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (nextMode === 'recitation') {
+        document.getElementById('chapterRecitationPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
 
@@ -6716,6 +7113,8 @@
         renderLearningMode(curItem);
       } else if (state.appMode === 'practice') {
         renderPracticeMode();
+      } else if (state.appMode === 'recitation') {
+        renderChapterRecitationList();
       } else if (state.appMode === 'assemble') {
         renderMultiMode();
       } else if (state.appMode === 'match') {
@@ -6926,6 +7325,7 @@
     el.appModeAssembleBtn.addEventListener('click', () => switchAppMode('assemble'));
     el.appModeMatchBtn.addEventListener('click', () => switchAppMode('match'));
     document.getElementById('appModePracticeBtn').addEventListener('click', () => switchAppMode('practice'));
+    document.getElementById('appModeRecitationBtn').addEventListener('click', () => switchAppMode('recitation'));
     document.getElementById('guidedVerseSelect').addEventListener('change', (event) => {
       const verseNum = Number(event.target.value);
       const item = ALL_ITEMS.find((entry) => entry.kind === 'sloka' && entry.number === verseNum);
@@ -6969,6 +7369,19 @@
     document.getElementById('guidedBlankCheckBtn').addEventListener('click', checkGuidedBlankQuestion);
     document.getElementById('guidedBlankNextBtn').addEventListener('click', advanceGuidedBlankQuestion);
     document.getElementById('guidedSkipToAssemblyBtn').addEventListener('click', skipGuidedRecall);
+    document.getElementById('chapterRecitationStartBtn').addEventListener('click', playChapterRecitation);
+    document.getElementById('chapterRecitationPauseBtn').addEventListener('click', pauseChapterRecitation);
+    document.getElementById('chapterRecitationStopBtn').addEventListener('click', () => stopChapterRecitation());
+    document.getElementById('chapterRecitationSpeed').addEventListener('input', (event) => {
+      const speed = Number(event.target.value) || 1;
+      document.getElementById('chapterRecitationSpeedValue').textContent = `${speed.toFixed(2)}×`;
+      el.teacherAudioEl.playbackRate = speed;
+    });
+    ['chapterRecitationFrom', 'chapterRecitationTo'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', () => {
+        if (chapterRecitationState.playing || chapterRecitationState.paused) stopChapterRecitation();
+      });
+    });
     document.getElementById('guidedReferenceDetails').addEventListener('toggle', (event) => {
       if (event.target.open) renderGuidedMeanings();
     });
